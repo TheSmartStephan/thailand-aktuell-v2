@@ -1,0 +1,54 @@
+{
+  "issueNumber": 6,
+  "slug": "ausgabe-6",
+  "dateLine": "Donnerstag, 17. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 6 · Donnerstag, 17. Dezember 2026",
+  "leadHeadline": "Königliche Reliquien kehren in den Großen Palast zurück – Krematorium öffnet ab 20. Dezember",
+  "photoCount": 0,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 6",
+      "dateLine": "Donnerstag, 17. Dezember 2026",
+      "leadHeadline": "Königliche Reliquien kehren in den Großen Palast zurück – Krematorium öffnet ab 20. Dezember"
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 6",
+      "dateLine": "วันพฤหัสบดีที่ 17 ธันวาคม 2569",
+      "leadHeadline": "อัญเชิญพระบรมอัฐิและพระบรมราชสรีรางคารกลับสู่พระบรมมหาราชวัง — เตรียมเปิดให้ประชาชนเข้าชมพระเมรุมาศ 20 ธ.ค. นี้"
+    },
+    "en": {
+      "issueLabel": "Issue No. 6",
+      "dateLine": "Thursday, 17 December 2026",
+      "leadHeadline": "Royal Relics Return to the Grand Palace — Crematorium to Open to the Public on 20 December"
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 6",
+      "dateLine": "Четверг, 17 декабря 2026 г.",
+      "leadHeadline": "Королевские реликвии вернулись в Большой дворец — крематорий откроют для публики 20 декабря"
+    },
+    "zh": {
+      "issueLabel": "第 6 期",
+      "dateLine": "2026年12月17日 星期四",
+      "leadHeadline": "王室遗骨与骨灰迎回大皇宫——皇家火化亭将于12月20日起向公众开放参观"
+    },
+    "fr": {
+      "issueLabel": "Édition n° 6",
+      "dateLine": "Jeudi 17 décembre 2026",
+      "leadHeadline": "Les Reliques Royales regagnent le Grand Palais — Le crématorium ouvrira au public le 20 décembre"
+    },
+    "es": {
+      "issueLabel": "Edición n.º 6",
+      "dateLine": "Jueves, 17 de diciembre de 2026",
+      "leadHeadline": "Las Reliquias Reales regresan al Gran Palacio — El crematorio abrirá al público el 20 de diciembre"
+    }
+  }
+}

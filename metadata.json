@@ -1,0 +1,8 @@
+{
+  "name": "Remix THAILAND AKTUELL",
+  "description": "Deutschsprachige digitale Tageszeitung für Thailand im klassischen mehrspaltigen Zeitungsdesign mit sieben verknüpften Sprachausgaben, Börsen-, Wechselkurs-, Rohstoff- und Wetterübersicht sowie gemeinsamer Bildverwaltung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

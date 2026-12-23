@@ -1,0 +1,528 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Noto Serif Thai", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --font-serif: "Source Serif 4", "Noto Serif Thai", "Noto Serif SC", Georgia, Cambria, serif;
+  --font-sans: "Public Sans", "Noto Sans Thai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f5ee;
+    color: #161412;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f8f5ee;
+    color: #161412;
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #8b1e24;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   READING FONT SIZE PREFERENCE (sm | md | lg | xl)
+   ========================================================================== */
+html[data-reading-size="sm"] [itemprop="articleBody"],
+html[data-reading-size="sm"] [data-focus-article-body="true"] {
+  font-size: 13.5px !important;
+  line-height: 1.62 !important;
+}
+html[data-reading-size="sm"] article > p.italic {
+  font-size: 14.5px !important;
+}
+
+html[data-reading-size="lg"] [itemprop="articleBody"],
+html[data-reading-size="lg"] [data-focus-article-body="true"] {
+  font-size: 17px !important;
+  line-height: 1.74 !important;
+}
+html[data-reading-size="lg"] article > p.italic {
+  font-size: 17.5px !important;
+}
+html[data-reading-size="lg"] article blockquote p {
+  font-size: 20px !important;
+}
+
+html[data-reading-size="xl"] [itemprop="articleBody"],
+html[data-reading-size="xl"] [data-focus-article-body="true"] {
+  font-size: 19.5px !important;
+  line-height: 1.78 !important;
+}
+html[data-reading-size="xl"] article > p.italic {
+  font-size: 19.5px !important;
+}
+html[data-reading-size="xl"] article blockquote p {
+  font-size: 22px !important;
+}
+
+/* ==========================================================================
+   READING COLOR THEMES (Sepia archival paper & Editorial dark mode)
+   Uses exact whitespace-separated token matching ([class~="..."]) so Tailwind
+   hover:/focus: utilities never trigger in resting states.
+   ========================================================================== */
+html[data-reading-theme="sepia"],
+html[data-reading-theme="sepia"] body {
+  background-color: #f2e7d3;
+  color: #2b2118;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#F8F5EE]"],
+html[data-reading-theme="sepia"] [class~="bg-[#F4F1E9]"],
+html[data-reading-theme="sepia"] [class~="bg-[#F4F0E6]"],
+html[data-reading-theme="sepia"] [class~="bg-[#F3EFE6]"] {
+  background-color: #f2e7d3 !important;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#F2EFE7]"] {
+  background-color: #ecdfc9 !important;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#EFECE3]"],
+html[data-reading-theme="sepia"] [class~="bg-[#EFECE3]/60"],
+html[data-reading-theme="sepia"] [class~="bg-[#EFECE3]/70"],
+html[data-reading-theme="sepia"] [class~="bg-[#EFECE3]/80"],
+html[data-reading-theme="sepia"] [class~="bg-[#EAE5D8]"],
+html[data-reading-theme="sepia"] [class~="bg-[#E9E4D8]"] {
+  background-color: #e6d6bc !important;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#D6D0C4]"],
+html[data-reading-theme="sepia"] [class~="bg-[#CBC4B6]"] {
+  background-color: #cbb89a !important;
+}
+html[data-reading-theme="sepia"] [class~="text-[#161412]"],
+html[data-reading-theme="sepia"] [class~="text-[#1E1B18]"],
+html[data-reading-theme="sepia"] [class~="text-[#26221E]"] {
+  color: #2b2118 !important;
+}
+html[data-reading-theme="sepia"] [class~="first-letter:text-[#161412]"]::first-letter {
+  color: #2b2118 !important;
+}
+html[data-reading-theme="sepia"] [class~="text-[#3A352E]"],
+html[data-reading-theme="sepia"] [class~="text-[#464038]"],
+html[data-reading-theme="sepia"] [class~="text-[#524B42]"],
+html[data-reading-theme="sepia"] [class~="text-[#5C554B]"],
+html[data-reading-theme="sepia"] [class~="text-[#6E665B]"],
+html[data-reading-theme="sepia"] [class~="text-[#787064]"],
+html[data-reading-theme="sepia"] [class~="text-[#7A7266]"] {
+  color: #5e4d3a !important;
+}
+html[data-reading-theme="sepia"] [class~="border-[#161412]"],
+html[data-reading-theme="sepia"] [class~="border-t-[#161412]"],
+html[data-reading-theme="sepia"] [class~="border-y-[#161412]"] {
+  border-color: #3a2d20 !important;
+}
+html[data-reading-theme="sepia"] [class~="border-[#CBC4B6]"],
+html[data-reading-theme="sepia"] [class~="border-x-[#CBC4B6]"],
+html[data-reading-theme="sepia"] [class~="lg:border-[#CBC4B6]"],
+html[data-reading-theme="sepia"] [class~="border-[#D6D0C4]"],
+html[data-reading-theme="sepia"] [class~="border-[#DDD7C9]"],
+html[data-reading-theme="sepia"] [class~="border-[#E0D9CB]"],
+html[data-reading-theme="sepia"] [class~="divide-[#CBC4B6]"] > :not(:first-child),
+html[data-reading-theme="sepia"] [class~="lg:divide-[#CBC4B6]"] > :not(:first-child),
+html[data-reading-theme="sepia"] [class~="divide-[#DDD7C9]"] > :not(:first-child) {
+  border-color: #c9b698 !important;
+}
+html[data-reading-theme="sepia"] [itemprop="articleBody"] {
+  column-rule-color: #c9b698 !important;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#161412]"],
+html[data-reading-theme="sepia"] [class~="bg-[#161412]/90"],
+html[data-reading-theme="sepia"] [class~="bg-[#161412]/95"] {
+  background-color: #2b2118 !important;
+  color: #f6ecd9 !important;
+}
+html[data-reading-theme="sepia"] [class~="bg-[#161412]"] [class~="text-[#F8F5EE]"] {
+  color: #f6ecd9 !important;
+}
+html[data-reading-theme="sepia"] [class~="hover:bg-[#EFECE3]"]:hover,
+html[data-reading-theme="sepia"] [class~="hover:bg-[#EFECE3]/70"]:hover,
+html[data-reading-theme="sepia"] [class~="hover:bg-[#EAE5D8]"]:hover {
+  background-color: #dfd0b6 !important;
+}
+html[data-reading-theme="sepia"] [class~="hover:bg-[#161412]"]:hover {
+  background-color: #2b2118 !important;
+  color: #f6ecd9 !important;
+}
+
+/* Dark Editorial Broadsheet Mode */
+html[data-reading-theme="dark"],
+html[data-reading-theme="dark"] body {
+  background-color: #161513;
+  color: #ece6db;
+  color-scheme: dark;
+}
+html[data-reading-theme="dark"] [class~="bg-[#F8F5EE]"],
+html[data-reading-theme="dark"] [class~="bg-[#F4F1E9]"],
+html[data-reading-theme="dark"] [class~="bg-[#F4F0E6]"],
+html[data-reading-theme="dark"] [class~="bg-[#F3EFE6]"] {
+  background-color: #161513 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#F2EFE7]"] {
+  background-color: #1e1c19 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#EFECE3]"],
+html[data-reading-theme="dark"] [class~="bg-[#EFECE3]/60"],
+html[data-reading-theme="dark"] [class~="bg-[#EFECE3]/70"],
+html[data-reading-theme="dark"] [class~="bg-[#EFECE3]/80"],
+html[data-reading-theme="dark"] [class~="bg-[#EAE5D8]"],
+html[data-reading-theme="dark"] [class~="bg-[#E9E4D8]"] {
+  background-color: #23201c !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#D6D0C4]"],
+html[data-reading-theme="dark"] [class~="bg-[#CBC4B6]"] {
+  background-color: #36322c !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#161412]"],
+html[data-reading-theme="dark"] [class~="bg-[#161412]/90"],
+html[data-reading-theme="dark"] [class~="bg-[#161412]/95"] {
+  background-color: #2c2823 !important;
+  border-color: #5b5348 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#23201D]"] {
+  background-color: #1c1a17 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-white"] {
+  background-color: #1d1b18 !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#161412]"],
+html[data-reading-theme="dark"] [class~="text-[#1E1B18]"],
+html[data-reading-theme="dark"] [class~="text-[#26221E]"] {
+  color: #ece6db !important;
+}
+html[data-reading-theme="dark"] [class~="first-letter:text-[#161412]"]::first-letter {
+  color: #ece6db !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#3A352E]"],
+html[data-reading-theme="dark"] [class~="text-[#464038]"] {
+  color: #d7d0c3 !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#524B42]"],
+html[data-reading-theme="dark"] [class~="text-[#5C554B]"],
+html[data-reading-theme="dark"] [class~="text-[#6E665B]"],
+html[data-reading-theme="dark"] [class~="text-[#787064]"],
+html[data-reading-theme="dark"] [class~="text-[#7A7266]"],
+html[data-reading-theme="dark"] [class~="text-[#9A9184]"] {
+  color: #aca497 !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#8B1E24]"] {
+  color: #e67871 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#8B1E24]"],
+html[data-reading-theme="dark"] [class~="bg-[#8B1E24]/95"] {
+  background-color: #9f2930 !important;
+  color: #f8f5ee !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#8B1E24]"] *,
+html[data-reading-theme="dark"] [class~="bg-[#8B1E24]/95"] * {
+  color: #f8f5ee !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#185A37]"],
+html[data-reading-theme="dark"] [class~="text-[#2D5E4C]"] {
+  color: #6cc897 !important;
+}
+html[data-reading-theme="dark"] [class~="border-[#185A37]"],
+html[data-reading-theme="dark"] [class~="border-[#185A37]/40"] {
+  border-color: rgba(108, 200, 151, 0.5) !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#185A37]/10"] {
+  background-color: rgba(108, 200, 151, 0.14) !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#A15E14]"] {
+  color: #eab05c !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#294D6E]"] {
+  color: #7eb5e6 !important;
+}
+html[data-reading-theme="dark"] [class~="border-[#161412]"],
+html[data-reading-theme="dark"] [class~="border-t-[#161412]"],
+html[data-reading-theme="dark"] [class~="border-y-[#161412]"] {
+  border-color: #5a5349 !important;
+}
+html[data-reading-theme="dark"] [class~="border-[#CBC4B6]"],
+html[data-reading-theme="dark"] [class~="border-x-[#CBC4B6]"],
+html[data-reading-theme="dark"] [class~="lg:border-[#CBC4B6]"],
+html[data-reading-theme="dark"] [class~="border-[#D6D0C4]"],
+html[data-reading-theme="dark"] [class~="border-[#DDD7C9]"],
+html[data-reading-theme="dark"] [class~="border-[#E0D9CB]"],
+html[data-reading-theme="dark"] [class~="border-[#ADA596]"],
+html[data-reading-theme="dark"] [class~="divide-[#CBC4B6]"] > :not(:first-child),
+html[data-reading-theme="dark"] [class~="lg:divide-[#CBC4B6]"] > :not(:first-child),
+html[data-reading-theme="dark"] [class~="divide-[#DDD7C9]"] > :not(:first-child) {
+  border-color: #38342e !important;
+}
+html[data-reading-theme="dark"] [class~="border-[#8B1E24]"] {
+  border-color: #d96b64 !important;
+}
+html[data-reading-theme="dark"] [class~="hover:text-[#8B1E24]"]:hover {
+  color: #e67871 !important;
+}
+html[data-reading-theme="dark"] [class~="hover:text-[#161412]"]:hover {
+  color: #ffffff !important;
+}
+html[data-reading-theme="dark"] [class~="hover:border-[#8B1E24]"]:hover,
+html[data-reading-theme="dark"] [class~="focus:border-[#8B1E24]"]:focus {
+  border-color: #d96b64 !important;
+}
+html[data-reading-theme="dark"] [class~="hover:border-[#161412]"]:hover,
+html[data-reading-theme="dark"] [class~="focus:border-[#161412]"]:focus,
+html[data-reading-theme="dark"] [class~="focus-within:border-[#161412]"]:focus-within {
+  border-color: #8f867a !important;
+}
+html[data-reading-theme="dark"] [class~="hover:bg-[#EFECE3]"]:hover,
+html[data-reading-theme="dark"] [class~="hover:bg-[#EFECE3]/70"]:hover,
+html[data-reading-theme="dark"] [class~="hover:bg-[#EAE5D8]"]:hover {
+  background-color: #2c2823 !important;
+}
+html[data-reading-theme="dark"] [class~="hover:bg-[#161412]"]:hover {
+  background-color: #3a342e !important;
+  color: #f8f5ee !important;
+}
+html[data-reading-theme="dark"] [itemprop="articleBody"] {
+  column-rule-color: #38342e !important;
+}
+html[data-reading-theme="dark"] input,
+html[data-reading-theme="dark"] select {
+  color: #ece6db;
+}
+html[data-reading-theme="dark"] input::placeholder {
+  color: #8f877b !important;
+}
+html[data-reading-theme="dark"] img {
+  opacity: 0.94;
+}
+html[data-reading-theme="dark"] #audio-briefing-drawer [role="tab"][aria-selected="true"],
+html[data-reading-theme="dark"] #audio-briefing-drawer [data-testid^="briefing-rate-"][aria-pressed="true"] {
+  background-color: #9f2930 !important;
+  border-color: #9f2930 !important;
+  color: #f8f5ee !important;
+}
+
+/* ==========================================================================
+   INTERACTIVE THAILAND BROADSHEET MAP (Paper / Sepia / Dark themes)
+   ========================================================================== */
+.th-map-sea {
+  fill: #f3efe6;
+}
+.th-map-graticule {
+  stroke: #d7d0c2;
+}
+.th-map-coord,
+.th-map-sea-label {
+  fill: #787064;
+}
+.th-map-compass {
+  stroke: #524b42;
+  fill: #524b42;
+}
+.th-map-compass-needle {
+  fill: #8b1e24;
+  stroke: none;
+}
+.th-map-land {
+  fill: #e7e1d4;
+  stroke: #5c554b;
+  cursor: pointer;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+.th-map-land:hover {
+  fill: #ded6c6;
+}
+.th-map-land.is-national-active {
+  fill: #e3d6c8;
+  stroke: #8b1e24;
+}
+.th-map-pin {
+  cursor: pointer;
+  outline: none;
+}
+.th-map-pin:focus-visible .th-map-pin-dot {
+  stroke: #8b1e24;
+  stroke-width: 2.6;
+}
+.th-map-pin-dot {
+  fill: #161412;
+  stroke: #f8f5ee;
+  transition: fill 0.15s ease, r 0.15s ease;
+}
+.th-map-pin-label {
+  fill: #161412;
+  paint-order: stroke;
+  stroke: #f8f5ee;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease;
+}
+.th-map-pin:hover .th-map-pin-dot,
+.th-map-pin.is-active .th-map-pin-dot {
+  fill: #8b1e24;
+}
+.th-map-pin:hover .th-map-pin-label,
+.th-map-pin.is-active .th-map-pin-label {
+  fill: #8b1e24;
+}
+.th-map-pin-halo {
+  stroke: #8b1e24;
+  opacity: 0.45;
+}
+
+/* Sepia theme cartography */
+html[data-reading-theme="sepia"] .th-map-sea {
+  fill: #ecdfc9;
+}
+html[data-reading-theme="sepia"] .th-map-graticule {
+  stroke: #d2bfa0;
+}
+html[data-reading-theme="sepia"] .th-map-coord,
+html[data-reading-theme="sepia"] .th-map-sea-label {
+  fill: #6c5741;
+}
+html[data-reading-theme="sepia"] .th-map-land {
+  fill: #e2cfa9;
+  stroke: #5e4d3a;
+}
+html[data-reading-theme="sepia"] .th-map-land.is-national-active {
+  fill: #dcc29a;
+  stroke: #8b1e24;
+}
+html[data-reading-theme="sepia"] .th-map-pin-dot {
+  fill: #2b2118;
+  stroke: #f2e7d3;
+}
+html[data-reading-theme="sepia"] .th-map-pin-label {
+  fill: #2b2118;
+  stroke: #f2e7d3;
+}
+
+/* Dark theme cartography */
+html[data-reading-theme="dark"] .th-map-sea {
+  fill: #1b1916;
+}
+html[data-reading-theme="dark"] .th-map-graticule {
+  stroke: #332f29;
+}
+html[data-reading-theme="dark"] .th-map-coord,
+html[data-reading-theme="dark"] .th-map-sea-label {
+  fill: #989082;
+}
+html[data-reading-theme="dark"] .th-map-compass {
+  stroke: #aca497;
+  fill: #aca497;
+}
+html[data-reading-theme="dark"] .th-map-compass-needle {
+  fill: #e67871;
+}
+html[data-reading-theme="dark"] .th-map-land {
+  fill: #2b2722;
+  stroke: #7a7266;
+}
+html[data-reading-theme="dark"] .th-map-land:hover {
+  fill: #342f29;
+}
+html[data-reading-theme="dark"] .th-map-land.is-national-active {
+  fill: #392927;
+  stroke: #e67871;
+}
+html[data-reading-theme="dark"] .th-map-pin-dot {
+  fill: #ece6db;
+  stroke: #1b1916;
+}
+html[data-reading-theme="dark"] .th-map-pin-label {
+  fill: #ece6db;
+  stroke: #1b1916;
+}
+html[data-reading-theme="dark"] .th-map-pin:hover .th-map-pin-dot,
+html[data-reading-theme="dark"] .th-map-pin.is-active .th-map-pin-dot {
+  fill: #e67871;
+}
+html[data-reading-theme="dark"] .th-map-pin:hover .th-map-pin-label,
+html[data-reading-theme="dark"] .th-map-pin.is-active .th-map-pin-label {
+  fill: #e67871;
+}
+html[data-reading-theme="dark"] .th-map-pin-halo {
+  stroke: #e67871;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT & PDF EXPORT OPTIMIZATION (Klassisches Tageszeitungs-PDF)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 11mm 14mm 11mm;
+  }
+
+  html,
+  body,
+  html[data-reading-theme="sepia"],
+  html[data-reading-theme="sepia"] body,
+  html[data-reading-theme="dark"],
+  html[data-reading-theme="dark"] body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  html[data-reading-theme="dark"] *,
+  html[data-reading-theme="sepia"] * {
+    background-color: transparent !important;
+    color: #000000 !important;
+    border-color: #cccccc !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main,
+  header,
+  footer {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  article,
+  figure,
+  aside,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

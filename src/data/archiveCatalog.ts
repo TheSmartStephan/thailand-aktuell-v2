@@ -1,0 +1,1373 @@
+import { CURRENT_ISSUE_NUMBER, CURRENT_ISSUE_SLUG } from './sharedMedia';
+import type { LangCode, RubricId } from './types';
+
+export const ARCHIVE_RUBRIC_IDS: RubricId[] = [
+  'ueberregional',
+  'bangkok',
+  'pattaya',
+  'koh-samui',
+  'koh-chang',
+  'phuket',
+  'chiang-mai',
+  'isaan',
+];
+
+export interface LocalizedIssueSummary {
+  issueLabel: string;
+  dateLine: string;
+  leadHeadline: string;
+  rubricHeadlines?: Partial<Record<RubricId, string[]>>;
+}
+
+export interface PublishedIssueEntry {
+  issueNumber: number;
+  slug: string;
+  isoDate?: string;
+  dateLine: string;
+  title: string;
+  leadHeadline: string;
+  photoCount: number;
+  languages: LangCode[];
+  localized?: Partial<Record<LangCode, LocalizedIssueSummary>>;
+}
+
+export interface ArchiveSectionLabels {
+  navLabel: string;
+  heading: string;
+  subheading: string;
+  currentBadge: string;
+  languagesLabel: string;
+  allArchiveLink: string;
+  issueCountLabel: (count: number) => string;
+  filteredCountLabel: (visible: number, total: number) => string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  dateFilterLabel: string;
+  allDatesOption: string;
+  rubricFilterLabel: string;
+  allRubricsOption: string;
+  resetFiltersLabel: string;
+  noResultsHeading: string;
+  noResultsBody: string;
+  rubricArticlesHeading: (rubricName: string) => string;
+  matchingArticlesHeading: string;
+  openRubricLabel: string;
+  archivedIssueTag: string;
+  backToCurrentIssueLabel: (issueNumber: number) => string;
+  allIssuesShortLabel: string;
+}
+
+export type ArchiveLinkContext = 'spa' | 'root-static' | 'archive-issue';
+
+export interface ArchiveFilterCriteria {
+  query?: string;
+  isoDate?: string;
+  rubric?: RubricId | '';
+}
+
+export interface ArchiveMatchedArticle {
+  rubricId: RubricId;
+  headline: string;
+}
+
+export interface FilteredArchiveMatch {
+  issue: PublishedIssueEntry;
+  summary: LocalizedIssueSummary;
+  isoDate: string;
+  matchedArticles: ArchiveMatchedArticle[];
+}
+
+export const ARCHIVE_RUBRIC_LABELS: Record<LangCode, Record<RubricId, string>> = {
+  de: {
+    ueberregional: 'THAILAND ÜBERREGIONAL',
+    bangkok: 'BANGKOK',
+    pattaya: 'PATTAYA',
+    'koh-samui': 'KOH SAMUI',
+    'koh-chang': 'KOH CHANG',
+    phuket: 'PHUKET',
+    'chiang-mai': 'CHIANG MAI',
+    isaan: 'ISAAN',
+  },
+  th: {
+    ueberregional: 'ข่าวทั่วประเทศไทย',
+    bangkok: 'กรุงเทพมหานคร',
+    pattaya: 'พัทยา',
+    'koh-samui': 'เกาะสมุย',
+    'koh-chang': 'เกาะช้าง',
+    phuket: 'ภูเก็ต',
+    'chiang-mai': 'เชียงใหม่',
+    isaan: 'ภาคอีสาน',
+  },
+  en: {
+    ueberregional: 'THAILAND NATIONAL',
+    bangkok: 'BANGKOK',
+    pattaya: 'PATTAYA',
+    'koh-samui': 'KOH SAMUI',
+    'koh-chang': 'KOH CHANG',
+    phuket: 'PHUKET',
+    'chiang-mai': 'CHIANG MAI',
+    isaan: 'ISAAN',
+  },
+  ru: {
+    ueberregional: 'ТАИЛАНД: ОБЩЕНАЦИОНАЛЬНЫЕ',
+    bangkok: 'БАНГКОК',
+    pattaya: 'ПАТТАЙЯ',
+    'koh-samui': 'КО САМУИ',
+    'koh-chang': 'КО ЧАНГ',
+    phuket: 'ПХУКЕТ',
+    'chiang-mai': 'ЧИАНГМАЙ',
+    isaan: 'ИСАН',
+  },
+  zh: {
+    ueberregional: '泰国全国要闻',
+    bangkok: '曼谷',
+    pattaya: '芭堤雅',
+    'koh-samui': '苏梅岛',
+    'koh-chang': '象岛',
+    phuket: '普吉岛',
+    'chiang-mai': '清迈',
+    isaan: '伊桑东北',
+  },
+  fr: {
+    ueberregional: 'THAÏLANDE NATIONALE',
+    bangkok: 'BANGKOK',
+    pattaya: 'PATTAYA',
+    'koh-samui': 'KOH SAMUI',
+    'koh-chang': 'KOH CHANG',
+    phuket: 'PHUKET',
+    'chiang-mai': 'CHIANG MAI',
+    isaan: 'ISAAN',
+  },
+  es: {
+    ueberregional: 'TAILANDIA NACIONAL',
+    bangkok: 'BANGKOK',
+    pattaya: 'PATTAYA',
+    'koh-samui': 'KOH SAMUI',
+    'koh-chang': 'KOH CHANG',
+    phuket: 'PHUKET',
+    'chiang-mai': 'CHIANG MAI',
+    isaan: 'ISAAN',
+  },
+};
+
+export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
+  de: {
+    navLabel: 'Archiv',
+    heading: 'Bisher erschienene Ausgaben',
+    subheading: 'Alle Ausgaben von THAILAND AKTUELL im Überblick — direkt verlinkt in allen sieben Sprachausgaben',
+    currentBadge: 'Aktuelle Ausgabe',
+    languagesLabel: 'Sprachausgaben',
+    allArchiveLink: 'Vollständiges Archiv öffnen',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'Ausgabe' : 'Ausgaben'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total ? `${total} ${total === 1 ? 'Ausgabe' : 'Ausgaben'}` : `${visible} von ${total} Ausgaben`,
+    searchLabel: 'Suche',
+    searchPlaceholder: 'Schlagzeile, Stichwort oder Datum suchen…',
+    dateFilterLabel: 'Datum',
+    allDatesOption: 'Alle Daten',
+    rubricFilterLabel: 'Rubrik',
+    allRubricsOption: 'Alle Rubriken',
+    resetFiltersLabel: 'Filter zurücksetzen',
+    noResultsHeading: 'Keine passenden Ausgaben gefunden',
+    noResultsBody: 'Für diese Kombination aus Suchbegriff, Datum und Rubrik gibt es im Archiv keinen Treffer.',
+    rubricArticlesHeading: (rubricName) => `Beiträge in ${rubricName}`,
+    matchingArticlesHeading: 'Passende Beiträge in dieser Ausgabe',
+    openRubricLabel: 'Zur Rubrik',
+    archivedIssueTag: 'Archiv-Ausgabe',
+    backToCurrentIssueLabel: (num) => `Zur aktuellen Ausgabe (Nr. ${num})`,
+    allIssuesShortLabel: 'Alle Ausgaben',
+  },
+  th: {
+    navLabel: 'คลังฉบับย้อนหลัง',
+    heading: 'ฉบับที่เผยแพร่แล้วทั้งหมด',
+    subheading: 'รวมทุกฉบับของ THAILAND AKTUELL พร้อมลิงก์อ่านตรงครบทั้ง 7 ภาษา',
+    currentBadge: 'ฉบับปัจจุบัน',
+    languagesLabel: 'ฉบับภาษาต่าง ๆ',
+    allArchiveLink: 'เปิดคลังฉบับทั้งหมด',
+    issueCountLabel: (count) => `${count} ฉบับ`,
+    filteredCountLabel: (visible, total) => (visible === total ? `${total} ฉบับ` : `แสดง ${visible} จาก ${total} ฉบับ`),
+    searchLabel: 'ค้นหา',
+    searchPlaceholder: 'ค้นหาพาดหัว คำสำคัญ หรือวันที่…',
+    dateFilterLabel: 'วันที่',
+    allDatesOption: 'ทุกวันที่',
+    rubricFilterLabel: 'หมวดข่าว',
+    allRubricsOption: 'ทุกหมวดข่าว',
+    resetFiltersLabel: 'ล้างตัวกรอง',
+    noResultsHeading: 'ไม่พบฉบับที่ตรงกับเงื่อนไข',
+    noResultsBody: 'ไม่มีฉบับย้อนหลังที่ตรงกับคำค้นหา วันที่ หรือหมวดข่าวที่เลือก',
+    rubricArticlesHeading: (rubricName) => `ข่าวในหมวด ${rubricName}`,
+    matchingArticlesHeading: 'บทความที่ตรงกันในฉบับนี้',
+    openRubricLabel: 'เปิดหมวดนี้',
+    archivedIssueTag: 'ฉบับย้อนหลัง',
+    backToCurrentIssueLabel: (num) => `กลับสู่ฉบับปัจจุบัน (ฉบับที่ ${num})`,
+    allIssuesShortLabel: 'ทุกฉบับ',
+  },
+  en: {
+    navLabel: 'Archive',
+    heading: 'Previously Published Issues',
+    subheading: 'Browse all archived issues of THAILAND AKTUELL — directly linked across all seven language editions',
+    currentBadge: 'Current Issue',
+    languagesLabel: 'Language Editions',
+    allArchiveLink: 'Open Full Archive',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'Issue' : 'Issues'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total ? `${total} ${total === 1 ? 'Issue' : 'Issues'}` : `${visible} of ${total} Issues`,
+    searchLabel: 'Search',
+    searchPlaceholder: 'Search headline, keyword, or date…',
+    dateFilterLabel: 'Date',
+    allDatesOption: 'All Dates',
+    rubricFilterLabel: 'Section',
+    allRubricsOption: 'All Sections',
+    resetFiltersLabel: 'Reset Filters',
+    noResultsHeading: 'No matching issues found',
+    noResultsBody: 'No archived issues match your current search term, date, and section filter.',
+    rubricArticlesHeading: (rubricName) => `Articles in ${rubricName}`,
+    matchingArticlesHeading: 'Matching articles in this issue',
+    openRubricLabel: 'Open section',
+    archivedIssueTag: 'Archived Issue',
+    backToCurrentIssueLabel: (num) => `Back to Current Issue (No. ${num})`,
+    allIssuesShortLabel: 'All Issues',
+  },
+  ru: {
+    navLabel: 'Архив',
+    heading: 'Вышедшие выпуски',
+    subheading: 'Все опубликованные выпуски THAILAND AKTUELL — прямые ссылки на все семь языковых версий',
+    currentBadge: 'Текущий выпуск',
+    languagesLabel: 'Языковые версии',
+    allArchiveLink: 'Открыть полный архив',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'выпуск' : count < 5 ? 'выпуска' : 'выпусков'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total
+        ? `${total} ${total === 1 ? 'выпуск' : total < 5 ? 'выпуска' : 'выпусков'}`
+        : `${visible} из ${total} выпусков`,
+    searchLabel: 'Поиск',
+    searchPlaceholder: 'Поиск по заголовку, ключевому слову или дате…',
+    dateFilterLabel: 'Дата',
+    allDatesOption: 'Все даты',
+    rubricFilterLabel: 'Рубрика',
+    allRubricsOption: 'Все рубрики',
+    resetFiltersLabel: 'Сбросить фильтры',
+    noResultsHeading: 'Подходящие выпуски не найдены',
+    noResultsBody: 'По выбранному запросу, дате и рубрике в архиве нет совпадений.',
+    rubricArticlesHeading: (rubricName) => `Материалы рубрики ${rubricName}`,
+    matchingArticlesHeading: 'Совпадения в этом выпуске',
+    openRubricLabel: 'К рубрике',
+    archivedIssueTag: 'Архивный выпуск',
+    backToCurrentIssueLabel: (num) => `К текущему выпуску (№ ${num})`,
+    allIssuesShortLabel: 'Все выпуски',
+  },
+  zh: {
+    navLabel: '往期存档',
+    heading: '已发行各期报纸',
+    subheading: '浏览《THAILAND AKTUELL》历期存档 — 直达全部七种语言版本',
+    currentBadge: '当前期',
+    languagesLabel: '各语言版本',
+    allArchiveLink: '查看完整存档',
+    issueCountLabel: (count) => `共 ${count} 期`,
+    filteredCountLabel: (visible, total) => (visible === total ? `共 ${total} 期` : `显示 ${visible} / ${total} 期`),
+    searchLabel: '搜索',
+    searchPlaceholder: '搜索标题、关键词或日期…',
+    dateFilterLabel: '日期',
+    allDatesOption: '全部日期',
+    rubricFilterLabel: '版块',
+    allRubricsOption: '全部版块',
+    resetFiltersLabel: '重置筛选',
+    noResultsHeading: '未找到匹配的期号',
+    noResultsBody: '存档中没有符合当前搜索词、日期和版块条件的报纸。',
+    rubricArticlesHeading: (rubricName) => `${rubricName} 版块报道`,
+    matchingArticlesHeading: '本期匹配报道',
+    openRubricLabel: '前往版块',
+    archivedIssueTag: '往期存档',
+    backToCurrentIssueLabel: (num) => `返回最新一期（第 ${num} 期）`,
+    allIssuesShortLabel: '全部期号',
+  },
+  fr: {
+    navLabel: 'Archives',
+    heading: 'Éditions publiées',
+    subheading: 'Toutes les éditions archivées de THAILAND AKTUELL — liens directs vers les sept versions linguistiques',
+    currentBadge: 'Édition actuelle',
+    languagesLabel: 'Versions linguistiques',
+    allArchiveLink: 'Ouvrir les archives complètes',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'édition' : 'éditions'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total ? `${total} ${total === 1 ? 'édition' : 'éditions'}` : `${visible} sur ${total} éditions`,
+    searchLabel: 'Recherche',
+    searchPlaceholder: 'Rechercher un titre, mot-clé ou une date…',
+    dateFilterLabel: 'Date',
+    allDatesOption: 'Toutes les dates',
+    rubricFilterLabel: 'Rubrique',
+    allRubricsOption: 'Toutes les rubriques',
+    resetFiltersLabel: 'Réinitialiser',
+    noResultsHeading: 'Aucune édition correspondante',
+    noResultsBody: 'Aucune édition archivée ne correspond à cette combinaison de recherche, date et rubrique.',
+    rubricArticlesHeading: (rubricName) => `Articles dans ${rubricName}`,
+    matchingArticlesHeading: 'Articles correspondants dans cette édition',
+    openRubricLabel: 'Voir la rubrique',
+    archivedIssueTag: 'Édition archivée',
+    backToCurrentIssueLabel: (num) => `Retour à l'édition actuelle (n° ${num})`,
+    allIssuesShortLabel: 'Toutes les éditions',
+  },
+  es: {
+    navLabel: 'Archivo',
+    heading: 'Ediciones publicadas',
+    subheading: 'Todas las ediciones archivadas de THAILAND AKTUELL — enlazadas directamente en los siete idiomas',
+    currentBadge: 'Edición actual',
+    languagesLabel: 'Ediciones por idioma',
+    allArchiveLink: 'Abrir archivo completo',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'edición' : 'ediciones'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total ? `${total} ${total === 1 ? 'edición' : 'ediciones'}` : `${visible} de ${total} ediciones`,
+    searchLabel: 'Buscar',
+    searchPlaceholder: 'Buscar titular, palabra clave o fecha…',
+    dateFilterLabel: 'Fecha',
+    allDatesOption: 'Todas las fechas',
+    rubricFilterLabel: 'Sección',
+    allRubricsOption: 'Todas las secciones',
+    resetFiltersLabel: 'Restablecer filtros',
+    noResultsHeading: 'No se encontraron ediciones',
+    noResultsBody: 'No hay ediciones archivadas que coincidan con el término, la fecha y la sección seleccionados.',
+    rubricArticlesHeading: (rubricName) => `Artículos en ${rubricName}`,
+    matchingArticlesHeading: 'Artículos coincidentes en esta edición',
+    openRubricLabel: 'Ir a la sección',
+    archivedIssueTag: 'Edición archivada',
+    backToCurrentIssueLabel: (num) => `Volver a la edición actual (n.º ${num})`,
+    allIssuesShortLabel: 'Todas las ediciones',
+  },
+};
+
+const MONTH_NAME_TO_NUMBER: Record<string, string> = {
+  januar: '01',
+  january: '01',
+  februar: '02',
+  february: '02',
+  märz: '03',
+  maerz: '03',
+  march: '03',
+  april: '04',
+  mai: '05',
+  may: '05',
+  juni: '06',
+  june: '06',
+  juli: '07',
+  july: '07',
+  august: '08',
+  september: '09',
+  oktober: '10',
+  october: '10',
+  november: '11',
+  dezember: '12',
+  december: '12',
+};
+
+/**
+ * Extracts a canonical `YYYY-MM-DD` ISO date from German/English date lines or ISO/dotted dates.
+ */
+export function parseIssueIsoDate(rawDate: string): string {
+  const cleaned = rawDate.trim();
+  if (!cleaned) return '';
+
+  const isoMatch = cleaned.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (isoMatch) {
+    return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+  }
+
+  const dottedMatch = cleaned.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/);
+  if (dottedMatch) {
+    return `${dottedMatch[3]}-${dottedMatch[2].padStart(2, '0')}-${dottedMatch[1].padStart(2, '0')}`;
+  }
+
+  const namedMatch = cleaned.match(/\b(\d{1,2})\.?\s+([A-Za-zÄÖÜäöüß]+)\s+(\d{4})\b/);
+  if (namedMatch) {
+    const monthNum = MONTH_NAME_TO_NUMBER[namedMatch[2].toLowerCase()];
+    if (monthNum) {
+      return `${namedMatch[3]}-${monthNum}-${namedMatch[1].padStart(2, '0')}`;
+    }
+  }
+
+  return '';
+}
+
+export function getIssueIsoDate(issue: PublishedIssueEntry): string {
+  if (issue.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(issue.isoDate)) {
+    return issue.isoDate;
+  }
+  const fromDe = parseIssueIsoDate(issue.localized?.de?.dateLine ?? '');
+  if (fromDe) return fromDe;
+  return parseIssueIsoDate(issue.dateLine);
+}
+
+/**
+ * Formats a `YYYY-MM-DD` date cleanly for the date filter dropdown.
+ */
+export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string {
+  const m = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return isoDate;
+  const [, year, month, day] = m;
+  if (lang === 'zh') return `${year}年${Number(month)}月${Number(day)}日`;
+  if (lang === 'en') return `${day}/${month}/${year}`;
+  return `${day}.${month}.${year}`;
+}
+
+/**
+ * Fallback catalog used in the browser SPA and client-side HTML/ZIP export when disk scanning
+ * is not available. Server-side static generation and `/api/archive` dynamically scan `/ausgaben/`.
+ */
+export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
+  {
+    issueNumber: 11,
+    slug: 'ausgabe-11',
+    isoDate: '2026-12-23',
+    dateLine: 'Mittwoch, 23. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 11 · Mittwoch, 23. Dezember 2026',
+    leadHeadline: 'Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 11',
+        dateLine: 'Mittwoch, 23. Dezember 2026',
+        leadHeadline: 'Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“',
+        rubricHeadlines: {
+          ueberregional: [
+            'Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“',
+            'Ab März 2027 wird Markenmedizin teuer: Beamte müssen Preisdifferenz künftig selbst tragen',
+            'Nach der Rettung von 240 Migranten: Polizei durchkämmt Waldlager in Krabi und fasst Hauptverdächtige',
+            'Staatlicher Glanz für Seide und Tradition: Kabinett erklärt den 8. Januar zum Nationalen Chud-Thai-Tag',
+            'Anklage nach Russland-Rekrutierungsnetzwerk – und TMD warnt vor neuem Kälteschub ab dem 26. Dezember',
+          ],
+          bangkok: [
+            'Sterne in 8K-Schärfe über Ekkamai: Bangkoks Planetarium feiert glanzvolle Wiedereröffnung',
+            '1,7 Milliarden Baht Bonus mit klarer Botschaft: Gouverneur Chadchart belohnt Straßenkehrer voll – Spitzenbeamte bekommen fünf Prozent',
+            'Über 538.000 Baht auf der Rückbank vergessen: Ehrlicher Bangkoker Taxifahrer wird landesweit gefeiert',
+            'Skytrain fährt zum Jahreswechsel bis 2 Uhr morgens – und BTS-Übernahme durch MRTA nimmt Gestalt an',
+            'Längste Nacht des Jahres über dem Chao Phraya: 12 Stunden und 41 Minuten Dunkelheit bescheren Bangkok goldene Winterstimmung',
+          ],
+          pattaya: [
+            'Über 4.000 US-Seeleute und Marines auf Weihnachtsurlaub: Flaggschiff USS Boxer beschert Pattaya ein Millionen-Fest',
+            'Todesstrafe für beide Haupttäter: Provinzgericht Pattaya verurteilt Mörder russischer Geschwister und dreier Thais',
+            '„Festnehmen, zahlen, umschrauben“: Pattayas Polizei macht nachts Jagd auf 100-Dezibel-Auspuffrohre',
+            'Wohnzimmer als illegales Online-Casino: Polizei sprengt Glücksspiel-Zentrale an der Soi 12 in Süd-Pattaya',
+            'Dritter Tag der Suche vor Koh Sak: Drohnen, Spezialtaucher und Motorschirme fahnden nach vermisstem Taucher',
+          ],
+          'koh-samui': [
+            'Flucht über 500 Meter ins offene Meer: Polizei schnappt japanischen Rollerdieb vor Koh Phangan per Rettungsboot',
+            '16 Prozent mehr Kaufanfragen: Koh Samuis Luxusvillen ziehen internationale Käufer magisch an',
+            'Nathon Pier vor der Frischzellenkur: Großer Umbau für Fähren und Kreuzfahrttender startet im Januar 2027',
+            'Wellen bis über drei Meter: TMD verlängert Golf-Warnung und Kleinboot-Verbot bis Heiligabend',
+            'Sterne-Menüs unter Palmen und strenge Behörden-Checks: Samui und Phangan starten ins Weihnachts-Finale',
+          ],
+          'koh-chang': [
+            'Über 90 Prozent ausgebucht: Internationale Urlauber stürmen Koh Chang, Koh Kood und Koh Mak',
+            'Fünf Autofähren am Anschlag: Hohe Inlandsflugpreise treiben Selbstfahrer scharenweise nach Trat',
+            '3.000 Quadratmeter Strand weggespült: Hochrangige Inspektion in Trat nimmt Küstenerosion bei Ban Hat Lek und Koh Kood unter die Lupe',
+            '5,9 Kilometer Brücke über den Golf: Streit um feste Verbindung nach Koh Chang kocht über die Feiertage wieder hoch',
+            'Zurück zu alter Ruhe: Nach Grenz-Schlagzeilen Ende 2025 kehren Weihnachts-Stammgäste voll nach Trat zurück',
+          ],
+          phuket: [
+            '170.000 Baht aus Poolvilla gestohlen: Nachbarn melden ganze Diebstahl-Serie zum EDC-Auftakt auf Phuket',
+            'Endstation Passkontrolle: Einwanderungspolizei fasst belgischen Drogenboss „Jeramy“ am Flughafen Phuket',
+            'Falsche Polizisten kassieren bis zu 30.000 Baht für E-Zigaretten: Influencer fordert Aufklärung auf Phuket',
+            'Nach der Versetzung von Gouverneur Chotnarin: Phukets Wirtschaft rechnet mit scharfen Kontrollen gegen Strohmann-Firmen',
+            'Spur auf E-Motorrad nach Brand bei Ohm Racing Patong – und Applaus für Van-Fahrer nach SOS-Rettung in Laem Panwa',
+          ],
+          'chiang-mai': [
+            'Schwermetalle aus Myanmar-Minen: Minister Suchart will Kok-, Sai- und Ruak-Fluss zu Schutz- und Kontrollzonen erklären',
+            'Blumenmeer, Lichtfontänen und Lanna-Weihnachtsbäume: Chiang Mai im rauschenden Dezember-Fieber',
+            '70 Kilo Crystal Meth im Pickup mit falschen Kennzeichen: Fahrer aus Mae Sai gesteht 200.000-Baht-Kurierlohn',
+            '8 bis 15,9 Grad am Morgen und knochentrockener Wind: TMD hält Kälte- und Brandwarnung im Norden aktiv',
+            'Vorschau auf das Botanic Festival 2027 und Benefiz-Abende in Nimman: Chiang Mai feiert kreativ ins neue Jahr',
+          ],
+          isaan: [
+            'Wenn plötzlich kein Autoschlüssel mehr funkt: Polizei und Regulierer NBTC scannen Supermarkt-Parkplatz in Korat',
+            'Kurze Verschnaufpause vor dem nächsten Frost-Gefühl: Ab dem 26. Dezember stürzen Temperaturen im Isaan um bis zu sechs Grad',
+            'Blick nach dem Urteil am 24. Dezember: Aktivistin Jutatip Sirikhan erwartet Richterspruch nach Paragraf 112',
+            'Von der Blumen-Expo in Udon Thani zur großen Agrarmesse in Khon Kaen: Der Isaan zeigt seine grüne Zukunft',
+            'Mautfrei über M6 und Mittraphap in die Heimat: Kabinetts-Geschenk beflügelt die große Rückreisewelle in den Isaan',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 11',
+        dateLine: 'วันพุธที่ 23 ธันวาคม 2569',
+        leadHeadline: 'ครม. เคาะแพ็กเกจ “BE HAPPY Transport 2027” ขึ้นทางด่วน-มอเตอร์เวย์ฟรี ลดตั๋วเครื่องบินในประเทศ 20% พร้อมจัดระเบียบรถไฟฟ้า',
+      },
+      en: {
+        issueLabel: 'Issue No. 11',
+        dateLine: 'Wednesday, 23 December 2026',
+        leadHeadline: 'Toll-Free Highways, 20% Airfare Discounts and Rail Reform: Cabinet Launches “BE HAPPY Transport 2027”',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 11',
+        dateLine: 'Среда, 23 декабря 2026 г.',
+        leadHeadline: 'Бесплатные трассы, скидка 20 % на авиабилеты и реформа рельсов: кабмин запустил «BE HAPPY Transport 2027»',
+      },
+      zh: {
+        issueLabel: '第 11 期',
+        dateLine: '2026年12月23日 星期三',
+        leadHeadline: '泰国推出“BE HAPPY Transport 2027”计划：免费高速、国内机票八折优惠与轨交整合同步落地',
+      },
+      fr: {
+        issueLabel: 'Édition n° 11',
+        dateLine: 'Mercredi 23 décembre 2026',
+        leadHeadline: 'Autoroutes gratuites, vols intérieurs à -20 % et rail unifié : le gouvernement lance « BE HAPPY Transport 2027 »',
+      },
+      es: {
+        issueLabel: 'Edición n.º 11',
+        dateLine: 'Miércoles, 23 de diciembre de 2026',
+        leadHeadline: 'Autopistas sin peaje, vuelos domésticos con 20 % de descuento y reforma ferroviaria: el Gabinete lanza «BE HAPPY Transport 2027»',
+      },
+    },
+  },
+  {
+    issueNumber: 10,
+    slug: 'ausgabe-10',
+    isoDate: '2026-12-22',
+    dateLine: 'Dienstag, 22. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 10 · Dienstag, 22. Dezember 2026',
+    leadHeadline: 'Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 10',
+        dateLine: 'Dienstag, 22. Dezember 2026',
+        leadHeadline: 'Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab',
+        rubricHeadlines: {
+          ueberregional: [
+            'Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab',
+            'Dramatische Rettung vor Krabi: Behörden befreien 240 Migranten aus versteckten Insellagern',
+            'Tödliche Job-Falle in Russland: Arbeitsministerium meldet 18 betroffene Thais und zwei Todesfälle',
+            '24-Stunden-Touristenpolizei und Mücken-Offensive: Königreich rüstet sich für die Feiertagswelle',
+            'Beschwerde bei der Menschenrechtskommission: Journalist Murray Hunter prangert Nacht auf Bangkoker Wache an',
+          ],
+          bangkok: [
+            'Machtwechsel auf den Hochbahngleisen: Verkehrsministerium bringt Übertragung der BTS-Linien an die MRTA auf den Weg',
+            'Hochwasser-Alarm am Chao Phraya: Katastrophenschutz warnt Bangkok und sechs Provinzen vor Springflut ab 23. Dezember',
+            'Kostenlose Stadtautobahnen und Skytrain bis zwei Uhr nachts: Hauptstadt lockert den Neujahrs-Verkehr',
+            'OTOP City 2026 in Muang Thong Thani: Premier Anutin eröffnet XXL-Handwerksmesse mit über 2.900 Ständen',
+            'Fujii Kaze nennt Ersatztermin im Nationalstadion – und Klimaforscher warnen vor El-Niño-Hitzerekord 2027',
+          ],
+          pattaya: [
+            'Todesurteile vor dem Provinzgericht Pattaya: Richter sprechen zwei Männer im Fünffach-Mordfall schuldig',
+            'Kettenreaktion auf der Thapphraya Road: Weißer BMW rammt vier Fahrzeuge in Jomtien – acht Verletzte',
+            'Goldkette für 60.000 Baht in zwei Stunden zurück: Blitz-Fahndung der Polizei an der Beach Road',
+            'Verteidigung zweifelt Autopsie an: Im australischen „Koffermord“-Prozess fällt das Urteil am 16. Februar',
+            '390-Meter-Pier in Naklua fertig und Tomorrowland 2027 bestätigt: Ostküste feiert Infrastruktur-Schub',
+          ],
+          'koh-samui': [
+            'Drei-Meter-Brecher im Golf von Thailand: Monsun zwingt Kleinboote an Land und bremst Fährverkehr vor Samui',
+            'Nathon Pier vor dem großen Umbau: Samuis wichtigstes Fährdrehkreuz rüstet für Kreuzfahrtschiffe auf',
+            'Full Moon Party direkt an Heiligabend: Koh Phangan erwartet tausende Feiernde am 24. Dezember',
+            'Pflicht-Galadinner als Preisfalle: Luxusresorts auf Koh Samui schnüren pralle Festtagskalender',
+            'Ang-Thong-Meeresnationalpark wieder offen und Codeshare-Flüge ausgebaut: Neue Impulse für die Insel',
+          ],
+          'koh-chang': [
+            'Vollbelegung zwischen weißem Sand und klarer Ostbrise: Koh Chang startet entspannt in die Weihnachtswoche',
+            'Versicherungscheck vor der Fahrt nach Trat: Was Reisende zu den regionalen Grenzhinweisen wissen sollten',
+            'Flug-Anbindung nach Trat wächst per Codeshare: Schneller vom Langstreckenflug an die Fähranleger',
+            'Fähr-Taktung auf Hochtouren: Autofähren zwischen Laem Ngop und Ao Sapparot fahren gegen den Feiertagsstau an',
+            '24-Stunden-Streifen auch auf den Ostinseln: Touristenpolizei und Nationalparkwächter verstärken Kontrollen',
+          ],
+          phuket: [
+            'Beben im Provinzrathaus: Innenministerium versetzt Phukets Gouverneur Chotnarin Kerdsom nach Thalang-Affäre',
+            'Direkt am Passschalter vorbei zum Gepäckband: Flughafen Phuket gibt Bodenpersonal Schuld an TikTok-Panne',
+            'Drogenrazzia am Chalong Pier: Marinepolizei fasst vier Tauchboot-Mitarbeiter mit über 200 Meth-Pillen',
+            'Erneuter Brand in Patong-Rollerverleih und SOS-Rettung in Laem Panwa: Turbulente 24 Stunden für Einsatzkräfte',
+            'Nach dem 50.000-Gäste-Finale von EDC Thailand: Über 680 Sicherheitskräfte ziehen Bilanz und rüsten für Silvester',
+          ],
+          'chiang-mai': [
+            'Platz 15 der coolsten Straßen der Welt: Time Out adelt Chiang Mais historische Chang Moi Road',
+            'Globale Suchanfragen schießen hoch: Chiang Mai landet unter Thailands Top 3 – zweistelliges Plus aus Deutschland',
+            'Gipfelfrost bis fünf Grad und Wärmelampen im Zoo: Nordthailand im Griff der chinesischen Kaltluft',
+            'Razzien in Doi Saket und San Sai: Einwanderungsbehörde überprüft Mietshäuser und widerruft Visa',
+            'Trockene Winterluft im Blick: Behörden starten frühzeitige PM2.5-Überwachung vor der Brennsaison',
+          ],
+          isaan: [
+            '14 Grad und eisige Böen im Nordosten: Der Isaan bekommt die chinesische Kältewelle am stärksten zu spüren',
+            'Das Funkschlüssel-Rätsel von Korat: Warum Autofahrer in Nakhon Ratchasima plötzlich vor verschlossenen Türen standen',
+            'Weihnachts-Heimreisewelle rollt an: Kostenlose Autobahnen und 24-Stunden-Polizeiposten entlang der Mittraphap-Route',
+            'Gesundheits- und Luft-Monitoring in Khon Kaen und Korat: Behörden warnen vor Kälte-Infekten und späten Dengue-Herden',
+            'Handwerk aus dem Nordosten auf der großen Bühne: Isaan-Manufakturen glänzen bei OTOP City 2026',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 10',
+        dateLine: 'วันอังคารที่ 22 ธันวาคม 2569',
+        leadHeadline: 'ปิดตำนาน “สำเนาถูกต้อง”: รัฐบาลไทยสั่งเลิกขอสำเนาเอกสารกระดาษทุกหน่วยงาน เริ่ม 4 มกราคม',
+      },
+      en: {
+        issueLabel: 'Issue No. 10',
+        dateLine: 'Tuesday, 22 December 2026',
+        leadHeadline: 'End of the Photocopy Marathon: Thai Government Offices Scrap Paper Copy Rules From 4 January',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 10',
+        dateLine: 'Вторник, 22 декабря 2026 г.',
+        leadHeadline: 'Конец эпохи бумажных ксерокопий: с 4 января госучреждения Таиланда переходят на цифровую проверку',
+      },
+      zh: {
+        issueLabel: '第 10 期',
+        dateLine: '2026年12月22日 星期二',
+        leadHeadline: '告别“蓝笔签字复印件”时代：泰国政府宣布自 1 月 4 日起全面停收纸质证件复印件',
+      },
+      fr: {
+        issueLabel: 'Édition n° 10',
+        dateLine: 'Mardi 22 décembre 2026',
+        leadHeadline: 'Fin du marathon des photocopies : les administrations thaïlandaises abandonnent les copies papier dès le 4 janvier',
+      },
+      es: {
+        issueLabel: 'Edición n.º 10',
+        dateLine: 'Martes, 22 de diciembre de 2026',
+        leadHeadline: 'Fin al maratón de fotocopias: las oficinas públicas de Tailandia eliminan el papel a partir del 4 de enero',
+      },
+    },
+  },
+  {
+    issueNumber: 9,
+    slug: 'ausgabe-9',
+    isoDate: '2026-12-21',
+    dateLine: 'Montag, 21. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 9 · Montag, 21. Dezember 2026',
+    leadHeadline: 'Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 9',
+        dateLine: 'Montag, 21. Dezember 2026',
+        leadHeadline: 'Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok',
+        rubricHeadlines: {
+          ueberregional: [
+            'Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok',
+            'Wäschetrommel-Pass und Sechs-Stunden-Märchen: Suvarnabhumi räumt mit Einreise-Mythen auf – und öffnet E-Gates für 33 Länder',
+            'Rekord-Drehjahr im Königreich: Ausländische Film- und Serien-Teams lassen 10,1 Milliarden Baht in Thailand',
+            'Über 41.500 Dengue-Fälle im Land: Gesundheitsbehörden schlagen in zehn Schwerpunkt-Provinzen Alarm',
+            '450-Baht-Einreisegebühr in der Kritik: Hotelverband THA und Reisebüros ATTA zweifeln an Timing und Versicherungspaket',
+          ],
+          bangkok: [
+            'Freie Fahrt auf den Expressways zum Jahreswechsel – und Machtprobe um BTS Green und Gold Line',
+            'Interpol-Fahndung und 5,9 Millionen Baht im Koffer: Doppelter Zugriff am Flughafen Suvarnabhumi',
+            'Endlich wieder Durchatmen am Chao Phraya: Kräftiger Nordostwind bläst Bangkoks Feinstaub-Glocke auf',
+            'Zweiter Tag am Sanam Luang: Zehntausende Besucher strömen geordnet zum Königlichen Krematorium',
+            'Feiertags-Offensive auf Bangkoks Straßen: Polizei startet scharfe Helm-, Gurt- und Promille-Kontrollen',
+          ],
+          pattaya: [
+            '55.660 Baht auf der Walking Street und Fußweg-Razzia an der Soi 6: Pattaya räumt vor Weihnachten auf',
+            'Festnahme in der Hotellobby: Polizei schnappt zwei von New York gesuchte Betrüger und einen Interpol-Flüchtigen in Pattaya',
+            'Visum futsch nach Livestream-Eklat: Behörden schieben russischen Influencer nach Flaschenwurf ab',
+            'Übergriff nahe Tukcom auf der South Pattaya Road: Polizei verstärkt Streifen in der Vorweihnachtswoche',
+            'Weihnachts-Stammtisch unter Palmen: Deutschsprachige Gemeinde und Wintergäste feiern Festwoche in Pattaya und Jomtien',
+          ],
+          'koh-samui': [
+            'Drei Meter hohe Wellen im Golf: Behörden halten Kleinboote bis Heiligabend im Hafen – große Fähren fahren nach Wetterlage',
+            'Heiligabend-Vollmond auf Koh Phangan: Ansturm auf Fähren und Galadinner-Zuschläge bis 14.000 Baht auf Samui',
+            'Illegales „Tantra“-Studio auf Koh Phangan ausgehoben: Touristenpolizei nimmt russischen Betreiber fest',
+            'Baustart im Januar am Nathon Pier: Samui rüstet wichtigstes Fähr-Drehkreuz und Hochwasserschutz auf',
+            'Zwischen Monsun-Resten und Sonnenschein: Warum Samuis Spitzenwoche dennoch volle Buchungsbücher meldet',
+          ],
+          'koh-chang': [
+            'Weihnachtssprint am Sandstrand: Koh Chang lockt mit „Bikini Run“ an Heiligabend und über 90 Prozent Buchungsquote',
+            'Brücke vom Festland nach Koh Chang: Neue Debatte zwischen Fährstau-Ende und Schutz des Regenwalds',
+            'Ruhige Strände trotz Grenz-Schlagzeilen: Trat trennt strikte Grenzposten sauber vom entspannten Inselbetrieb',
+            'Kühle Ostbrise und klare Sicht: Schnorchel-Touren nach Koh Rang profitieren vom trockenen Hochdruck',
+            'Fähren-Fahrplan für die Festtage: Betreiber an den Anlegern in Trat warnen vor Stoßzeiten am 24. und 31. Dezember',
+          ],
+          phuket: [
+            '5,6 Milliarden Baht für die Insel: Nach dem EDC-Finale rückt Phuket die E-Gates am Flughafen und die Chalong-Patong-Straße in den Fokus',
+            'Korruptionsverdacht in Kamala: Antikorruptionsbehörde NACC nimmt frühere Gemeindebeamte ins Visier',
+            'Zechpreller auf Video und Jagd auf jugendliche Straßenraser: Phukets Polizei im Doppel-Einsatz',
+            'Offene Fragen nach dem Brand von Patong: Öffentlichkeit fordert Aufklärung über das Feuer mit elf Toten',
+            'Hoffnungszeichen nördlich von Phuket: Drittes Lederschildkröten-Nest der Saison am Strand von Phang Nga entdeckt',
+          ],
+          'chiang-mai': [
+            '50.000 Baht Prämie für null Feuer: Chiang Mai startet Früh-Offensive gegen den Super-El-Niño-Smog 2027',
+            'Arsen-Wert 28-mal über dem Grenzwert: Thailand drängt China auf Prüfung von 50 Minen im Norden Myanmars',
+            'Hausverbot wegen Quesadilla-Streit und Brand in San Kamphaeng: Aufregung in Chiang Mais Gastro- und Expat-Szene',
+            'Ausreißer auf eigenen Pfoten: Entlaufenes Capybara in Pai spaziert seelenruhig von selbst nach Hause',
+            'Fünf Grad auf den Gipfeln, 16 Grad in der Altstadt: Kältefront verwandelt den Norden in Thailands Winter-Märchen',
+          ],
+          isaan: [
+            '14 Grad und eisige Böen: Kältefront trifft den Isaan mit voller Wucht – Warnungen in allen Provinzen',
+            'Neue reine Eisenbahnbrücke über den Mekong bis 2030: Thailand, Laos und China besiegeln Schienen-Schulterschluss',
+            '„Bus to Air“ rollt an: Kombi-Ticket von AirAsia und BKS verknüpft den Isaan ab 2.500 Baht nahtlos mit Laos',
+            'Warnung aus Buriram nach Jahrmarkt-Piercing: Ärzte mahnen vor unhygienischen Ständen auf Winterfesten',
+            'Ruhige Wintertage zwischen Korat, Khon Kaen und Udon Thani: Wie der Nordosten sich auf die Feiertags-Heimkehrer vorbereitet',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 9',
+        dateLine: 'วันจันทร์ที่ 21 ธันวาคม 2569',
+        leadHeadline: 'ปิดตำนานนักการเมืองอาวุโส: อดีตนายกฯ พล.อ.ชวลิต ยงใจยุทธ ถึงแก่อสัญกรรมอย่างสงบในวัย 94 ปี',
+      },
+      en: {
+        issueLabel: 'Issue No. 9',
+        dateLine: 'Monday, 21 December 2026',
+        leadHeadline: 'Farewell to a Political Veteran: Former Prime Minister General Chavalit Yongchaiyudh Dies at 94 in Bangkok',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 9',
+        dateLine: 'Понедельник, 21 декабря 2026 г.',
+        leadHeadline: 'Ушла эпоха тайской политики: бывший премьер генерал Чавалит Йонгчайют скончался в Бангкоке в возрасте 94 лет',
+      },
+      zh: {
+        issueLabel: '第 9 期',
+        dateLine: '2026年12月21日 星期一',
+        leadHeadline: '泰国政坛一代元老谢幕：前总理差瓦立·永猜裕上将在曼谷逝世，享年 94 岁',
+      },
+      fr: {
+        issueLabel: 'Édition n° 9',
+        dateLine: 'Lundi 21 décembre 2026',
+        leadHeadline: 'Adieu à un vétéran de la politique : l’ex-Premier ministre général Chavalit Yongchaiyudh s’est éteint à 94 ans à Bangkok',
+      },
+      es: {
+        issueLabel: 'Edición n.º 9',
+        dateLine: 'Lunes, 21 de diciembre de 2026',
+        leadHeadline: 'Adiós a un referente político: fallece en Bangkok a los 94 años el ex primer ministro general Chavalit Yongchaiyudh',
+      },
+    },
+  },
+  {
+    issueNumber: 8,
+    slug: 'ausgabe-8',
+    isoDate: '2026-12-20',
+    dateLine: 'Sonntag, 20. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 8 · Sonntag, 20. Dezember 2026',
+    leadHeadline: 'Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 8',
+        dateLine: 'Sonntag, 20. Dezember 2026',
+        leadHeadline: 'Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche',
+        rubricHeadlines: {
+          ueberregional: [
+            'Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche',
+            'Schluss mit Wartemarken: Verkehrsamt startet ab 30. Dezember landesweite Online-Führerscheinverlängerung',
+            'JSCCIB sieht 2,6 Prozent Wachstum dank Elektronik-Boom – doch die Haushaltsschulden mahnen zur Vorsicht',
+            'Null Toleranz vor dem Fest: Behörden warnen Urlauber vor E-Zigaretten-Strafen und abgegriffenen Reisepässen',
+            'Aktienhandel ab 15, Rekord-Gold bei 59.400 Baht und Supermond an Heiligabend: Thailands kuriose Weihnachtswoche',
+          ],
+          bangkok: [
+            '„Bus to Air“ ab Don Mueang: AirAsia und Transport Co. schmieden Kombi-Ticket bis nach Laos',
+            'Cannabis-Extrakt in Schokoladenpapier und 66 Kilo Blüten: Fahnder stellen zwei Vietnamesen in Bangkok',
+            'Kollaps-Gefahr am 4. Januar? Verkehrsausschuss warnt vor Gedränge unter dem neuen 17–45-Baht-Bahntarif',
+            'Feinstaub hängt zäh über dem Chao Phraya: BMA verschärft Kontrollen bis zur kühlen Nordost-Brise',
+            'Ausgesetztes Neugeborenes in Bang Khun Thian: Schnelle Festnahme weckt Debatte über Notfallhilfen für Mütter',
+          ],
+          pattaya: [
+            'Bis zu 90 Prozent Bettenauslastung: Nach Tomorrowland rollt in Pattaya die Weihnachts- und Silvesterwelle',
+            'Falscher Durchzug am Kartenterminal: Polizei in Pattaya hebt organisierte Kreditkarten-Betrugsringe aus',
+            '90-Tage-Ultimatum im Ostkorridor: Industrieministerium jagt Risikofabriken und illegale Müllkippen',
+            'Langzeit-Overstay am Golf beendet: Einwanderungspolizei nimmt Ausländer bei Schwerpunkt-Kontrolle fest',
+            'Kaviar-Menü trifft Som Tam: Kühle Abendbrise an der Beach Road beschert Gastronomen volle Terrassen',
+          ],
+          'koh-samui': [
+            'Hanglage mit Meerblick heiß begehrt: Ausländische Investoren treiben Villen-Boom auf Samui und Phangan',
+            'Enge Fahndungsachse im Golf: Polizei auf Koh Samui verschärft Zusammenarbeit mit internationalen Ermittlern',
+            'Sonne, Wolken, kurze Schauer: Fährbetreiber zwischen Samui und Festland sichern den Weihnachtsverkehr',
+            '317 Schwarzspitzen-Riffhaie in der Maya Bay gezählt – Rückenwind für Meeresschutz rund um Ang Thong',
+            'Wellness statt Massentrubel: Wie Samuis Boutique-Resorts von Thailands Gesundheitstourismus-Offensive profitieren',
+          ],
+          'koh-chang': [
+            'Milliarden-Masterplan für die Elefanteninsel: Regierung will Koh Chang zur Ökotourismus-Vorzeigeregion machen',
+            '5,9 Kilometer Beton übers Meer: EXAT treibt Machbarkeitsstudien für die mautpflichtige Koh-Chang-Brücke voran',
+            'Grüne Auszeichnungen zahlen sich aus: Hohe Festtags-Buchungen auf Koh Chang, Koh Mak und Koh Kood',
+            'Hochsaison ohne Müllberg: Nationalpark Mu Ko Chang und Hoteliers kämpfen gemeinsam für saubere Riffe',
+            '32 Grad und frische Ostbrise: Der White Sand Beach startet strahlend in die Weihnachtswoche',
+          ],
+          phuket: [
+            'Hunderte Polizisten im Dauereinsatz: Nach dem Festival EDC Thailand 2026 lenkt Phuket die Weihnachtswelle',
+            'Bremsversagen in Karon, Crash auf der Thepkrasattri Road: Phukets Straßenverkehr sorgt erneut für Entsetzen',
+            'Konsequenzen nach dem Feuer-Drama von Patong: Behörden verschärfen Brandschutz-Prüfungen nach elf Todesopfern',
+            'Rote Flaggen ernst nehmen: Rettungsschwimmer mahnen nach jüngsten Badeunfällen zu mehr Respekt vor der Strömung',
+            'Sandelholzblüten im Sonnenschein: Phukets Tempel gedenken Königinmutter Sirikit bei 33 Grad',
+          ],
+          'chiang-mai': [
+            'Blütenpracht, Weihnachtsmarkt und Lanna-Laternen: Chiang Mai feiert das große Dezember-Finale',
+            'Umweltzonen für die Rose des Nordens: Stadt und Provinz feilen an strengeren Regeln gegen Winter-Smog',
+            'Vom Marathon in die Kunstgassen: Design Week und Läufer füllen die Altstadt rund um den Wassergraben',
+            '18 Grad zum Morgenkaffee, Nebelmeer am Gipfel: Doi Inthanon, Nan und Mae Hong Son im Winterrausch',
+            'Gänsebraten neben Khao Soi: Festliche Community-Dinners lassen Chiang Mais Lokale aufblühen',
+          ],
+          isaan: [
+            'Böiger Nordostwind mit bis zu 75 km/h: Kältefront stürzt Isaan in trockene Winterkühle und erhöht Brandgefahr',
+            'Vollgas bis 2031: Sportbehörde SAT verteidigt Milliarden-Budget für die MotoGP-Rennen in Buriram',
+            'Kampf um Thailands größten Wählerblock: Pheu Thai, Bhumjaithai und Herausforderer machen im Isaan mobil',
+            'Entwarnung für Kunden und Mieter: The Mall Korat läuft trotz laufender Pachtprüfungen stabil weiter',
+            'Klare Nächte bei 16 Grad: Korat, Udon Thani und Khon Kaen werden zum ruhigen Weihnachtsziel für Familien',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 8',
+        dateLine: 'วันอาทิตย์ที่ 20 ธันวาคม 2569',
+        leadHeadline: 'ท้องสนามหลวงเปิดให้ประชาชนเข้าชมพระเมรุมาศวันแรก – มวลอากาศเย็นแผ่ปกคลุมไทยรับสัปดาห์คริสต์มาส',
+      },
+      en: {
+        issueLabel: 'Issue No. 8',
+        dateLine: 'Sunday, 20 December 2026',
+        leadHeadline: 'Sanam Luang Opens Royal Crematorium Today as Cold Front Reaches Thailand for Christmas Week',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 8',
+        dateLine: 'Воскресенье, 20 декабря 2026 г.',
+        leadHeadline: 'Королевский крематорий на Санам Луанг открылся сегодня — холодный фронт приходит в Таиланд к рождественской неделе',
+      },
+      zh: {
+        issueLabel: '第 8 期',
+        dateLine: '2026年12月20日 星期日',
+        leadHeadline: '王家田皇家火化亭今日正式向公众开放，强冷空气如期抵泰迎接圣诞周',
+      },
+      fr: {
+        issueLabel: 'Édition n° 8',
+        dateLine: 'Dimanche 20 décembre 2026',
+        leadHeadline: 'Sanam Luang ouvre aujourd’hui le crématorium royal alors qu’un front froid rafraîchit la Thaïlande pour Noël',
+      },
+      es: {
+        issueLabel: 'Edición n.º 8',
+        dateLine: 'Domingo, 20 de diciembre de 2026',
+        leadHeadline: 'Sanam Luang abre hoy el crematorio real mientras un frente frío refresca Tailandia para la semana navideña',
+      },
+    },
+  },
+  {
+    issueNumber: 7,
+    slug: 'ausgabe-7',
+    isoDate: '2026-12-19',
+    dateLine: 'Samstag, 19. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 7 · Samstag, 19. Dezember 2026',
+    leadHeadline: 'Sanam Luang öffnet morgen das Königliche Krematorium – Kältefront drückt Temperaturen um sechs Grad',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 7',
+        dateLine: 'Samstag, 19. Dezember 2026',
+        leadHeadline: 'Sanam Luang öffnet morgen das Königliche Krematorium – Kältefront drückt Temperaturen um sechs Grad',
+        rubricHeadlines: {
+          ueberregional: [
+            'Sanam Luang öffnet morgen das Königliche Krematorium – Kältefront drückt Temperaturen um sechs Grad',
+            'SEC-Kommissar Pachara warnt: Strenge Einreisehürden bremsen Elektronik-Techniker aus',
+            '40 Millionen Baht noch offen: TAT erklärt Schlusszahlung für Tomorrowland Thailand',
+            'Euro bei 36,52 Baht, Brent über 90 Dollar: Weihnachtsurlaub und Expat-Rente unter Rechendruck',
+            'Arsen in Nordthailands Böden: Agrarministerium und UN-FAO starten Pilot-Sanierung auf 30 Feldern',
+          ],
+          bangkok: [
+            '17 bis 45 Baht für BTS und MRT: Experte Surachet warnt vor Fahrgast-Kollaps am 4. Januar',
+            'Feinstaub-Alarm über dem Chao Phraya: PM2.5-Werte steigen vor dem erhofften Kältefront-Wind',
+            'Cannabis-Extrakt in Schokoladenpapier: Polizei hebt Schmuggelring mit Ziel Brasilien aus',
+            'Rettung in letzter Minute in Bang Khun Thian: Ausgesetztes Neugeborenes überlebt',
+            'Countdown am Sanam Luang: Shuttlebusse und Schatten-Zelte für den 20. Dezember bereit',
+          ],
+          pattaya: [
+            'Nach 150.000 Tomorrowland-Fans: Pattaya rüstet für den großen Silvester-Ansturm',
+            '250 Baht für keine 300 Meter: Virales Video bringt Motorradtaxi-Fahrer vor die Polizei',
+            'Flaschenwurf im Livestream: Einwanderungsbehörde setzt russischen Influencer auf Schwarze Liste',
+            'Behörden prüfen Themen-Cafés und Nachtleben: Razzien für Tierschutz und Hotel-Sicherheit',
+            'Sauberes Trinkwasser für Nong Prue: Rotary Club Global Pattaya hilft Schulkindern',
+          ],
+          'koh-samui': [
+            'Schlag gegen illegale Ausländer-Jobs auf Samui und Phangan: „Tantra-Masseur“ festgenommen',
+            'Zwei bis drei Meter hohe Wellen im Golf: TMD warnt Fähren zwischen Samui, Phangan und Koh Tao',
+            'Milliardenprojekt Kreuzfahrt-Terminal: Samui prüft Balance zwischen Luxusgästen und Riffschutz',
+            'Volle Flieger, volle Fähren: Samui erlebt kräftigen Reiseansturm vor den Festtagen',
+            'Lehren aus der Trockenheit: Hotels auf Samui rüsten eigene Wasserreserven für 2027 auf',
+          ],
+          'koh-chang': [
+            'Brücke nach Koh Chang wieder auf dem Tisch: Schnellere Anreise gegen Angst vor dem Insel-Stau',
+            'Premier Anutin reist nach Trat: Streit um kambodschanischen Schlickdamm bei Grenzstein 73',
+            '26.000 Quadratkilometer im Golf: Verhandlungen über Meeresgrenzen und Gas nahe Koh Kood laufen weiter',
+            'DASTA-Masterplan für den Archipel: Moderne Infrastruktur und sanfter Tourismus für Koh Chang',
+            'Auffrischender Ostwind ab Montag: Fähren von Laem Ngop wappnen sich für die Festwoche',
+          ],
+          phuket: [
+            'Kippen aufsammeln statt wegfahren: Phuketer Hotelbesitzerin stellt Touristen im Netz bloß',
+            '628.000 Fluggäste erwartet: Flughafen Phuket fährt Sicherheit und Abfertigung hoch',
+            'Dengue-Warnung zur Hauptsaison: Gesundheitsbehörde meldet landesweit höchste Rate in Phuket',
+            'Giftige Dornenkronenseesterne vor Mai Khao: Taucher retten Korallenriffe vor dem Weihnachtsansturm',
+            'Rajadamnern-Muay-Thai und neue Diplomatie: Phuket baut Sport- und Wirtschaftsbrücken aus',
+          ],
+          'chiang-mai': [
+            'Gratis-E-Busse gegen den Winter-Smog: Chiang Mai testet „Smart Go Green Go“-Flotte',
+            'Blumenfestival und Sternennacht am Chiang Dao: Winterboom beschert dem Norden volle Häuser',
+            'Arsen im Kok- und Sai-Fluss: Minister Yodchanan bittet Chinas Botschafter um Hilfe',
+            'Bürger-Hackathons für saubere Luft: Chiang Mai baut eigene PM2.5-Sensoren vor der Brandsaison',
+            'Frostige Aussichten auf dem Doi Inthanon: Kältefront drückt Nachttemperaturen auf 14 Grad',
+          ],
+          isaan: [
+            'Kältefront trifft den Isaan zuerst: Temperaturen stürzen ab Sonntag um bis zu sechs Grad ab',
+            '2,5-Milliarden-Baht-Gartenbau-Expo in Udon Thani: TAT lockt Reisebusse für Smart Farming',
+            'Rotes Lotusmeer in voller Blüte: Talay Bua Daeng erlebt Ansturm der Frühaufsteher',
+            'Korat schaut genau nach Udon Thani: Lehren aus der Garten-Expo für die Weltausstellung 2029',
+            'Schienen- und Grenzboom über Nong Khai: Udon Thani behauptet Spitzenplatz im oberen Isaan',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 7',
+        dateLine: 'วันเสาร์ที่ 19 ธันวาคม 2569',
+        leadHeadline: 'ท้องสนามหลวงพร้อมเปิดให้ประชาชนเข้าชมพระเมรุมาศพรุ่งนี้ – มวลอากาศเย็นจ่อกดอุณหภูมิลดฮวบ 6 องศา',
+      },
+      en: {
+        issueLabel: 'Issue No. 7',
+        dateLine: 'Saturday, 19 December 2026',
+        leadHeadline: 'Sanam Luang Opens Royal Crematorium Tomorrow as Cold Front Prepares Six-Degree Plunge',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 7',
+        dateLine: 'Суббота, 19 декабря 2026 г.',
+        leadHeadline: 'Королевский крематорий на Санам Луанг откроется завтра — на Таиланд надвигается похолодание на шесть градусов',
+      },
+      zh: {
+        issueLabel: '第 7 期',
+        dateLine: '2026年12月19日 星期六',
+        leadHeadline: '王家田皇家火化亭明日向公众开放，强冷空气南下泰国北部降温可达六摄氏度',
+      },
+      fr: {
+        issueLabel: 'Édition n° 7',
+        dateLine: 'Samedi 19 décembre 2026',
+        leadHeadline: 'Le crématorium royal de Sanam Luang ouvre demain au public alors qu’un front froid annonce une chute de six degrés',
+      },
+      es: {
+        issueLabel: 'Edición n.º 7',
+        dateLine: 'Sábado, 19 de diciembre de 2026',
+        leadHeadline: 'Sanam Luang abre mañana el crematorio real mientras un frente frío prepara un desplome de seis grados',
+      },
+    },
+  },
+  {
+    issueNumber: 6,
+    slug: 'ausgabe-6',
+    isoDate: '2026-12-17',
+    dateLine: 'Donnerstag, 17. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 6 · Donnerstag, 17. Dezember 2026',
+    leadHeadline: 'Königliche Reliquien kehren in den Großen Palast zurück – Krematorium öffnet ab 20. Dezember',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 6',
+        dateLine: 'Donnerstag, 17. Dezember 2026',
+        leadHeadline: 'Königliche Reliquien kehren in den Großen Palast zurück – Krematorium öffnet ab 20. Dezember',
+        rubricHeadlines: {
+          ueberregional: [
+            'Königliche Reliquien kehren in den Großen Palast zurück – Krematorium öffnet ab 20. Dezember',
+            '2,1 Millionen Meth-Pillen im Kofferraum: Polizei stoppt Großschmuggler am Checkpoint Pu Kaeng',
+            'Erst orange Smog-Warnung, dann Kältewelle: TMD kündigt Temperatursturz ab 20. Dezember an',
+          ],
+          bangkok: [
+            '38 Minuten Stille im Herzen Bangkoks – und danach kehrt das Brummen der Millionenstadt zurück',
+            '42,4 Mikrogramm zum Frühstück: Bangkoks Luft springt am Donnerstagmorgen in die orange Warnstufe',
+            'Blechsalat nach dem Feiertag: Serienunfälle legen Bang Na-Trat, Pattanakan und Motorway 7 lahm',
+            'Beton wird grün: Bauverband TCA holt 48. IFAWPCA-Kongress nach 22 Jahren zurück nach Bangkok',
+            'Zwischen Khon-Tanz und Jahresendspurt: Wie Bangkok vom stillen Gedenken in die Weihnachtswoche wechselt',
+          ],
+          pattaya: [
+            'Livestream endet auf der Blacklist: Einwanderungspolizei schnappt russischen Streamer nach Pool-Villa-Eklat',
+            'Razzia im Luxus-Condo von Wong Amat: Zwei Festnahmen und vier rätselhafte Pässe',
+            'Stille Würde am Wat Chai Mongkhon: Über 100 Betriebe spendieren Speisen bei Pattayas Trauerfeier',
+            'Nachtdienst mit Herz: Touristenpolizei lotst verirrten US-Urlauber sicher zurück ins Resort',
+            'Dezibel-Debatte auf der Walking Street: Zwischen Hochsaison-Boom und dem Kampf um die Lautstärke',
+          ],
+          'koh-samui': [
+            'Grünes Licht fürs Inselparadies: Nationalpark Mu Ko Ang Thong nach 45 Tagen Monsunpause wieder offen',
+            'Neuer Hafen-Fahrplan für den Golf: Dritter Pier in Nathon ab Januar und Ausbaupläne für Koh Phangan',
+            'Umzug in Bangkok: Lomprayah verlegt Check-in und Bus-Drehkreuz für Golfinsel-Reisende nach Pinklao',
+            'Strenger Kurs vor dem Jahreswechsel: Behörden ziehen bei Overstay- und Arbeitskontrollen an',
+            'Monsun im Rückzug, Wellness im Aufwind: Was die „Treasure Islands“ jetzt bieten',
+          ],
+          'koh-chang': [
+            'Europäer füllen den Ost-Archipel: Über 70 Prozent der Wintergäste auf Koh Chang kommen aus Übersee',
+            'Zusatzschiffe ab Laem Ngop und Laem Sok: Fährbetreiber rüsten für die Weihnachtswoche auf',
+            'Ruhe als Luxusgut: Warum sich die Nachfrage nach der Nachbarinsel Koh Mak verdreifacht hat',
+            'Ruhige See, klare Sicht unter Wasser: Traumbedingungen für Schnorchler vor der frischen Brise',
+            '450-Baht-Einreisegebühr: Warum See- und Landreisende in Trat erst ein Jahr später zahlen',
+          ],
+          phuket: [
+            'Bremsversagen am Hang von Kata: Betonmischer rammt Blumenkübel und Van – neun Verletzte',
+            'Trauer vor Karon Beach: 325 Kilo schwerer Dugong ertrinkt qualvoll in Fischernetz',
+            'Ausnahmezustand in Cherng Talay: Einbahnstraßen und Parkverbote für das EDC Thailand 2026',
+            'Sandholzblüten an Phukets Tempeln – und nahtloser Übergang in die sonnige Weihnachtswoche',
+            'Tourismus-Einnahmen als Anker: Warum Phukets Vermietungsmarkt trotz Gegenwind stabil bleibt',
+          ],
+          'chiang-mai': [
+            'Flammen im Teakholzhaus von San Kamphaeng: Retter bergen 75-jährigen Ausländer und seine Ehefrau',
+            'Empörung über CCTV-Video in Chiang Mai: Ausländischer Gast schubst Restaurant-Mitarbeiter wegen Rechnung',
+            'Arsen-Messungen in vier Nordflüssen: DDPM gibt Entwarnung für alle 39 Trinkwasserwerke und Ernten',
+            'Über 1,1 Millionen Sandelholzblüten: Chiang Mais 25 Bezirke verneigen sich vor der Königinmutter',
+            'Blütenpracht bis Januar und Sternenhimmel über Chiang Dao: Nordthailands schönste Wochen',
+          ],
+          isaan: [
+            'Temperatursturz um bis zu sechs Grad: Der Isaan rüstet sich für die Kältewelle ab 20. Dezember',
+            'Goldener Triumph in Korat: Thailands U19-Futsal-Mädchen holen ASEAN-Titel mit 4:1 gegen Indonesien',
+            'Aufatmen für Korats Einkaufsmeile: The Mall Korat setzt Betrieb auch nach Januar 2027 regulär fort',
+            'Ochsenkarren statt Autobahn: Premiere des „Nai Hoi Lueat Isan“-Festivals begeistert in Khon Kaen',
+            'Lektionen aus Udon Thani: Was Korat schon jetzt von der laufenden Gartenbau-Expo lernt',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 6',
+        dateLine: 'วันพฤหัสบดีที่ 17 ธันวาคม 2569',
+        leadHeadline: 'อัญเชิญพระบรมอัฐิและพระบรมราชสรีรางคารกลับสู่พระบรมมหาราชวัง – เปิดให้เข้าชมพระเมรุมาศตั้งแต่ 20 ธันวาคม',
+      },
+      en: {
+        issueLabel: 'Issue No. 6',
+        dateLine: 'Thursday, 17 December 2026',
+        leadHeadline: 'Royal Relics Return to the Grand Palace — Royal Crematorium Opens to Public on December 20',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 6',
+        dateLine: 'Четверг, 17 декабря 2026 г.',
+        leadHeadline: 'Королевские реликвии возвращаются в Большой дворец — крематорий откроется для публики 20 декабря',
+      },
+      zh: {
+        issueLabel: '第 6 期',
+        dateLine: '2026年12月17日 星期四',
+        leadHeadline: '王室圣骨恭迎回大皇宫，王家田皇家火化亭将于12月20日起向公众开放',
+      },
+      fr: {
+        issueLabel: 'Édition n° 6',
+        dateLine: 'Jeudi 17 décembre 2026',
+        leadHeadline: 'Les reliques royales regagnent le Grand Palais — le crématorium ouvrira au public dès le 20 décembre',
+      },
+      es: {
+        issueLabel: 'Edición n.º 6',
+        dateLine: 'Jueves, 17 de diciembre de 2026',
+        leadHeadline: 'Las reliquias reales regresan al Gran Palacio — el crematorio abrirá al público desde el 20 de diciembre',
+      },
+    },
+  },
+  {
+    issueNumber: 5,
+    slug: 'ausgabe-5',
+    isoDate: '2026-12-16',
+    dateLine: 'Mittwoch, 16. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 5 · Mittwoch, 16. Dezember 2026',
+    leadHeadline: 'Historischer Abschied am Sanam Luang: Thailand geleitet Königinmutter Sirikit zur letzten Ruhe',
+    photoCount: 10,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 5',
+        dateLine: 'Mittwoch, 16. Dezember 2026',
+        leadHeadline: 'Historischer Abschied am Sanam Luang: Thailand geleitet Königinmutter Sirikit zur letzten Ruhe',
+        rubricHeadlines: {
+          ueberregional: [
+            'Historischer Abschied am Sanam Luang: Thailand geleitet Königinmutter Sirikit zur letzten Ruhe',
+            '450 Baht für den Eintritt ins Paradies: Kabinett macht die Einreisegebühr endgültig amtlich',
+            'Elf Gebote fürs Smartphone: Verteidigungsministerium zieht Soldaten im Netz an die kurze Leine',
+            'NACC macht ernst gegen „Big Joke“: Ermittlungen wegen mutmaßlicher Vermögensverschleierung',
+            '„Fast Pass“ für drei Prozent Wachstum – und tödlicher E-Auto-Unfall auf der Phetkasem Road',
+          ],
+          bangkok: [
+            'Rattanakosin im Ausnahmezustand: 16 Straßen gesperrt, 93 Blüten-Pavillons in der Metropole',
+            'Kransturz an der Phahon Yothin Road: Drei Frauen auf Baustelle in Bang Khen verletzt',
+            'Flammen-Schock auf dem Expressway: Luxus-Sportwagen geht in Rauch auf – zwei Verletzte',
+            'Feinstaub-Gipfel über dem Chao Phraya: BMA setzt weiter auf Homeoffice und weniger Pendler',
+            'Stille Einkaufstempel, offene Schranken: Wie Bangkok den besonderen Mittwoch begeht',
+          ],
+          pattaya: [
+            'Sintflut zur Abendessenszeit: Seltenes Dezember-Gewitter setzt Pattaya unter Wasser',
+            'Verfolgungsjagd bis zur Third Road: Zehn Biker stellen ausländischen Autofahrer nach Crash',
+            'Fünf Milliarden Baht für die Region: TAT feiert Tomorrowland-Debüt und fixiert Termin 2027',
+            'Sozial-Offensive an der Beach Road – und freie Fahrt auf dem Motorway M7 am Feiertag',
+            'Riesen-Weihnachtsbären am Strand – und Ermittler klären schwere Kriminalfälle in Jomtien',
+          ],
+          'koh-samui': [
+            'Halbmond-Fieber und Weihnachts-Ansturm: Fähren und Flüge zu den Golfinseln am Limit',
+            'Töne aus Kuala Lumpur: Malaysias Premier äußert Sicherheitsbedenken zu Süd-Inseln',
+            'Vertrauen ins Tropengeschäft: Centara baut Hotel-Portfolio auf Koh Samui aus',
+            'Nathon Pier, Kreuzfahrtterminal und Wasserversorgung: Samuis große Zukunftsbaustellen',
+            'Strohmann-Firmen im Visier: Provinz Surat Thani zieht auf Samui und Phangan die Zügel an',
+          ],
+          'koh-chang': [
+            'Über 90 Prozent Auslastung: Koh Chang, Koh Kood und Koh Mak steuern auf Rekord-Weihnachten zu',
+            'Die geplante Brücke nach Koh Chang: Zwischen Fährstau-Frust und Sorge um das grüne Idyll',
+            'Klare Entwarnung für Urlauber: Koh Chang und Koh Kood ruhig und im vollen Normalbetrieb',
+            'Stille Würde unter Palmen: Tempel-Zeremonien und gedämpfte Abende am White Sand Beach',
+            'Ranger im Einsatz: Korallenschutz und strengere Bootsregeln rund um Koh Rang',
+          ],
+          phuket: [
+            'Stiller Abschied am Wat Chalong – und Flughafen Phuket rüstet sich für 628.000 Passagiere',
+            'Mietroller im Meer von Patong: Video von drei Touristen sorgt für Kopfschütteln und Polizei-Appell',
+            '200-Millionen-Baht-Betrug: Polizei fasst gesuchte Geschäftsfrau im Luxushotel in Cherng Talay',
+            'Justizprüfung in Chalong, Yacht-Todesfall und Badeunglück vor den Similan-Inseln',
+            'Hunderte künstliche Riffe für die Andamanensee – und neue Impulse für Phuket und Indonesien',
+          ],
+          'chiang-mai': [
+            '650 Angehörige aus sieben Bergvölkern erweisen der „Mutter des Landes“ in Chiang Mai die letzte Ehre',
+            'Vergiftete Flüsse aus Myanmar: Abgeordneter fordert Kläranlagen über Mekong-Sonderfonds',
+            'Razzia in Hai Ya: Polizei zerschlägt Drei-Millionen-Baht-Strohmann-Netzwerk',
+            'Rückführung über Chiang Rai: 27 Thais aus Scam-Zentren in Laos befreit',
+            '14 Grad am Morgen, Nebel über dem Doi Inthanon: Chiang Mai holt die Strickjacken raus',
+          ],
+          isaan: [
+            '900 Jahre alter Khmer-Schatz entdeckt: Archäologen bergen Baphuon-Skulptur am Ku Prasat Hin Sai',
+            'Horticultural Expo 2026: Zusätzliches Budget für Schatten, Shuttlebusse und AIPH-Standards',
+            'Nach dem tödlichen Bus-Crash von Khon Kaen: Schärfere Bremsen-Checks auf der Mittraphap Road',
+            'Trockene Winterbrise, steigender Staub: Gesundheitsministerium warnt im oberen Isaan vor PM2.5',
+            'Trauerpavillons am Thung Si Mueang – und eindringliche Warnung nach Job-Falle in Buriram',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 5',
+        dateLine: 'วันพุธที่ 16 ธันวาคม 2569',
+        leadHeadline: 'ประวัติศาสตร์ ณ ท้องสนามหลวง: พสกนิกรทั่วไทยน้อมส่งเสด็จสมเด็จพระบรมราชชนนีพันปีหลวงสู่สวรรคาลัย',
+      },
+      en: {
+        issueLabel: 'Issue No. 5',
+        dateLine: 'Wednesday, 16 December 2026',
+        leadHeadline: 'Historic Farewell at Sanam Luang: Thailand Bids Final Tribute to Queen Mother Sirikit',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 5',
+        dateLine: 'Среда, 16 декабря 2026 г.',
+        leadHeadline: 'Историческое прощание на Санам Луанг: Таиланд провожает в последний путь Королеву-мать Сирикит',
+      },
+      zh: {
+        issueLabel: '第 5 期',
+        dateLine: '2026年12月16日 星期三',
+        leadHeadline: '皇家田广场历史性送别：泰国全国肃穆悼念诗丽吉王太后陛下',
+      },
+      fr: {
+        issueLabel: 'Édition n° 5',
+        dateLine: 'Mercredi 16 décembre 2026',
+        leadHeadline: 'Adieu historique à Sanam Luang : la Thaïlande accompagne la Reine Mère Sirikit vers son dernier repos',
+      },
+      es: {
+        issueLabel: 'Edición n.º 5',
+        dateLine: 'Miércoles, 16 de diciembre de 2026',
+        leadHeadline: 'Histórico adiós en Sanam Luang: Tailandia acompaña a la Reina Madre Sirikit hasta su última morada',
+      },
+    },
+  },
+];
+
+export function formatLocalizedIssueNumber(issueNumber: number, lang: LangCode): string {
+  switch (lang) {
+    case 'th':
+      return `ฉบับที่ ${issueNumber}`;
+    case 'en':
+      return `Issue No. ${issueNumber}`;
+    case 'ru':
+      return `Выпуск № ${issueNumber}`;
+    case 'zh':
+      return `第 ${issueNumber} 期`;
+    case 'fr':
+      return `Édition n° ${issueNumber}`;
+    case 'es':
+      return `Edición n.º ${issueNumber}`;
+    case 'de':
+    default:
+      return `Ausgabe Nr. ${issueNumber}`;
+  }
+}
+
+export function getLocalizedIssueSummary(
+  issue: PublishedIssueEntry,
+  lang: LangCode
+): LocalizedIssueSummary {
+  const fromIssue = issue.localized?.[lang];
+  const fallbackMatch = PUBLISHED_ISSUES_FALLBACK.find((f) => f.slug === issue.slug);
+  const fromFallback = fallbackMatch?.localized?.[lang];
+  const fallbackDeRubrics = fallbackMatch?.localized?.de?.rubricHeadlines;
+
+  if (fromIssue) {
+    return {
+      ...fromIssue,
+      rubricHeadlines: fromIssue.rubricHeadlines ?? fromFallback?.rubricHeadlines ?? fallbackDeRubrics,
+    };
+  }
+
+  if (fromFallback) {
+    return {
+      ...fromFallback,
+      rubricHeadlines: fromFallback.rubricHeadlines ?? fallbackDeRubrics,
+    };
+  }
+
+  return {
+    issueLabel: formatLocalizedIssueNumber(issue.issueNumber, lang),
+    dateLine: issue.dateLine,
+    leadHeadline: issue.leadHeadline,
+    rubricHeadlines: issue.localized?.de?.rubricHeadlines ?? fallbackDeRubrics,
+  };
+}
+
+/**
+ * Pure search & filter engine for archived issues across date, rubric, and free-text query.
+ * Supports multi-word AND search across issue metadata, dates, rubric titles, and per-rubric headlines.
+ */
+export function filterPublishedIssues(
+  issues: PublishedIssueEntry[],
+  lang: LangCode,
+  criteria: ArchiveFilterCriteria = {}
+): FilteredArchiveMatch[] {
+  const rawQuery = (criteria.query ?? '').trim().toLowerCase();
+  const tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+  const selectedIsoDate = (criteria.isoDate ?? '').trim();
+  const selectedRubric = (criteria.rubric ?? '').trim() as RubricId | '';
+  const rubricLabels = ARCHIVE_RUBRIC_LABELS[lang];
+  const deRubricLabels = ARCHIVE_RUBRIC_LABELS.de;
+
+  const matches: FilteredArchiveMatch[] = [];
+
+  for (const issue of issues) {
+    const summary = getLocalizedIssueSummary(issue, lang);
+    const isoDate = getIssueIsoDate(issue);
+
+    if (selectedIsoDate && isoDate !== selectedIsoDate) {
+      continue;
+    }
+
+    const rubricMap = summary.rubricHeadlines ?? {};
+    const targetRubrics: RubricId[] = selectedRubric ? [selectedRubric] : ARCHIVE_RUBRIC_IDS;
+
+    const matchedArticles: ArchiveMatchedArticle[] = [];
+
+    if (selectedRubric) {
+      const headlines = rubricMap[selectedRubric] ?? [];
+      if (tokens.length === 0) {
+        for (const headline of headlines) {
+          matchedArticles.push({ rubricId: selectedRubric, headline });
+        }
+      } else {
+        const rubricNameLower = `${rubricLabels[selectedRubric]} ${deRubricLabels[selectedRubric]}`.toLowerCase();
+        const metaCorpus = [
+          summary.issueLabel,
+          summary.dateLine,
+          issue.dateLine,
+          isoDate,
+          formatIsoDateForDisplay(isoDate, lang),
+          rubricNameLower,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        for (const headline of headlines) {
+          const articleCorpus = `${headline.toLowerCase()} ${metaCorpus}`;
+          if (tokens.every((t) => articleCorpus.includes(t))) {
+            matchedArticles.push({ rubricId: selectedRubric, headline });
+          }
+        }
+
+        if (matchedArticles.length === 0) {
+          continue;
+        }
+      }
+    } else if (tokens.length > 0) {
+      const metaCorpus = [
+        summary.issueLabel,
+        summary.dateLine,
+        issue.dateLine,
+        isoDate,
+        formatIsoDateForDisplay(isoDate, lang),
+        summary.leadHeadline,
+        issue.leadHeadline,
+        `ausgabe ${issue.issueNumber}`,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      for (const rId of targetRubrics) {
+        const headlines = rubricMap[rId] ?? [];
+        const rName = `${rubricLabels[rId]} ${deRubricLabels[rId]}`.toLowerCase();
+        for (const headline of headlines) {
+          const articleCorpus = `${headline.toLowerCase()} ${rName}`;
+          if (tokens.every((t) => articleCorpus.includes(t))) {
+            matchedArticles.push({ rubricId: rId, headline });
+          }
+        }
+      }
+
+      const combinedCorpus = `${metaCorpus} ${targetRubrics
+        .map((rId) => `${rubricLabels[rId]} ${(rubricMap[rId] ?? []).join(' ')}`)
+        .join(' ')
+        .toLowerCase()}`;
+
+      if (matchedArticles.length === 0 && !tokens.every((t) => combinedCorpus.includes(t))) {
+        continue;
+      }
+    }
+
+    matches.push({
+      issue,
+      summary,
+      isoDate,
+      matchedArticles,
+    });
+  }
+
+  return matches;
+}
+
+/**
+ * Resolves the clean link URL to any published issue and language edition,
+ * matching the hosting context:
+ * - 'archive-issue': inside `ausgaben/ausgabe-N/thailand-aktuell-<lang>.html` (GitHub Pages root = `ausgaben/`)
+ * - 'root-static': inside project-root `thailand-aktuell-<lang>.html`
+ * - 'spa': inside the live React dev/preview app (`/`, `/en.html`, etc.)
+ */
+export function resolveIssueHref(
+  issueSlug: string,
+  targetLang: LangCode,
+  context: ArchiveLinkContext,
+  currentIssueSlug: string = CURRENT_ISSUE_SLUG,
+  rubricHash?: RubricId | ''
+): string {
+  const safeSlug = encodeURIComponent(issueSlug);
+  const filename = `thailand-aktuell-${targetLang}.html`;
+  const hash = rubricHash ? `#${rubricHash}` : '';
+
+  if (context === 'archive-issue') {
+    if (issueSlug === currentIssueSlug) {
+      return `${filename}${hash}`;
+    }
+    return `../${safeSlug}/${filename}${hash}`;
+  }
+
+  if (context === 'root-static') {
+    if (issueSlug === currentIssueSlug) {
+      return `${filename}${hash}`;
+    }
+    return `ausgaben/${safeSlug}/${filename}${hash}`;
+  }
+
+  // SPA context
+  if (issueSlug === currentIssueSlug) {
+    return `/${targetLang}.html${hash}`;
+  }
+  return `/ausgaben/${safeSlug}/${filename}${hash}`;
+}
+
+export function resolveArchiveOverviewHref(context: ArchiveLinkContext, lang?: LangCode): string {
+  const query = lang ? `?lang=${encodeURIComponent(lang)}` : '';
+  if (context === 'archive-issue') return `../archiv.html${query}`;
+  if (context === 'root-static') return `ausgaben/archiv.html${query}`;
+  return `/ausgaben/archiv.html${query}`;
+}
+
+export function resolveLatestIssueHref(
+  latestSlug: string,
+  targetLang: LangCode,
+  context: ArchiveLinkContext | 'archive-overview'
+): string {
+  const safeSlug = encodeURIComponent(latestSlug);
+  const filename = `thailand-aktuell-${targetLang}.html`;
+  if (context === 'archive-issue') return `../${safeSlug}/${filename}`;
+  if (context === 'archive-overview') return `${safeSlug}/${filename}`;
+  if (context === 'root-static') return filename;
+  return `/${targetLang}.html`;
+}
+
+export function isCurrentPublishedIssue(
+  issue: Pick<PublishedIssueEntry, 'issueNumber' | 'slug'>,
+  currentIssueNumber: number = CURRENT_ISSUE_NUMBER
+): boolean {
+  return issue.issueNumber === currentIssueNumber || issue.slug === CURRENT_ISSUE_SLUG;
+}

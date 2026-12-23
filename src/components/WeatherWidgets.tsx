@@ -1,0 +1,112 @@
+import { Cloud, CloudLightning, CloudRain, Sun, Wind } from 'lucide-react';
+import type { EditionUI, NewspaperEdition, RegionalWeather } from '../data/types';
+
+function WeatherGlyph({
+  conditionKey,
+  className = 'w-4 h-4',
+}: {
+  conditionKey: 'sun' | 'partly-cloudy' | 'rain' | 'cool-clear' | 'storm';
+  className?: string;
+}) {
+  switch (conditionKey) {
+    case 'sun':
+      return <Sun className={`${className} text-[#A15E14]`} aria-hidden="true" />;
+    case 'partly-cloudy':
+      return <Cloud className={`${className} text-[#524B42]`} aria-hidden="true" />;
+    case 'rain':
+      return <CloudRain className={`${className} text-[#294D6E]`} aria-hidden="true" />;
+    case 'storm':
+      return <CloudLightning className={`${className} text-[#8B1E24]`} aria-hidden="true" />;
+    case 'cool-clear':
+      return <Wind className={`${className} text-[#2D5E4C]`} aria-hidden="true" />;
+  }
+}
+
+export function FrontPageWeatherStrip({
+  ui,
+  cities,
+}: {
+  ui: EditionUI;
+  cities: NewspaperEdition['frontWeatherCities'];
+}) {
+  return (
+    <section
+      aria-label={ui.frontWeatherHeading}
+      data-testid="front-weather-strip"
+      className="border-y border-[#161412] bg-[#F2EFE7] py-3 px-4 mb-6 break-inside-avoid"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 mb-2.5 border-b border-[#CBC4B6]">
+        <h2 className="font-display text-base font-bold text-[#161412] tracking-tight">
+          {ui.frontWeatherHeading}
+        </h2>
+        <span className="font-mono text-[11px] text-[#5C554B]">{ui.frontWeatherSubheading}</span>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-[#D6D0C4]">
+        {cities.map((c) => (
+          <div
+            key={c.city}
+            data-testid="front-weather-city"
+            className="flex flex-col justify-between bg-[#F2EFE7] px-2.5 py-2"
+          >
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-serif font-bold text-xs text-[#161412] truncate">{c.city}</span>
+              <WeatherGlyph conditionKey={c.conditionKey} className="w-3.5 h-3.5 shrink-0" />
+            </div>
+            <div className="font-mono text-xs font-semibold tabular-nums text-[#161412] mt-1">
+              {c.highC}° <span className="text-[#6E665B] font-normal">/ {c.lowC}°C</span>
+            </div>
+            <p className="text-[11px] leading-tight text-[#524B42] mt-0.5">{c.conditionText}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function RubricWeatherBox({
+  weather,
+  forecastLabel,
+}: {
+  weather: RegionalWeather;
+  forecastLabel: string;
+}) {
+  return (
+    <aside
+      aria-label={`${forecastLabel}: ${weather.regionName}`}
+      className="bg-[#EFECE3] border border-[#CBC4B6] p-3.5 mb-5 break-inside-avoid"
+    >
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="md:max-w-sm">
+          <div className="flex items-baseline gap-2">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B1E24]">
+              {forecastLabel}
+            </span>
+            <span aria-hidden="true" className="text-[#9A9184]">
+              ·
+            </span>
+            <span className="font-serif font-bold text-sm text-[#161412]">{weather.regionName}</span>
+          </div>
+          <p className="font-serif text-xs text-[#464038] leading-relaxed mt-1">{weather.summary}</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 border-t md:border-t-0 md:border-l border-[#CBC4B6] pt-2.5 md:pt-0 md:pl-4">
+          {weather.days.map((day) => (
+            <div key={day.dayLabel} className="min-w-[88px]">
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[11px] font-semibold text-[#161412]">{day.dayLabel}</span>
+                <WeatherGlyph conditionKey={day.conditionKey} className="w-3.5 h-3.5 shrink-0" />
+              </div>
+              <div className="font-mono text-xs font-bold tabular-nums text-[#161412] mt-0.5">
+                {day.highC}° / <span className="font-normal text-[#5C554B]">{day.lowC}°C</span>
+              </div>
+              <div className="text-[11px] text-[#524B42] leading-tight mt-0.5">{day.conditionText}</div>
+              <div className="font-mono text-[10px] text-[#6E665B] tabular-nums mt-0.5">
+                ☂ {day.rainPct} %
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
+}

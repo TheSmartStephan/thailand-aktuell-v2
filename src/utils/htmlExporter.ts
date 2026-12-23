@@ -1,0 +1,4488 @@
+import {
+  ARCHIVE_LABELS,
+  ARCHIVE_RUBRIC_IDS,
+  ARCHIVE_RUBRIC_LABELS,
+  PUBLISHED_ISSUES_FALLBACK,
+  formatIsoDateForDisplay,
+  getIssueIsoDate,
+  getLocalizedIssueSummary,
+  isCurrentPublishedIssue,
+  resolveArchiveOverviewHref,
+  resolveIssueHref,
+  type ArchiveLinkContext,
+  type PublishedIssueEntry,
+} from '../data/archiveCatalog';
+import { getLocalizedMarketLabel, THAI_MARKET_DATA, type MarketRow } from '../data/marketWeather';
+import {
+  CONSENT_SCHEMA_VERSION,
+  CONSENT_STORAGE_KEY,
+  PRIVACY_COPY,
+} from '../data/privacyConsent';
+import {
+  CURRENT_ISSUE_NUMBER,
+  CURRENT_ISSUE_SLUG,
+  NANO_BANANA_PROMPTS,
+  SHARED_MEDIA_STORAGE_KEY,
+  SHARED_VIDEO_STORAGE_KEY,
+  SITE_BASE_URL,
+  STATIC_CARTOON_IMAGE_PATH,
+  getEffectivePhotoSlotId,
+  normalizeEmbedVideoUrl,
+  resolvePublicHttpsUrl,
+  upgradeToHttpsUrl,
+} from '../data/sharedMedia';
+import { LANGUAGES, type LangCode, type MediaSlotId, type NewspaperEdition } from '../data/types';
+import { ARTICLE_PAGE_UI_LABELS } from './articlePages';
+import {
+  CURRENT_ISSUE_ISO_DATE,
+  OG_LOCALES,
+  buildEditionJsonLd,
+  getArticlePageHref,
+  getArticlePublicHttpsUrl,
+  getArticleSeo,
+  serializeJsonLd,
+} from './articleSeo';
+import { BOOKMARKS_STORAGE_KEY, BOOKMARK_UI_LABELS } from './bookmarks';
+import { FOCUS_READER_UI_LABELS, READ_ARTICLES_STORAGE_KEY } from './focusReader';
+import {
+  READER_UI_LABELS,
+  buildArticleShareLinks,
+  estimateReadingMinutes,
+} from './readerTools';
+import {
+  CONVERTER_UI_LABELS,
+  NUMBER_LOCALES,
+  READING_PREFS_LABELS,
+  READING_PREFS_STORAGE_KEY,
+  READING_THEMES,
+  convertBahtAmount,
+  getDefaultCurrencyForLang,
+  parseFxRatesFromMarketData,
+} from './readingExperience';
+import {
+  BRIEFING_PLAYBACK_RATES,
+  BRIEFING_UI_LABELS,
+  buildAllEditionAudioItems,
+  buildDailyBriefingItems,
+  estimateQueueMinutes,
+} from './audioBriefing';
+import { SPEECH_LANG_TAGS, SPEECH_UI_LABELS } from './speechReader';
+import {
+  THAILAND_ISLAND_PATHS,
+  THAILAND_MAINLAND_PATH,
+  THAILAND_MAP_UI_LABELS,
+  THAILAND_MAP_VIEWBOX,
+  buildThailandMapRegions,
+  resolveMapRegion,
+} from './thailandMap';
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function getFlagImagePath(code: LangCode): string {
+  return `img/flag-${code}.svg`;
+}
+
+/**
+ * Generates the central `shared-media.js` registry referenced by all 7 static HTML files.
+ * Entering a photo path once (e.g. 'img/photo_nat_cremation.jpg') automatically renders
+ * that photo in all 7 language editions and hides the Nano Banana 3 prompt.
+ */
+export function buildSharedMediaScript(
+  sharedImages: Partial<Record<MediaSlotId, string>> = {},
+  sharedVideoUrl = ''
+): string {
+  const allSlotIds = Object.keys(NANO_BANANA_PROMPTS) as MediaSlotId[];
+  const imageEntries = allSlotIds
+    .map((slotId) => {
+      const value = sharedImages[slotId] ? upgradeToHttpsUrl(sharedImages[slotId]!) : '';
+      return `    ${slotId}: ${JSON.stringify(value)}, // z. B. "img/${slotId}.jpg"`;
+    })
+    .join('\n');
+  const safeSharedVideoUrl = sharedVideoUrl ? upgradeToHttpsUrl(sharedVideoUrl) : '';
+
+  return `/**
+ * Zentrale Medien-Konfiguration für alle 7 statischen HTML-Ausgaben von THAILAND AKTUELL.
+ *
+ * EINMALIG EINTRAGEN — ÜBERALL ANZEIGEN:
+ * 1. Speichern Sie Ihre Nano-Banana-3-Bilder im Ordner /img/ (z. B. img/photo_nat_cremation.jpg).
+ * 2. Tragen Sie hier den relativen Dateipfad einmalig ein.
+ * 3. Sobald ein Bildpfad gesetzt ist, verschwindet der Bild-Prompt automatisch und das Foto
+ *    erscheint gleichzeitig in allen 7 Sprachausgaben (DE, TH, EN, RU, ZH, FR, ES).
+ */
+window.THAILAND_AKTUELL_MEDIA = {
+  images: {
+${imageEntries}
+  },
+  // Video-Link für die Rubrik THAILAND ÜBERREGIONAL (YouTube, Vimeo oder MP4-Datei)
+  videoUrl: ${JSON.stringify(safeSharedVideoUrl)},
+};
+`;
+}
+
+/**
+ * Generates a complete, self-contained, immediately renderable classical daily newspaper HTML document
+ * for any of the 7 editions, complete with:
+ * - Linked SVG flags in `/img/flag-<lang>.svg` and easy-to-edit `data-active-lang` highlight in source
+ * - Linked filenames (`thailand-aktuell-de.html`, `thailand-aktuell-th.html`, ...)
+ * - Cartoon linked from `img/cartoon.jpg`
+ * - Shared media config (`shared-media.js` + localStorage) so inserting an image once in DE
+ *   propagates across all 7 standalone HTML pages and automatically hides the Nano Banana 3 prompt
+ * - Print-optimized CSS (`@media print`) for crisp PDF export
+ */
+export interface StandaloneHtmlOptions {
+  archivedIssues?: PublishedIssueEntry[];
+  linkContext?: ArchiveLinkContext;
+  currentIssueSlug?: string;
+  currentIssueNumber?: number;
+  /**
+   * When true (default for live static pages), omits any unfilled photo/video placeholders
+   * and all Nano Banana 3 prompts from the exported HTML.
+   * Inserted photo/video slots ALWAYS omit their placeholders and prompts regardless of this flag.
+   */
+  stripUnfilledPlaceholders?: boolean;
+  /** Relative path to self-hosted local fonts stylesheet (zero third-party requests). */
+  fontsHref?: string;
+}
+
+export function buildStandaloneEditionHtml(
+  edition: NewspaperEdition,
+  sharedImages: Partial<Record<MediaSlotId, string>>,
+  sharedVideoUrl: string,
+  options: StandaloneHtmlOptions = {}
+): string {
+  const langMeta = LANGUAGES.find((l) => l.code === edition.lang) || LANGUAGES[0];
+  const { ui } = edition;
+  const archiveLabels = ARCHIVE_LABELS[edition.lang];
+  const privacyCopy = PRIVACY_COPY[edition.lang];
+  const readerLabels = READER_UI_LABELS[edition.lang];
+  const articlePageLabels = ARTICLE_PAGE_UI_LABELS[edition.lang];
+  const bookmarkLabels = BOOKMARK_UI_LABELS[edition.lang];
+  const focusLabels = FOCUS_READER_UI_LABELS[edition.lang];
+  const speechLabels = SPEECH_UI_LABELS[edition.lang];
+  const readingPrefsLabels = READING_PREFS_LABELS[edition.lang];
+  const converterLabels = CONVERTER_UI_LABELS[edition.lang];
+  const fxRates = parseFxRatesFromMarketData(THAI_MARKET_DATA.fx);
+  const defaultFxCurrency = getDefaultCurrencyForLang(edition.lang);
+  const initialFxConversion = convertBahtAmount(100, defaultFxCurrency, 'to-thb', fxRates, edition.lang);
+  const archiveLinkContext: ArchiveLinkContext = options.linkContext ?? 'root-static';
+  const currentIssueSlug = options.currentIssueSlug ?? CURRENT_ISSUE_SLUG;
+  const currentIssueNumber = options.currentIssueNumber ?? CURRENT_ISSUE_NUMBER;
+  const stripUnfilledPlaceholders = options.stripUnfilledPlaceholders ?? true;
+  const fontsHref =
+    options.fontsHref ??
+    (archiveLinkContext === 'archive-issue' ? '../fonts/fonts.css' : 'ausgaben/fonts/fonts.css');
+  const rssFeedHref =
+    archiveLinkContext === 'archive-issue'
+      ? `../feed-${edition.lang}.xml`
+      : `feed-${edition.lang}.xml`;
+  const totalArticlesCount = edition.rubrics.reduce((sum, r) => sum + r.articles.length, 0);
+  const archivedIssues =
+    options.archivedIssues && options.archivedIssues.length > 0
+      ? options.archivedIssues
+      : PUBLISHED_ISSUES_FALLBACK;
+  const httpsSharedImages: Partial<Record<MediaSlotId, string>> = {};
+  for (const [k, v] of Object.entries(sharedImages)) {
+    if (v && v.trim()) {
+      httpsSharedImages[k as MediaSlotId] = upgradeToHttpsUrl(v);
+    }
+  }
+  const normalizedStaticVideoUrl = sharedVideoUrl
+    ? upgradeToHttpsUrl(sharedVideoUrl).replace(/^\/img\//i, 'img/').replace(/^\.\/img\//i, 'img/')
+    : '';
+  const normalizedVideo = normalizedStaticVideoUrl ? normalizeEmbedVideoUrl(normalizedStaticVideoUrl) : null;
+  let hasDraftPhotoPlaceholder = false;
+  let hasDraftVideoPlaceholder = false;
+
+  const flagLinksHtml = LANGUAGES.map((l) => {
+    const active = l.code === edition.lang;
+    return `<a href="thailand-aktuell-${l.code}.html" data-lang="${l.code}" hreflang="${l.htmlLang}" class="flag-link${
+      active ? ' is-active' : ''
+    }"${active ? ' aria-current="page"' : ''}><img src="${getFlagImagePath(l.code)}" alt="" class="flag-img" width="18" height="12" /><span>${escapeHtml(
+      l.nativeLabel
+    )}</span></a>`;
+  }).join('\n        ');
+
+  const footerFlagLinksHtml = LANGUAGES.map((l) => {
+    const active = l.code === edition.lang;
+    return `<a href="thailand-aktuell-${l.code}.html" class="footer-lang-link${
+      active ? ' is-active' : ''
+    }"${active ? ' aria-current="page"' : ''}><img src="${getFlagImagePath(l.code)}" alt="" class="footer-flag-img" width="14" height="10" /><span>${l.code.toUpperCase()}</span></a>`;
+  }).join('\n          ');
+
+  const rubricNavHtml = edition.rubrics
+    .map(
+      (r, idx) =>
+        `${idx > 0 ? '<span class="nav-sep" aria-hidden="true">·</span>' : ''}<a href="#${r.id}">${escapeHtml(
+          r.title
+        )}</a>`
+    )
+    .join('');
+
+  const frontWeatherHtml = edition.frontWeatherCities
+    .map(
+      (c) => `
+      <div class="weather-cell">
+        <div class="weather-city">${escapeHtml(c.city)}</div>
+        <div class="weather-temp">${c.highC}° / ${c.lowC}°C</div>
+        <div class="weather-desc">${escapeHtml(c.conditionText)}</div>
+      </div>`
+    )
+    .join('');
+
+  const renderMarketRows = (rows: MarketRow[]) =>
+    rows
+      .map(
+        (r) => `
+        <div class="market-row">
+          <div><span class="mono-sym">${escapeHtml(r.symbol)}</span> ${escapeHtml(getLocalizedMarketLabel(r, edition.lang))}</div>
+          <div class="market-val"><strong>${escapeHtml(r.value)}</strong><br><span class="delta-${r.direction}">${escapeHtml(
+          r.change
+        )}</span></div>
+        </div>`
+      )
+      .join('');
+
+  const marketsHtml = `
+    <aside class="markets-banner" aria-label="${escapeHtml(ui.marketsHeading)}">
+      <div class="markets-head">
+        <h3>${escapeHtml(ui.marketsHeading)}</h3>
+        <p class="meta-mono">${escapeHtml(ui.marketsSubheading)}</p>
+      </div>
+      <div class="markets-cols">
+        <div class="markets-col">
+          <h4>${escapeHtml(ui.stockSectionLabel)}</h4>
+          ${renderMarketRows(THAI_MARKET_DATA.stocks)}
+          <h4 class="markets-sub-h4">${escapeHtml(ui.commoditiesSectionLabel)}</h4>
+          ${renderMarketRows(THAI_MARKET_DATA.commodities)}
+        </div>
+        <div class="markets-col markets-col-fx">
+          <div>
+            <h4>${escapeHtml(ui.fxSectionLabel)}</h4>
+            ${renderMarketRows(THAI_MARKET_DATA.fx)}
+          </div>
+          <div class="fx-converter no-print" data-fx-converter="true">
+            <div class="fx-conv-head">
+              <span class="fx-conv-title">${escapeHtml(converterLabels.heading)}</span>
+              <span class="meta-mono" data-fx-direction="true">${escapeHtml(defaultFxCurrency)} → THB</span>
+            </div>
+            <div class="fx-conv-controls">
+              <input type="text" inputmode="decimal" value="100" data-fx-amount="true" aria-label="${escapeHtml(converterLabels.amountLabel)}" />
+              <select data-fx-currency="true" aria-label="${escapeHtml(converterLabels.currencyLabel)}">
+                ${fxRates
+                  .map(
+                    (r) =>
+                      `<option value="${r.code}"${r.code === defaultFxCurrency ? ' selected' : ''}>${r.code}</option>`
+                  )
+                  .join('')}
+              </select>
+              <button type="button" class="fx-swap-btn" data-fx-swap="true" aria-label="${escapeHtml(converterLabels.swapAriaLabel)}" title="${escapeHtml(converterLabels.swapAriaLabel)}">⇄</button>
+            </div>
+            <div class="fx-conv-result" data-fx-result="true" aria-live="polite">${escapeHtml(
+              initialFxConversion ? `= ${initialFxConversion.formattedOutput}` : converterLabels.invalidAmountText
+            )}</div>
+            <p class="fx-rate-note" data-fx-rate-note="true">${escapeHtml(
+              initialFxConversion ? converterLabels.rateNote(defaultFxCurrency, initialFxConversion.rateFormatted) : ''
+            )}</p>
+          </div>
+        </div>
+        <div class="markets-col markets-col-fuel">
+          <div>
+            <h4>${escapeHtml(ui.fuelSectionLabel)}</h4>
+            ${renderMarketRows(THAI_MARKET_DATA.fuel)}
+          </div>
+          <p class="markets-note">${escapeHtml(ui.marketsSubheading)}</p>
+        </div>
+      </div>
+    </aside>`;
+
+  const cartoonHtml = `
+    <figure class="cartoon-box">
+      <div class="cartoon-head">
+        <span class="box-kicker">${escapeHtml(ui.cartoonHeading)}</span>
+        <span class="meta-mono">${escapeHtml(ui.aiGeneratedCredit)}</span>
+      </div>
+      <h3>${escapeHtml(ui.cartoonTitle)}</h3>
+      <div class="cartoon-frame">
+        <img src="${STATIC_CARTOON_IMAGE_PATH}" alt="${escapeHtml(ui.cartoonTitle)}" />
+      </div>
+      <figcaption><em>${escapeHtml(ui.cartoonCaption)}</em> <span class="ai-tag">(${escapeHtml(ui.aiGeneratedCredit)})</span></figcaption>
+    </figure>`;
+
+  const rubricsHtml = edition.rubrics
+    .map((rubric, rIdx) => {
+      const weatherDaysHtml = rubric.weather.days
+        .map(
+          (d) => `
+          <div class="wday">
+            <strong>${escapeHtml(d.dayLabel)}</strong>
+            <div>${d.highC}° / ${d.lowC}°C</div>
+            <div>${escapeHtml(d.conditionText)} (☂ ${d.rainPct}%)</div>
+          </div>`
+        )
+        .join('');
+
+      const renderArticleHtml = (art: NewspaperEdition['rubrics'][number]['articles'][number]) => {
+        const slotId = getEffectivePhotoSlotId(art);
+        const insertedUrl = slotId && sharedImages[slotId]?.trim() ? upgradeToHttpsUrl(sharedImages[slotId]!) : undefined;
+        const prompt = slotId ? NANO_BANANA_PROMPTS[slotId] : '';
+
+        let photoHtml = '';
+        if (slotId && insertedUrl) {
+          photoHtml = `
+            <figure class="photo-slot" data-slot-id="${slotId}">
+              <div class="photo-live">
+                <img src="${escapeHtml(insertedUrl)}" alt="${escapeHtml(art.photoCaption || art.headline)}" />
+              </div>
+              <figcaption><em>${escapeHtml(art.photoCaption || art.headline)}</em> · <span class="ai-tag">${escapeHtml(
+            ui.aiGeneratedCredit
+          )}</span></figcaption>
+            </figure>`;
+        } else if (slotId && art.photoSlotId && !stripUnfilledPlaceholders) {
+          hasDraftPhotoPlaceholder = true;
+          photoHtml = `
+            <figure class="photo-slot" data-slot-id="${slotId}">
+              <div class="photo-live" style="display:none">
+                <img src="" alt="${escapeHtml(art.photoCaption || art.headline)}" />
+              </div>
+              <div class="photo-placeholder">
+                <div class="ph-frame">
+                  <strong>${escapeHtml(ui.photoPlaceholderBadge)}</strong>
+                  <p>${escapeHtml(art.photoCaption || art.headline)}</p>
+                  <p class="ph-path">Zieldatei: <code>img/${slotId}.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">${escapeHtml(ui.nanoBananaPromptLabel)}</div>
+                  <code>${escapeHtml(prompt)}</code>
+                </div>
+              </div>
+              <figcaption><em>${escapeHtml(art.photoCaption || art.headline)}</em> · <span class="ai-tag">${escapeHtml(
+            ui.aiGeneratedCredit
+          )}</span></figcaption>
+            </figure>`;
+        }
+
+        const parasHtml = art.paragraphs
+          .map(
+            (p, i) =>
+              `<p>${i === 0 ? `<strong class="dateline">${escapeHtml(art.location)} —</strong> ` : ''}${escapeHtml(p)}</p>`
+          )
+          .join('\n');
+        const seo = getArticleSeo(art, rubric.title, edition.lang);
+        const readingMinutes = estimateReadingMinutes(art, edition.lang);
+        const canonicalArticleUrl = getArticlePublicHttpsUrl(
+          art.id,
+          edition.lang,
+          currentIssueSlug,
+          SITE_BASE_URL
+        );
+        const articlePageHref = getArticlePageHref(
+          art.id,
+          edition.lang,
+          archiveLinkContext,
+          currentIssueSlug
+        );
+        const shareLinks = buildArticleShareLinks(canonicalArticleUrl, art.headline, ui.mastheadTitle);
+
+        return `
+            <article id="${escapeHtml(seo.anchorId)}" class="article${art.spanTwoColumns ? ' span-2' : ''}" itemscope itemtype="https://schema.org/NewsArticle" data-searchable-article="true" data-article-id="${escapeHtml(
+          art.id
+        )}" data-article-read="false" data-reading-time-text="${escapeHtml(
+          readerLabels.readingTimeLabel(readingMinutes)
+        )}" data-rubric-title="${escapeHtml(
+          rubric.title
+        )}" data-meta-title="${escapeHtml(
+          seo.metaTitle
+        )}" data-meta-description="${escapeHtml(seo.metaDescription)}">
+              <meta itemprop="headline" content="${escapeHtml(seo.metaTitle)}" />
+              <meta itemprop="description" content="${escapeHtml(seo.metaDescription)}" />
+              <meta itemprop="articleSection" content="${escapeHtml(rubric.title)}" />
+              <meta itemprop="inLanguage" content="${langMeta.htmlLang}" />
+              <meta itemprop="datePublished" content="${CURRENT_ISSUE_ISO_DATE}" />
+              <meta itemprop="author" content="${escapeHtml(art.byline)}" />
+              <div class="article-meta"><span class="kicker">${escapeHtml(art.kicker)}</span> <span aria-hidden="true">·</span> <span data-article-location="true">${escapeHtml(
+          art.location
+        )}</span> <span aria-hidden="true">·</span> <span data-article-byline="true">${escapeHtml(art.byline)}</span> <span aria-hidden="true">·</span> <span class="reading-time" data-reading-time="true">${escapeHtml(
+          readerLabels.readingTimeLabel(readingMinutes)
+        )}</span><span class="article-speech-controls no-print" data-speech-controls="true"><button type="button" class="speech-btn" data-speech-toggle="${escapeHtml(
+          art.id
+        )}" data-speech-state="idle" aria-pressed="false" aria-label="${escapeHtml(
+          speechLabels.readArticleAria(art.headline)
+        )}">▶ ${escapeHtml(speechLabels.listenLabel)}</button><button type="button" class="speech-stop-btn" data-speech-stop="${escapeHtml(
+          art.id
+        )}" aria-label="${escapeHtml(`${speechLabels.stopLabel}: ${art.headline}`)}" hidden>■ ${escapeHtml(
+          speechLabels.stopLabel
+        )}</button></span><button type="button" class="bookmark-btn no-print" data-bookmark-toggle="${escapeHtml(
+          art.id
+        )}" data-bookmarked="false" aria-pressed="false" aria-label="${escapeHtml(
+          bookmarkLabels.bookmarkArticleAria(art.headline, false)
+        )}"><svg class="bm-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-bookmark-label="true">${escapeHtml(
+          bookmarkLabels.bookmarkLabel
+        )}</span></button><button type="button" class="focus-open-btn no-print" data-focus-open-btn="${escapeHtml(
+          art.id
+        )}" aria-label="${escapeHtml(focusLabels.openFocusAria(art.headline))}"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>${escapeHtml(
+          focusLabels.openFocusButtonLabel
+        )}</span></button><button type="button" class="read-badge-btn no-print" data-read-badge-btn="${escapeHtml(
+          art.id
+        )}" aria-pressed="false" aria-label="${escapeHtml(
+          focusLabels.markUnreadAria(art.headline)
+        )}" hidden>✓ <span>${escapeHtml(focusLabels.readBadgeLabel)}</span></button></div>
+              <h3 itemprop="name">${escapeHtml(art.headline)}</h3>
+              ${art.subheadline ? `<p class="subhead">${escapeHtml(art.subheadline)}</p>` : ''}
+              ${photoHtml}
+              ${art.pullQuote ? `<blockquote class="pullquote">${escapeHtml(art.pullQuote)}</blockquote>` : ''}
+              <div class="article-body${art.spanTwoColumns ? ' two-col-text' : ''}" itemprop="articleBody">${parasHtml}</div>
+              <div class="article-share-bar no-print" aria-label="${escapeHtml(readerLabels.shareLabel)}">
+                <a class="article-permalink-link" data-article-page-link="true" href="${escapeHtml(
+          articlePageHref
+        )}">${escapeHtml(articlePageLabels.articlePageLinkLabel)} ↗</a>
+                <span class="nav-sep" aria-hidden="true">·</span>
+                <span class="share-label">${escapeHtml(readerLabels.shareLabel)}</span>
+                <button type="button" class="share-copy-btn" data-copy-article-url="${escapeHtml(
+          canonicalArticleUrl
+        )}" data-copy-default="${escapeHtml(readerLabels.copyLinkLabel)}" data-copy-done="${escapeHtml(
+          readerLabels.copiedLabel
+        )}">${escapeHtml(readerLabels.copyLinkLabel)}</button>
+                <span class="nav-sep" aria-hidden="true">·</span>
+                <a href="${escapeHtml(shareLinks.whatsapp)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+          readerLabels.whatsappLabel
+        )}</a>
+                <span class="nav-sep" aria-hidden="true">·</span>
+                <a href="${escapeHtml(shareLinks.x)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+          readerLabels.xLabel
+        )}</a>
+                <span class="nav-sep" aria-hidden="true">·</span>
+                <a href="${escapeHtml(shareLinks.email)}">${escapeHtml(readerLabels.emailLabel)}</a>
+              </div>
+            </article>`;
+      };
+
+      const topArticlesHtml = rubric.articles.slice(0, 2).map(renderArticleHtml).join('\n');
+      const bottomArticlesHtml = rubric.articles.slice(2).map(renderArticleHtml).join('\n');
+
+      let videoHtml = '';
+      if (rubric.includeVideoPlaceholder && normalizedVideo) {
+        const mediaEmbedHtml =
+          normalizedVideo.kind === 'video'
+            ? `<video src="${escapeHtml(normalizedVideo.src)}" controls playsinline preload="metadata"></video>`
+            : `<div class="video-consent-gate" data-video-embed-src="${escapeHtml(
+                normalizedVideo.src
+              )}" data-video-title="${escapeHtml(ui.videoHeading)}">
+                <strong>${escapeHtml(privacyCopy.videoGateTitle)}</strong>
+                <p>${escapeHtml(privacyCopy.videoGateBody)}</p>
+                <div class="video-consent-actions no-print">
+                  <button type="button" class="consent-btn consent-btn-dark" data-allow-external-media="true">${escapeHtml(
+                    privacyCopy.videoGateAllowButton
+                  )}</button>
+                  <button type="button" class="consent-btn consent-btn-light" data-open-consent="true">${escapeHtml(
+                    privacyCopy.cookieSettingsButton
+                  )}</button>
+                </div>
+              </div>`;
+
+        videoHtml = `
+          <section class="video-slot" data-video-slot="true">
+            <div class="video-head">
+              <div class="box-kicker">${escapeHtml(ui.videoHeading)}</div>
+            </div>
+            <div class="video-live">${mediaEmbedHtml}</div>
+            <div class="video-meta">
+              <p>${escapeHtml(ui.videoCaption)}</p>
+            </div>
+          </section>`;
+      } else if (rubric.includeVideoPlaceholder && !stripUnfilledPlaceholders) {
+        hasDraftVideoPlaceholder = true;
+        videoHtml = `
+          <section class="video-slot" data-video-slot="true">
+            <div class="video-head">
+              <div class="box-kicker">${escapeHtml(ui.videoHeading)}</div>
+            </div>
+            <div class="video-live" style="display:none"></div>
+            <div class="video-placeholder">
+              <strong>${escapeHtml(ui.videoPlaceholderTitle)}</strong>
+              <p>${escapeHtml(ui.videoPlaceholderDesc)}</p>
+            </div>
+            <div class="video-meta">
+              <p>${escapeHtml(ui.videoCaption)}</p>
+            </div>
+          </section>`;
+      }
+
+      const mediaSatireRowHtml =
+        rIdx === 0
+          ? `
+          <div class="media-satire-row${videoHtml ? '' : ' is-cartoon-only'}">
+            ${videoHtml}
+            ${cartoonHtml}
+          </div>`
+          : videoHtml;
+
+      return `
+        <section id="${rubric.id}" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>${escapeHtml(rubric.title)}</h2>
+              <p class="rubric-sub">${escapeHtml(rubric.subtitle)}</p>
+            </div>
+            <span class="meta-mono">${escapeHtml(rubric.editionPage)}</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>${escapeHtml(ui.forecastLabel)} · ${escapeHtml(rubric.weather.regionName)}</strong><p>${escapeHtml(
+        rubric.weather.summary
+      )}</p></div>
+            <div class="wday-grid">${weatherDaysHtml}</div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            ${topArticlesHtml}
+          </div>
+          ${rIdx === 0 ? marketsHtml : ''}
+          <div class="broadsheet-grid broadsheet-bottom">
+            ${bottomArticlesHtml}
+          </div>
+          ${mediaSatireRowHtml}
+        </section>`;
+    })
+    .join('\n');
+
+  const rubricLabelsForLang = ARCHIVE_RUBRIC_LABELS[edition.lang];
+  const uniqueArchiveDates = Array.from(
+    new Set(archivedIssues.map((i) => getIssueIsoDate(i)).filter(Boolean))
+  ).sort((a, b) => b.localeCompare(a));
+
+  const archiveDateOptionsHtml = uniqueArchiveDates
+    .map(
+      (iso) =>
+        `<option value="${escapeHtml(iso)}">${escapeHtml(formatIsoDateForDisplay(iso, edition.lang))}</option>`
+    )
+    .join('\n            ');
+
+  const archiveRubricOptionsHtml = ARCHIVE_RUBRIC_IDS.map(
+    (rId) => `<option value="${rId}">${escapeHtml(rubricLabelsForLang[rId])}</option>`
+  ).join('\n            ');
+
+  const archiveClientIndex = archivedIssues.map((issue) => {
+    const summary = getLocalizedIssueSummary(issue, edition.lang);
+    const isoDate = getIssueIsoDate(issue);
+    const availableLangs = LANGUAGES.filter((l) => issue.languages.includes(l.code));
+    const primaryLang: LangCode = issue.languages.includes(edition.lang)
+      ? edition.lang
+      : (availableLangs[0]?.code ?? 'de');
+    const primaryHrefBase = resolveIssueHref(issue.slug, primaryLang, archiveLinkContext, currentIssueSlug);
+    return {
+      slug: issue.slug,
+      issueNumber: issue.issueNumber,
+      issueLabel: summary.issueLabel,
+      dateLine: summary.dateLine,
+      isoDate,
+      displayDate: formatIsoDateForDisplay(isoDate, edition.lang),
+      leadHeadline: summary.leadHeadline,
+      hrefBase: primaryHrefBase,
+      rubricHeadlines: summary.rubricHeadlines ?? {},
+    };
+  });
+
+  const archiveRowsHtml = archivedIssues
+    .map((issue) => {
+      const summary = getLocalizedIssueSummary(issue, edition.lang);
+      const isoDate = getIssueIsoDate(issue);
+      const isCurrent = isCurrentPublishedIssue(issue, currentIssueNumber);
+      const availableLangs = LANGUAGES.filter((l) => issue.languages.includes(l.code));
+      const primaryLang: LangCode = issue.languages.includes(edition.lang)
+        ? edition.lang
+        : (availableLangs[0]?.code ?? 'de');
+      const primaryHref = resolveIssueHref(issue.slug, primaryLang, archiveLinkContext, currentIssueSlug);
+
+      const langChipsHtml = availableLangs
+        .map((l) => {
+          const isActiveLang = l.code === edition.lang;
+          const href = resolveIssueHref(issue.slug, l.code, archiveLinkContext, currentIssueSlug);
+          return `<a href="${href}" data-archive-lang-link="true" data-base-href="${href}" hreflang="${l.htmlLang}" class="archive-lang-link${
+            isActiveLang ? ' is-active' : ''
+          }"${isCurrent && isActiveLang ? ' aria-current="page"' : ''}><img src="${getFlagImagePath(
+            l.code
+          )}" alt="" class="archive-flag-img" width="16" height="11" /><span>${escapeHtml(l.nativeLabel)}</span></a>`;
+        })
+        .join('\n              ');
+
+      return `
+        <article class="archive-item" data-archive-slug="${escapeHtml(issue.slug)}" data-archive-date="${escapeHtml(isoDate)}">
+          <div class="archive-item-meta">
+            <div class="archive-item-meta-left">
+              <span class="archive-issue-num">${escapeHtml(summary.issueLabel)}</span>
+              <span class="nav-sep" aria-hidden="true">·</span>
+              <span class="meta-mono">${escapeHtml(summary.dateLine)}</span>
+            </div>
+            ${isCurrent ? `<span class="archive-current-tag">${escapeHtml(archiveLabels.currentBadge)}</span>` : ''}
+          </div>
+          <h3 class="archive-item-title"><a data-archive-primary-link="true" data-base-href="${primaryHref}" href="${primaryHref}">${escapeHtml(summary.leadHeadline)}</a></h3>
+          <div class="archive-matches" data-archive-matches="true" style="display:none"></div>
+          <div class="archive-lang-row no-print">
+            <span class="archive-lang-label">${escapeHtml(archiveLabels.languagesLabel)}:</span>
+            ${langChipsHtml}
+          </div>
+        </article>`;
+    })
+    .join('\n');
+
+  const archiveSectionHtml = `
+    <section id="archiv" class="archive-section" aria-labelledby="archiv-heading">
+      <div class="archive-head">
+        <div>
+          <h2 id="archiv-heading">${escapeHtml(archiveLabels.heading)}</h2>
+          <p class="archive-sub">${escapeHtml(archiveLabels.subheading)}</p>
+        </div>
+        <div class="archive-head-right">
+          <span class="meta-mono" data-archive-count="true">${escapeHtml(archiveLabels.issueCountLabel(archivedIssues.length))}</span>
+          <a href="${resolveArchiveOverviewHref(archiveLinkContext, edition.lang)}" class="archive-all-link no-print">${escapeHtml(
+    archiveLabels.allArchiveLink
+  )} →</a>
+        </div>
+      </div>
+      <div class="archive-filter-bar no-print" role="search" aria-label="${escapeHtml(archiveLabels.searchLabel)}">
+        <div class="archive-filter-field">
+          <label for="static-archive-search">${escapeHtml(archiveLabels.searchLabel)}</label>
+          <input id="static-archive-search" type="search" data-archive-search="true" placeholder="${escapeHtml(archiveLabels.searchPlaceholder)}" />
+        </div>
+        <div class="archive-filter-field">
+          <label for="static-archive-date">${escapeHtml(archiveLabels.dateFilterLabel)}</label>
+          <select id="static-archive-date" data-archive-date-filter="true">
+            <option value="">${escapeHtml(archiveLabels.allDatesOption)}</option>
+            ${archiveDateOptionsHtml}
+          </select>
+        </div>
+        <div class="archive-filter-field">
+          <label for="static-archive-rubric">${escapeHtml(archiveLabels.rubricFilterLabel)}</label>
+          <select id="static-archive-rubric" data-archive-rubric-filter="true">
+            <option value="">${escapeHtml(archiveLabels.allRubricsOption)}</option>
+            ${archiveRubricOptionsHtml}
+          </select>
+        </div>
+        <button type="button" class="archive-filter-reset" data-archive-reset="true" style="display:none">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
+      </div>
+      <div class="archive-list">
+        ${archiveRowsHtml}
+        <div class="archive-empty" data-archive-empty="true" style="display:none">
+          <h3>${escapeHtml(archiveLabels.noResultsHeading)}</h3>
+          <p>${escapeHtml(archiveLabels.noResultsBody)}</p>
+          <button type="button" class="archive-filter-reset" data-archive-reset="true">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
+        </div>
+      </div>
+    </section>`;
+
+  const privacyClausesHtml = privacyCopy.clauses
+    .map(
+      (clause) => `
+        <div class="privacy-col">
+          <h3>${escapeHtml(clause.title)}</h3>
+          <p>${escapeHtml(clause.body)}</p>
+        </div>`
+    )
+    .join('\n');
+
+  const privacySectionHtml = `
+    <section id="datenschutz" class="privacy-section" aria-labelledby="datenschutz-heading">
+      <div class="privacy-head">
+        <div>
+          <h2 id="datenschutz-heading">${escapeHtml(privacyCopy.sectionHeading)}</h2>
+          <p class="privacy-sub">${escapeHtml(privacyCopy.sectionSubtitle)}</p>
+        </div>
+        <button type="button" class="cookie-settings-btn no-print" data-open-consent="true">${escapeHtml(
+          privacyCopy.cookieSettingsButton
+        )}</button>
+      </div>
+      <div class="consent-status-bar no-print">
+        <div>
+          <span class="consent-status-label">${escapeHtml(privacyCopy.statusLabel)}:</span>
+          <strong data-consent-status="true">${escapeHtml(privacyCopy.statusNotSet)}</strong>
+        </div>
+        <button type="button" class="cookie-link-btn" data-open-consent="true">${escapeHtml(
+          privacyCopy.cookieSettingsButton
+        )}</button>
+      </div>
+      <div class="privacy-grid">
+        ${privacyClausesHtml}
+      </div>
+    </section>`;
+
+  const consentBannerAndModalHtml = `
+  <aside class="consent-banner no-print" data-consent-banner="true" role="region" aria-label="${escapeHtml(
+    privacyCopy.bannerKicker
+  )}" style="display:none">
+    <div class="consent-banner-inner">
+      <div class="consent-banner-copy">
+        <div class="consent-kicker">
+          <span>${escapeHtml(privacyCopy.bannerKicker)}</span>
+          <span aria-hidden="true">·</span>
+          <a href="#datenschutz">${escapeHtml(privacyCopy.privacyLinkLabel)}</a>
+          <span aria-hidden="true">·</span>
+          <a href="#impressum">${escapeHtml(privacyCopy.impressumLinkLabel)}</a>
+        </div>
+        <div class="consent-title">${escapeHtml(privacyCopy.bannerTitle)}</div>
+        <p class="consent-desc">${escapeHtml(privacyCopy.bannerBody)}</p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="consent-btn consent-btn-light" data-consent-action="necessary">${escapeHtml(
+          privacyCopy.necessaryOnlyButton
+        )}</button>
+        <button type="button" class="consent-btn consent-btn-outline" data-open-consent="true">${escapeHtml(
+          privacyCopy.settingsButton
+        )}</button>
+        <button type="button" class="consent-btn consent-btn-dark" data-consent-action="all">${escapeHtml(
+          privacyCopy.acceptAllButton
+        )}</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="consent-modal-backdrop no-print" data-consent-modal="true" style="display:none">
+    <div class="consent-modal" role="dialog" aria-modal="true" aria-labelledby="static-consent-modal-title">
+      <div class="consent-modal-head">
+        <div>
+          <div class="consent-kicker">${escapeHtml(privacyCopy.bannerKicker)}</div>
+          <h2 id="static-consent-modal-title">${escapeHtml(privacyCopy.modalTitle)}</h2>
+        </div>
+        <button type="button" class="consent-close-btn" data-close-consent="true" aria-label="${escapeHtml(
+          privacyCopy.closeButton
+        )}">×</button>
+      </div>
+      <div class="consent-modal-body">
+        <p class="consent-desc">${escapeHtml(privacyCopy.modalIntro)}</p>
+        <div class="consent-cat is-locked">
+          <div class="consent-cat-row">
+            <strong>${escapeHtml(privacyCopy.catNecessaryTitle)}</strong>
+            <span class="meta-mono">${escapeHtml(privacyCopy.alwaysActiveLabel)}</span>
+          </div>
+          <p>${escapeHtml(privacyCopy.catNecessaryDesc)}</p>
+        </div>
+        <label class="consent-cat" for="static-consent-external-media">
+          <div class="consent-cat-row">
+            <strong>${escapeHtml(privacyCopy.catExternalMediaTitle)}</strong>
+            <input id="static-consent-external-media" type="checkbox" />
+          </div>
+          <p>${escapeHtml(privacyCopy.catExternalMediaDesc)}</p>
+        </label>
+        <label class="consent-cat" for="static-consent-analytics-ads">
+          <div class="consent-cat-row">
+            <strong>${escapeHtml(privacyCopy.catAnalyticsAdsTitle)}</strong>
+            <input id="static-consent-analytics-ads" type="checkbox" />
+          </div>
+          <p>${escapeHtml(privacyCopy.catAnalyticsAdsDesc)}</p>
+        </label>
+        <div class="consent-modal-foot">
+          <div class="consent-modal-links">
+            <a href="#datenschutz" data-close-consent="true">${escapeHtml(privacyCopy.privacyLinkLabel)}</a>
+            <a href="#impressum" data-close-consent="true">${escapeHtml(privacyCopy.impressumLinkLabel)}</a>
+          </div>
+          <div class="consent-actions">
+            <button type="button" class="consent-btn consent-btn-light" data-consent-action="necessary">${escapeHtml(
+              privacyCopy.necessaryOnlyButton
+            )}</button>
+            <button type="button" class="consent-btn consent-btn-accent" data-consent-action="save">${escapeHtml(
+              privacyCopy.saveSelectionButton
+            )}</button>
+            <button type="button" class="consent-btn consent-btn-dark" data-consent-action="all">${escapeHtml(
+              privacyCopy.acceptAllButton
+            )}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  const serializedImages = JSON.stringify(httpsSharedImages).replace(/</g, '\\u003c');
+  const serializedVideo = JSON.stringify(normalizedStaticVideoUrl || '').replace(/</g, '\\u003c');
+  const serializedConsentText = JSON.stringify({
+    notSet: privacyCopy.statusNotSet,
+    necessaryOnly: privacyCopy.statusNecessaryOnly,
+    allAccepted: privacyCopy.statusAllAccepted,
+    custom: privacyCopy.statusCustom,
+    videoGateTitle: privacyCopy.videoGateTitle,
+    videoGateBody: privacyCopy.videoGateBody,
+    videoGateAllowButton: privacyCopy.videoGateAllowButton,
+    cookieSettingsButton: privacyCopy.cookieSettingsButton,
+    videoHeading: ui.videoHeading,
+  }).replace(/</g, '\\u003c');
+  const serializedArchiveIndex = JSON.stringify(archiveClientIndex).replace(/</g, '\\u003c');
+  const serializedArchiveRubrics = JSON.stringify(rubricLabelsForLang).replace(/</g, '\\u003c');
+  const serializedArchiveUi = JSON.stringify({
+    totalLabel: archiveLabels.issueCountLabel(archivedIssues.length),
+    filteredSample: archiveLabels.filteredCountLabel(0, archivedIssues.length),
+    matchingArticlesHeading: archiveLabels.matchingArticlesHeading,
+    rubricPrefix: archiveLabels.rubricArticlesHeading('__RUBRIC__'),
+  }).replace(/</g, '\\u003c');
+  const serializedReaderUi = JSON.stringify({
+    totalLabel: readerLabels.matchCountLabel(totalArticlesCount, totalArticlesCount),
+    filteredTemplate: readerLabels.matchCountLabel(0, totalArticlesCount).replace('0', '__V__'),
+    totalCount: totalArticlesCount,
+    noMatchHeading: readerLabels.noMatchHeading,
+    noMatchBody: readerLabels.noMatchBody,
+    resetSearchLabel: readerLabels.resetSearchLabel,
+    sectionIds: [...edition.rubrics.map((r) => r.id), 'archiv', 'impressum'],
+  }).replace(/</g, '\\u003c');
+  const serializedBookmarksUi = JSON.stringify({
+    storageKey: BOOKMARKS_STORAGE_KEY,
+    issueSlug: currentIssueSlug,
+    bookmarkLabel: bookmarkLabels.bookmarkLabel,
+    bookmarkedLabel: bookmarkLabels.bookmarkedLabel,
+    filterOnlyLabel: bookmarkLabels.filterOnlyLabel,
+    showAllLabel: bookmarkLabels.showAllLabel,
+    removeLabel: bookmarkLabels.removeLabel,
+    emptyFilterHeading: bookmarkLabels.emptyFilterHeading,
+    emptyFilterBody: bookmarkLabels.emptyFilterBody,
+    savedOneLabel: bookmarkLabels.savedCountLabel(1),
+    savedManyTemplate: bookmarkLabels.savedCountLabel(99).replace('99', '__N__'),
+    savedZeroLabel: bookmarkLabels.savedCountLabel(0),
+  }).replace(/</g, '\\u003c');
+  const serializedFocusUi = JSON.stringify({
+    storageKey: READ_ARTICLES_STORAGE_KEY,
+    issueSlug: currentIssueSlug,
+    totalCount: totalArticlesCount,
+    progressTemplate: focusLabels
+      .toolbarProgressLabel(1111, 2222)
+      .replace('1111', '__R__')
+      .replace('2222', '__T__'),
+    articlePositionTemplate: focusLabels
+      .articleCounterLabel(1111, 2222)
+      .replace('1111', '__I__')
+      .replace('2222', '__T__'),
+    continueUnreadLabel: focusLabels.toolbarOpenFocusTitle,
+    allReadLabel: focusLabels.allReadMessage,
+    markReadLabel: focusLabels.markReadLabel,
+    markUnreadLabel: focusLabels.markedReadLabel,
+    readBadgeLabel: focusLabels.readBadgeLabel,
+    prevArticleLabel: focusLabels.prevArticleLabel,
+    nextArticleLabel: focusLabels.nextArticleLabel,
+    jumpToPaperLabel: focusLabels.jumpToPaperLabel,
+    closeLabel: focusLabels.closeLabel,
+    shortcutsHint: focusLabels.keyboardHint,
+    shareLabel: readerLabels.shareLabel,
+    copyLinkLabel: readerLabels.copyLinkLabel,
+    copiedLabel: readerLabels.copiedLabel,
+    whatsappLabel: readerLabels.whatsappLabel,
+    xLabel: readerLabels.xLabel,
+    emailLabel: readerLabels.emailLabel,
+  }).replace(/</g, '\\u003c');
+  const serializedSpeechUi = JSON.stringify({
+    langTag: SPEECH_LANG_TAGS[edition.lang],
+    langCode: edition.lang,
+    listenLabel: speechLabels.listenLabel,
+    pauseLabel: speechLabels.pauseLabel,
+    resumeLabel: speechLabels.resumeLabel,
+    stopLabel: speechLabels.stopLabel,
+  }).replace(/</g, '\\u003c');
+
+  const mapLabels = THAILAND_MAP_UI_LABELS[edition.lang];
+  const mapRegions = buildThailandMapRegions(edition);
+  const initialMapRegion = resolveMapRegion(mapRegions, 'bangkok');
+  const serializedMapPayload = JSON.stringify({
+    regions: mapRegions.map((r) => ({
+      rubricId: r.rubricId,
+      title: r.title,
+      shortLabel: r.shortLabel,
+      subtitle: r.subtitle,
+      editionPage: r.editionPage,
+      currentC: r.currentC,
+      weatherSummary: r.weatherSummary,
+      days: r.days,
+      articleCount: r.articleCount,
+      articleCountText: mapLabels.articleCountLabel(r.articleCount),
+      jumpText: mapLabels.jumpToRubricLabel(r.shortLabel),
+      articles: r.articles.map((a) => ({
+        id: a.id,
+        anchorId: a.anchorId,
+        kicker: a.kicker,
+        location: a.location,
+        headline: a.headline,
+        readingTimeText: readerLabels.readingTimeLabel(a.readingMinutes),
+      })),
+    })),
+    rainChanceShort: mapLabels.rainChanceShort,
+    initialRegionId: initialMapRegion.rubricId,
+  }).replace(/</g, '\\u003c');
+
+  const staticMapTabsHtml = mapRegions
+    .map((region) => {
+      const isActive = region.rubricId === initialMapRegion.rubricId;
+      return `<button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" class="th-map-tab${
+        isActive ? ' is-active' : ''
+      }" data-map-region-tab="${region.rubricId}"><span>${escapeHtml(region.shortLabel)}</span><span class="th-map-tab-temp">${
+        region.currentC
+      }°</span></button>`;
+    })
+    .join('');
+
+  const staticMapIslandsHtml = (
+    Object.entries(THAILAND_ISLAND_PATHS) as Array<['phuket' | 'koh-samui' | 'koh-chang', string]>
+  )
+    .map(
+      ([islandId, d]) =>
+        `<path d="${d}" class="th-map-land" data-map-island="${islandId}" stroke-width="1.2" />`
+    )
+    .join('');
+
+  const staticMapPinsHtml = mapRegions
+    .filter((region) => region.pin !== null)
+    .map((region) => {
+      const pin = region.pin!;
+      const isActive = region.rubricId === initialMapRegion.rubricId;
+      return `<g transform="translate(${pin.x}, ${pin.y})" role="button" tabindex="0" aria-label="${escapeHtml(
+        `${region.title} — ${region.currentC}°C`
+      )}" aria-pressed="${isActive ? 'true' : 'false'}" class="th-map-pin${
+        isActive ? ' is-active' : ''
+      }" data-map-pin="${region.rubricId}"><circle cx="0" cy="0" r="15" fill="transparent" /><circle cx="0" cy="0" r="10.5" fill="none" class="th-map-pin-halo" stroke-width="1.5" /><circle cx="0" cy="0" r="${
+        isActive ? '5.8' : '4.4'
+      }" class="th-map-pin-dot" stroke-width="1.6" /><text x="${pin.labelDx}" y="${
+        pin.labelDy
+      }" text-anchor="${pin.labelAnchor}" font-size="${
+        isActive ? '11' : '10.2'
+      }" font-weight="${
+        isActive ? '700' : '600'
+      }" font-family="'Public Sans','Noto Sans Thai','Noto Sans SC',system-ui,sans-serif" class="th-map-pin-label">${escapeHtml(
+        `${region.shortLabel} ${region.currentC}°`
+      )}</text></g>`;
+    })
+    .join('');
+
+  const staticMapInitialDaysHtml = initialMapRegion.days
+    .map(
+      (day) => `<div class="th-map-day"><div class="th-map-day-top"><strong>${escapeHtml(
+        day.dayLabel
+      )}</strong><span class="th-map-day-temp">${day.highC}° / ${
+        day.lowC
+      }°</span></div><div class="th-map-day-sub"><span>${escapeHtml(
+        day.conditionText
+      )}</span><span class="th-map-day-rain">${escapeHtml(mapLabels.rainChanceShort)} ${
+        day.rainPct
+      }%</span></div></div>`
+    )
+    .join('');
+
+  const staticMapInitialArticlesHtml = initialMapRegion.articles
+    .map(
+      (art) => `<li class="th-map-art-item"><div class="th-map-art-meta"><span class="th-map-art-kicker">${escapeHtml(
+        art.kicker
+      )}</span><span>·</span><span>${escapeHtml(art.location)}</span><span>·</span><span class="meta-mono">${escapeHtml(
+        readerLabels.readingTimeLabel(art.readingMinutes)
+      )}</span></div><a href="#${escapeHtml(art.anchorId)}" class="th-map-art-link" data-map-jump-link="true">${escapeHtml(
+        art.headline
+      )}</a></li>`
+    )
+    .join('');
+  const briefingLabels = BRIEFING_UI_LABELS[edition.lang];
+  const dailyBriefingItems = buildDailyBriefingItems(edition);
+  const allEditionAudioItems = buildAllEditionAudioItems(edition);
+  const initialBriefingApproxMin = estimateQueueMinutes(dailyBriefingItems, 'briefing', 1);
+  const initialBriefingTrack = dailyBriefingItems[0];
+
+  const serializedBriefingData = JSON.stringify({
+    labels: {
+      toolbarButtonLabel: briefingLabels.toolbarButtonLabel,
+      playQueueLabel: briefingLabels.playQueueLabel,
+      playBriefingLabel: briefingLabels.playBriefingLabel,
+      pauseLabel: briefingLabels.pauseLabel,
+      resumeLabel: briefingLabels.resumeLabel,
+      stopLabel: briefingLabels.stopLabel,
+      prevTrackLabel: briefingLabels.prevTrackLabel,
+      nextTrackLabel: briefingLabels.nextTrackLabel,
+      readyStatusLabel: briefingLabels.readyStatusLabel,
+      playingStatusLabel: briefingLabels.playingStatusLabel,
+      pausedStatusLabel: briefingLabels.pausedStatusLabel,
+      playFromHereLabel: briefingLabels.playFromHereLabel,
+      readArticleLabel: briefingLabels.readArticleLabel,
+      openDrawerLabel: briefingLabels.openDrawerLabel,
+      emptyBookmarksHeading: briefingLabels.emptyBookmarksHeading,
+      emptyBookmarksBody: briefingLabels.emptyBookmarksBody,
+      modeBriefingTemplate: briefingLabels.modeBriefingLabel(999).replace('999', '__N__'),
+      modeBookmarksTemplate: briefingLabels.modeBookmarksLabel(999).replace('999', '__N__'),
+      modeEditionTemplate: briefingLabels.modeEditionLabel(999).replace('999', '__N__'),
+      trackProgressTemplate: briefingLabels
+        .trackProgressLabel(111, 222)
+        .replace('111', '__C__')
+        .replace('222', '__T__'),
+      durationOneLabel: briefingLabels.durationApproxLabel(1),
+      durationManyTemplate: briefingLabels.durationApproxLabel(999).replace('999', '__M__'),
+    },
+    briefingItems: dailyBriefingItems.map((item) => ({
+      id: item.id,
+      anchorId: item.anchorId,
+      rubricTitle: item.rubricTitle,
+      location: item.location,
+      headline: item.headline,
+      summary: item.summary,
+      briefingSpeechText: item.briefingSpeechText,
+      readingMinutes: item.readingMinutes,
+      readingTimeText: readerLabels.readingTimeLabel(item.readingMinutes),
+    })),
+    editionItems: allEditionAudioItems.map((item) => ({
+      id: item.id,
+      anchorId: item.anchorId,
+      rubricTitle: item.rubricTitle,
+      headline: item.headline,
+      readingMinutes: item.readingMinutes,
+      readingTimeText: readerLabels.readingTimeLabel(item.readingMinutes),
+    })),
+  }).replace(/</g, '\\u003c');
+
+  const staticBriefingDigestHtml = dailyBriefingItems
+    .map(
+      (item, idx) => `<li class="briefing-card" data-briefing-item="${idx}" data-article-id="${escapeHtml(
+        item.id
+      )}" data-active-track="false"><div class="briefing-card-top"><span class="briefing-card-meta"><span class="briefing-num">${String(
+        idx + 1
+      ).padStart(2, '0')}</span><span class="briefing-rubric">${escapeHtml(
+        item.rubricTitle
+      )}</span></span><span class="meta-mono">${escapeHtml(
+        item.location
+      )}</span></div><h3 class="briefing-card-headline"><a href="#${escapeHtml(
+        item.anchorId
+      )}" data-briefing-jump-link="true">${escapeHtml(item.headline)}</a></h3><p class="briefing-card-sum">${escapeHtml(
+        item.summary
+      )}</p><div class="briefing-card-foot"><button type="button" class="briefing-item-play" data-briefing-play-item="${idx}">▶ ${escapeHtml(
+        briefingLabels.playFromHereLabel
+      )}</button><a href="#${escapeHtml(
+        item.anchorId
+      )}" class="briefing-card-read" data-briefing-jump-link="true">${escapeHtml(
+        briefingLabels.readArticleLabel
+      )} →</a></div></li>`
+    )
+    .join('');
+
+  const staticBriefingRatesHtml = BRIEFING_PLAYBACK_RATES.map(
+    (r) =>
+      `<button type="button" class="briefing-rate-btn${r === 1 ? ' is-active' : ''}" data-briefing-rate="${r}" aria-pressed="${
+        r === 1 ? 'true' : 'false'
+      }">${r}×</button>`
+  ).join('');
+
+  const floatingNavOptionsHtml = [
+    ...edition.rubrics.map((r) => `<option value="${r.id}">${escapeHtml(r.title)}</option>`),
+    `<option value="archiv">${escapeHtml(archiveLabels.heading)}</option>`,
+    `<option value="impressum">${escapeHtml(ui.impressumHeading)}</option>`,
+  ].join('');
+
+  const canonicalPageUrl = resolvePublicHttpsUrl(
+    `thailand-aktuell-${edition.lang}.html`,
+    currentIssueSlug,
+    SITE_BASE_URL
+  );
+  const hreflangLinksHtml = [
+    ...LANGUAGES.map(
+      (l) =>
+        `  <link rel="alternate" hreflang="${l.htmlLang}" href="${escapeHtml(
+          resolvePublicHttpsUrl(`thailand-aktuell-${l.code}.html`, currentIssueSlug, SITE_BASE_URL)
+        )}" />`
+    ),
+    `  <link rel="alternate" hreflang="x-default" href="${escapeHtml(
+      resolvePublicHttpsUrl('thailand-aktuell-de.html', currentIssueSlug, SITE_BASE_URL)
+    )}" />`,
+  ].join('\n');
+  const rawLeadOgImage =
+    sharedImages.photo_nat_cremation ||
+    Object.values(sharedImages).find((v) => Boolean(v && v.trim())) ||
+    STATIC_CARTOON_IMAGE_PATH;
+  const leadOgImage = resolvePublicHttpsUrl(rawLeadOgImage, currentIssueSlug, SITE_BASE_URL);
+  const serializedJsonLd = serializeJsonLd(
+    buildEditionJsonLd(edition, sharedImages, {
+      issueNumber: currentIssueNumber,
+      issueSlug: currentIssueSlug,
+      siteBaseUrl: SITE_BASE_URL,
+      datePublished: CURRENT_ISSUE_ISO_DATE,
+      pageUrl: canonicalPageUrl,
+    })
+  );
+
+  return `<!doctype html>
+<html lang="${langMeta.htmlLang}" data-edition-lang="${edition.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){var h=location.hostname;var isLocal=!h||h==='localhost'||h==='127.0.0.1'||/^192\\.168\\.|^10\\./.test(h);if(!isLocal){if(location.protocol==='http:'){location.replace('https://'+location.host+location.pathname+location.search+location.hash);return;}var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);}})();</script>
+  <title>${escapeHtml(edition.metaTitle)}</title>
+  <meta name="description" content="${escapeHtml(edition.metaDescription)}" />
+  <link rel="canonical" href="${escapeHtml(canonicalPageUrl)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${escapeHtml(ui.mastheadTitle)}" />
+  <meta property="og:url" content="${escapeHtml(canonicalPageUrl)}" />
+  <meta property="og:locale" content="${OG_LOCALES[edition.lang]}" />
+  <meta property="og:title" content="${escapeHtml(edition.metaTitle)}" />
+  <meta property="og:description" content="${escapeHtml(edition.metaDescription)}" />
+  <meta property="og:image" content="${escapeHtml(leadOgImage)}" />
+  <meta property="og:image:secure_url" content="${escapeHtml(leadOgImage)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(edition.metaTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(edition.metaDescription)}" />
+  <meta name="twitter:image" content="${escapeHtml(leadOgImage)}" />
+${hreflangLinksHtml}
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(edition.metaTitle)} (RSS)" href="${escapeHtml(rssFeedHref)}" />
+  <script type="application/ld+json">${serializedJsonLd}</script>
+  <link rel="stylesheet" href="${escapeHtml(fontsHref)}" />
+  <script>
+    (function(){try{var raw=localStorage.getItem(${JSON.stringify(READING_PREFS_STORAGE_KEY)});if(!raw)return;var p=JSON.parse(raw);if(p&& (p.theme==='paper'||p.theme==='sepia'||p.theme==='dark')){document.documentElement.setAttribute('data-reading-theme',p.theme);}if(p&&(p.fontSize==='sm'||p.fontSize==='md'||p.fontSize==='lg'||p.fontSize==='xl')){document.documentElement.setAttribute('data-reading-size',p.fontSize);}}catch(e){}})();
+  </script>
+  <style>
+    :root { --paper:#F8F5EE; --tint:#EFECE3; --ink:#161412; --muted:#524B42; --rule:#CBC4B6; --accent:#8B1E24; --up:#185A37; --down:#8B1E24; }
+    html[data-reading-theme="sepia"] { --paper:#F2E7D3; --tint:#E6D6BC; --ink:#2B2118; --muted:#5E4D3A; --rule:#C9B698; --accent:#8F261F; --up:#1F5A38; --down:#8F261F; }
+    html[data-reading-theme="dark"] { --paper:#161513; --tint:#22201C; --ink:#ECE6DB; --muted:#ABA396; --rule:#3A352E; --accent:#E2746D; --up:#6CC897; --down:#E67871; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4','Noto Serif Thai','Noto Serif SC',Georgia,serif; line-height:1.65; transition:background-color .2s,color .2s; }
+    html[data-reading-theme="dark"] .print-btn, html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
+    html[data-reading-theme="dark"] .edition-search-bar { background:var(--tint); }
+    html[data-reading-theme="dark"] .speech-btn, html[data-reading-theme="dark"] .speech-stop-btn, html[data-reading-theme="dark"] .share-copy-btn, html[data-reading-theme="dark"] .article-share-bar a, html[data-reading-theme="dark"] .cartoon-box figcaption { color:var(--ink); }
+    html[data-reading-theme="dark"] .speech-btn { background:var(--tint); border-color:var(--rule); }
+    html[data-reading-theme="dark"] .article-share-bar, html[data-reading-theme="dark"] .market-row, html[data-reading-theme="dark"] .markets-banner h4.markets-sub-h4, html[data-reading-theme="dark"] .markets-note, html[data-reading-theme="dark"] .cartoon-box figcaption { border-color:var(--rule); }
+    html[data-reading-theme="dark"] img { opacity:.94; }
+    html[data-reading-size="sm"] .article-body, html[data-reading-size="sm"] .focus-article-body { font-size:13.5px; line-height:1.62; }
+    html[data-reading-size="sm"] .subhead, html[data-reading-size="sm"] .focus-subhead { font-size:14px; }
+    html[data-reading-size="lg"] .article-body, html[data-reading-size="lg"] .focus-article-body { font-size:17px; line-height:1.74; }
+    html[data-reading-size="lg"] .subhead, html[data-reading-size="lg"] .focus-subhead { font-size:17px; }
+    html[data-reading-size="lg"] .pullquote, html[data-reading-size="lg"] .focus-pullquote { font-size:20px; }
+    html[data-reading-size="xl"] .article-body, html[data-reading-size="xl"] .focus-article-body { font-size:19.5px; line-height:1.78; }
+    html[data-reading-size="xl"] .subhead, html[data-reading-size="xl"] .focus-subhead { font-size:19px; }
+    html[data-reading-size="xl"] .pullquote, html[data-reading-size="xl"] .focus-pullquote { font-size:22px; }
+    .page { max-width:1360px; margin:0 auto; padding:16px 24px 48px; }
+    .flag-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:12px; }
+    .flag-list { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .flag-link { display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--muted); padding:4px 8px; border:1px solid transparent; transition:background .15s,border-color .15s; }
+    .flag-link:hover { background:var(--tint); color:var(--ink); }
+    .flag-link.is-active { border-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+    .flag-img { width:18px; height:12px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); flex-shrink:0; }
+    .bar-actions { display:flex; align-items:center; gap:8px; }
+    .print-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; background:var(--accent); color:var(--paper); border:0; padding:6px 12px; cursor:pointer; }
+    .print-btn:hover { background:#6E161B; }
+    .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:var(--tint); border:1px solid var(--rule); border-left:4px solid var(--accent); font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:var(--ink); }
+    .archive-return-bar[hidden] { display:none !important; }
+    .archive-return-bar.is-footer-return { margin:28px 0 0; }
+    .archive-return-info { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-badge { display:inline-block; padding:2px 7px; background:var(--accent); color:var(--paper); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .archive-return-meta { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:var(--muted); }
+    .archive-return-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-primary { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:var(--accent); color:var(--paper); text-decoration:none; font-weight:700; font-size:12px; border:1px solid var(--accent); transition:background .15s; }
+    .archive-return-primary:hover { background:#6E161B; color:var(--paper); }
+    .archive-return-secondary { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; background:var(--paper); color:var(--ink); text-decoration:none; font-weight:600; font-size:12px; border:1px solid var(--ink); transition:background .15s,color .15s; }
+    .archive-return-secondary:hover { background:var(--ink); color:var(--paper); }
+    .masthead { text-align:center; padding:20px 0 14px; border-bottom:3px solid var(--ink); }
+    .masthead-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4.3rem); margin:8px 0 4px; letter-spacing:.04em; line-height:1; }
+    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+    .rubric-nav { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; padding:10px 4px; border-bottom:1px solid var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .rubric-nav a { text-decoration:none; color:var(--ink); }
+    .rubric-nav a:hover { color:var(--accent); text-decoration:underline; }
+    .rubric-nav-map-btn { display:inline-flex; align-items:center; gap:4px; border:0; background:transparent; padding:0; font-family:inherit; font-size:inherit; font-weight:700; text-transform:uppercase; letter-spacing:inherit; color:var(--accent); cursor:pointer; }
+    .rubric-nav-map-btn:hover, .rubric-nav-map-btn.is-drawer-open { text-decoration:underline; text-underline-offset:4px; }
+    .nav-sep { color:#ADA596; font-weight:400; }
+    .front-weather { padding:12px 16px; margin:16px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
+    .front-weather-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--rule); }
+    .weather-cell { background:var(--tint); padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between; }
+    .weather-city { font-weight:700; font-size:12.5px; }
+    .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; margin-top:3px; }
+    .weather-desc { font-size:11px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .rubric { border-top:3px solid var(--ink); padding-top:24px; margin-top:32px; }
+    .rubric-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+    .rubric-head h2 { font-family:'Playfair Display',serif; font-size:28px; margin:0; }
+    .rubric-sub { font-style:italic; font-size:13px; color:var(--muted); margin:2px 0 0; }
+    .rubric-weather { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:12px; background:var(--tint); border:1px solid var(--rule); margin-bottom:18px; font-size:12px; }
+    .rubric-weather p { margin:4px 0 0; color:var(--muted); }
+    .wday-grid { display:grid; grid-template-columns:repeat(3,minmax(110px,1fr)); gap:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; }
+    .broadsheet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .broadsheet-bottom { margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
+    .article { border-bottom:1px solid var(--rule); padding-bottom:18px; }
+    .broadsheet-top .article, .broadsheet-bottom .article { border-bottom:0; padding-bottom:6px; }
+    .article.span-2 { grid-column:span 2; }
+    .article-meta { display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; font-family:system-ui,sans-serif; font-size:11px; color:var(--muted); margin-bottom:6px; }
+    .reading-time { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); white-space:nowrap; }
+    .article-speech-controls { display:inline-flex; align-items:center; gap:4px; margin-left:2px; }
+    .speech-btn, .speech-stop-btn { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border:1px solid var(--rule); background:rgba(239,236,227,.85); color:#3A352E; font-family:system-ui,sans-serif; font-size:10.5px; font-weight:600; line-height:1.45; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+    .speech-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .speech-btn.is-playing { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+    .speech-btn.is-paused { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .speech-stop-btn { background:var(--paper); }
+    .speech-stop-btn:hover { border-color:var(--ink); color:var(--ink); }
+    .speech-stop-btn[hidden] { display:none !important; }
+    .bookmark-btn { display:inline-flex; align-items:center; gap:4px; margin-left:4px; padding:1px 7px; border:1px solid var(--rule); background:var(--tint); color:var(--ink); font-family:system-ui,sans-serif; font-size:10.5px; font-weight:600; line-height:1.4; cursor:pointer; transition:border-color .15s,color .15s,background .15s; }
+    .bookmark-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .bookmark-btn.is-bookmarked { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+    .bookmark-btn.is-bookmarked .bm-ico { fill:currentColor; }
+    .bm-ico { display:inline-block; vertical-align:-1px; flex-shrink:0; }
+    .focus-open-btn { display:inline-flex; align-items:center; gap:4px; padding:1px 7px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:10.5px; font-weight:600; line-height:1.4; cursor:pointer; transition:border-color .15s,color .15s,background .15s; }
+    .focus-open-btn:hover { border-color:var(--accent); color:var(--accent); background:var(--tint); }
+    .read-badge-btn { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border:1px solid rgba(24,90,55,.4); background:rgba(24,90,55,.09); color:var(--up); font-family:system-ui,sans-serif; font-size:10.5px; font-weight:600; line-height:1.4; cursor:pointer; transition:border-color .15s,background .15s; }
+    .read-badge-btn:hover { border-color:var(--up); background:rgba(24,90,55,.16); }
+    .read-badge-btn[hidden] { display:none !important; }
+    html[data-reading-theme="dark"] .read-badge-btn { border-color:rgba(108,200,151,.45); background:rgba(108,200,151,.12); color:#6CC897; }
+    .focus-progress-btn { display:inline-flex; flex-direction:column; gap:3px; padding:4px 9px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:11px; line-height:1.2; cursor:pointer; transition:border-color .15s,background .15s; white-space:nowrap; }
+    .focus-progress-btn:hover { border-color:var(--accent); background:var(--tint); }
+    .focus-progress-btn[hidden] { display:none !important; }
+    .focus-progress-row { display:inline-flex; align-items:center; gap:5px; }
+    .focus-progress-track { display:block; width:100%; height:2px; background:var(--rule); overflow:hidden; }
+    .focus-progress-fill { display:block; height:100%; background:var(--accent); transition:width .25s ease; }
+    .focus-modal-backdrop { position:fixed; inset:0; z-index:940; background:rgba(22,20,18,.68); display:flex; align-items:center; justify-content:center; padding:18px; }
+    .focus-modal-backdrop[hidden] { display:none !important; }
+    .focus-modal-shell { width:100%; max-width:780px; max-height:92vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); border:2px solid var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.4); overflow:hidden; }
+    .focus-scroll-track { height:3px; width:100%; background:var(--rule); flex-shrink:0; }
+    .focus-scroll-bar { height:100%; width:0%; background:var(--accent); transition:width .1s linear; }
+    .focus-modal-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:10px 18px; background:var(--tint); border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; flex-shrink:0; }
+    .focus-top-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--muted); }
+    .focus-top-rubric { font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+    .focus-top-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .focus-ctrl-btn { display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; line-height:1.3; cursor:pointer; transition:border-color .15s,background .15s,color .15s; }
+    .focus-ctrl-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .focus-ctrl-btn.is-active { border-color:var(--accent); background:var(--accent); color:#F8F5EE; }
+    .focus-ctrl-btn.is-read { border-color:var(--up); background:rgba(24,90,55,.12); color:var(--up); }
+    .focus-ctrl-btn[hidden] { display:none !important; }
+    html[data-reading-theme="dark"] .focus-ctrl-btn.is-read { border-color:rgba(108,200,151,.5); background:rgba(108,200,151,.15); color:#6CC897; }
+    html[data-reading-theme="dark"] .focus-ctrl-btn.is-active { background:#9F2930; border-color:#9F2930; color:#F8F5EE; }
+    .focus-close-btn { border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:16px; line-height:1; padding:3px 9px; cursor:pointer; }
+    .focus-close-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .focus-modal-scroll { flex:1 1 auto; overflow-y:auto; padding:26px 28px 28px; }
+    .focus-modal-article { max-width:650px; margin:0 auto; }
+    .focus-meta-line { display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; font-family:system-ui,sans-serif; font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+    .focus-headline { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.65rem,3.2vw,2.25rem); line-height:1.16; margin:0 0 12px; color:var(--ink); }
+    .focus-subhead { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:16px; line-height:1.5; color:var(--muted); margin:0 0 18px; }
+    .focus-figure { margin:0 0 20px; border:1px solid var(--rule); background:var(--tint); }
+    .focus-figure[hidden] { display:none !important; }
+    .focus-figure img { display:block; width:100%; height:auto; max-height:380px; object-fit:cover; }
+    .focus-figure figcaption { padding:8px 12px; font-family:system-ui,sans-serif; font-size:11.5px; color:var(--muted); border-top:1px solid var(--rule); line-height:1.45; }
+    .focus-pullquote { margin:0 0 20px; padding:12px 16px; border-left:3px solid var(--accent); background:var(--tint); font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:18px; line-height:1.45; color:var(--ink); }
+    .focus-pullquote[hidden] { display:none !important; }
+    .focus-article-body { font-size:16px; line-height:1.74; color:var(--ink); }
+    .focus-article-body p { margin:0 0 14px; }
+    .focus-article-body p:first-child::first-letter { float:left; font-family:'Playfair Display',Georgia,serif; font-size:3.1em; line-height:.84; padding:4px 8px 0 0; font-weight:700; color:var(--accent); }
+    html[data-edition-lang="th"] .focus-article-body p:first-child::first-letter, html[data-edition-lang="zh"] .focus-article-body p:first-child::first-letter { float:none; font-size:inherit; line-height:inherit; padding:0; font-weight:inherit; color:inherit; }
+    .focus-article-foot { margin-top:22px; padding-top:14px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-family:system-ui,sans-serif; font-size:11.5px; }
+    .focus-share-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; color:var(--muted); }
+    .focus-share-links a, .focus-share-links button { color:var(--ink); background:transparent; border:0; padding:0; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+    .focus-share-links a:hover, .focus-share-links button:hover { color:var(--accent); text-decoration:underline; }
+    .focus-jump-btn { border:1px solid var(--rule); background:var(--tint); color:var(--ink); font-family:system-ui,sans-serif; font-size:11.5px; font-weight:600; padding:5px 10px; cursor:pointer; }
+    .focus-jump-btn:hover { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .focus-modal-pager { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; padding:10px 18px; background:var(--tint); border-top:1px solid var(--rule); font-family:system-ui,sans-serif; flex-shrink:0; }
+    .focus-pager-btn { display:flex; flex-direction:column; gap:2px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); padding:7px 10px; cursor:pointer; text-align:left; min-width:0; transition:border-color .15s,background .15s; }
+    .focus-pager-btn.is-next { text-align:right; align-items:flex-end; }
+    .focus-pager-btn:hover:not(:disabled) { border-color:var(--accent); }
+    .focus-pager-btn:disabled { opacity:.42; cursor:not-allowed; }
+    .focus-pager-dir { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); }
+    .focus-pager-title { font-family:'Playfair Display',Georgia,serif; font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .focus-pager-hint { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); white-space:nowrap; text-align:center; }
+    @media (max-width: 720px) {
+      .focus-modal-backdrop { padding:0; }
+      .focus-modal-shell { max-width:none; max-height:100vh; height:100vh; border:0; }
+      .focus-modal-top { padding:8px 12px; }
+      .focus-modal-scroll { padding:18px 16px 22px; }
+      .focus-modal-pager { grid-template-columns:1fr 1fr; padding:8px 12px; }
+      .focus-pager-hint { display:none; }
+    }
+    .kicker { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .article h3 { font-family:'Playfair Display',serif; font-size:22px; line-height:1.18; margin:0 0 8px; }
+    .article.span-2 h3 { font-size:30px; }
+    .subhead { font-style:italic; color:var(--muted); margin:0 0 10px; }
+    .article-body { font-size:15px; text-align:justify; }
+    .article-body.two-col-text { columns:2; column-gap:26px; column-rule:1px solid var(--rule); }
+    .article-share-bar { margin-top:14px; padding-top:9px; border-top:1px solid #E0D9CB; display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; font-family:system-ui,sans-serif; font-size:11px; color:#5C554B; }
+    .share-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#6E665B; }
+    .share-copy-btn { background:transparent; border:0; padding:0; font-family:inherit; font-size:11px; font-weight:600; color:#3A352E; cursor:pointer; }
+    .share-copy-btn:hover, .share-copy-btn.is-copied { color:var(--accent); }
+    .article-share-bar a { color:#3A352E; text-decoration:none; font-weight:500; }
+    .article-share-bar a.article-permalink-link { color:var(--accent); font-weight:700; }
+    .article-share-bar a:hover { color:var(--accent); text-decoration:underline; }
+    .edition-search-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:10px 14px; margin:14px 0 0; background:rgba(239,236,227,.75); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; }
+    .edition-search-input-wrap { flex:1 1 220px; display:flex; align-items:center; background:var(--paper); border:1px solid var(--rule); }
+    .edition-search-input-wrap:focus-within { border-color:var(--ink); }
+    .edition-search-icon { padding-left:10px; color:#6E665B; font-size:15px; line-height:1; }
+    .edition-search-input-wrap input { flex:1; min-width:0; border:0; background:transparent; padding:7px 8px; font-family:system-ui,sans-serif; font-size:13.5px; color:var(--ink); }
+    .edition-search-input-wrap input:focus { outline:none; }
+    .edition-search-clear { border:0; background:transparent; color:#5C554B; font-size:17px; line-height:1; padding:4px 9px; cursor:pointer; }
+    .edition-search-clear:hover { color:var(--accent); }
+    .edition-search-count { white-space:nowrap; }
+    .edition-search-count.is-filtered { color:var(--accent); font-weight:700; }
+    .search-bar-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-left:auto; }
+    .search-bar-sep { color:var(--rule); }
+    .reading-prefs-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .prefs-group { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); }
+    .prefs-btn { display:inline-flex; align-items:center; gap:5px; border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:4px 8px; cursor:pointer; line-height:1.3; transition:background .15s,color .15s; }
+    .prefs-btn:first-child { border-left:0; }
+    .prefs-btn:hover:not(:disabled):not(.is-active):not(.is-drawer-open) { background:var(--tint); }
+    .prefs-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .prefs-btn.is-active { background:var(--accent); color:var(--paper); }
+    .prefs-btn.is-drawer-open { background:var(--ink); color:var(--paper); }
+    .prefs-font-btn { font-family:'Source Serif 4',Georgia,serif; font-size:12px; font-weight:700; }
+    .bm-count-badge { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px; padding:1px 4px; border:1px solid var(--rule); color:var(--muted); line-height:1.1; }
+    .bm-count-badge.has-items { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+    .prefs-btn.is-drawer-open .bm-count-badge { border-color:var(--rule); background:transparent; color:var(--paper); }
+    .bookmarks-drawer { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:12px 16px; font-family:system-ui,sans-serif; }
+    .bookmarks-drawer[hidden] { display:none !important; }
+    .bookmarks-drawer-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--rule); }
+    .bookmarks-drawer-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; }
+    .bookmarks-drawer-title h2 { font-family:'Playfair Display',serif; font-size:17px; margin:0; color:var(--ink); }
+    .bookmarks-drawer-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .bookmarks-drawer-btn { border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:4px 9px; cursor:pointer; }
+    .bookmarks-drawer-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .bookmarks-drawer-btn.is-active { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+    .bookmarks-drawer-empty { margin:10px 0 2px; font-family:'Source Serif 4',Georgia,serif; font-size:14px; color:var(--muted); }
+    .bookmarks-drawer-list { list-style:none; margin:8px 0 0; padding:0; max-height:260px; overflow-y:auto; }
+    .bookmarks-drawer-list[hidden] { display:none !important; }
+    .bookmarks-drawer-item { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--rule); }
+    .bookmarks-drawer-item:first-child { border-top:0; }
+    .bookmarks-drawer-meta { font-size:10.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .bookmarks-drawer-rubric { font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); }
+    .bookmarks-drawer-link { display:block; margin-top:2px; font-family:'Playfair Display',serif; font-size:14.5px; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.3; }
+    .bookmarks-drawer-link:hover { color:var(--accent); text-decoration:underline; }
+    .bookmarks-drawer-remove { flex-shrink:0; border:1px solid var(--rule); background:var(--paper); color:var(--muted); font-size:13px; line-height:1; padding:3px 7px; cursor:pointer; }
+    .bookmarks-drawer-remove:hover { border-color:var(--accent); color:var(--accent); }
+    .th-map-drawer { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:16px 20px; font-family:system-ui,sans-serif; }
+    .th-map-drawer[hidden] { display:none !important; }
+    .th-map-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--rule); }
+    .th-map-head-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+    .th-map-head-title h2 { font-family:'Playfair Display',serif; font-size:19px; margin:0; color:var(--ink); }
+    .th-map-head-sub { font-size:12px; color:var(--muted); }
+    .th-map-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+    .th-map-tab { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:4px 10px; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+    .th-map-tab:hover { border-color:var(--ink); background:var(--tint); }
+    .th-map-tab.is-active { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+    .th-map-tab-temp { font-family:'IBM Plex Mono',monospace; font-size:10.5px; opacity:.85; }
+    .th-map-grid { display:grid; grid-template-columns:minmax(270px,345px) 1fr; gap:18px; margin-top:14px; align-items:start; }
+    .th-map-card, .th-map-dossier { border:1px solid var(--rule); background:var(--paper); padding:14px; }
+    .th-map-stage { max-width:320px; margin:0 auto; }
+    .th-map-svg { width:100%; height:auto; display:block; user-select:none; }
+    .th-map-hint { margin:10px 0 0; padding-top:8px; border-top:1px solid var(--rule); font-size:11px; color:var(--muted); line-height:1.4; }
+    .th-map-sea { fill:#F3EFE6; }
+    .th-map-graticule { stroke:#D7D0C2; }
+    .th-map-coord, .th-map-sea-label { fill:#787064; }
+    .th-map-compass { stroke:#524B42; fill:#524B42; }
+    .th-map-compass-needle { fill:#8B1E24; stroke:none; }
+    .th-map-land { fill:#E7E1D4; stroke:#5C554B; cursor:pointer; transition:fill .15s,stroke .15s; }
+    .th-map-land:hover { fill:#DED6C6; }
+    .th-map-land.is-national-active { fill:#E3D6C8; stroke:#8B1E24; stroke-width:1.8; }
+    .th-map-pin { cursor:pointer; outline:none; }
+    .th-map-pin-halo { stroke:#8B1E24; opacity:0; transition:opacity .15s; }
+    .th-map-pin.is-active .th-map-pin-halo { opacity:.45; }
+    .th-map-pin-dot { fill:#161412; stroke:#F8F5EE; transition:fill .15s; }
+    .th-map-pin-label { fill:#161412; paint-order:stroke; stroke:#F8F5EE; stroke-width:3px; stroke-linejoin:round; transition:fill .15s; }
+    .th-map-pin:hover .th-map-pin-dot, .th-map-pin.is-active .th-map-pin-dot { fill:#8B1E24; }
+    .th-map-pin:hover .th-map-pin-label, .th-map-pin.is-active .th-map-pin-label { fill:#8B1E24; }
+    html[data-reading-theme="sepia"] .th-map-sea { fill:#ECDFC9; }
+    html[data-reading-theme="sepia"] .th-map-graticule { stroke:#D2BFA0; }
+    html[data-reading-theme="sepia"] .th-map-coord, html[data-reading-theme="sepia"] .th-map-sea-label { fill:#6C5741; }
+    html[data-reading-theme="sepia"] .th-map-land { fill:#E2CFA9; stroke:#5E4D3A; }
+    html[data-reading-theme="sepia"] .th-map-land.is-national-active { fill:#DCC29A; stroke:#8F261F; }
+    html[data-reading-theme="sepia"] .th-map-pin-dot { fill:#2B2118; stroke:#F2E7D3; }
+    html[data-reading-theme="sepia"] .th-map-pin-label { fill:#2B2118; stroke:#F2E7D3; }
+    html[data-reading-theme="dark"] .th-map-sea { fill:#1B1916; }
+    html[data-reading-theme="dark"] .th-map-graticule { stroke:#332F29; }
+    html[data-reading-theme="dark"] .th-map-coord, html[data-reading-theme="dark"] .th-map-sea-label { fill:#989082; }
+    html[data-reading-theme="dark"] .th-map-compass { stroke:#ACA497; fill:#ACA497; }
+    html[data-reading-theme="dark"] .th-map-compass-needle { fill:#E2746D; }
+    html[data-reading-theme="dark"] .th-map-land { fill:#2B2722; stroke:#7A7266; }
+    html[data-reading-theme="dark"] .th-map-land.is-national-active { fill:#392927; stroke:#E2746D; }
+    html[data-reading-theme="dark"] .th-map-pin-dot { fill:#ECE6DB; stroke:#1B1916; }
+    html[data-reading-theme="dark"] .th-map-pin-label { fill:#ECE6DB; stroke:#1B1916; }
+    html[data-reading-theme="dark"] .th-map-pin:hover .th-map-pin-dot, html[data-reading-theme="dark"] .th-map-pin.is-active .th-map-pin-dot { fill:#E2746D; }
+    html[data-reading-theme="dark"] .th-map-pin:hover .th-map-pin-label, html[data-reading-theme="dark"] .th-map-pin.is-active .th-map-pin-label { fill:#E2746D; }
+    html[data-reading-theme="dark"] .th-map-pin-halo { stroke:#E2746D; }
+    html[data-reading-theme="dark"] .th-map-tab.is-active { background:#9F2930; border-color:#9F2930; color:#F8F5EE; }
+    .th-map-dossier-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+    .th-map-dossier-meta { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .th-map-dossier-page { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .th-map-dossier-title { font-family:'Playfair Display',serif; font-size:23px; margin:4px 0 3px; line-height:1.15; color:var(--ink); }
+    .th-map-dossier-sub { margin:0; font-family:'Source Serif 4',Georgia,serif; font-size:13.5px; color:var(--muted); }
+    .th-map-jump-btn { display:inline-flex; align-items:center; gap:6px; background:var(--ink); color:var(--paper); text-decoration:none; font-size:11.5px; font-weight:700; padding:8px 13px; white-space:nowrap; transition:background .15s; }
+    .th-map-jump-btn:hover { background:var(--accent); color:var(--paper); }
+    .th-map-weather-box { margin-top:14px; border:1px solid var(--rule); background:var(--tint); padding:12px; }
+    .th-map-weather-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--rule); }
+    .th-map-weather-now { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; }
+    .th-map-temp-big { font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:700; color:var(--ink); }
+    .th-map-weather-sum { font-family:'Source Serif 4',Georgia,serif; font-size:13.5px; color:var(--ink); }
+    .th-map-forecast-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+    .th-map-day { border:1px solid var(--rule); background:var(--paper); padding:7px 9px; font-size:11.5px; }
+    .th-map-day-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    .th-map-day-temp { font-family:'IBM Plex Mono',monospace; font-weight:700; }
+    .th-map-day-sub { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:4px; font-size:10.5px; color:var(--muted); }
+    .th-map-day-rain { font-family:'IBM Plex Mono',monospace; white-space:nowrap; }
+    .th-map-articles-head { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:14px 0 8px; }
+    .th-map-articles { list-style:none; margin:0; padding:0; }
+    .th-map-art-item { padding:8px 0; border-top:1px solid var(--rule); }
+    .th-map-art-item:first-child { border-top:0; padding-top:0; }
+    .th-map-art-meta { font-size:10.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+    .th-map-art-kicker { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .th-map-art-link { display:block; margin-top:2px; font-family:'Playfair Display',serif; font-size:14.5px; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.3; }
+    .th-map-art-link:hover { color:var(--accent); text-decoration:underline; }
+    @media (max-width: 900px) { .th-map-grid { grid-template-columns:1fr; } .th-map-forecast-grid { grid-template-columns:1fr; } }
+    .briefing-mini-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:8px 14px; border:1px solid var(--rule); border-top:0; background:var(--ink); color:var(--paper); font-family:system-ui,sans-serif; font-size:12px; }
+    .briefing-mini-bar[hidden] { display:none !important; }
+    .briefing-mini-info { min-width:0; flex:1; display:flex; align-items:center; gap:8px; overflow:hidden; }
+    .briefing-mini-count { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#D8B48A; white-space:nowrap; }
+    .briefing-mini-rubric { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#CBC4B6; white-space:nowrap; }
+    .briefing-mini-headline { font-family:'Source Serif 4',Georgia,serif; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .briefing-mini-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .briefing-mini-btn { border:1px solid #474139; background:transparent; color:var(--paper); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:4px 8px; cursor:pointer; }
+    .briefing-mini-btn:hover { border-color:#D8B48A; }
+    .briefing-mini-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .briefing-mini-btn.is-primary { border-color:var(--accent); background:var(--accent); color:#F8F5EE; }
+    .briefing-drawer { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:14px 18px 18px; font-family:system-ui,sans-serif; }
+    .briefing-drawer[hidden] { display:none !important; }
+    .briefing-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+    .briefing-head-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 10px; }
+    .briefing-head-title h2 { font-family:'Playfair Display',serif; font-size:18px; margin:0; color:var(--ink); display:inline-flex; align-items:center; gap:6px; }
+    .briefing-head-sub { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:12.5px; color:var(--muted); }
+    .briefing-head-right { display:flex; align-items:center; gap:8px; }
+    .briefing-dur-badge { border:1px solid var(--rule); background:var(--paper); padding:3px 8px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
+    .briefing-player { margin-top:12px; padding:12px; border:1px solid var(--rule); background:var(--paper); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .briefing-player-meta { min-width:220px; flex:1; }
+    .briefing-player-badges { display:flex; flex-wrap:wrap; align-items:center; gap:7px; font-size:10.5px; color:var(--muted); }
+    .briefing-status-pill { border:1px solid var(--rule); background:var(--tint); padding:2px 6px; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+    .briefing-status-pill.is-playing { border-color:var(--accent); background:var(--accent); color:#F8F5EE; }
+    .briefing-status-pill.is-paused { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .briefing-player-rubric { font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
+    .briefing-player-headline { margin:5px 0 0; font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--ink); line-height:1.3; }
+    .briefing-player-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex-shrink:0; }
+    .briefing-transport { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--tint); }
+    .briefing-ctrl-btn { border:0; background:transparent; color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; padding:6px 10px; cursor:pointer; }
+    .briefing-ctrl-btn:hover:not(:disabled) { background:var(--paper); color:var(--accent); }
+    .briefing-ctrl-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .briefing-ctrl-btn.is-primary { background:var(--accent); color:#F8F5EE; border-left:1px solid var(--accent); border-right:1px solid var(--accent); text-transform:uppercase; letter-spacing:.05em; padding:6px 12px; }
+    .briefing-ctrl-btn.is-primary:hover:not(:disabled) { background:#6E161B; color:#F8F5EE; }
+    .briefing-ctrl-btn.is-stop { border-left:1px solid var(--rule); color:var(--muted); }
+    .briefing-rates { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); }
+    .briefing-rate-btn { border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; padding:6px 8px; cursor:pointer; }
+    .briefing-rate-btn:first-child { border-left:0; }
+    .briefing-rate-btn.is-active { background:var(--ink); color:var(--paper); }
+    .briefing-unsupported { margin:10px 0 0; padding:8px 12px; border:1px solid var(--rule); background:var(--paper); font-size:12px; color:var(--muted); }
+    .briefing-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+    .briefing-tab { border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:5px 10px; cursor:pointer; }
+    .briefing-tab:hover { border-color:var(--accent); color:var(--accent); }
+    .briefing-tab.is-active { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .briefing-digest-grid { list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .briefing-card { border:1px solid var(--rule); background:var(--paper); padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+    .briefing-card[data-active-track="true"] { border-color:var(--accent); border-left-width:3px; }
+    .briefing-card-top { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:10px; }
+    .briefing-card-meta { display:inline-flex; align-items:center; gap:6px; }
+    .briefing-num { font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--muted); }
+    .briefing-rubric { font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
+    .briefing-card-headline { margin:4px 0 0; font-family:'Playfair Display',serif; font-size:14.5px; line-height:1.3; color:var(--ink); }
+    .briefing-card-headline a { color:inherit; text-decoration:none; }
+    .briefing-card-headline a:hover { color:var(--accent); text-decoration:underline; }
+    .briefing-card-sum { margin:4px 0 0; font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; line-height:1.5; color:var(--muted); }
+    .briefing-card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--rule); font-size:11px; }
+    .briefing-item-play { border:1px solid var(--rule); background:var(--tint); color:var(--ink); font-family:system-ui,sans-serif; font-size:10.5px; font-weight:700; padding:3px 8px; cursor:pointer; }
+    .briefing-item-play:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+    .briefing-item-play.is-playing { border-color:var(--accent); background:var(--accent); color:#F8F5EE; }
+    .briefing-item-play:disabled { opacity:.4; cursor:not-allowed; }
+    .briefing-card-read { color:var(--muted); text-decoration:none; font-weight:600; }
+    .briefing-card-read:hover { color:var(--accent); text-decoration:underline; }
+    .briefing-queue-list { list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--rule); background:var(--paper); max-height:300px; overflow-y:auto; }
+    .briefing-queue-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 11px; border-top:1px solid var(--rule); }
+    .briefing-queue-row:first-child { border-top:0; }
+    .briefing-queue-row[data-active-track="true"] { background:var(--tint); border-left:3px solid var(--accent); }
+    .briefing-queue-left { min-width:0; display:flex; align-items:flex-start; gap:9px; flex:1; }
+    .briefing-queue-title { display:block; margin-top:2px; font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.3; }
+    .briefing-queue-title:hover { color:var(--accent); text-decoration:underline; }
+    .briefing-empty { margin-top:12px; padding:14px; border:1px solid var(--rule); background:var(--paper); }
+    .briefing-empty strong { display:block; font-family:'Playfair Display',serif; font-size:15px; color:var(--ink); }
+    .briefing-empty p { margin:4px 0 0; font-family:'Source Serif 4',Georgia,serif; font-size:13px; color:var(--muted); }
+    html[data-reading-theme="dark"] .briefing-mini-bar { background:#2C2823; color:#ECE6DB; }
+    html[data-reading-theme="dark"] .briefing-tab.is-active, html[data-reading-theme="dark"] .briefing-rate-btn.is-active, html[data-reading-theme="dark"] .briefing-ctrl-btn.is-primary, html[data-reading-theme="dark"] .briefing-item-play.is-playing { background:#9F2930; border-color:#9F2930; color:#F8F5EE; }
+    html[data-reading-theme="dark"] .briefing-ctrl-btn.is-primary:hover:not(:disabled) { background:#B6333B; border-color:#B6333B; color:#F8F5EE; }
+    @media (max-width: 780px) { .briefing-digest-grid { grid-template-columns:1fr; } .briefing-mini-rubric { display:none; } }
+    .edition-search-empty { margin:24px 0; padding:28px 20px; background:var(--tint); border:1px solid var(--rule); text-align:center; }
+    .edition-search-empty h3 { font-family:'Playfair Display',serif; font-size:21px; margin:0 0 8px; }
+    .edition-search-empty p { margin:0 0 14px; font-size:14px; color:var(--muted); }
+    .edition-search-reset-btn { background:var(--ink); color:var(--paper); border:0; padding:8px 16px; font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
+    .edition-search-reset-btn:hover { background:var(--accent); }
+    body.is-edition-searching .front-weather, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
+    body.is-edition-searching .article.span-2 { grid-column:span 1; }
+    body.is-edition-searching .article-body.two-col-text { columns:1; }
+    .floating-quick-nav { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:850; max-width:calc(100vw - 20px); display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(22,20,18,.95); color:var(--paper); border:1px solid #3E3932; box-shadow:0 8px 24px rgba(0,0,0,.28); font-family:system-ui,sans-serif; }
+    .floating-quick-nav.is-banner-open { bottom:auto; top:10px; }
+    .floating-quick-nav[hidden] { display:none !important; }
+    .floating-quick-nav select { background:#23201D; color:var(--paper); border:1px solid #474139; font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 8px; max-width:245px; cursor:pointer; }
+    .floating-nav-sep { width:1px; height:16px; background:#474139; flex-shrink:0; }
+    .floating-top-btn { background:transparent; border:0; color:var(--paper); font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 6px; white-space:nowrap; cursor:pointer; }
+    .floating-top-btn:hover { color:#D8B48A; }
+    .dateline { font-family:system-ui,sans-serif; font-size:11px; text-transform:uppercase; }
+    .pullquote { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:10px 14px; margin:14px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:18px; text-align:center; }
+    .photo-slot { margin:12px 0; }
+    .photo-slot img { width:100%; display:block; border:1px solid var(--ink); }
+    ${
+      hasDraftPhotoPlaceholder
+        ? `.ph-frame { border:1px dashed #8A8275; background:#F4F1E9; padding:22px; text-align:center; }
+    .ph-path { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin:6px 0 0; }
+    .prompt-box { background:#E9E4D8; border:1px solid var(--rule); border-top:0; padding:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; }
+    .prompt-label { font-family:system-ui,sans-serif; font-weight:700; font-size:10px; text-transform:uppercase; margin-bottom:4px; color:var(--muted); }`
+        : ''
+    }
+    figcaption { font-size:12px; color:var(--muted); margin-top:6px; }
+    .ai-tag { font-family:system-ui,sans-serif; font-size:10px; }
+    .markets-banner { width:100%; margin:24px 0; padding:18px 20px; background:var(--tint); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); border-left:1px solid var(--rule); border-right:1px solid var(--rule); }
+    .markets-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+    .markets-head h3 { font-family:'Playfair Display',serif; font-size:21px; margin:0; }
+    .markets-head p { margin:0; }
+    .markets-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+    .markets-col { padding:0 20px; border-left:1px solid var(--rule); min-width:0; }
+    .markets-col:first-child { padding-left:0; border-left:0; }
+    .markets-col:last-child { padding-right:0; }
+    .markets-col-fuel, .markets-col-fx { display:flex; flex-direction:column; justify-content:space-between; }
+    .markets-banner h4 { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:4px; margin:0 0 6px; }
+    .markets-banner h4.markets-sub-h4 { margin-top:14px; padding-top:10px; border-top:1px solid #D6D0C4; }
+    .markets-note { margin:14px 0 0; padding-top:8px; border-top:1px solid #D6D0C4; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+    .market-row { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #DDD7C9; font-size:12px; }
+    .market-val { text-align:right; font-family:'IBM Plex Mono',monospace; font-size:11px; white-space:nowrap; }
+    .mono-sym, .meta-mono { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); }
+    .delta-up { color:var(--up); } .delta-down { color:var(--down); }
+    .fx-converter { margin-top:14px; padding-top:10px; border-top:1px solid var(--rule); }
+    .fx-conv-head { display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:7px; }
+    .fx-conv-title { font-family:system-ui,sans-serif; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
+    .fx-conv-controls { display:flex; align-items:center; gap:6px; }
+    .fx-conv-controls input { flex:1 1 80px; min-width:0; padding:5px 7px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; }
+    .fx-conv-controls select { padding:5px 6px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; cursor:pointer; }
+    .fx-swap-btn { padding:4px 8px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; line-height:1.3; }
+    .fx-swap-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .fx-conv-result { margin-top:7px; padding:6px 9px; background:var(--paper); border:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:700; color:var(--ink); }
+    .fx-rate-note { margin:4px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+    .media-satire-row { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:stretch; margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
+    .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
+    .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
+    .video-slot, .cartoon-box { margin:0; height:100%; display:flex; flex-direction:column; padding:16px 18px; border:1px solid var(--ink); background:var(--tint); }
+    .video-head, .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .video-head .box-kicker, .cartoon-head .box-kicker { margin:0; }
+    .cartoon-box h3 { font-family:'Playfair Display',serif; font-size:19px; line-height:1.25; margin:0 0 12px; }
+    .cartoon-frame { margin:auto 0; border:1px solid var(--ink); background:var(--paper); overflow:hidden; }
+    .cartoon-frame img { width:100%; height:auto; display:block; }
+    .cartoon-box figcaption { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; font-size:12px; color:#3A352E; line-height:1.5; }
+    .video-live iframe, .video-live video { width:100%; aspect-ratio:16/9; border:1px solid var(--ink); display:block; }
+    ${
+      hasDraftVideoPlaceholder
+        ? `.video-placeholder { border:1px dashed #8A8275; background:var(--paper); padding:28px; text-align:center; aspect-ratio:16/9; display:flex; flex-direction:column; justify-content:center; align-items:center; }`
+        : ''
+    }
+    .video-meta { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; }
+    .video-meta strong { display:block; font-family:'Playfair Display',serif; font-size:17px; line-height:1.25; color:var(--ink); }
+    .video-meta p { margin:4px 0 0; font-style:italic; font-size:12px; color:var(--muted); }
+    .box-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
+    .archive-section { margin-top:44px; padding-top:24px; border-top:3px solid var(--ink); break-inside:avoid; }
+    .archive-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:12px; margin-bottom:18px; border-bottom:1px solid var(--ink); }
+    .archive-head h2 { font-family:'Playfair Display',serif; font-size:26px; margin:0; line-height:1.15; }
+    .archive-sub { font-style:italic; font-size:13px; color:var(--muted); margin:4px 0 0; }
+    .archive-head-right { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+    .archive-all-link { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); text-underline-offset:4px; }
+    .archive-all-link:hover { color:var(--ink); }
+    .archive-filter-bar { display:grid; grid-template-columns:1.5fr 1fr 1fr auto; gap:10px; align-items:end; padding:14px 16px; margin-bottom:16px; background:var(--tint); border:1px solid var(--rule); border-top:2px solid var(--ink); font-family:system-ui,sans-serif; }
+    .archive-filter-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .archive-filter-field label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); }
+    .archive-filter-field input, .archive-filter-field select { width:100%; padding:8px 10px; font-family:system-ui,sans-serif; font-size:13px; color:var(--ink); background:var(--paper); border:1px solid #9A9184; }
+    .archive-filter-field input:focus, .archive-filter-field select:focus { outline:none; border-color:var(--accent); }
+    .archive-filter-reset { padding:8px 12px; font-family:system-ui,sans-serif; font-size:12px; font-weight:600; color:var(--ink); background:var(--paper); border:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
+    .archive-filter-reset:hover { background:var(--ink); color:var(--paper); }
+    .archive-matches { margin:0 0 14px; padding:10px 14px; background:var(--paper); border-left:3px solid var(--accent); }
+    .archive-matches-title { font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin:0 0 6px; }
+    .archive-matches ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; }
+    .archive-matches li { font-size:13px; line-height:1.4; }
+    .archive-matches a { color:var(--ink); text-decoration:none; }
+    .archive-matches a:hover { color:var(--accent); text-decoration:underline; }
+    .archive-match-rubric { font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-right:6px; }
+    .archive-empty { padding:26px 20px; text-align:center; }
+    .archive-empty h3 { font-family:'Playfair Display',serif; font-size:18px; margin:0 0 6px; }
+    .archive-empty p { margin:0 0 14px; font-size:13.5px; color:var(--muted); }
+    .archive-list { border:1px solid var(--rule); background:#F3EFE6; }
+    .archive-item { padding:16px 20px; border-bottom:1px solid var(--rule); }
+    .archive-item:last-child { border-bottom:0; }
+    .archive-item-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+    .archive-item-meta-left { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-issue-num { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); }
+    .archive-current-tag { font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; background:var(--accent); color:var(--paper); padding:2px 8px; }
+    .archive-item-title { font-family:'Playfair Display',serif; font-size:20px; line-height:1.28; margin:0 0 12px; }
+    .archive-item-title a { color:var(--ink); text-decoration:none; }
+    .archive-item-title a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+    .archive-lang-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+    .archive-lang-label { font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#6E665B; margin-right:4px; }
+    .archive-lang-link { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid var(--rule); background:var(--paper); color:#3A352E; text-decoration:none; font-family:system-ui,sans-serif; font-size:12px; transition:background .15s,border-color .15s,color .15s; }
+    .archive-lang-link:hover { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .archive-lang-link.is-active { border-color:var(--accent); color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+    .archive-lang-link.is-active:hover { background:var(--accent); color:var(--paper); }
+    .archive-flag-img { width:16px; height:11px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); flex-shrink:0; }
+    .privacy-section { margin-top:44px; padding:26px 32px 30px; border-top:3px solid var(--ink); border-left:1px solid var(--rule); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); background:#F3EFE6; break-inside:avoid; }
+    .privacy-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--ink); }
+    .privacy-head h2 { font-family:'Playfair Display',serif; font-size:24px; margin:0; line-height:1.15; }
+    .privacy-sub { font-style:italic; font-size:13px; color:var(--muted); margin:4px 0 0; }
+    .cookie-settings-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; color:var(--ink); background:var(--paper); border:1px solid var(--ink); padding:7px 14px; cursor:pointer; white-space:nowrap; }
+    .cookie-settings-btn:hover { background:var(--ink); color:var(--paper); }
+    .consent-status-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; margin-bottom:20px; background:var(--paper); border:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:12px; }
+    .consent-status-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-right:6px; }
+    .cookie-link-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; color:var(--accent); background:transparent; border:0; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .cookie-link-btn:hover { color:var(--ink); }
+    .privacy-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; font-size:12.5px; color:#3A352E; line-height:1.6; }
+    .privacy-col h3 { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--accent); margin:0 0 6px; }
+    .privacy-col p { margin:0; }
+    .video-consent-gate { aspect-ratio:16/9; border:1px solid var(--ink); background:var(--paper); padding:22px; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; }
+    .video-consent-gate strong { font-family:'Playfair Display',serif; font-size:18px; color:var(--ink); }
+    .video-consent-gate p { margin:0; max-width:440px; font-size:13px; color:var(--muted); line-height:1.5; }
+    .video-consent-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px; }
+    .consent-banner { position:fixed; left:0; right:0; bottom:0; z-index:900; background:var(--paper); border-top:2px solid var(--ink); box-shadow:0 -8px 24px rgba(22,20,18,.15); }
+    .consent-banner-inner { max-width:1360px; margin:0 auto; padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .consent-banner-copy { flex:1 1 520px; }
+    .consent-kicker { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:var(--accent); margin-bottom:4px; }
+    .consent-kicker a { color:var(--muted); text-underline-offset:2px; }
+    .consent-kicker a:hover { color:var(--ink); }
+    .consent-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+    .consent-desc { margin:0; font-size:12.5px; color:#3A352E; line-height:1.55; }
+    .consent-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .consent-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:9px 15px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s; }
+    .consent-btn-dark { background:var(--ink); color:var(--paper); border:1px solid var(--ink); }
+    .consent-btn-dark:hover { background:#332E29; }
+    .consent-btn-light { background:var(--tint); color:var(--ink); border:1px solid var(--ink); }
+    .consent-btn-light:hover { background:#fff; }
+    .consent-btn-outline { background:var(--paper); color:var(--ink); border:1px solid #9A9184; }
+    .consent-btn-outline:hover { border-color:var(--ink); background:#fff; }
+    .consent-btn-accent { background:var(--accent); color:var(--paper); border:1px solid var(--accent); }
+    .consent-btn-accent:hover { background:#6E161B; }
+    .consent-modal-backdrop { position:fixed; inset:0; z-index:950; background:rgba(22,20,18,.62); display:flex; align-items:center; justify-content:center; padding:16px; }
+    .consent-modal { width:100%; max-width:580px; max-height:90vh; overflow-y:auto; background:var(--paper); border:2px solid var(--ink); box-shadow:0 20px 50px rgba(0,0,0,.35); }
+    .consent-modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:16px 20px; background:var(--tint); border-bottom:1px solid var(--ink); }
+    .consent-modal-head h2 { font-family:'Playfair Display',serif; font-size:21px; margin:2px 0 0; }
+    .consent-close-btn { font-family:system-ui,sans-serif; font-size:20px; line-height:1; background:transparent; border:1px solid transparent; color:var(--muted); padding:4px 8px; cursor:pointer; }
+    .consent-close-btn:hover { color:var(--ink); border-color:#9A9184; }
+    .consent-modal-body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:12px; }
+    .consent-cat { display:block; padding:12px 14px; border:1px solid var(--rule); background:var(--paper); cursor:pointer; }
+    .consent-cat.is-locked { background:rgba(239,236,227,.65); cursor:default; }
+    .consent-cat:not(.is-locked):hover { border-color:var(--ink); }
+    .consent-cat-row { display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:system-ui,sans-serif; font-size:13px; color:var(--ink); }
+    .consent-cat input[type="checkbox"] { width:16px; height:16px; accent-color:var(--accent); cursor:pointer; }
+    .consent-cat p { margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.5; }
+    .consent-modal-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--rule); }
+    .consent-modal-links { display:flex; gap:12px; font-family:system-ui,sans-serif; font-size:12px; }
+    .consent-modal-links a { color:var(--muted); text-underline-offset:2px; }
+    .consent-modal-links a:hover { color:var(--accent); }
+    footer { margin-top:28px; padding:28px 32px 34px; border-top:3px solid var(--ink); border-left:1px solid var(--rule); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); background:var(--tint); font-size:13px; break-inside:avoid; }
+    .impressum-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--ink); }
+    .impressum-head h2 { font-family:'Playfair Display',serif; font-size:24px; margin:0; line-height:1.15; }
+    .impressum-head-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+    .back-to-top { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; color:var(--muted); text-decoration:none; }
+    .back-to-top:hover { color:var(--accent); }
+    .ai-notice { padding:14px 16px; background:var(--paper); border:1px solid var(--ink); font-size:14px; font-weight:600; line-height:1.55; margin-bottom:22px; }
+    .impressum-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; font-size:12.5px; color:#3A352E; line-height:1.6; }
+    .impressum-col h3 { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:0 0 8px; }
+    .impressum-col p { margin:0 0 8px; }
+    .impressum-intro { color:var(--muted); }
+    .impressum-chief { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--ink); margin-bottom:6px; }
+    .impressum-address { font-style:normal; font-weight:600; color:var(--ink); line-height:1.45; margin-bottom:8px; }
+    .impressum-contact-label { font-family:system-ui,sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#6E665B; margin-right:6px; }
+    .impressum-mail { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink); text-underline-offset:2px; }
+    .impressum-mail:hover { color:var(--accent); }
+    .impressum-links { margin-top:22px; padding-top:14px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .footer-lang-list { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .footer-lang-link { display:inline-flex; align-items:center; gap:5px; font-family:system-ui,sans-serif; font-size:11px; text-decoration:none; color:var(--muted); padding:2px 4px; }
+    .footer-lang-link:hover { color:var(--ink); }
+    .footer-lang-link.is-active { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+    .footer-flag-img { width:14px; height:10px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
+    @media (max-width: 960px) {
+      .page { padding:12px 14px 56px; }
+      .broadsheet-grid, .markets-cols, .media-satire-row, .privacy-grid, .impressum-grid, .archive-filter-bar { grid-template-columns:1fr; }
+      .markets-col { padding:14px 0 0; border-left:0; border-top:1px solid var(--rule); }
+      .markets-col:first-child { padding-top:0; border-top:0; }
+      .article.span-2 { grid-column:span 1; }
+      .article-body.two-col-text { columns:1; }
+      .privacy-section, footer { padding:22px 18px; }
+      .consent-banner-inner { padding:14px 16px; }
+      .floating-quick-nav select { max-width:230px; }
+      .front-weather-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width: 600px) {
+      .front-weather-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media print {
+      :root, html[data-reading-theme="sepia"], html[data-reading-theme="dark"] { --paper:#ffffff; --tint:#ffffff; --ink:#000000; --muted:#333333; --rule:#cccccc; --accent:#000000; }
+      body { background:#fff !important; color:#000 !important; }
+      .page { max-width:none; padding:0; }
+      .flag-bar, .rubric-nav, .no-print, .consent-banner, .consent-modal-backdrop, .focus-modal-backdrop { display:none !important; }
+      .rubric { page-break-before:auto; }
+      article, figure, aside { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body id="top" data-active-lang="${edition.lang}">
+  <div class="page">
+    <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
+    <nav class="flag-bar" aria-label="${escapeHtml(ui.languageBarLabel)}">
+      <div class="flag-list">
+        ${flagLinksHtml}
+      </div>
+      <div class="bar-actions">
+        <span class="meta-mono">${escapeHtml(ui.dateLine)}</span>
+        <button type="button" class="print-btn no-print" onclick="window.print()">${escapeHtml(ui.printPdfButton)}</button>
+      </div>
+    </nav>
+${
+  archiveLinkContext === 'archive-issue'
+    ? `
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:START -->
+    <div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="${escapeHtml(currentIssueSlug)}" data-issue-number="${currentIssueNumber}" data-lang="${edition.lang}" role="region" aria-label="${escapeHtml(archiveLabels.archivedIssueTag)}" hidden>
+      <div class="archive-return-info">
+        <span class="archive-return-badge" data-archive-return-badge="true">${escapeHtml(archiveLabels.archivedIssueTag)}</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">${escapeHtml(ui.issueLine)} · ${escapeHtml(ui.dateLine)}</span>
+      </div>
+      <div class="archive-return-actions">
+        <a class="archive-return-primary" data-archive-return-current="true" href="../${encodeURIComponent(currentIssueSlug)}/thailand-aktuell-${edition.lang}.html">← ${escapeHtml(archiveLabels.backToCurrentIssueLabel(currentIssueNumber))}</a>
+        <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=${edition.lang}">${escapeHtml(archiveLabels.allIssuesShortLabel)}</a>
+      </div>
+    </div>
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->`
+    : ''
+}
+
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>${escapeHtml(ui.issueLine)}</span>
+        <span>${escapeHtml(ui.editorInChiefLine)}</span>
+        <span>${escapeHtml(ui.dateLine)}</span>
+      </div>
+      <h1>${escapeHtml(ui.mastheadTitle)}</h1>
+      <div class="masthead-sub">${escapeHtml(ui.mastheadSubtitle)}</div>
+    </header>
+
+    <nav class="rubric-nav" aria-label="Rubriken">
+      ${rubricNavHtml}
+      <span class="nav-sep no-print" aria-hidden="true">·</span>
+      <button type="button" class="rubric-nav-map-btn no-print" data-masthead-map-toggle="true" aria-expanded="false" aria-controls="thailand-map-drawer"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(mapLabels.toolbarButtonLabel)}</span></button>
+      <span class="nav-sep" aria-hidden="true">·</span>
+      <a href="#archiv">${escapeHtml(archiveLabels.navLabel)}</a>
+      <span class="nav-sep" aria-hidden="true">·</span>
+      <a href="#datenschutz">${escapeHtml(privacyCopy.navLabel)}</a>
+      <span class="nav-sep" aria-hidden="true">·</span>
+      <a href="#impressum">${escapeHtml(privacyCopy.impressumLinkLabel)}</a>
+    </nav>
+
+    <div class="edition-search-bar no-print" role="search" aria-label="${escapeHtml(readerLabels.searchAriaLabel)}">
+      <div class="edition-search-input-wrap">
+        <span class="edition-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" data-edition-search-input="true" placeholder="${escapeHtml(readerLabels.searchPlaceholder)}" aria-label="${escapeHtml(readerLabels.searchAriaLabel)}" />
+        <button type="button" class="edition-search-clear" data-edition-search-clear="true" aria-label="${escapeHtml(readerLabels.clearSearchLabel)}" style="display:none">×</button>
+      </div>
+      <div class="search-bar-right">
+        <span class="edition-search-count meta-mono" data-edition-search-count="true" aria-live="polite" hidden>${escapeHtml(readerLabels.matchCountLabel(totalArticlesCount, totalArticlesCount))}</span>
+        <button type="button" class="focus-progress-btn" data-focus-progress-btn="true" title="${escapeHtml(focusLabels.toolbarOpenFocusTitle)}" aria-label="${escapeHtml(focusLabels.toolbarOpenFocusAria(0, totalArticlesCount))}"><span class="focus-progress-row"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-focus-progress-label="true">${escapeHtml(focusLabels.toolbarProgressLabel(0, totalArticlesCount))}</span></span><span class="focus-progress-track" aria-hidden="true"><span class="focus-progress-fill" data-focus-progress-fill="true" style="width:0%"></span></span></button>
+        <span class="search-bar-sep" aria-hidden="true">|</span>
+        <div class="prefs-group">
+          <button type="button" class="prefs-btn" data-briefing-drawer-toggle="true" aria-expanded="false" aria-controls="audio-briefing-drawer"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent)" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>${escapeHtml(briefingLabels.toolbarButtonLabel)}</span><span class="meta-mono" data-briefing-toolbar-badge="true" hidden></span></button>
+        </div>
+        <div class="prefs-group">
+          <button type="button" class="prefs-btn" data-map-drawer-toggle="true" aria-expanded="false" aria-controls="thailand-map-drawer"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent)" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(mapLabels.toolbarButtonLabel)}</span></button>
+        </div>
+        <div class="prefs-group" role="group" aria-label="${escapeHtml(bookmarkLabels.drawerToggleLabel)}">
+          <button type="button" class="prefs-btn" data-bookmarks-drawer-toggle="true" aria-expanded="false" aria-controls="bookmarks-drawer-panel"><svg class="bm-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>${escapeHtml(bookmarkLabels.drawerToggleLabel)}</span><span class="bm-count-badge" data-bookmarks-count-badge="true">0</span></button>
+          <button type="button" class="prefs-btn" data-bookmarks-filter-toggle="true" aria-pressed="false">${escapeHtml(bookmarkLabels.filterOnlyLabel)}</button>
+        </div>
+        <span class="search-bar-sep" aria-hidden="true">|</span>
+        <div class="reading-prefs-bar" role="group" aria-label="${escapeHtml(readingPrefsLabels.toolbarAriaLabel)}">
+          <div class="prefs-group" role="group" aria-label="${escapeHtml(readingPrefsLabels.fontSizeGroupLabel)}">
+            <button type="button" class="prefs-btn prefs-font-btn" data-reading-size-btn="-1" aria-label="${escapeHtml(readingPrefsLabels.decreaseFontLabel)}">A−</button>
+            <button type="button" class="prefs-btn prefs-font-btn" data-reading-size-btn="1" aria-label="${escapeHtml(readingPrefsLabels.increaseFontLabel)}">A+</button>
+          </div>
+          <div class="prefs-group" role="group" aria-label="${escapeHtml(readingPrefsLabels.themeGroupLabel)}">
+            ${READING_THEMES.map(
+              (theme) =>
+                `<button type="button" class="prefs-btn${theme === 'paper' ? ' is-active' : ''}" data-reading-theme-btn="${theme}" aria-pressed="${
+                  theme === 'paper' ? 'true' : 'false'
+                }">${escapeHtml(readingPrefsLabels.themeLabels[theme])}</button>`
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="briefing-mini-bar no-print" data-briefing-mini-bar="true" role="region" aria-label="${escapeHtml(briefingLabels.nowPlayingLabel)}" hidden>
+      <div class="briefing-mini-info">
+        <span class="briefing-mini-count" data-briefing-mini-count="true">1/${dailyBriefingItems.length}</span>
+        <span class="briefing-mini-rubric" data-briefing-mini-rubric="true"></span>
+        <span class="briefing-mini-headline" data-briefing-mini-headline="true"></span>
+      </div>
+      <div class="briefing-mini-actions">
+        <button type="button" class="briefing-mini-btn is-primary" data-briefing-mini-play="true">❚❚ ${escapeHtml(briefingLabels.pauseLabel)}</button>
+        <button type="button" class="briefing-mini-btn" data-briefing-mini-next="true" aria-label="${escapeHtml(briefingLabels.nextTrackLabel)}">⏭</button>
+        <button type="button" class="briefing-mini-btn" data-briefing-mini-stop="true" aria-label="${escapeHtml(briefingLabels.stopLabel)}">■</button>
+        <button type="button" class="briefing-mini-btn" data-briefing-mini-open="true">${escapeHtml(briefingLabels.openDrawerLabel)}</button>
+      </div>
+    </div>
+
+    <section id="audio-briefing-drawer" class="briefing-drawer no-print" data-briefing-drawer="true" aria-label="${escapeHtml(briefingLabels.drawerHeading)}" hidden>
+      <div class="briefing-head">
+        <div class="briefing-head-title">
+          <h2>${escapeHtml(briefingLabels.drawerHeading)}</h2>
+          <span class="briefing-head-sub">${escapeHtml(briefingLabels.drawerSubtitle)}</span>
+        </div>
+        <div class="briefing-head-right">
+          <span class="briefing-dur-badge" data-briefing-duration="true">${escapeHtml(briefingLabels.durationApproxLabel(initialBriefingApproxMin))}</span>
+          <button type="button" class="bookmarks-drawer-btn" data-briefing-drawer-close="true" aria-label="${escapeHtml(briefingLabels.closeLabel)}">×</button>
+        </div>
+      </div>
+      <div class="briefing-player">
+        <div class="briefing-player-meta">
+          <div class="briefing-player-badges">
+            <span class="briefing-status-pill" data-briefing-status="true">${escapeHtml(briefingLabels.readyStatusLabel)}</span>
+            <span class="meta-mono" data-briefing-progress="true">${escapeHtml(briefingLabels.trackProgressLabel(1, dailyBriefingItems.length))}</span>
+            <span aria-hidden="true">·</span>
+            <span class="briefing-player-rubric" data-briefing-rubric="true">${escapeHtml(initialBriefingTrack?.rubricTitle ?? '')}</span>
+          </div>
+          <p class="briefing-player-headline" data-briefing-headline="true">${escapeHtml(initialBriefingTrack?.headline ?? '')}</p>
+        </div>
+        <div class="briefing-player-controls">
+          <div class="briefing-transport">
+            <button type="button" class="briefing-ctrl-btn" data-briefing-prev="true" aria-label="${escapeHtml(briefingLabels.prevTrackLabel)}" disabled>⏮</button>
+            <button type="button" class="briefing-ctrl-btn is-primary" data-briefing-play="true">▶ ${escapeHtml(briefingLabels.playBriefingLabel)}</button>
+            <button type="button" class="briefing-ctrl-btn" data-briefing-next="true" aria-label="${escapeHtml(briefingLabels.nextTrackLabel)}" disabled>⏭</button>
+            <button type="button" class="briefing-ctrl-btn is-stop" data-briefing-stop="true" aria-label="${escapeHtml(briefingLabels.stopLabel)}" hidden>■</button>
+          </div>
+          <div class="briefing-rates" role="group" aria-label="${escapeHtml(briefingLabels.speedLabel)}">${staticBriefingRatesHtml}</div>
+        </div>
+      </div>
+      <p class="briefing-unsupported" data-briefing-unsupported="true" hidden>${escapeHtml(briefingLabels.unsupportedNotice)}</p>
+      <div class="briefing-tabs" role="tablist" aria-label="${escapeHtml(briefingLabels.modeTabsAriaLabel)}">
+        <button type="button" role="tab" aria-selected="true" class="briefing-tab is-active" data-briefing-tab="briefing">${escapeHtml(briefingLabels.modeBriefingLabel(dailyBriefingItems.length))}</button>
+        <button type="button" role="tab" aria-selected="false" class="briefing-tab" data-briefing-tab="bookmarks">${escapeHtml(briefingLabels.modeBookmarksLabel(0))}</button>
+        <button type="button" role="tab" aria-selected="false" class="briefing-tab" data-briefing-tab="edition">${escapeHtml(briefingLabels.modeEditionLabel(allEditionAudioItems.length))}</button>
+      </div>
+      <div class="briefing-empty" data-briefing-empty="true" hidden><strong>${escapeHtml(briefingLabels.emptyBookmarksHeading)}</strong><p>${escapeHtml(briefingLabels.emptyBookmarksBody)}</p></div>
+      <ol class="briefing-digest-grid" data-briefing-digest-grid="true">${staticBriefingDigestHtml}</ol>
+      <ol class="briefing-queue-list" data-briefing-queue-list="true" hidden></ol>
+    </section>
+
+    <section id="bookmarks-drawer-panel" class="bookmarks-drawer no-print" data-bookmarks-drawer="true" aria-label="${escapeHtml(bookmarkLabels.drawerHeading)}" hidden>
+      <div class="bookmarks-drawer-head">
+        <div class="bookmarks-drawer-title">
+          <h2>${escapeHtml(bookmarkLabels.drawerHeading)}</h2>
+          <span class="meta-mono" data-bookmarks-drawer-count="true">(${escapeHtml(bookmarkLabels.savedCountLabel(0))})</span>
+        </div>
+        <div class="bookmarks-drawer-actions">
+          <button type="button" class="bookmarks-drawer-btn" data-bookmarks-drawer-filter="true" hidden>${escapeHtml(bookmarkLabels.filterOnlyLabel)}</button>
+          <button type="button" class="bookmarks-drawer-btn" data-bookmarks-clear-all="true" hidden>${escapeHtml(bookmarkLabels.clearAllLabel)}</button>
+          <button type="button" class="bookmarks-drawer-btn" data-bookmarks-drawer-close="true" aria-label="${escapeHtml(bookmarkLabels.closeDrawerLabel)}">×</button>
+        </div>
+      </div>
+      <p class="bookmarks-drawer-empty" data-bookmarks-drawer-empty="true">${escapeHtml(bookmarkLabels.emptyDrawerText)}</p>
+      <ul class="bookmarks-drawer-list" data-bookmarks-drawer-list="true" hidden></ul>
+    </section>
+
+    <section id="thailand-map-drawer" class="th-map-drawer no-print" data-thailand-map-drawer="true" aria-label="${escapeHtml(mapLabels.drawerHeading)}" hidden>
+      <div class="th-map-head">
+        <div class="th-map-head-title">
+          <h2>${escapeHtml(mapLabels.drawerHeading)}</h2>
+          <span class="th-map-head-sub">${escapeHtml(mapLabels.drawerSubtitle)}</span>
+        </div>
+        <button type="button" class="bookmarks-drawer-btn" data-map-drawer-close="true" aria-label="${escapeHtml(mapLabels.closeLabel)}">×</button>
+      </div>
+      <div class="th-map-tabs" role="tablist" aria-label="${escapeHtml(mapLabels.mapAriaLabel)}">${staticMapTabsHtml}</div>
+      <div class="th-map-grid">
+        <div class="th-map-card">
+          <div class="th-map-stage">
+            <svg viewBox="${THAILAND_MAP_VIEWBOX}" role="img" aria-label="${escapeHtml(mapLabels.mapAriaLabel)}" class="th-map-svg" data-thailand-map-svg="true">
+              <rect x="0" y="0" width="380" height="560" class="th-map-sea" />
+              <g class="th-map-graticule" stroke-dasharray="2 3" stroke-width="0.75">
+                <line x1="152" y1="14" x2="152" y2="546" /><line x1="216" y1="14" x2="216" y2="546" /><line x1="280" y1="14" x2="280" y2="546" />
+                <line x1="14" y1="113" x2="366" y2="113" /><line x1="14" y1="247" x2="366" y2="247" /><line x1="14" y1="380" x2="366" y2="380" /><line x1="14" y1="480" x2="366" y2="480" />
+              </g>
+              <g class="th-map-coord" font-size="8.5" font-family="'IBM Plex Mono',monospace"><text x="14" y="109">18°N</text><text x="14" y="243">14°N</text><text x="14" y="376">10°N</text><text x="14" y="476">7°N</text></g>
+              <g transform="translate(342, 42)" class="th-map-compass"><circle cx="0" cy="0" r="14" fill="none" stroke-width="0.8" /><path d="M 0 -10 L 3 0 L 0 -2 L -3 0 Z" class="th-map-compass-needle" /><path d="M 0 10 L 2.2 0 L -2.2 0 Z" fill="none" stroke-width="0.7" /><text x="0" y="-17" text-anchor="middle" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">${escapeHtml(mapLabels.northLabel)}</text></g>
+              <text x="56" y="404" font-size="8.5" letter-spacing="1.6" font-family="Georgia,serif" font-style="italic" text-anchor="middle" transform="rotate(-68 56 404)" class="th-map-sea-label">${escapeHtml(mapLabels.andamanSeaLabel)}</text>
+              <text x="248" y="386" font-size="8.5" letter-spacing="1.5" font-family="Georgia,serif" font-style="italic" text-anchor="middle" class="th-map-sea-label">${escapeHtml(mapLabels.gulfOfThailandLabel)}</text>
+              <path d="${THAILAND_MAINLAND_PATH}" class="th-map-land" data-map-mainland="true" stroke-width="1.25" stroke-linejoin="round" />
+              ${staticMapIslandsHtml}
+              ${staticMapPinsHtml}
+            </svg>
+          </div>
+          <p class="th-map-hint">${escapeHtml(mapLabels.hintText)}</p>
+        </div>
+        <div class="th-map-dossier" data-thailand-map-dossier="true">
+          <div class="th-map-dossier-head">
+            <div>
+              <div class="th-map-dossier-meta"><span class="th-map-dossier-page" data-map-page="true">${escapeHtml(initialMapRegion.editionPage)}</span><span>·</span><span data-map-article-count="true">${escapeHtml(mapLabels.articleCountLabel(initialMapRegion.articleCount))}</span></div>
+              <h3 class="th-map-dossier-title" data-map-title="true">${escapeHtml(initialMapRegion.title)}</h3>
+              <p class="th-map-dossier-sub" data-map-subtitle="true">${escapeHtml(initialMapRegion.subtitle)}</p>
+            </div>
+            <a href="#${initialMapRegion.rubricId}" class="th-map-jump-btn" data-map-jump-rubric="true" data-map-jump-link="true">${escapeHtml(mapLabels.jumpToRubricLabel(initialMapRegion.shortLabel))} →</a>
+          </div>
+          <div class="th-map-weather-box">
+            <div class="th-map-weather-top">
+              <div class="th-map-weather-now"><span class="th-map-temp-big" data-map-temp="true">${initialMapRegion.currentC}°C</span><span class="th-map-weather-sum" data-map-weather-summary="true">${escapeHtml(initialMapRegion.weatherSummary)}</span></div>
+              <span class="meta-mono">${escapeHtml(mapLabels.forecastHeading)}</span>
+            </div>
+            <div class="th-map-forecast-grid" data-map-days="true">${staticMapInitialDaysHtml}</div>
+          </div>
+          <div class="th-map-articles-head">${escapeHtml(mapLabels.articlesHeading)}</div>
+          <ul class="th-map-articles" data-map-articles="true">${staticMapInitialArticlesHtml}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="front-weather" aria-label="${escapeHtml(ui.frontWeatherHeading)}">
+      <div class="front-weather-head">
+        <h2>${escapeHtml(ui.frontWeatherHeading)}</h2>
+        <span class="meta-mono">${escapeHtml(ui.frontWeatherSubheading)}</span>
+      </div>
+      <div class="front-weather-grid">${frontWeatherHtml}</div>
+    </section>
+
+    <main>
+      <div class="edition-search-empty no-print" data-edition-search-empty="true" style="display:none">
+        <h3 data-edition-empty-heading="true">${escapeHtml(readerLabels.noMatchHeading)}</h3>
+        <p data-edition-empty-body="true">${escapeHtml(readerLabels.noMatchBody)}</p>
+        <button type="button" class="edition-search-reset-btn" data-edition-search-reset="true">${escapeHtml(readerLabels.resetSearchLabel)}</button>
+      </div>
+      ${rubricsHtml}
+    </main>
+
+    ${archiveSectionHtml}
+
+    ${privacySectionHtml}
+${
+  archiveLinkContext === 'archive-issue'
+    ? `
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:START -->
+    <div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="${escapeHtml(currentIssueSlug)}" data-issue-number="${currentIssueNumber}" data-lang="${edition.lang}" role="region" aria-label="${escapeHtml(archiveLabels.archivedIssueTag)}" hidden>
+      <div class="archive-return-info">
+        <span class="archive-return-badge" data-archive-return-badge="true">${escapeHtml(archiveLabels.archivedIssueTag)}</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">${escapeHtml(ui.issueLine)} · ${escapeHtml(ui.dateLine)}</span>
+      </div>
+      <div class="archive-return-actions">
+        <a class="archive-return-primary" data-archive-return-current="true" href="../${encodeURIComponent(currentIssueSlug)}/thailand-aktuell-${edition.lang}.html">← ${escapeHtml(archiveLabels.backToCurrentIssueLabel(currentIssueNumber))}</a>
+        <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=${edition.lang}">${escapeHtml(archiveLabels.allIssuesShortLabel)}</a>
+      </div>
+    </div>
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->`
+    : ''
+}
+
+    <footer id="impressum">
+      <div class="impressum-head">
+        <h2>${escapeHtml(ui.impressumHeading)}</h2>
+        <div class="impressum-head-actions no-print">
+          <a href="${escapeHtml(rssFeedHref)}" class="back-to-top">${escapeHtml(readerLabels.rssFeedLabel)}</a>
+          <a href="#datenschutz" class="back-to-top">${escapeHtml(privacyCopy.privacyLinkLabel)}</a>
+          <button type="button" class="cookie-link-btn" data-open-consent="true">${escapeHtml(
+            privacyCopy.cookieSettingsButton
+          )}</button>
+          <a href="#top" class="back-to-top">↑ ${escapeHtml(ui.backToTopLabel)}</a>
+        </div>
+      </div>
+      <div class="ai-notice">${escapeHtml(ui.impressumAiNotice)}</div>
+      <div class="impressum-grid">
+        <div class="impressum-col">
+          <h3>${escapeHtml(ui.impressumResponsibleLabel)}</h3>
+          <p class="impressum-intro">${escapeHtml(ui.impressumLegalIntro)}</p>
+          <p class="impressum-chief">${escapeHtml(ui.editorInChiefLine)}</p>
+          <address class="impressum-address">
+            Stephan Schmidt<br>
+            Liebigstraße 29<br>
+            30163 Hannover<br>
+            Deutschland
+          </address>
+          <p><span class="impressum-contact-label">${escapeHtml(ui.impressumContactLabel)}:</span><a href="mailto:stephan@trindo.de" class="impressum-mail">stephan@trindo.de</a></p>
+          <p><span class="impressum-contact-label">Tel.:</span><a href="tel:+4915756867198" class="impressum-mail">+49 15756867198</a></p>
+        </div>
+        <div class="impressum-col">
+          <h3>${escapeHtml(ui.impressumDisclaimerTitle)}</h3>
+          <p>${escapeHtml(ui.impressumDisclaimerText)}</p>
+        </div>
+        <div class="impressum-col">
+          <h3>${escapeHtml(ui.impressumCopyrightTitle)}</h3>
+          <p>${escapeHtml(ui.impressumCopyrightText)}</p>
+        </div>
+      </div>
+      <div class="impressum-links">
+        <span class="meta-mono">${escapeHtml(ui.editionsLinkedNote)}</span>
+        <div class="footer-lang-list no-print">
+          ${footerFlagLinksHtml}
+        </div>
+      </div>
+    </footer>
+  </div>
+  <nav class="floating-quick-nav no-print" data-floating-nav="true" aria-label="${escapeHtml(readerLabels.quickNavAriaLabel)}" hidden>
+    <select data-floating-rubric-select="true" aria-label="${escapeHtml(readerLabels.jumpToSectionLabel)}">
+      ${floatingNavOptionsHtml}
+    </select>
+    <span class="floating-nav-sep" aria-hidden="true"></span>
+    <button type="button" class="floating-top-btn" data-floating-top-btn="true">↑ ${escapeHtml(readerLabels.backToTopShort)}</button>
+  </nav>
+${consentBannerAndModalHtml}
+  <div id="focus-reader-modal" class="focus-modal-backdrop no-print" data-focus-reader-modal="true" role="dialog" aria-modal="true" aria-label="${escapeHtml(focusLabels.modalAriaLabel)}" hidden>
+    <div class="focus-modal-shell">
+      <div class="focus-scroll-track" aria-hidden="true"><div class="focus-scroll-bar" data-focus-scroll-progress="true"></div></div>
+      <div class="focus-modal-top">
+        <div class="focus-top-meta">
+          <span class="focus-top-rubric" data-focus-rubric="true"></span>
+          <span aria-hidden="true">·</span>
+          <span class="meta-mono" data-focus-counter="true"></span>
+          <span aria-hidden="true">·</span>
+          <span class="meta-mono" data-focus-reading-time="true"></span>
+        </div>
+        <div class="focus-top-actions">
+          <div class="prefs-group" role="group" aria-label="${escapeHtml(readingPrefsLabels.fontSizeGroupLabel)}">
+            <button type="button" class="prefs-btn prefs-font-btn" data-reading-size-btn="-1" aria-label="${escapeHtml(readingPrefsLabels.decreaseFontLabel)}">A−</button>
+            <button type="button" class="prefs-btn prefs-font-btn" data-reading-size-btn="1" aria-label="${escapeHtml(readingPrefsLabels.increaseFontLabel)}">A+</button>
+          </div>
+          <button type="button" class="focus-ctrl-btn" data-focus-listen-btn="true">▶ ${escapeHtml(speechLabels.listenLabel)}</button>
+          <button type="button" class="focus-ctrl-btn" data-focus-stop-btn="true" hidden>■ ${escapeHtml(speechLabels.stopLabel)}</button>
+          <button type="button" class="focus-ctrl-btn" data-focus-bookmark-btn="true" aria-pressed="false"><svg class="bm-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-focus-bookmark-label="true">${escapeHtml(bookmarkLabels.bookmarkLabel)}</span></button>
+          <button type="button" class="focus-ctrl-btn" data-focus-read-toggle="true" aria-pressed="false">✓ <span data-focus-read-toggle-label="true">${escapeHtml(focusLabels.markReadLabel)}</span></button>
+          <button type="button" class="focus-close-btn" data-focus-close-btn="true" aria-label="${escapeHtml(focusLabels.closeLabel)}">×</button>
+        </div>
+      </div>
+      <div class="focus-modal-scroll" data-focus-scroll-area="true">
+        <article class="focus-modal-article">
+          <div class="focus-meta-line" data-focus-meta="true"></div>
+          <h2 class="focus-headline" data-focus-headline="true"></h2>
+          <p class="focus-subhead" data-focus-subhead="true" hidden></p>
+          <figure class="focus-figure" data-focus-figure="true" hidden>
+            <img data-focus-img="true" alt="" />
+            <figcaption data-focus-figcaption="true"></figcaption>
+          </figure>
+          <blockquote class="focus-pullquote" data-focus-pullquote="true" hidden></blockquote>
+          <div class="focus-article-body" data-focus-body="true"></div>
+          <div class="focus-article-foot">
+            <div class="focus-share-links" data-focus-share="true"></div>
+            <button type="button" class="focus-jump-btn" data-focus-jump-paper="true">${escapeHtml(focusLabels.jumpToPaperLabel)}</button>
+          </div>
+        </article>
+      </div>
+      <div class="focus-modal-pager">
+        <button type="button" class="focus-pager-btn" data-focus-prev="true">
+          <span class="focus-pager-dir">← ${escapeHtml(focusLabels.prevArticleLabel)}</span>
+          <span class="focus-pager-title" data-focus-prev-title="true"></span>
+        </button>
+        <div class="focus-pager-hint" aria-hidden="true">${escapeHtml(focusLabels.keyboardHint)}</div>
+        <button type="button" class="focus-pager-btn is-next" data-focus-next="true">
+          <span class="focus-pager-dir">${escapeHtml(focusLabels.nextArticleLabel)} →</span>
+          <span class="focus-pager-title" data-focus-next-title="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZENTRALE MEDIEN-DATEI (einmal in shared-media.js oder in der deutschen Ausgabe gepflegt -> gilt für alle 7 HTML-Dateien) -->
+  <script src="shared-media.js"></script>
+  <script>
+    (function () {
+      var EMBEDDED_MEDIA = ${serializedImages};
+      var EMBEDDED_VIDEO = ${serializedVideo};
+      var CONSENT_TEXT = ${serializedConsentText};
+      var ARCHIVE_ISSUES = ${serializedArchiveIndex};
+      var ARCHIVE_RUBRICS = ${serializedArchiveRubrics};
+      var ARCHIVE_UI = ${serializedArchiveUi};
+      var READER_UI = ${serializedReaderUi};
+      var BOOKMARKS_UI = ${serializedBookmarksUi};
+      var FOCUS_UI = ${serializedFocusUi};
+      var SPEECH_UI = ${serializedSpeechUi};
+      var BRIEFING_DATA = ${serializedBriefingData};
+      var THAILAND_MAP_DATA = ${serializedMapPayload};
+      var SPEECH_CONTROLLER = null;
+      var ARCHIVE_RUBRIC_IDS = Object.keys(ARCHIVE_RUBRICS);
+      var STORAGE_KEY = '${SHARED_MEDIA_STORAGE_KEY}';
+      var VIDEO_KEY = '${SHARED_VIDEO_STORAGE_KEY}';
+      var CONSENT_KEY = '${CONSENT_STORAGE_KEY}';
+      var CONSENT_VER = ${CONSENT_SCHEMA_VERSION};
+      var fileConfig = (window.THAILAND_AKTUELL_MEDIA && window.THAILAND_AKTUELL_MEDIA.images) || {};
+      var fileVideo = (window.THAILAND_AKTUELL_MEDIA && window.THAILAND_AKTUELL_MEDIA.videoUrl) || '';
+
+      function toHttpsUrl(src) {
+        if (!src || typeof src !== 'string') return '';
+        var s = src.trim();
+        if (/^http:\\/\\//i.test(s)) return 'https://' + s.slice(7);
+        return s;
+      }
+
+      function isSafeImg(src) {
+        if (!src || typeof src !== 'string') return false;
+        var s = src.trim();
+        if (!s || s.indexOf('..') !== -1) return false;
+        return /^(\\/|img\\/|\\.\\/img\\/|https?:\\/\\/|data:image\\/)/i.test(s);
+      }
+
+      function readSaved() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+      }
+
+      function readConsent() {
+        try {
+          var parsed = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+          if (!parsed || parsed.version !== CONSENT_VER) return null;
+          if (typeof parsed.externalMedia !== 'boolean' || typeof parsed.analyticsAds !== 'boolean') return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveConsent(extMedia, analyticsAds) {
+        var next = {
+          version: CONSENT_VER,
+          necessary: true,
+          externalMedia: Boolean(extMedia),
+          analyticsAds: Boolean(analyticsAds),
+          updatedAt: new Date().toISOString()
+        };
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify(next)); } catch (e) {}
+        window.THAILAND_AKTUELL_CONSENT = next;
+        try {
+          window.dispatchEvent(new CustomEvent('thailand-aktuell:consent', { detail: next }));
+        } catch (e) {}
+        applyConsentUi(next);
+        renderVideo();
+      }
+
+      function applyConsentUi(current) {
+        window.THAILAND_AKTUELL_CONSENT = current;
+        var banner = document.querySelector('[data-consent-banner]');
+        var modal = document.querySelector('[data-consent-modal]');
+        var statusEl = document.querySelector('[data-consent-status]');
+        var extBox = document.getElementById('static-consent-external-media');
+        var adsBox = document.getElementById('static-consent-analytics-ads');
+        if (extBox) extBox.checked = Boolean(current && current.externalMedia);
+        if (adsBox) adsBox.checked = Boolean(current && current.analyticsAds);
+        if (statusEl) {
+          if (!current) statusEl.textContent = CONSENT_TEXT.notSet;
+          else if (current.externalMedia && current.analyticsAds) statusEl.textContent = CONSENT_TEXT.allAccepted;
+          else if (!current.externalMedia && !current.analyticsAds) statusEl.textContent = CONSENT_TEXT.necessaryOnly;
+          else statusEl.textContent = CONSENT_TEXT.custom;
+        }
+        var modalOpen = modal && modal.style.display === 'flex';
+        if (banner) {
+          banner.style.display = (!current && !modalOpen) ? 'block' : 'none';
+        }
+      }
+
+      function openConsentModal() {
+        var current = readConsent();
+        var modal = document.querySelector('[data-consent-modal]');
+        var banner = document.querySelector('[data-consent-banner]');
+        var extBox = document.getElementById('static-consent-external-media');
+        var adsBox = document.getElementById('static-consent-analytics-ads');
+        if (extBox) extBox.checked = Boolean(current && current.externalMedia);
+        if (adsBox) adsBox.checked = Boolean(current && current.analyticsAds);
+        if (banner) banner.style.display = 'none';
+        if (modal) modal.style.display = 'flex';
+      }
+
+      function closeConsentModal() {
+        var modal = document.querySelector('[data-consent-modal]');
+        if (modal) modal.style.display = 'none';
+        applyConsentUi(readConsent());
+      }
+
+      function renderSlots() {
+        var merged = Object.assign({}, fileConfig, EMBEDDED_MEDIA, readSaved());
+        document.querySelectorAll('[data-slot-id]').forEach(function (fig) {
+          var id = fig.getAttribute('data-slot-id');
+          var rawUrl = merged[id];
+          var url = isSafeImg(rawUrl) ? toHttpsUrl(rawUrl) : '';
+          var live = fig.querySelector('.photo-live');
+          var img = live && live.querySelector('img');
+          ${
+            hasDraftPhotoPlaceholder
+              ? `var ph = fig.querySelector('.photo-placeholder');
+          if (url) {
+            if (img && img.getAttribute('src') !== url) img.src = url;
+            if (live) live.style.display = 'block';
+            if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
+          } else if (ph) {
+            if (live) live.style.display = 'none';
+            ph.style.display = 'block';
+          }`
+              : `if (url) {
+            if (img && img.getAttribute('src') !== url) img.src = url;
+            if (live) live.style.display = 'block';
+          }`
+          }
+        });
+      }
+
+      function buildVideoGateNode(targetSrc) {
+        var gate = document.createElement('div');
+        gate.className = 'video-consent-gate';
+        gate.setAttribute('data-video-embed-src', targetSrc);
+        var strong = document.createElement('strong');
+        strong.textContent = CONSENT_TEXT.videoGateTitle;
+        var p = document.createElement('p');
+        p.textContent = CONSENT_TEXT.videoGateBody;
+        var actions = document.createElement('div');
+        actions.className = 'video-consent-actions no-print';
+        var allowBtn = document.createElement('button');
+        allowBtn.type = 'button';
+        allowBtn.className = 'consent-btn consent-btn-dark';
+        allowBtn.setAttribute('data-allow-external-media', 'true');
+        allowBtn.textContent = CONSENT_TEXT.videoGateAllowButton;
+        var cfgBtn = document.createElement('button');
+        cfgBtn.type = 'button';
+        cfgBtn.className = 'consent-btn consent-btn-light';
+        cfgBtn.setAttribute('data-open-consent', 'true');
+        cfgBtn.textContent = CONSENT_TEXT.cookieSettingsButton;
+        actions.appendChild(allowBtn);
+        actions.appendChild(cfgBtn);
+        gate.appendChild(strong);
+        gate.appendChild(p);
+        gate.appendChild(actions);
+        return gate;
+      }
+
+      function renderVideo() {
+        var savedVideo = '';
+        try { savedVideo = localStorage.getItem(VIDEO_KEY) || ''; } catch (e) {}
+        var raw = (EMBEDDED_VIDEO || fileVideo || savedVideo || '').trim();
+        var section = document.querySelector('[data-video-slot]');
+        if (!section || !raw) return;
+        var isHttp = /^https?:\\/\\//i.test(raw);
+        var isLocalImgVideo = !raw.includes('..') && /^(?:\\/|\\.?\\/)?img\\/[a-zA-Z0-9._-]+\\.(mp4|webm|ogg|mov)$/i.test(raw);
+        if (!isHttp && !isLocalImgVideo) return;
+        var live = section.querySelector('.video-live');
+        if (!live) return;
+        ${hasDraftVideoPlaceholder ? `var ph = section.querySelector('.video-placeholder');` : ''}
+        var yt = isHttp ? raw.match(/(?:youtube\\.com\\/watch\\?v=|youtu\\.be\\/|youtube\\.com\\/embed\\/|youtube\\.com\\/shorts\\/)([a-zA-Z0-9_-]+)/) : null;
+        var vimeo = isHttp ? raw.match(/vimeo\\.com\\/(?:video\\/)?(\\d+)/) : null;
+        var targetSrc = '';
+        var isDirectVideo = isLocalImgVideo || /\\.(mp4|webm|ogg|mov)(\\?.*)?$/i.test(raw);
+        if (yt) {
+          targetSrc = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt[1]);
+        } else if (vimeo) {
+          targetSrc = 'https://player.vimeo.com/video/' + encodeURIComponent(vimeo[1]);
+        } else if (isLocalImgVideo) {
+          targetSrc = raw.replace(/^\\/img\\//i, 'img/').replace(/^\\.\\/img\\//i, 'img/');
+        } else if (isDirectVideo) {
+          targetSrc = toHttpsUrl(raw);
+        } else {
+          return;
+        }
+        var consent = readConsent();
+        var allowExternal = Boolean(consent && consent.externalMedia);
+        if (!isDirectVideo && !allowExternal) {
+          var existingGate = live.querySelector('.video-consent-gate');
+          if (!existingGate || existingGate.getAttribute('data-video-embed-src') !== targetSrc) {
+            live.textContent = '';
+            live.appendChild(buildVideoGateNode(targetSrc));
+          }
+        } else {
+          var existingMedia = live.querySelector('iframe, video');
+          if (!existingMedia || existingMedia.getAttribute('src') !== targetSrc) {
+            live.textContent = '';
+            if (isDirectVideo) {
+              var vid = document.createElement('video');
+              vid.src = targetSrc;
+              vid.controls = true;
+              vid.playsInline = true;
+              vid.preload = 'metadata';
+              live.appendChild(vid);
+            } else {
+              var iframe = document.createElement('iframe');
+              iframe.src = targetSrc;
+              iframe.allowFullscreen = true;
+              iframe.title = CONSENT_TEXT.videoHeading || 'Thailand Aktuell Video';
+              live.appendChild(iframe);
+            }
+          }
+        }
+        live.style.display = 'block';
+        ${hasDraftVideoPlaceholder ? `if (ph && ph.parentNode) ph.parentNode.removeChild(ph);` : ''}
+      }
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        if (!target || !target.closest) return;
+        var openBtn = target.closest('[data-open-consent]');
+        if (openBtn) {
+          e.preventDefault();
+          openConsentModal();
+          return;
+        }
+        var closeBtn = target.closest('[data-close-consent]');
+        if (closeBtn) {
+          closeConsentModal();
+          return;
+        }
+        var allowExtBtn = target.closest('[data-allow-external-media]');
+        if (allowExtBtn) {
+          var existing = readConsent();
+          saveConsent(true, Boolean(existing && existing.analyticsAds));
+          return;
+        }
+        var actionBtn = target.closest('[data-consent-action]');
+        if (actionBtn) {
+          var action = actionBtn.getAttribute('data-consent-action');
+          if (action === 'all') {
+            saveConsent(true, true);
+            closeConsentModal();
+          } else if (action === 'necessary') {
+            saveConsent(false, false);
+            closeConsentModal();
+          } else if (action === 'save') {
+            var extBox = document.getElementById('static-consent-external-media');
+            var adsBox = document.getElementById('static-consent-analytics-ads');
+            saveConsent(Boolean(extBox && extBox.checked), Boolean(adsBox && adsBox.checked));
+            closeConsentModal();
+          }
+          return;
+        }
+        if (target.hasAttribute && target.hasAttribute('data-consent-modal')) {
+          closeConsentModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var modal = document.querySelector('[data-consent-modal]');
+          if (modal && modal.style.display === 'flex') {
+            closeConsentModal();
+          }
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY || e.key === VIDEO_KEY || e.key === null) {
+          renderSlots();
+          renderVideo();
+        }
+        if (e.key === CONSENT_KEY || e.key === null) {
+          applyConsentUi(readConsent());
+          renderVideo();
+        }
+      });
+
+      function initArchiveFilter() {
+        var searchInput = document.querySelector('[data-archive-search]');
+        var dateSelect = document.querySelector('[data-archive-date-filter]');
+        var rubricSelect = document.querySelector('[data-archive-rubric-filter]');
+        var resetBtns = document.querySelectorAll('[data-archive-reset]');
+        var countEl = document.querySelector('[data-archive-count]');
+        var emptyEl = document.querySelector('[data-archive-empty]');
+        if (!searchInput && !dateSelect && !rubricSelect) return;
+
+        function applyArchiveFilter() {
+          var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+          var tokens = q ? q.split(/\\s+/).filter(Boolean) : [];
+          var selectedDate = dateSelect ? dateSelect.value : '';
+          var selectedRubric = rubricSelect ? rubricSelect.value : '';
+          var hasFilter = Boolean(tokens.length || selectedDate || selectedRubric);
+          var visibleCount = 0;
+
+          resetBtns.forEach(function (btn) {
+            if (btn.closest('.archive-filter-bar')) {
+              btn.style.display = hasFilter ? 'inline-block' : 'none';
+            }
+          });
+
+          ARCHIVE_ISSUES.forEach(function (issue) {
+            var card = document.querySelector('[data-archive-slug="' + issue.slug + '"]');
+            if (!card) return;
+            var show = true;
+            var matched = [];
+            var rubricsMap = issue.rubricHeadlines || {};
+
+            if (selectedDate && issue.isoDate !== selectedDate) {
+              show = false;
+            }
+
+            if (show && selectedRubric) {
+              var rList = rubricsMap[selectedRubric] || [];
+              if (!tokens.length) {
+                rList.forEach(function (h) { matched.push({ rubricId: selectedRubric, headline: h }); });
+              } else {
+                var meta = [issue.issueLabel, issue.dateLine, issue.isoDate, issue.displayDate, ARCHIVE_RUBRICS[selectedRubric] || ''].join(' ').toLowerCase();
+                rList.forEach(function (h) {
+                  var c = h.toLowerCase() + ' ' + meta;
+                  if (tokens.every(function (t) { return c.indexOf(t) !== -1; })) {
+                    matched.push({ rubricId: selectedRubric, headline: h });
+                  }
+                });
+                if (!matched.length) show = false;
+              }
+            } else if (show && tokens.length) {
+              var allText = [issue.issueLabel, issue.dateLine, issue.isoDate, issue.displayDate, issue.leadHeadline].join(' ').toLowerCase();
+              ARCHIVE_RUBRIC_IDS.forEach(function (rId) {
+                var rList = rubricsMap[rId] || [];
+                var rName = (ARCHIVE_RUBRICS[rId] || '').toLowerCase();
+                allText += ' ' + rName + ' ' + rList.join(' ').toLowerCase();
+                rList.forEach(function (h) {
+                  var c = h.toLowerCase() + ' ' + rName;
+                  if (tokens.every(function (t) { return c.indexOf(t) !== -1; })) {
+                    matched.push({ rubricId: rId, headline: h });
+                  }
+                });
+              });
+              if (!matched.length && !tokens.every(function (t) { return allText.indexOf(t) !== -1; })) {
+                show = false;
+              }
+            }
+
+            card.style.display = show ? '' : 'none';
+            var hash = selectedRubric ? '#' + selectedRubric : '';
+            var primaryLink = card.querySelector('[data-archive-primary-link]');
+            if (primaryLink) {
+              var base = primaryLink.getAttribute('data-base-href') || issue.hrefBase;
+              primaryLink.setAttribute('href', base + hash);
+            }
+            card.querySelectorAll('[data-archive-lang-link]').forEach(function (a) {
+              var base = a.getAttribute('data-base-href');
+              if (base) a.setAttribute('href', base + hash);
+            });
+
+            var box = card.querySelector('[data-archive-matches]');
+            if (box) {
+              box.textContent = '';
+              if (show && matched.length) {
+                var heading = document.createElement('div');
+                heading.className = 'archive-matches-title';
+                heading.textContent = selectedRubric
+                  ? ARCHIVE_UI.rubricPrefix.replace('__RUBRIC__', ARCHIVE_RUBRICS[selectedRubric] || selectedRubric)
+                  : ARCHIVE_UI.matchingArticlesHeading;
+                box.appendChild(heading);
+                var ul = document.createElement('ul');
+                matched.slice(0, 6).forEach(function (m) {
+                  var li = document.createElement('li');
+                  if (!selectedRubric) {
+                    var badge = document.createElement('span');
+                    badge.className = 'archive-match-rubric';
+                    badge.textContent = '[' + (ARCHIVE_RUBRICS[m.rubricId] || m.rubricId) + ']';
+                    li.appendChild(badge);
+                  }
+                  var a = document.createElement('a');
+                  a.href = issue.hrefBase + '#' + m.rubricId;
+                  a.textContent = m.headline;
+                  li.appendChild(a);
+                  ul.appendChild(li);
+                });
+                box.appendChild(ul);
+                box.style.display = 'block';
+              } else {
+                box.style.display = 'none';
+              }
+            }
+
+            if (show) visibleCount += 1;
+          });
+
+          if (countEl) {
+            countEl.textContent = visibleCount === ARCHIVE_ISSUES.length
+              ? ARCHIVE_UI.totalLabel
+              : ARCHIVE_UI.filteredSample.replace('0', String(visibleCount));
+          }
+          if (emptyEl) {
+            emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+          }
+        }
+
+        if (searchInput) searchInput.addEventListener('input', applyArchiveFilter);
+        if (dateSelect) dateSelect.addEventListener('change', applyArchiveFilter);
+        if (rubricSelect) rubricSelect.addEventListener('change', applyArchiveFilter);
+        resetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (searchInput) searchInput.value = '';
+            if (dateSelect) dateSelect.value = '';
+            if (rubricSelect) rubricSelect.value = '';
+            applyArchiveFilter();
+          });
+        });
+      }
+
+      function initEditionSearch() {
+        var input = document.querySelector('[data-edition-search-input]');
+        var clearBtn = document.querySelector('[data-edition-search-clear]');
+        var resetBtn = document.querySelector('[data-edition-search-reset]');
+        var countEl = document.querySelector('[data-edition-search-count]');
+        var emptyEl = document.querySelector('[data-edition-search-empty]');
+        var emptyHeadingEl = document.querySelector('[data-edition-empty-heading]');
+        var emptyBodyEl = document.querySelector('[data-edition-empty-body]');
+        var drawerEl = document.querySelector('[data-bookmarks-drawer]');
+        var drawerToggleBtn = document.querySelector('[data-bookmarks-drawer-toggle]');
+        var filterToggleBtn = document.querySelector('[data-bookmarks-filter-toggle]');
+        var countBadgeEl = document.querySelector('[data-bookmarks-count-badge]');
+        var drawerCountEl = document.querySelector('[data-bookmarks-drawer-count]');
+        var drawerFilterBtn = document.querySelector('[data-bookmarks-drawer-filter]');
+        var drawerClearBtn = document.querySelector('[data-bookmarks-clear-all]');
+        var drawerCloseBtn = document.querySelector('[data-bookmarks-drawer-close]');
+        var drawerEmptyEl = document.querySelector('[data-bookmarks-drawer-empty]');
+        var drawerListEl = document.querySelector('[data-bookmarks-drawer-list]');
+        if (!input) return;
+
+        var articles = Array.prototype.slice.call(document.querySelectorAll('[data-searchable-article]'));
+        var rubrics = Array.prototype.slice.call(document.querySelectorAll('main > section.rubric'));
+        var articleMetaById = {};
+        var corpusMap = articles.map(function (el) {
+          var id = el.getAttribute('data-article-id') || '';
+          var rTitle = el.getAttribute('data-rubric-title') || '';
+          var h3 = el.querySelector('h3');
+          var readingTime = el.getAttribute('data-reading-time-text') || '';
+          if (id) {
+            articleMetaById[id] = {
+              id: id,
+              anchorId: el.id || ('article-' + id),
+              rubricTitle: rTitle,
+              headline: h3 && h3.textContent ? h3.textContent.trim() : id,
+              readingTime: readingTime
+            };
+          }
+          return (rTitle + ' ' + (el.textContent || '')).toLowerCase();
+        });
+
+        var bookmarksOnly = false;
+        var drawerOpen = false;
+        var bookmarkedIds = [];
+
+        function readBookmarks() {
+          try {
+            var raw = localStorage.getItem(BOOKMARKS_UI.storageKey);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return [];
+            var list = parsed[BOOKMARKS_UI.issueSlug];
+            if (!Array.isArray(list)) return [];
+            var out = [];
+            for (var i = 0; i < list.length; i++) {
+              var id = typeof list[i] === 'string' ? list[i].trim() : '';
+              if (id && out.indexOf(id) === -1 && articleMetaById[id]) out.push(id);
+            }
+            return out;
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function writeBookmarks(ids) {
+          try {
+            var raw = localStorage.getItem(BOOKMARKS_UI.storageKey);
+            var map = {};
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) map = parsed;
+            }
+            if (ids.length === 0) {
+              delete map[BOOKMARKS_UI.issueSlug];
+            } else {
+              map[BOOKMARKS_UI.issueSlug] = ids;
+            }
+            localStorage.setItem(BOOKMARKS_UI.storageKey, JSON.stringify(map));
+          } catch (e) {}
+        }
+
+        function formatSavedCount(n) {
+          if (n === 0) return BOOKMARKS_UI.savedZeroLabel;
+          if (n === 1) return BOOKMARKS_UI.savedOneLabel;
+          return BOOKMARKS_UI.savedManyTemplate.replace('__N__', String(n));
+        }
+
+        function setDrawerOpen(nextOpen) {
+          drawerOpen = Boolean(nextOpen);
+          if (drawerOpen) {
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-map-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-briefing-drawer'));
+          }
+          if (drawerEl) {
+            if (drawerOpen) drawerEl.removeAttribute('hidden');
+            else drawerEl.setAttribute('hidden', '');
+          }
+          if (drawerToggleBtn) {
+            drawerToggleBtn.setAttribute('aria-expanded', drawerOpen ? 'true' : 'false');
+            drawerToggleBtn.classList.toggle('is-drawer-open', drawerOpen);
+          }
+        }
+        window.addEventListener('thailand-aktuell:close-bookmarks-drawer', function () {
+          setDrawerOpen(false);
+        });
+        window.addEventListener('thailand-aktuell:clear-edition-filters', function () {
+          clearEditionFilters();
+        });
+
+        function renderBookmarksUi() {
+          var savedSet = {};
+          for (var i = 0; i < bookmarkedIds.length; i++) savedSet[bookmarkedIds[i]] = true;
+          var count = bookmarkedIds.length;
+
+          if (countBadgeEl) {
+            countBadgeEl.textContent = String(count);
+            countBadgeEl.classList.toggle('has-items', count > 0);
+          }
+          if (drawerCountEl) {
+            drawerCountEl.textContent = '(' + formatSavedCount(count) + ')';
+          }
+          if (filterToggleBtn) {
+            filterToggleBtn.classList.toggle('is-active', bookmarksOnly);
+            filterToggleBtn.setAttribute('aria-pressed', bookmarksOnly ? 'true' : 'false');
+          }
+          if (drawerFilterBtn) {
+            if (count > 0) drawerFilterBtn.removeAttribute('hidden');
+            else drawerFilterBtn.setAttribute('hidden', '');
+            drawerFilterBtn.classList.toggle('is-active', bookmarksOnly);
+            drawerFilterBtn.textContent = bookmarksOnly ? BOOKMARKS_UI.showAllLabel : BOOKMARKS_UI.filterOnlyLabel;
+          }
+          if (drawerClearBtn) {
+            if (count > 0) drawerClearBtn.removeAttribute('hidden');
+            else drawerClearBtn.setAttribute('hidden', '');
+          }
+
+          document.querySelectorAll('[data-bookmark-toggle]').forEach(function (btn) {
+            var id = btn.getAttribute('data-bookmark-toggle') || '';
+            var saved = Boolean(savedSet[id]);
+            btn.classList.toggle('is-bookmarked', saved);
+            btn.setAttribute('data-bookmarked', saved ? 'true' : 'false');
+            btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+            var lbl = btn.querySelector('[data-bookmark-label]');
+            if (lbl) lbl.textContent = saved ? BOOKMARKS_UI.bookmarkedLabel : BOOKMARKS_UI.bookmarkLabel;
+          });
+
+          if (drawerEmptyEl && drawerListEl) {
+            if (count === 0) {
+              drawerEmptyEl.style.display = 'block';
+              drawerListEl.setAttribute('hidden', '');
+              drawerListEl.innerHTML = '';
+            } else {
+              drawerEmptyEl.style.display = 'none';
+              drawerListEl.removeAttribute('hidden');
+              drawerListEl.innerHTML = '';
+              bookmarkedIds.forEach(function (id) {
+                var meta = articleMetaById[id];
+                if (!meta) return;
+                var li = document.createElement('li');
+                li.className = 'bookmarks-drawer-item';
+                li.setAttribute('data-bookmark-drawer-item', id);
+
+                var info = document.createElement('div');
+                info.style.minWidth = '0';
+
+                var metaRow = document.createElement('div');
+                metaRow.className = 'bookmarks-drawer-meta';
+                var rubSpan = document.createElement('span');
+                rubSpan.className = 'bookmarks-drawer-rubric';
+                rubSpan.textContent = meta.rubricTitle;
+                metaRow.appendChild(rubSpan);
+                if (meta.readingTime) {
+                  var sep = document.createElement('span');
+                  sep.setAttribute('aria-hidden', 'true');
+                  sep.textContent = '·';
+                  var rtSpan = document.createElement('span');
+                  rtSpan.className = 'meta-mono';
+                  rtSpan.textContent = meta.readingTime;
+                  metaRow.appendChild(sep);
+                  metaRow.appendChild(rtSpan);
+                }
+
+                var link = document.createElement('a');
+                link.className = 'bookmarks-drawer-link';
+                link.href = '#' + meta.anchorId;
+                link.textContent = meta.headline;
+                link.addEventListener('click', function () {
+                  setDrawerOpen(false);
+                });
+
+                info.appendChild(metaRow);
+                info.appendChild(link);
+
+                var rmBtn = document.createElement('button');
+                rmBtn.type = 'button';
+                rmBtn.className = 'bookmarks-drawer-remove';
+                rmBtn.setAttribute('data-bookmark-remove', id);
+                rmBtn.setAttribute('aria-label', BOOKMARKS_UI.removeLabel + ': ' + meta.headline);
+                rmBtn.textContent = '×';
+
+                li.appendChild(info);
+                li.appendChild(rmBtn);
+                drawerListEl.appendChild(li);
+              });
+            }
+          }
+          window.dispatchEvent(new CustomEvent('thailand-aktuell:bookmarks-updated', { detail: bookmarkedIds.slice() }));
+        }
+
+        function applyEditionSearch() {
+          var raw = (input.value || '').trim().toLowerCase();
+          var tokens = raw ? raw.split(/\\s+/).filter(Boolean) : [];
+          var isSearching = tokens.length > 0;
+          var isFiltering = isSearching || bookmarksOnly;
+          var visibleCount = 0;
+
+          document.body.classList.toggle('is-edition-searching', isFiltering);
+          if (clearBtn) clearBtn.style.display = isSearching ? 'inline-block' : 'none';
+
+          articles.forEach(function (el, idx) {
+            var id = el.getAttribute('data-article-id') || '';
+            var matchBookmark = !bookmarksOnly || bookmarkedIds.indexOf(id) !== -1;
+            var matchSearch = !isSearching || tokens.every(function (t) { return corpusMap[idx].indexOf(t) !== -1; });
+            var match = matchBookmark && matchSearch;
+            el.style.display = match ? '' : 'none';
+            if (match) visibleCount += 1;
+          });
+
+          rubrics.forEach(function (sec) {
+            var grids = sec.querySelectorAll('.broadsheet-grid');
+            var secHasAny = false;
+            grids.forEach(function (grid) {
+              var hasVisible = Array.prototype.some.call(
+                grid.querySelectorAll('[data-searchable-article]'),
+                function (a) { return a.style.display !== 'none'; }
+              );
+              grid.style.display = (!isFiltering || hasVisible) ? '' : 'none';
+              if (hasVisible) secHasAny = true;
+            });
+            sec.style.display = (!isFiltering || secHasAny) ? '' : 'none';
+          });
+
+          var focusProgBtn = document.querySelector('[data-focus-progress-btn="true"]');
+          if (countEl) {
+            countEl.textContent = isFiltering
+              ? READER_UI.filteredTemplate.replace('__V__', String(visibleCount))
+              : READER_UI.totalLabel;
+            countEl.classList.toggle('is-filtered', isFiltering);
+            if (isFiltering) countEl.removeAttribute('hidden');
+            else countEl.setAttribute('hidden', '');
+          }
+          if (focusProgBtn) {
+            if (isFiltering) focusProgBtn.setAttribute('hidden', '');
+            else focusProgBtn.removeAttribute('hidden');
+          }
+          if (emptyEl) {
+            if (emptyHeadingEl) {
+              emptyHeadingEl.textContent = bookmarksOnly ? BOOKMARKS_UI.emptyFilterHeading : READER_UI.noMatchHeading;
+            }
+            if (emptyBodyEl) {
+              emptyBodyEl.textContent = bookmarksOnly ? BOOKMARKS_UI.emptyFilterBody : READER_UI.noMatchBody;
+            }
+            if (resetBtn) {
+              resetBtn.textContent = bookmarksOnly ? BOOKMARKS_UI.showAllLabel : READER_UI.resetSearchLabel;
+            }
+            emptyEl.style.display = (isFiltering && visibleCount === 0) ? 'block' : 'none';
+          }
+        }
+
+        function toggleBookmark(id) {
+          if (!id || !articleMetaById[id]) return;
+          var idx = bookmarkedIds.indexOf(id);
+          if (idx !== -1) {
+            bookmarkedIds.splice(idx, 1);
+          } else {
+            bookmarkedIds.unshift(id);
+          }
+          writeBookmarks(bookmarkedIds);
+          renderBookmarksUi();
+          applyEditionSearch();
+        }
+
+        function clearEditionFilters() {
+          input.value = '';
+          bookmarksOnly = false;
+          renderBookmarksUi();
+          applyEditionSearch();
+        }
+
+        input.addEventListener('input', applyEditionSearch);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && input.value) {
+            e.preventDefault();
+            input.value = '';
+            applyEditionSearch();
+            input.focus();
+          }
+        });
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            input.value = '';
+            applyEditionSearch();
+            input.focus();
+          });
+        }
+        if (resetBtn) resetBtn.addEventListener('click', clearEditionFilters);
+        if (drawerToggleBtn) {
+          drawerToggleBtn.addEventListener('click', function () {
+            setDrawerOpen(!drawerOpen);
+          });
+        }
+        if (drawerCloseBtn) {
+          drawerCloseBtn.addEventListener('click', function () {
+            setDrawerOpen(false);
+          });
+        }
+        if (filterToggleBtn) {
+          filterToggleBtn.addEventListener('click', function () {
+            bookmarksOnly = !bookmarksOnly;
+            renderBookmarksUi();
+            applyEditionSearch();
+          });
+        }
+        if (drawerFilterBtn) {
+          drawerFilterBtn.addEventListener('click', function () {
+            bookmarksOnly = !bookmarksOnly;
+            renderBookmarksUi();
+            applyEditionSearch();
+          });
+        }
+        if (drawerClearBtn) {
+          drawerClearBtn.addEventListener('click', function () {
+            bookmarkedIds = [];
+            bookmarksOnly = false;
+            writeBookmarks(bookmarkedIds);
+            renderBookmarksUi();
+            applyEditionSearch();
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var toggleBtn = e.target && e.target.closest ? e.target.closest('[data-bookmark-toggle]') : null;
+          if (toggleBtn) {
+            toggleBookmark(toggleBtn.getAttribute('data-bookmark-toggle') || '');
+            return;
+          }
+          var removeBtn = e.target && e.target.closest ? e.target.closest('[data-bookmark-remove]') : null;
+          if (removeBtn) {
+            var rmId = removeBtn.getAttribute('data-bookmark-remove') || '';
+            var pos = bookmarkedIds.indexOf(rmId);
+            if (pos !== -1) {
+              bookmarkedIds.splice(pos, 1);
+              writeBookmarks(bookmarkedIds);
+              renderBookmarksUi();
+              applyEditionSearch();
+            }
+          }
+        });
+
+        window.addEventListener('storage', function (e) {
+          if (!e || e.key === BOOKMARKS_UI.storageKey || e.key === null) {
+            bookmarkedIds = readBookmarks();
+            renderBookmarksUi();
+            applyEditionSearch();
+          }
+        });
+
+        bookmarkedIds = readBookmarks();
+        renderBookmarksUi();
+        applyEditionSearch();
+      }
+
+      function initArticleShareCopy() {
+        document.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('[data-copy-article-url]') : null;
+          if (!btn) return;
+          var url = btn.getAttribute('data-copy-article-url') || window.location.href;
+          var doneLabel = btn.getAttribute('data-copy-done') || 'Kopiert';
+          var defaultLabel = btn.getAttribute('data-copy-default') || 'Link kopieren';
+
+          function markCopied() {
+            btn.textContent = doneLabel;
+            btn.classList.add('is-copied');
+            window.setTimeout(function () {
+              btn.textContent = defaultLabel;
+              btn.classList.remove('is-copied');
+            }, 2200);
+          }
+
+          function fallbackCopy() {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = url;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              markCopied();
+            } catch (err) {}
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(markCopied, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      function initFloatingQuickNav() {
+        var nav = document.querySelector('[data-floating-nav]');
+        var select = document.querySelector('[data-floating-rubric-select]');
+        var topBtn = document.querySelector('[data-floating-top-btn]');
+        if (!nav || !select) return;
+
+        var sectionIds = READER_UI.sectionIds || [];
+        var bannerEl = document.querySelector('[data-consent-banner]');
+
+        function updateFloatingNav() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          if (y > 320) {
+            nav.removeAttribute('hidden');
+          } else {
+            nav.setAttribute('hidden', '');
+          }
+          var bannerOpen = Boolean(bannerEl && bannerEl.style.display !== 'none');
+          nav.classList.toggle('is-banner-open', bannerOpen);
+
+          var activeId = sectionIds[0] || 'ueberregional';
+          for (var i = 0; i < sectionIds.length; i++) {
+            var sec = document.getElementById(sectionIds[i]);
+            if (!sec || sec.style.display === 'none') continue;
+            if (sec.getBoundingClientRect().top <= 150) {
+              activeId = sectionIds[i];
+            }
+          }
+          if (select.value !== activeId) {
+            select.value = activeId;
+          }
+        }
+
+        select.addEventListener('change', function () {
+          var target = document.getElementById(select.value);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        if (topBtn) {
+          topBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        window.addEventListener('scroll', updateFloatingNav, { passive: true });
+        window.addEventListener('thailand-aktuell:consent', updateFloatingNav);
+        updateFloatingNav();
+      }
+
+      function initArticleSpeech() {
+        var controls = document.querySelectorAll('[data-speech-controls]');
+        if (!controls.length) return;
+        var hasSpeech = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+        if (!hasSpeech) {
+          controls.forEach(function (el) { el.style.display = 'none'; });
+          return;
+        }
+
+        var synth = window.speechSynthesis;
+        var activeId = null;
+        var status = 'idle';
+        var chunks = [];
+        var chunkIndex = 0;
+        var token = 0;
+
+        function ensureEnd(s) {
+          var t = (s || '').replace(/\\s+/g, ' ').trim();
+          if (!t) return '';
+          return /[.!?。！？…]$/.test(t) ? t : t + '.';
+        }
+
+        function splitChunks(text, maxLen) {
+          var clean = (text || '').replace(/\\s+/g, ' ').trim();
+          if (!clean) return [];
+          if (clean.length <= maxLen) return [clean];
+          var parts = clean.split(/(?<=[.!?。！？])\\s+|(?<=[。！？])/).map(function (s) { return s.trim(); }).filter(Boolean);
+          var out = [];
+          var cur = '';
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            if (p.length > maxLen) {
+              if (cur) { out.push(cur); cur = ''; }
+              var rem = p;
+              while (rem.length > maxLen) {
+                var slice = rem.slice(0, maxLen);
+                var cut = Math.max(slice.lastIndexOf(', '), slice.lastIndexOf('; '), slice.lastIndexOf('，'), slice.lastIndexOf(' '));
+                if (cut > Math.floor(maxLen * 0.45)) {
+                  out.push(rem.slice(0, cut + 1).trim());
+                  rem = rem.slice(cut + 1).trim();
+                } else {
+                  out.push(slice.trim());
+                  rem = rem.slice(maxLen).trim();
+                }
+              }
+              if (rem) out.push(rem);
+            } else {
+              var cand = cur ? cur + ' ' + p : p;
+              if (cand.length <= maxLen) cur = cand;
+              else { if (cur) out.push(cur); cur = p; }
+            }
+          }
+          if (cur) out.push(cur);
+          return out;
+        }
+
+        function pickVoice() {
+          try {
+            var voices = synth.getVoices ? synth.getVoices() : [];
+            if (!voices || !voices.length) return null;
+            var pref = SPEECH_UI.langTag.toLowerCase();
+            var base = SPEECH_UI.langCode.toLowerCase();
+            for (var i = 0; i < voices.length; i++) {
+              if ((voices[i].lang || '').toLowerCase().replace('_', '-') === pref) return voices[i];
+            }
+            for (var j = 0; j < voices.length; j++) {
+              var vLang = (voices[j].lang || '').toLowerCase().replace('_', '-');
+              if (vLang === base || vLang.indexOf(base + '-') === 0) return voices[j];
+            }
+          } catch (e) {}
+          return null;
+        }
+
+        var queueActive = false;
+        var queueMode = null;
+        var queueTracks = [];
+        var queueIndex = 0;
+        var rate = 1;
+        var stateListeners = [];
+
+        function getSpeechState() {
+          return {
+            activeId: activeId,
+            status: status,
+            supported: true,
+            queueActive: queueActive,
+            queueMode: queueMode,
+            queueIndex: queueIndex,
+            queueTotal: queueTracks.length,
+            rate: rate,
+          };
+        }
+
+        function notifySpeechState() {
+          syncButtons();
+          var snapshot = getSpeechState();
+          for (var i = 0; i < stateListeners.length; i++) {
+            try { stateListeners[i](snapshot); } catch (e) {}
+          }
+        }
+
+        function syncButtons() {
+          document.querySelectorAll('[data-speech-toggle]').forEach(function (btn) {
+            var id = btn.getAttribute('data-speech-toggle');
+            var stopBtn = document.querySelector('[data-speech-stop="' + id + '"]');
+            var isCur = activeId === id;
+            var isPlaying = isCur && status === 'playing';
+            var isPaused = isCur && status === 'paused';
+            btn.classList.toggle('is-playing', isPlaying);
+            btn.classList.toggle('is-paused', isPaused);
+            btn.setAttribute('data-speech-state', isPlaying ? 'playing' : (isPaused ? 'paused' : 'idle'));
+            btn.setAttribute('aria-pressed', (isPlaying || isPaused) ? 'true' : 'false');
+            btn.textContent = isPlaying
+              ? ('❚❚ ' + SPEECH_UI.pauseLabel)
+              : (isPaused ? ('▶ ' + SPEECH_UI.resumeLabel) : ('▶ ' + SPEECH_UI.listenLabel));
+            if (stopBtn) {
+              if (isPlaying || isPaused) stopBtn.removeAttribute('hidden');
+              else stopBtn.setAttribute('hidden', '');
+            }
+          });
+        }
+
+        function stopSpeech() {
+          token += 1;
+          activeId = null;
+          status = 'idle';
+          chunks = [];
+          chunkIndex = 0;
+          queueActive = false;
+          queueMode = null;
+          queueTracks = [];
+          queueIndex = 0;
+          try { synth.cancel(); } catch (e) {}
+          notifySpeechState();
+        }
+
+        function startQueueTrack(trackIdx, myToken) {
+          if (myToken !== token) return;
+          while (trackIdx < queueTracks.length) {
+            var tr = queueTracks[trackIdx];
+            var nextChunks = splitChunks(tr.text, 220);
+            if (nextChunks.length > 0) {
+              queueActive = true;
+              queueIndex = trackIdx;
+              activeId = tr.id;
+              chunks = nextChunks;
+              chunkIndex = 0;
+              status = 'playing';
+              notifySpeechState();
+              speakChunk(0, myToken);
+              return;
+            }
+            trackIdx += 1;
+          }
+          stopSpeech();
+        }
+
+        function speakChunk(idx, myToken) {
+          if (myToken !== token) return;
+          if (idx >= chunks.length) {
+            if (queueActive && queueIndex + 1 < queueTracks.length) {
+              startQueueTrack(queueIndex + 1, myToken);
+              return;
+            }
+            stopSpeech();
+            return;
+          }
+          chunkIndex = idx;
+          status = 'playing';
+          notifySpeechState();
+          var utt = new window.SpeechSynthesisUtterance(chunks[idx]);
+          utt.lang = SPEECH_UI.langTag;
+          utt.rate = rate;
+          utt.pitch = 1;
+          var v = pickVoice();
+          if (v) utt.voice = v;
+          utt.onend = function () {
+            if (myToken !== token || status !== 'playing') return;
+            speakChunk(idx + 1, myToken);
+          };
+          utt.onerror = function () {
+            if (myToken !== token) return;
+            if (status === 'playing') stopSpeech();
+          };
+          synth.speak(utt);
+        }
+
+        function pauseCurrent() {
+          status = 'paused';
+          notifySpeechState();
+          try { if (synth.pause) synth.pause(); } catch (err) {}
+        }
+
+        function resumeCurrent() {
+          if (synth.paused && synth.resume) {
+            status = 'playing';
+            notifySpeechState();
+            try { synth.resume(); return; } catch (err) {}
+          }
+          token += 1;
+          var resumeToken = token;
+          try { synth.cancel(); } catch (err) {}
+          speakChunk(chunkIndex, resumeToken);
+        }
+
+        function extractArticleText(articleEl) {
+          var pieces = [];
+          var h3 = articleEl.querySelector('h3');
+          if (h3 && h3.textContent) pieces.push(ensureEnd(h3.textContent));
+          var sub = articleEl.querySelector('.subhead');
+          if (sub && sub.textContent) pieces.push(ensureEnd(sub.textContent));
+          articleEl.querySelectorAll('.article-body p').forEach(function (p) {
+            if (p.textContent) pieces.push(ensureEnd(p.textContent));
+          });
+          return pieces.join(' ').trim();
+        }
+
+        SPEECH_CONTROLLER = {
+          getState: getSpeechState,
+          extractArticleTextById: function (articleId) {
+            var el = document.querySelector('article[data-article-id="' + articleId + '"]');
+            return el ? extractArticleText(el) : '';
+          },
+          subscribe: function (fn) {
+            stateListeners.push(fn);
+            fn(getSpeechState());
+          },
+          playQueue: function (tracks, startIdx, mode) {
+            if (!tracks || !tracks.length) { stopSpeech(); return; }
+            token += 1;
+            var myToken = token;
+            queueTracks = tracks.slice();
+            queueMode = mode;
+            queueActive = true;
+            var safeIdx = Math.max(0, Math.min(startIdx || 0, queueTracks.length - 1));
+            try { synth.cancel(); } catch (e) {}
+            startQueueTrack(safeIdx, myToken);
+          },
+          togglePlayPause: function () {
+            if (status === 'playing') pauseCurrent();
+            else if (status === 'paused') resumeCurrent();
+          },
+          nextTrack: function () {
+            if (!queueActive || !queueTracks.length) return;
+            if (queueIndex + 1 >= queueTracks.length) { stopSpeech(); return; }
+            token += 1;
+            var myToken = token;
+            try { synth.cancel(); } catch (e) {}
+            startQueueTrack(queueIndex + 1, myToken);
+          },
+          prevTrack: function () {
+            if (!queueActive || !queueTracks.length) return;
+            var targetIdx = queueIndex > 0 ? queueIndex - 1 : 0;
+            token += 1;
+            var myToken = token;
+            try { synth.cancel(); } catch (e) {}
+            startQueueTrack(targetIdx, myToken);
+          },
+          setRate: function (nextRate) {
+            rate = Math.max(0.5, Math.min(2, Number(nextRate) || 1));
+            notifySpeechState();
+            if (status === 'playing' && chunks.length) {
+              token += 1;
+              var myToken = token;
+              try { synth.cancel(); } catch (e) {}
+              speakChunk(chunkIndex, myToken);
+            }
+          },
+          toggleArticleById: function (articleId) {
+            if (!articleId) return;
+            if (activeId === articleId && status === 'playing') {
+              pauseCurrent();
+              return;
+            }
+            if (activeId === articleId && status === 'paused') {
+              resumeCurrent();
+              return;
+            }
+            var articleEl = document.querySelector('article[data-article-id="' + articleId + '"]');
+            if (!articleEl) return;
+            var text = extractArticleText(articleEl);
+            var nextChunks = splitChunks(text, 220);
+            if (!nextChunks.length) return;
+            token += 1;
+            var playToken = token;
+            activeId = articleId;
+            chunks = nextChunks;
+            chunkIndex = 0;
+            queueActive = false;
+            queueMode = null;
+            queueTracks = [];
+            queueIndex = 0;
+            status = 'playing';
+            try { synth.cancel(); } catch (err) {}
+            notifySpeechState();
+            speakChunk(0, playToken);
+          },
+          stop: stopSpeech,
+        };
+
+        document.addEventListener('click', function (e) {
+          var stopTarget = e.target && e.target.closest ? e.target.closest('[data-speech-stop]') : null;
+          if (stopTarget) {
+            stopSpeech();
+            return;
+          }
+          var toggleTarget = e.target && e.target.closest ? e.target.closest('[data-speech-toggle]') : null;
+          if (!toggleTarget) return;
+          var id = toggleTarget.getAttribute('data-speech-toggle');
+          if (!id) return;
+
+          if (activeId === id && status === 'playing') {
+            pauseCurrent();
+            return;
+          }
+
+          if (activeId === id && status === 'paused') {
+            resumeCurrent();
+            return;
+          }
+
+          var articleEl = toggleTarget.closest('article');
+          if (!articleEl) return;
+          var text = extractArticleText(articleEl);
+          var nextChunks = splitChunks(text, 220);
+          if (!nextChunks.length) return;
+
+          token += 1;
+          var playToken = token;
+          activeId = id;
+          chunks = nextChunks;
+          chunkIndex = 0;
+          queueActive = false;
+          queueMode = null;
+          queueTracks = [];
+          queueIndex = 0;
+          status = 'playing';
+          try { synth.cancel(); } catch (err) {}
+          notifySpeechState();
+          speakChunk(0, playToken);
+        });
+
+        window.addEventListener('beforeunload', stopSpeech);
+      }
+
+      var READING_PREFS_KEY = ${JSON.stringify(READING_PREFS_STORAGE_KEY)};
+      var READING_SIZES = ['sm', 'md', 'lg', 'xl'];
+
+      function initReadingPreferences() {
+        var prefs = { theme: 'paper', fontSize: 'md' };
+        try {
+          var raw = localStorage.getItem(READING_PREFS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === 'paper' || parsed.theme === 'sepia' || parsed.theme === 'dark')) {
+              prefs.theme = parsed.theme;
+            }
+            if (parsed && READING_SIZES.indexOf(parsed.fontSize) !== -1) {
+              prefs.fontSize = parsed.fontSize;
+            }
+          }
+        } catch (e) {}
+
+        function applyPrefs() {
+          document.documentElement.setAttribute('data-reading-theme', prefs.theme);
+          document.documentElement.setAttribute('data-reading-size', prefs.fontSize);
+          document.querySelectorAll('[data-reading-theme-btn]').forEach(function (btn) {
+            var isActive = btn.getAttribute('data-reading-theme-btn') === prefs.theme;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          var idx = READING_SIZES.indexOf(prefs.fontSize);
+          var dec = document.querySelector('[data-reading-size-btn="-1"]');
+          var inc = document.querySelector('[data-reading-size-btn="1"]');
+          if (dec) dec.disabled = idx <= 0;
+          if (inc) inc.disabled = idx >= READING_SIZES.length - 1;
+        }
+
+        function savePrefs() {
+          try { localStorage.setItem(READING_PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+        }
+
+        document.addEventListener('click', function (e) {
+          var themeBtn = e.target && e.target.closest ? e.target.closest('[data-reading-theme-btn]') : null;
+          if (themeBtn) {
+            var nextTheme = themeBtn.getAttribute('data-reading-theme-btn');
+            if (nextTheme === 'paper' || nextTheme === 'sepia' || nextTheme === 'dark') {
+              prefs.theme = nextTheme;
+              savePrefs();
+              applyPrefs();
+            }
+            return;
+          }
+          var sizeBtn = e.target && e.target.closest ? e.target.closest('[data-reading-size-btn]') : null;
+          if (sizeBtn) {
+            var delta = parseInt(sizeBtn.getAttribute('data-reading-size-btn') || '0', 10);
+            var curIdx = READING_SIZES.indexOf(prefs.fontSize);
+            if (curIdx === -1) curIdx = 1;
+            var nextIdx = Math.max(0, Math.min(READING_SIZES.length - 1, curIdx + delta));
+            prefs.fontSize = READING_SIZES[nextIdx];
+            savePrefs();
+            applyPrefs();
+          }
+        });
+
+        applyPrefs();
+      }
+
+      var FX_RATES = ${JSON.stringify(
+        Object.fromEntries(fxRates.map((r) => [r.code, r.thbPerUnit]))
+      )};
+      var FX_LOCALE = ${JSON.stringify(NUMBER_LOCALES[edition.lang])};
+      var FX_INVALID_TEXT = ${JSON.stringify(converterLabels.invalidAmountText)};
+      var FX_RATE_TEMPLATE = ${JSON.stringify(converterLabels.rateNote('__CODE__', '__RATE__'))};
+
+      function initBahtConverter() {
+        var root = document.querySelector('[data-fx-converter="true"]');
+        if (!root) return;
+        var amountInput = root.querySelector('[data-fx-amount="true"]');
+        var currencySelect = root.querySelector('[data-fx-currency="true"]');
+        var swapBtn = root.querySelector('[data-fx-swap="true"]');
+        var dirEl = root.querySelector('[data-fx-direction="true"]');
+        var resultEl = root.querySelector('[data-fx-result="true"]');
+        var rateNoteEl = root.querySelector('[data-fx-rate-note="true"]');
+        if (!amountInput || !currencySelect || !resultEl) return;
+
+        var direction = 'to-thb';
+
+        function fmtNum(val) {
+          try {
+            return new Intl.NumberFormat(FX_LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val);
+          } catch (e) {
+            return val.toFixed(2);
+          }
+        }
+
+        function parseAmt(raw) {
+          var s = String(raw || '').trim().replace(/\\s+/g, '');
+          if (!s) return null;
+          var hasC = s.indexOf(',') !== -1;
+          var hasD = s.indexOf('.') !== -1;
+          if (hasC && hasD) {
+            s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\\./g, '').replace(',', '.') : s.replace(/,/g, '');
+          } else if (hasC) {
+            s = s.replace(',', '.');
+          }
+          if (!/^\\d+(?:\\.\\d+)?$/.test(s)) return null;
+          var n = parseFloat(s);
+          return isFinite(n) && n >= 0 && n <= 1000000000 ? n : null;
+        }
+
+        function update() {
+          var code = currencySelect.value || 'EUR';
+          var rate = FX_RATES[code];
+          if (dirEl) {
+            dirEl.textContent = direction === 'to-thb' ? code + ' → THB' : 'THB → ' + code;
+          }
+          var amt = parseAmt(amountInput.value);
+          if (amt === null || !rate) {
+            resultEl.textContent = FX_INVALID_TEXT;
+            if (rateNoteEl) rateNoteEl.textContent = '';
+            return;
+          }
+          var out = direction === 'to-thb' ? amt * rate : amt / rate;
+          resultEl.textContent = direction === 'to-thb' ? '= ' + fmtNum(out) + ' ฿' : '= ' + fmtNum(out) + ' ' + code;
+          if (rateNoteEl) {
+            rateNoteEl.textContent = FX_RATE_TEMPLATE.replace('__CODE__', code).replace('__RATE__', fmtNum(rate));
+          }
+        }
+
+        amountInput.addEventListener('input', update);
+        currencySelect.addEventListener('change', update);
+        if (swapBtn) {
+          swapBtn.addEventListener('click', function () {
+            direction = direction === 'to-thb' ? 'from-thb' : 'to-thb';
+            update();
+          });
+        }
+        update();
+      }
+
+      function initThailandMap() {
+        var drawer = document.querySelector('[data-thailand-map-drawer="true"]');
+        if (!drawer || !THAILAND_MAP_DATA || !Array.isArray(THAILAND_MAP_DATA.regions)) return;
+        var toolbarBtn = document.querySelector('[data-map-drawer-toggle="true"]');
+        var mastheadBtn = document.querySelector('[data-masthead-map-toggle="true"]');
+        var closeBtn = drawer.querySelector('[data-map-drawer-close="true"]');
+        var tabs = Array.prototype.slice.call(drawer.querySelectorAll('[data-map-region-tab]'));
+        var pins = Array.prototype.slice.call(drawer.querySelectorAll('[data-map-pin]'));
+        var islands = Array.prototype.slice.call(drawer.querySelectorAll('[data-map-island]'));
+        var mainland = drawer.querySelector('[data-map-mainland="true"]');
+        var pageEl = drawer.querySelector('[data-map-page="true"]');
+        var countEl = drawer.querySelector('[data-map-article-count="true"]');
+        var titleEl = drawer.querySelector('[data-map-title="true"]');
+        var subEl = drawer.querySelector('[data-map-subtitle="true"]');
+        var jumpEl = drawer.querySelector('[data-map-jump-rubric="true"]');
+        var tempEl = drawer.querySelector('[data-map-temp="true"]');
+        var sumEl = drawer.querySelector('[data-map-weather-summary="true"]');
+        var daysEl = drawer.querySelector('[data-map-days="true"]');
+        var articlesEl = drawer.querySelector('[data-map-articles="true"]');
+
+        var byId = {};
+        THAILAND_MAP_DATA.regions.forEach(function (r) { byId[r.rubricId] = r; });
+        var mapOpen = false;
+        var activeId = THAILAND_MAP_DATA.initialRegionId || 'bangkok';
+
+        function setMapOpen(next) {
+          mapOpen = Boolean(next);
+          if (mapOpen) {
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-bookmarks-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-briefing-drawer'));
+            drawer.removeAttribute('hidden');
+          } else {
+            drawer.setAttribute('hidden', '');
+          }
+          [toolbarBtn, mastheadBtn].forEach(function (btn) {
+            if (!btn) return;
+            btn.setAttribute('aria-expanded', mapOpen ? 'true' : 'false');
+            btn.classList.toggle('is-drawer-open', mapOpen);
+          });
+        }
+
+        function jumpToAnchor(anchorId) {
+          setMapOpen(false);
+          window.dispatchEvent(new CustomEvent('thailand-aktuell:clear-edition-filters'));
+          if (anchorId) {
+            var target = document.getElementById(anchorId.replace(/^#/, ''));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function selectRegion(regionId) {
+          var reg = byId[regionId] || byId.bangkok || THAILAND_MAP_DATA.regions[0];
+          if (!reg) return;
+          activeId = reg.rubricId;
+          var isNational = activeId === 'ueberregional';
+
+          tabs.forEach(function (t) {
+            var on = t.getAttribute('data-map-region-tab') === activeId;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          pins.forEach(function (p) {
+            var on = p.getAttribute('data-map-pin') === activeId;
+            p.classList.toggle('is-active', on);
+            p.setAttribute('aria-pressed', on ? 'true' : 'false');
+            var dot = p.querySelector('.th-map-pin-dot');
+            if (dot) dot.setAttribute('r', on ? '5.8' : '4.4');
+            var lbl = p.querySelector('.th-map-pin-label');
+            if (lbl) {
+              lbl.setAttribute('font-size', on ? '11' : '10.2');
+              lbl.setAttribute('font-weight', on ? '700' : '600');
+            }
+          });
+          if (mainland) mainland.classList.toggle('is-national-active', isNational);
+          islands.forEach(function (isl) {
+            var id = isl.getAttribute('data-map-island');
+            isl.classList.toggle('is-national-active', isNational || id === activeId);
+          });
+
+          if (pageEl) pageEl.textContent = reg.editionPage;
+          if (countEl) countEl.textContent = reg.articleCountText;
+          if (titleEl) titleEl.textContent = reg.title;
+          if (subEl) subEl.textContent = reg.subtitle;
+          if (jumpEl) {
+            jumpEl.setAttribute('href', '#' + reg.rubricId);
+            jumpEl.textContent = reg.jumpText + ' →';
+          }
+          if (tempEl) tempEl.textContent = reg.currentC + '°C';
+          if (sumEl) sumEl.textContent = reg.weatherSummary;
+
+          if (daysEl) {
+            daysEl.textContent = '';
+            (reg.days || []).forEach(function (d) {
+              var card = document.createElement('div');
+              card.className = 'th-map-day';
+              var top = document.createElement('div');
+              top.className = 'th-map-day-top';
+              var strong = document.createElement('strong');
+              strong.textContent = d.dayLabel;
+              var temp = document.createElement('span');
+              temp.className = 'th-map-day-temp';
+              temp.textContent = d.highC + '° / ' + d.lowC + '°';
+              top.appendChild(strong);
+              top.appendChild(temp);
+              var sub = document.createElement('div');
+              sub.className = 'th-map-day-sub';
+              var cond = document.createElement('span');
+              cond.textContent = d.conditionText;
+              var rain = document.createElement('span');
+              rain.className = 'th-map-day-rain';
+              rain.textContent = THAILAND_MAP_DATA.rainChanceShort + ' ' + d.rainPct + '%';
+              sub.appendChild(cond);
+              sub.appendChild(rain);
+              card.appendChild(top);
+              card.appendChild(sub);
+              daysEl.appendChild(card);
+            });
+          }
+
+          if (articlesEl) {
+            articlesEl.textContent = '';
+            (reg.articles || []).forEach(function (a) {
+              var li = document.createElement('li');
+              li.className = 'th-map-art-item';
+              var meta = document.createElement('div');
+              meta.className = 'th-map-art-meta';
+              var kick = document.createElement('span');
+              kick.className = 'th-map-art-kicker';
+              kick.textContent = a.kicker;
+              var s1 = document.createElement('span');
+              s1.textContent = '·';
+              var loc = document.createElement('span');
+              loc.textContent = a.location;
+              var s2 = document.createElement('span');
+              s2.textContent = '·';
+              var rt = document.createElement('span');
+              rt.className = 'meta-mono';
+              rt.textContent = a.readingTimeText;
+              meta.appendChild(kick);
+              meta.appendChild(s1);
+              meta.appendChild(loc);
+              meta.appendChild(s2);
+              meta.appendChild(rt);
+              var link = document.createElement('a');
+              link.className = 'th-map-art-link';
+              link.setAttribute('href', '#' + a.anchorId);
+              link.setAttribute('data-map-jump-link', 'true');
+              link.textContent = a.headline;
+              li.appendChild(meta);
+              li.appendChild(link);
+              articlesEl.appendChild(li);
+            });
+          }
+        }
+
+        if (toolbarBtn) toolbarBtn.addEventListener('click', function () { setMapOpen(!mapOpen); });
+        if (mastheadBtn) mastheadBtn.addEventListener('click', function () { setMapOpen(!mapOpen); });
+        if (closeBtn) closeBtn.addEventListener('click', function () { setMapOpen(false); });
+        window.addEventListener('thailand-aktuell:close-map-drawer', function () { setMapOpen(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mapOpen) setMapOpen(false);
+        });
+
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            selectRegion(t.getAttribute('data-map-region-tab') || '');
+          });
+        });
+        pins.forEach(function (p) {
+          p.addEventListener('click', function () {
+            selectRegion(p.getAttribute('data-map-pin') || '');
+          });
+          p.addEventListener('dblclick', function () {
+            jumpToAnchor(p.getAttribute('data-map-pin') || '');
+          });
+          p.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectRegion(p.getAttribute('data-map-pin') || '');
+            }
+          });
+        });
+        islands.forEach(function (isl) {
+          isl.addEventListener('click', function () {
+            selectRegion(isl.getAttribute('data-map-island') || '');
+          });
+        });
+        if (mainland) {
+          mainland.addEventListener('click', function () {
+            selectRegion('ueberregional');
+          });
+        }
+        drawer.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('[data-map-jump-link="true"]') : null;
+          if (a) {
+            e.preventDefault();
+            jumpToAnchor(a.getAttribute('href') || '');
+          }
+        });
+
+        selectRegion(activeId);
+      }
+
+      function initAudioBriefing() {
+        var drawer = document.querySelector('[data-briefing-drawer="true"]');
+        if (!drawer || !BRIEFING_DATA) return;
+        var toggleBtn = document.querySelector('[data-briefing-drawer-toggle="true"]');
+        var toolbarBadge = document.querySelector('[data-briefing-toolbar-badge="true"]');
+        var closeBtn = drawer.querySelector('[data-briefing-drawer-close="true"]');
+        var durationEl = drawer.querySelector('[data-briefing-duration="true"]');
+        var statusEl = drawer.querySelector('[data-briefing-status="true"]');
+        var progressEl = drawer.querySelector('[data-briefing-progress="true"]');
+        var rubricEl = drawer.querySelector('[data-briefing-rubric="true"]');
+        var headlineEl = drawer.querySelector('[data-briefing-headline="true"]');
+        var prevBtn = drawer.querySelector('[data-briefing-prev="true"]');
+        var playBtn = drawer.querySelector('[data-briefing-play="true"]');
+        var nextBtn = drawer.querySelector('[data-briefing-next="true"]');
+        var stopBtn = drawer.querySelector('[data-briefing-stop="true"]');
+        var unsupportedEl = drawer.querySelector('[data-briefing-unsupported="true"]');
+        var emptyEl = drawer.querySelector('[data-briefing-empty="true"]');
+        var digestGrid = drawer.querySelector('[data-briefing-digest-grid="true"]');
+        var queueList = drawer.querySelector('[data-briefing-queue-list="true"]');
+        var tabs = Array.prototype.slice.call(drawer.querySelectorAll('[data-briefing-tab]'));
+        var rateBtns = Array.prototype.slice.call(drawer.querySelectorAll('[data-briefing-rate]'));
+
+        var miniBar = document.querySelector('[data-briefing-mini-bar="true"]');
+        var miniCount = document.querySelector('[data-briefing-mini-count="true"]');
+        var miniRubric = document.querySelector('[data-briefing-mini-rubric="true"]');
+        var miniHeadline = document.querySelector('[data-briefing-mini-headline="true"]');
+        var miniPlayBtn = document.querySelector('[data-briefing-mini-play="true"]');
+        var miniNextBtn = document.querySelector('[data-briefing-mini-next="true"]');
+        var miniStopBtn = document.querySelector('[data-briefing-mini-stop="true"]');
+        var miniOpenBtn = document.querySelector('[data-briefing-mini-open="true"]');
+
+        var L = BRIEFING_DATA.labels;
+        var editionById = {};
+        (BRIEFING_DATA.editionItems || []).forEach(function (it) { editionById[it.id] = it; });
+
+        var drawerOpen = false;
+        var activeMode = 'briefing';
+        var bookmarkedIds = [];
+        var rateVal = 1;
+        var speechState = SPEECH_CONTROLLER
+          ? SPEECH_CONTROLLER.getState()
+          : { activeId: null, status: 'idle', supported: false, queueActive: false, queueMode: null, queueIndex: 0, queueTotal: 0, rate: 1 };
+
+        function readSavedBookmarkIds() {
+          try {
+            var raw = localStorage.getItem(BOOKMARKS_UI.storageKey);
+            var parsed = raw ? JSON.parse(raw) : {};
+            var list = parsed && Array.isArray(parsed[BOOKMARKS_UI.issueSlug]) ? parsed[BOOKMARKS_UI.issueSlug] : [];
+            return list.filter(function (id) { return Boolean(editionById[id]); });
+          } catch (e) {
+            return [];
+          }
+        }
+        bookmarkedIds = readSavedBookmarkIds();
+
+        function getItemsForMode(mode) {
+          if (mode === 'briefing') return BRIEFING_DATA.briefingItems || [];
+          if (mode === 'edition') return BRIEFING_DATA.editionItems || [];
+          var out = [];
+          for (var i = 0; i < bookmarkedIds.length; i++) {
+            if (editionById[bookmarkedIds[i]]) out.push(editionById[bookmarkedIds[i]]);
+          }
+          return out;
+        }
+
+        function formatApproxMinutes(items, mode, rate) {
+          if (!items.length) return '';
+          var r = rate > 0.25 ? rate : 1;
+          var mins = 1;
+          if (mode === 'briefing') {
+            var chars = 0;
+            for (var i = 0; i < items.length; i++) chars += (items[i].briefingSpeechText || '').length;
+            mins = Math.max(1, Math.round(chars / (950 * r)));
+          } else {
+            var sum = 0;
+            for (var j = 0; j < items.length; j++) sum += Math.max(1, items[j].readingMinutes || 1);
+            mins = Math.max(1, Math.round(sum / r));
+          }
+          return mins <= 1 ? L.durationOneLabel : L.durationManyTemplate.replace('__M__', String(mins));
+        }
+
+        function setBriefingOpen(next) {
+          drawerOpen = Boolean(next);
+          if (drawerOpen) {
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-bookmarks-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-map-drawer'));
+            drawer.removeAttribute('hidden');
+          } else {
+            drawer.setAttribute('hidden', '');
+          }
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', drawerOpen ? 'true' : 'false');
+            toggleBtn.classList.toggle('is-drawer-open', drawerOpen);
+          }
+          renderAll();
+        }
+
+        function jumpToAnchor(anchorId) {
+          setBriefingOpen(false);
+          window.dispatchEvent(new CustomEvent('thailand-aktuell:clear-edition-filters'));
+          if (anchorId) {
+            var target = document.getElementById(anchorId.replace(/^#/, ''));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function startQueueFrom(mode, startIdx) {
+          if (!SPEECH_CONTROLLER) return;
+          var items = getItemsForMode(mode);
+          if (!items.length) return;
+          var tracks = items.map(function (it) {
+            var text = mode === 'briefing'
+              ? it.briefingSpeechText
+              : (SPEECH_CONTROLLER.extractArticleTextById(it.id) || it.headline);
+            return { id: it.id, text: text };
+          });
+          SPEECH_CONTROLLER.playQueue(tracks, startIdx, mode);
+        }
+
+        function renderQueueList(items) {
+          if (!queueList) return;
+          queueList.textContent = '';
+          var playingThisMode = speechState.queueActive && speechState.queueMode === activeMode && (speechState.status === 'playing' || speechState.status === 'paused');
+          items.forEach(function (it, idx) {
+            var isCur = playingThisMode && speechState.queueIndex === idx && speechState.activeId === it.id;
+            var isPlaying = isCur && speechState.status === 'playing';
+            var li = document.createElement('li');
+            li.className = 'briefing-queue-row';
+            li.setAttribute('data-active-track', isCur ? 'true' : 'false');
+            var left = document.createElement('div');
+            left.className = 'briefing-queue-left';
+            var pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = 'briefing-item-play' + (isPlaying ? ' is-playing' : '');
+            pBtn.textContent = isPlaying ? '❚❚' : '▶';
+            pBtn.setAttribute('aria-label', (isPlaying ? L.pauseLabel : L.playFromHereLabel) + ': ' + it.headline);
+            pBtn.disabled = !speechState.supported;
+            pBtn.addEventListener('click', function () {
+              if (isCur && SPEECH_CONTROLLER) SPEECH_CONTROLLER.togglePlayPause();
+              else startQueueFrom(activeMode, idx);
+            });
+            var info = document.createElement('div');
+            info.style.minWidth = '0';
+            var meta = document.createElement('div');
+            meta.className = 'briefing-card-meta';
+            meta.style.fontSize = '10px';
+            var num = document.createElement('span');
+            num.className = 'briefing-num';
+            num.textContent = String(idx + 1).padStart(2, '0');
+            var rub = document.createElement('span');
+            rub.className = 'briefing-rubric';
+            rub.textContent = it.rubricTitle;
+            var rt = document.createElement('span');
+            rt.className = 'meta-mono';
+            rt.textContent = '· ' + it.readingTimeText;
+            meta.appendChild(num);
+            meta.appendChild(rub);
+            meta.appendChild(rt);
+            var titleLink = document.createElement('a');
+            titleLink.className = 'briefing-queue-title';
+            titleLink.setAttribute('href', '#' + it.anchorId);
+            titleLink.setAttribute('data-briefing-jump-link', 'true');
+            titleLink.textContent = it.headline;
+            info.appendChild(meta);
+            info.appendChild(titleLink);
+            left.appendChild(pBtn);
+            left.appendChild(info);
+            var readLink = document.createElement('a');
+            readLink.className = 'briefing-card-read';
+            readLink.setAttribute('href', '#' + it.anchorId);
+            readLink.setAttribute('data-briefing-jump-link', 'true');
+            readLink.textContent = L.readArticleLabel + ' →';
+            li.appendChild(left);
+            li.appendChild(readLink);
+            queueList.appendChild(li);
+          });
+        }
+
+        function renderAll() {
+          var items = getItemsForMode(activeMode);
+          var isAnyQueue = speechState.queueActive && (speechState.status === 'playing' || speechState.status === 'paused');
+          var isCurModeQueue = isAnyQueue && speechState.queueMode === activeMode;
+          var activeSourceItems = isAnyQueue ? getItemsForMode(speechState.queueMode) : items;
+          var activeItem = isAnyQueue ? (activeSourceItems[speechState.queueIndex] || items[0] || null) : (items[0] || null);
+          var dispNum = isAnyQueue ? (speechState.queueIndex + 1) : (items.length ? 1 : 0);
+          var dispTotal = isAnyQueue ? speechState.queueTotal : items.length;
+
+          // Update tabs & counts
+          tabs.forEach(function (t) {
+            var m = t.getAttribute('data-briefing-tab');
+            var on = m === activeMode;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (m === 'briefing') t.textContent = L.modeBriefingTemplate.replace('__N__', String((BRIEFING_DATA.briefingItems || []).length));
+            else if (m === 'bookmarks') t.textContent = L.modeBookmarksTemplate.replace('__N__', String(bookmarkedIds.length));
+            else if (m === 'edition') t.textContent = L.modeEditionTemplate.replace('__N__', String((BRIEFING_DATA.editionItems || []).length));
+          });
+
+          if (toolbarBadge) {
+            if (isAnyQueue) {
+              toolbarBadge.textContent = (speechState.queueIndex + 1) + '/' + speechState.queueTotal;
+              toolbarBadge.removeAttribute('hidden');
+            } else {
+              toolbarBadge.setAttribute('hidden', '');
+            }
+          }
+          if (toggleBtn) toggleBtn.classList.toggle('is-active', isAnyQueue && !drawerOpen);
+
+          if (durationEl) {
+            var durText = formatApproxMinutes(items, activeMode, rateVal);
+            durationEl.textContent = durText;
+            if (durText) durationEl.removeAttribute('hidden');
+            else durationEl.setAttribute('hidden', '');
+          }
+          if (unsupportedEl) {
+            if (!speechState.supported) unsupportedEl.removeAttribute('hidden');
+            else unsupportedEl.setAttribute('hidden', '');
+          }
+          if (statusEl) {
+            statusEl.classList.toggle('is-playing', isAnyQueue && speechState.status === 'playing');
+            statusEl.classList.toggle('is-paused', isAnyQueue && speechState.status === 'paused');
+            statusEl.textContent = (isAnyQueue && speechState.status === 'playing')
+              ? L.playingStatusLabel
+              : ((isAnyQueue && speechState.status === 'paused') ? L.pausedStatusLabel : L.readyStatusLabel);
+          }
+          if (progressEl) {
+            progressEl.textContent = dispTotal > 0
+              ? L.trackProgressTemplate.replace('__C__', String(dispNum)).replace('__T__', String(dispTotal))
+              : '';
+          }
+          if (rubricEl) rubricEl.textContent = activeItem ? activeItem.rubricTitle : '';
+          if (headlineEl) headlineEl.textContent = activeItem ? activeItem.headline : L.emptyBookmarksHeading;
+
+          if (prevBtn) prevBtn.disabled = !isAnyQueue || speechState.queueIndex <= 0;
+          if (nextBtn) nextBtn.disabled = !isAnyQueue || speechState.queueIndex + 1 >= speechState.queueTotal;
+          if (stopBtn) {
+            if (isAnyQueue) stopBtn.removeAttribute('hidden');
+            else stopBtn.setAttribute('hidden', '');
+          }
+          if (playBtn) {
+            playBtn.disabled = !speechState.supported || !items.length;
+            if (isCurModeQueue && speechState.status === 'playing') playBtn.textContent = '❚❚ ' + L.pauseLabel;
+            else if (isCurModeQueue && speechState.status === 'paused') playBtn.textContent = '▶ ' + L.resumeLabel;
+            else playBtn.textContent = '▶ ' + (activeMode === 'briefing' ? L.playBriefingLabel : L.playQueueLabel);
+          }
+
+          rateBtns.forEach(function (rb) {
+            var v = Number(rb.getAttribute('data-briefing-rate'));
+            var on = Math.abs(v - rateVal) < 0.01;
+            rb.classList.toggle('is-active', on);
+            rb.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+
+          if (!items.length) {
+            if (emptyEl) emptyEl.removeAttribute('hidden');
+            if (digestGrid) digestGrid.setAttribute('hidden', '');
+            if (queueList) queueList.setAttribute('hidden', '');
+          } else if (activeMode === 'briefing') {
+            if (emptyEl) emptyEl.setAttribute('hidden', '');
+            if (digestGrid) {
+              digestGrid.removeAttribute('hidden');
+              digestGrid.querySelectorAll('[data-briefing-item]').forEach(function (card) {
+                var idx = Number(card.getAttribute('data-briefing-item'));
+                var aid = card.getAttribute('data-article-id');
+                var isCur = isCurModeQueue && speechState.queueIndex === idx && speechState.activeId === aid;
+                var isPl = isCur && speechState.status === 'playing';
+                card.setAttribute('data-active-track', isCur ? 'true' : 'false');
+                var btn = card.querySelector('[data-briefing-play-item]');
+                if (btn) {
+                  btn.disabled = !speechState.supported;
+                  btn.classList.toggle('is-playing', isPl);
+                  btn.textContent = isPl ? ('❚❚ ' + L.pauseLabel) : ('▶ ' + L.playFromHereLabel);
+                }
+              });
+            }
+            if (queueList) queueList.setAttribute('hidden', '');
+          } else {
+            if (emptyEl) emptyEl.setAttribute('hidden', '');
+            if (digestGrid) digestGrid.setAttribute('hidden', '');
+            if (queueList) {
+              queueList.removeAttribute('hidden');
+              renderQueueList(items);
+            }
+          }
+
+          // Collapsed Now-Playing mini strip
+          if (miniBar) {
+            if (isAnyQueue && !drawerOpen && activeItem) {
+              miniBar.removeAttribute('hidden');
+              if (miniCount) miniCount.textContent = (speechState.queueIndex + 1) + '/' + speechState.queueTotal;
+              if (miniRubric) miniRubric.textContent = activeItem.rubricTitle;
+              if (miniHeadline) miniHeadline.textContent = activeItem.headline;
+              if (miniPlayBtn) {
+                miniPlayBtn.textContent = speechState.status === 'playing'
+                  ? ('❚❚ ' + L.pauseLabel)
+                  : ('▶ ' + L.resumeLabel);
+              }
+              if (miniNextBtn) miniNextBtn.disabled = speechState.queueIndex + 1 >= speechState.queueTotal;
+            } else {
+              miniBar.setAttribute('hidden', '');
+            }
+          }
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', function () { setBriefingOpen(!drawerOpen); });
+        if (closeBtn) closeBtn.addEventListener('click', function () { setBriefingOpen(false); });
+        if (miniOpenBtn) miniOpenBtn.addEventListener('click', function () { setBriefingOpen(true); });
+        window.addEventListener('thailand-aktuell:close-briefing-drawer', function () { setBriefingOpen(false); });
+        window.addEventListener('thailand-aktuell:bookmarks-updated', function (ev) {
+          bookmarkedIds = (ev && Array.isArray(ev.detail)) ? ev.detail.slice() : readSavedBookmarkIds();
+          renderAll();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawerOpen) setBriefingOpen(false);
+        });
+
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            activeMode = t.getAttribute('data-briefing-tab') || 'briefing';
+            renderAll();
+          });
+        });
+
+        rateBtns.forEach(function (rb) {
+          rb.addEventListener('click', function () {
+            rateVal = Number(rb.getAttribute('data-briefing-rate')) || 1;
+            if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.setRate(rateVal);
+            else renderAll();
+          });
+        });
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function () {
+            var isCurModeQueue = speechState.queueActive && speechState.queueMode === activeMode && (speechState.status === 'playing' || speechState.status === 'paused');
+            if (isCurModeQueue && SPEECH_CONTROLLER) SPEECH_CONTROLLER.togglePlayPause();
+            else startQueueFrom(activeMode, 0);
+          });
+        }
+        if (prevBtn) prevBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.prevTrack(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.nextTrack(); });
+        if (stopBtn) stopBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.stop(); });
+        if (miniPlayBtn) miniPlayBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.togglePlayPause(); });
+        if (miniNextBtn) miniNextBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.nextTrack(); });
+        if (miniStopBtn) miniStopBtn.addEventListener('click', function () { if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.stop(); });
+
+        drawer.addEventListener('click', function (e) {
+          var playItemBtn = e.target && e.target.closest ? e.target.closest('[data-briefing-play-item]') : null;
+          if (playItemBtn) {
+            var idx = Number(playItemBtn.getAttribute('data-briefing-play-item'));
+            var card = playItemBtn.closest('[data-briefing-item]');
+            var aid = card ? card.getAttribute('data-article-id') : '';
+            var isCur = speechState.queueActive && speechState.queueMode === 'briefing' && speechState.queueIndex === idx && speechState.activeId === aid;
+            if (isCur && SPEECH_CONTROLLER) SPEECH_CONTROLLER.togglePlayPause();
+            else startQueueFrom('briefing', idx);
+            return;
+          }
+          var jumpLink = e.target && e.target.closest ? e.target.closest('[data-briefing-jump-link="true"]') : null;
+          if (jumpLink) {
+            e.preventDefault();
+            jumpToAnchor(jumpLink.getAttribute('href') || '');
+          }
+        });
+
+        if (SPEECH_CONTROLLER) {
+          SPEECH_CONTROLLER.subscribe(function (nextState) {
+            speechState = nextState;
+            rateVal = nextState.rate || rateVal;
+            renderAll();
+          });
+        } else {
+          renderAll();
+        }
+      }
+
+      function initFocusReader() {
+        var modal = document.querySelector('[data-focus-reader-modal="true"]');
+        if (!modal) return;
+        var articleEls = Array.prototype.slice.call(document.querySelectorAll('article[data-searchable-article="true"][data-article-id]'));
+        if (!articleEls.length) return;
+
+        var articleIds = articleEls.map(function (el) { return el.getAttribute('data-article-id') || ''; }).filter(Boolean);
+        var articleMap = {};
+        articleEls.forEach(function (el) {
+          var id = el.getAttribute('data-article-id');
+          if (id) articleMap[id] = el;
+        });
+
+        var progressBtn = document.querySelector('[data-focus-progress-btn="true"]');
+        var progressLabelEl = document.querySelector('[data-focus-progress-label="true"]');
+        var progressFillEl = document.querySelector('[data-focus-progress-fill="true"]');
+        var scrollProgressEl = modal.querySelector('[data-focus-scroll-progress="true"]');
+        var scrollAreaEl = modal.querySelector('[data-focus-scroll-area="true"]');
+        var rubricEl = modal.querySelector('[data-focus-rubric="true"]');
+        var counterEl = modal.querySelector('[data-focus-counter="true"]');
+        var readingTimeEl = modal.querySelector('[data-focus-reading-time="true"]');
+        var listenBtn = modal.querySelector('[data-focus-listen-btn="true"]');
+        var stopBtn = modal.querySelector('[data-focus-stop-btn="true"]');
+        var bmBtn = modal.querySelector('[data-focus-bookmark-btn="true"]');
+        var bmLabelEl = modal.querySelector('[data-focus-bookmark-label="true"]');
+        var readToggleBtn = modal.querySelector('[data-focus-read-toggle="true"]');
+        var readToggleLabelEl = modal.querySelector('[data-focus-read-toggle-label="true"]');
+        var closeBtn = modal.querySelector('[data-focus-close-btn="true"]');
+        var metaEl = modal.querySelector('[data-focus-meta="true"]');
+        var headlineEl = modal.querySelector('[data-focus-headline="true"]');
+        var subheadEl = modal.querySelector('[data-focus-subhead="true"]');
+        var figureEl = modal.querySelector('[data-focus-figure="true"]');
+        var imgEl = modal.querySelector('[data-focus-img="true"]');
+        var figcaptionEl = modal.querySelector('[data-focus-figcaption="true"]');
+        var pullquoteEl = modal.querySelector('[data-focus-pullquote="true"]');
+        var bodyEl = modal.querySelector('[data-focus-body="true"]');
+        var shareEl = modal.querySelector('[data-focus-share="true"]');
+        var jumpPaperBtn = modal.querySelector('[data-focus-jump-paper="true"]');
+        var prevBtn = modal.querySelector('[data-focus-prev="true"]');
+        var prevTitleEl = modal.querySelector('[data-focus-prev-title="true"]');
+        var nextBtn = modal.querySelector('[data-focus-next="true"]');
+        var nextTitleEl = modal.querySelector('[data-focus-next-title="true"]');
+
+        var readIds = [];
+        var activeId = null;
+        var bookmarkedIds = [];
+        var speechState = SPEECH_CONTROLLER ? SPEECH_CONTROLLER.getState() : { activeId: null, status: 'idle', supported: false };
+
+        function loadReadIds() {
+          try {
+            var raw = localStorage.getItem(FOCUS_UI.storageKey);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return [];
+            var arr = parsed[FOCUS_UI.issueSlug];
+            if (!Array.isArray(arr)) return [];
+            var out = [];
+            for (var i = 0; i < arr.length; i++) {
+              var id = typeof arr[i] === 'string' ? arr[i].trim() : '';
+              if (id && articleMap[id] && out.indexOf(id) === -1) out.push(id);
+            }
+            return out;
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveReadIds(next) {
+          readIds = next.slice();
+          try {
+            var map = {};
+            var raw = localStorage.getItem(FOCUS_UI.storageKey);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) map = parsed;
+            }
+            map[FOCUS_UI.issueSlug] = readIds;
+            localStorage.setItem(FOCUS_UI.storageKey, JSON.stringify(map));
+          } catch (e) {}
+        }
+
+        function loadCurrentBookmarks() {
+          try {
+            var raw = localStorage.getItem(BOOKMARKS_UI.storageKey);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return [];
+            var list = parsed[BOOKMARKS_UI.issueSlug];
+            return Array.isArray(list) ? list : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function syncProgressUi() {
+          var total = articleIds.length;
+          var count = readIds.length;
+          var pct = total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0;
+          if (progressLabelEl) {
+            progressLabelEl.textContent = FOCUS_UI.progressTemplate
+              .replace('__R__', String(count))
+              .replace('__T__', String(total));
+          }
+          if (progressFillEl) {
+            progressFillEl.style.width = pct + '%';
+          }
+          if (progressBtn) {
+            var lbl = count >= total ? FOCUS_UI.allReadLabel : FOCUS_UI.continueUnreadLabel;
+            progressBtn.title = lbl;
+            progressBtn.setAttribute('aria-label', lbl + ' (' + count + '/' + total + ')');
+          }
+
+          articleEls.forEach(function (el) {
+            var id = el.getAttribute('data-article-id') || '';
+            var isRead = readIds.indexOf(id) !== -1;
+            el.setAttribute('data-article-read', isRead ? 'true' : 'false');
+            var badge = el.querySelector('[data-read-badge-btn]');
+            if (badge) {
+              badge.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+              if (isRead) badge.removeAttribute('hidden');
+              else badge.setAttribute('hidden', '');
+            }
+          });
+
+          if (activeId) syncModalControls();
+        }
+
+        function syncModalControls() {
+          if (!activeId) return;
+          var isRead = readIds.indexOf(activeId) !== -1;
+          if (readToggleBtn && readToggleLabelEl) {
+            readToggleBtn.classList.toggle('is-read', isRead);
+            readToggleBtn.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+            readToggleLabelEl.textContent = isRead ? FOCUS_UI.markUnreadLabel : FOCUS_UI.markReadLabel;
+          }
+          var isBm = bookmarkedIds.indexOf(activeId) !== -1;
+          if (bmBtn && bmLabelEl) {
+            bmBtn.classList.toggle('is-active', isBm);
+            bmBtn.setAttribute('aria-pressed', isBm ? 'true' : 'false');
+            bmLabelEl.textContent = isBm ? BOOKMARKS_UI.bookmarkedLabel : BOOKMARKS_UI.bookmarkLabel;
+          }
+          if (listenBtn && stopBtn) {
+            if (!SPEECH_CONTROLLER) {
+              listenBtn.setAttribute('hidden', '');
+              stopBtn.setAttribute('hidden', '');
+            } else {
+              listenBtn.removeAttribute('hidden');
+              var isCur = speechState.activeId === activeId;
+              var isPlaying = isCur && speechState.status === 'playing';
+              var isPaused = isCur && speechState.status === 'paused';
+              listenBtn.classList.toggle('is-active', isPlaying);
+              listenBtn.textContent = isPlaying
+                ? ('❚❚ ' + SPEECH_UI.pauseLabel)
+                : (isPaused ? ('▶ ' + SPEECH_UI.resumeLabel) : ('▶ ' + SPEECH_UI.listenLabel));
+              if (isPlaying || isPaused) stopBtn.removeAttribute('hidden');
+              else stopBtn.setAttribute('hidden', '');
+            }
+          }
+        }
+
+        function getArticleHeadline(id) {
+          var el = articleMap[id];
+          if (!el) return '';
+          var h3 = el.querySelector('h3');
+          return h3 && h3.textContent ? h3.textContent.trim() : '';
+        }
+
+        function renderArticleIntoModal(id) {
+          var el = articleMap[id];
+          if (!el) return;
+          var idx = articleIds.indexOf(id);
+          activeId = id;
+
+          if (readIds.indexOf(id) === -1) {
+            var nextRead = readIds.concat([id]);
+            saveReadIds(nextRead);
+          }
+
+          var rubricTitle = el.getAttribute('data-rubric-title') || '';
+          var readingTime = el.getAttribute('data-reading-time-text') || '';
+          var kickerEl = el.querySelector('.article-meta .kicker');
+          var locEl = el.querySelector('[data-article-location="true"]');
+          var bylineEl = el.querySelector('[data-article-byline="true"]');
+          var h3 = el.querySelector('h3');
+          var sub = el.querySelector('.subhead');
+          var srcFig = el.querySelector('figure');
+          var srcImg = srcFig ? srcFig.querySelector('img') : null;
+          var srcCap = srcFig ? srcFig.querySelector('figcaption') : null;
+          var srcQuote = el.querySelector('.pullquote');
+          var srcParas = el.querySelectorAll('.article-body p');
+
+          if (rubricEl) rubricEl.textContent = rubricTitle;
+          if (counterEl) {
+            counterEl.textContent = FOCUS_UI.articlePositionTemplate
+              .replace('__I__', String(idx + 1))
+              .replace('__T__', String(articleIds.length));
+          }
+          if (readingTimeEl) readingTimeEl.textContent = readingTime;
+
+          if (metaEl) {
+            while (metaEl.firstChild) metaEl.removeChild(metaEl.firstChild);
+            var parts = [
+              { text: kickerEl ? kickerEl.textContent.trim() : '', cls: 'kicker' },
+              { text: locEl ? locEl.textContent.trim() : '', cls: '' },
+              { text: bylineEl ? bylineEl.textContent.trim() : '', cls: '' }
+            ].filter(function (p) { return p.text; });
+            parts.forEach(function (p, pIdx) {
+              if (pIdx > 0) {
+                var dot = document.createElement('span');
+                dot.setAttribute('aria-hidden', 'true');
+                dot.textContent = '·';
+                metaEl.appendChild(dot);
+              }
+              var sp = document.createElement('span');
+              if (p.cls) sp.className = p.cls;
+              sp.textContent = p.text;
+              metaEl.appendChild(sp);
+            });
+          }
+
+          if (headlineEl) headlineEl.textContent = h3 ? h3.textContent.trim() : '';
+          if (subheadEl) {
+            var subTxt = sub ? sub.textContent.trim() : '';
+            subheadEl.textContent = subTxt;
+            if (subTxt) subheadEl.removeAttribute('hidden');
+            else subheadEl.setAttribute('hidden', '');
+          }
+
+          if (figureEl && imgEl && figcaptionEl) {
+            var imgSrc = srcImg ? srcImg.getAttribute('src') : '';
+            if (imgSrc && isSafeImg(imgSrc)) {
+              imgEl.setAttribute('src', imgSrc);
+              imgEl.setAttribute('alt', (srcImg && srcImg.getAttribute('alt')) || (h3 ? h3.textContent.trim() : ''));
+              figcaptionEl.textContent = srcCap ? srcCap.textContent.trim() : '';
+              figureEl.removeAttribute('hidden');
+            } else {
+              imgEl.removeAttribute('src');
+              figcaptionEl.textContent = '';
+              figureEl.setAttribute('hidden', '');
+            }
+          }
+
+          if (pullquoteEl) {
+            var qTxt = srcQuote ? srcQuote.textContent.trim() : '';
+            pullquoteEl.textContent = qTxt;
+            if (qTxt) pullquoteEl.removeAttribute('hidden');
+            else pullquoteEl.setAttribute('hidden', '');
+          }
+
+          if (bodyEl) {
+            while (bodyEl.firstChild) bodyEl.removeChild(bodyEl.firstChild);
+            srcParas.forEach(function (p) {
+              var np = document.createElement('p');
+              np.textContent = p.textContent || '';
+              bodyEl.appendChild(np);
+            });
+          }
+
+          if (shareEl) {
+            while (shareEl.firstChild) shareEl.removeChild(shareEl.firstChild);
+            var srcShare = el.querySelector('.article-share-bar');
+            if (srcShare) {
+              var lbl = document.createElement('span');
+              lbl.className = 'share-label';
+              lbl.textContent = FOCUS_UI.shareLabel;
+              shareEl.appendChild(lbl);
+              var copyBtn = srcShare.querySelector('[data-copy-article-url]');
+              if (copyBtn) {
+                var cBtn = document.createElement('button');
+                cBtn.type = 'button';
+                cBtn.setAttribute('data-copy-article-url', copyBtn.getAttribute('data-copy-article-url') || '');
+                cBtn.setAttribute('data-copy-default', FOCUS_UI.copyLinkLabel);
+                cBtn.setAttribute('data-copy-done', FOCUS_UI.copiedLabel);
+                cBtn.textContent = FOCUS_UI.copyLinkLabel;
+                shareEl.appendChild(cBtn);
+              }
+              srcShare.querySelectorAll('a').forEach(function (a) {
+                var sep = document.createElement('span');
+                sep.setAttribute('aria-hidden', 'true');
+                sep.textContent = '·';
+                shareEl.appendChild(sep);
+                var na = document.createElement('a');
+                na.href = a.getAttribute('href') || '#';
+                if (a.getAttribute('target')) na.target = a.getAttribute('target');
+                if (a.getAttribute('rel')) na.rel = a.getAttribute('rel');
+                na.textContent = a.textContent || '';
+                shareEl.appendChild(na);
+              });
+            }
+          }
+
+          var prevId = idx > 0 ? articleIds[idx - 1] : null;
+          var nextId = idx >= 0 && idx < articleIds.length - 1 ? articleIds[idx + 1] : null;
+          if (prevBtn && prevTitleEl) {
+            prevBtn.disabled = !prevId;
+            prevBtn.setAttribute('data-target-id', prevId || '');
+            prevTitleEl.textContent = prevId ? getArticleHeadline(prevId) : '—';
+          }
+          if (nextBtn && nextTitleEl) {
+            nextBtn.disabled = !nextId;
+            nextBtn.setAttribute('data-target-id', nextId || '');
+            nextTitleEl.textContent = nextId ? getArticleHeadline(nextId) : '—';
+          }
+
+          if (scrollAreaEl) scrollAreaEl.scrollTop = 0;
+          if (scrollProgressEl) scrollProgressEl.style.width = '0%';
+          modal.removeAttribute('hidden');
+          document.body.style.overflow = 'hidden';
+          syncProgressUi();
+          syncModalControls();
+        }
+
+        function closeModal() {
+          if (!activeId && modal.hasAttribute('hidden')) return;
+          activeId = null;
+          modal.setAttribute('hidden', '');
+          document.body.style.overflow = '';
+        }
+
+        function openNextUnread() {
+          for (var i = 0; i < articleIds.length; i++) {
+            if (readIds.indexOf(articleIds[i]) === -1) {
+              renderArticleIntoModal(articleIds[i]);
+              return;
+            }
+          }
+          if (articleIds.length > 0) renderArticleIntoModal(articleIds[0]);
+        }
+
+        function toggleReadStatus(id) {
+          if (!id || !articleMap[id]) return;
+          var idx = readIds.indexOf(id);
+          var next = idx === -1 ? readIds.concat([id]) : readIds.filter(function (x) { return x !== id; });
+          saveReadIds(next);
+          syncProgressUi();
+        }
+
+        if (progressBtn) {
+          progressBtn.addEventListener('click', openNextUnread);
+        }
+
+        document.addEventListener('click', function (e) {
+          var openBtn = e.target && e.target.closest ? e.target.closest('[data-focus-open-btn]') : null;
+          if (openBtn) {
+            var id = openBtn.getAttribute('data-focus-open-btn');
+            if (id) renderArticleIntoModal(id);
+            return;
+          }
+          var badgeBtn = e.target && e.target.closest ? e.target.closest('[data-read-badge-btn]') : null;
+          if (badgeBtn) {
+            var bid = badgeBtn.getAttribute('data-read-badge-btn');
+            if (bid) toggleReadStatus(bid);
+          }
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            var tid = prevBtn.getAttribute('data-target-id');
+            if (tid) renderArticleIntoModal(tid);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            var tid = nextBtn.getAttribute('data-target-id');
+            if (tid) renderArticleIntoModal(tid);
+          });
+        }
+        if (readToggleBtn) {
+          readToggleBtn.addEventListener('click', function () {
+            if (activeId) toggleReadStatus(activeId);
+          });
+        }
+        if (bmBtn) {
+          bmBtn.addEventListener('click', function () {
+            if (!activeId) return;
+            var el = articleMap[activeId];
+            var cardBm = el ? el.querySelector('.bookmark-btn') : null;
+            if (cardBm) cardBm.click();
+          });
+        }
+        if (listenBtn) {
+          listenBtn.addEventListener('click', function () {
+            if (activeId && SPEECH_CONTROLLER && SPEECH_CONTROLLER.toggleArticleById) {
+              SPEECH_CONTROLLER.toggleArticleById(activeId);
+            }
+          });
+        }
+        if (stopBtn) {
+          stopBtn.addEventListener('click', function () {
+            if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.stop();
+          });
+        }
+        if (jumpPaperBtn) {
+          jumpPaperBtn.addEventListener('click', function () {
+            if (!activeId) return;
+            var el = articleMap[activeId];
+            closeModal();
+            if (el && el.scrollIntoView) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+        if (scrollAreaEl && scrollProgressEl) {
+          scrollAreaEl.addEventListener('scroll', function () {
+            var maxScroll = scrollAreaEl.scrollHeight - scrollAreaEl.clientHeight;
+            var pct = maxScroll > 0 ? Math.min(100, Math.round((scrollAreaEl.scrollTop / maxScroll) * 100)) : 100;
+            scrollProgressEl.style.width = pct + '%';
+          }, { passive: true });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!activeId || modal.hasAttribute('hidden')) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal();
+          } else if (e.key === 'ArrowLeft') {
+            var pid = prevBtn ? prevBtn.getAttribute('data-target-id') : '';
+            if (pid) { e.preventDefault(); renderArticleIntoModal(pid); }
+          } else if (e.key === 'ArrowRight') {
+            var nid = nextBtn ? nextBtn.getAttribute('data-target-id') : '';
+            if (nid) { e.preventDefault(); renderArticleIntoModal(nid); }
+          }
+        });
+
+        window.addEventListener('thailand-aktuell:bookmarks-updated', function (ev) {
+          bookmarkedIds = (ev && Array.isArray(ev.detail)) ? ev.detail.slice() : loadCurrentBookmarks();
+          syncModalControls();
+        });
+        window.addEventListener('storage', function (ev) {
+          if (ev.key === FOCUS_UI.storageKey) {
+            readIds = loadReadIds();
+            syncProgressUi();
+          }
+        });
+
+        if (SPEECH_CONTROLLER) {
+          SPEECH_CONTROLLER.subscribe(function (nextState) {
+            speechState = nextState;
+            syncModalControls();
+          });
+        }
+
+        bookmarkedIds = loadCurrentBookmarks();
+        readIds = loadReadIds();
+        syncProgressUi();
+      }
+
+      applyConsentUi(readConsent());
+      renderSlots();
+      renderVideo();
+      initArchiveFilter();
+      initEditionSearch();
+      initArticleShareCopy();
+      initFloatingQuickNav();
+      initArticleSpeech();
+      initAudioBriefing();
+      initFocusReader();
+      initReadingPreferences();
+      initBahtConverter();
+      initThailandMap();
+    })();
+  </script>${
+    archiveLinkContext === 'archive-issue'
+      ? `
+  <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:START -->
+  <script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
+  <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->`
+      : ''
+  }
+</body>
+</html>`;
+}
+
+export function triggerHtmlDownload(filename: string, htmlContent: string): void {
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

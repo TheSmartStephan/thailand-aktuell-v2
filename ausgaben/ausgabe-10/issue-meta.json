@@ -1,0 +1,461 @@
+{
+  "issueNumber": 10,
+  "slug": "ausgabe-10",
+  "isoDate": "2026-12-22",
+  "dateLine": "Dienstag, 22. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 10 · Dienstag, 22. Dezember 2026",
+  "leadHeadline": "Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab",
+  "photoCount": 10,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 10",
+      "dateLine": "Dienstag, 22. Dezember 2026",
+      "leadHeadline": "Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Schluss mit dem Kopier-Marathon: Thailands Behörden schaffen Papierkopien ab dem 4. Januar endgültig ab",
+          "Dramatische Rettung vor Krabi: Behörden befreien 240 Migranten aus versteckten Insellagern",
+          "Tödliche Job-Falle in Russland: Arbeitsministerium meldet 18 betroffene Thais und zwei Todesfälle",
+          "24-Stunden-Touristenpolizei und Mücken-Offensive: Königreich rüstet sich für die Feiertagswelle",
+          "Beschwerde bei der Menschenrechtskommission: Journalist Murray Hunter prangert Nacht auf Bangkoker Wache an"
+        ],
+        "bangkok": [
+          "Machtwechsel auf den Hochbahngleisen: Verkehrsministerium bringt Übertragung der BTS-Linien an die MRTA auf den Weg",
+          "Hochwasser-Alarm am Chao Phraya: Katastrophenschutz warnt Bangkok und sechs Provinzen vor Springflut ab 23. Dezember",
+          "Kostenlose Stadtautobahnen und Skytrain bis zwei Uhr nachts: Hauptstadt lockert den Neujahrs-Verkehr",
+          "OTOP City 2026 in Muang Thong Thani: Premier Anutin eröffnet XXL-Handwerksmesse mit über 2.900 Ständen",
+          "Fujii Kaze nennt Ersatztermin im Nationalstadion – und Klimaforscher warnen vor El-Niño-Hitzerekord 2027"
+        ],
+        "pattaya": [
+          "Todesurteile vor dem Provinzgericht Pattaya: Richter sprechen zwei Männer im Fünffach-Mordfall schuldig",
+          "Kettenreaktion auf der Thapphraya Road: Weißer BMW rammt vier Fahrzeuge in Jomtien – acht Verletzte",
+          "Goldkette für 60.000 Baht in zwei Stunden zurück: Blitz-Fahndung der Polizei an der Beach Road",
+          "Verteidigung zweifelt Autopsie an: Im australischen „Koffermord“-Prozess fällt das Urteil am 16. Februar",
+          "390-Meter-Pier in Naklua fertig und Tomorrowland 2027 bestätigt: Ostküste feiert Infrastruktur-Schub"
+        ],
+        "koh-samui": [
+          "Drei-Meter-Brecher im Golf von Thailand: Monsun zwingt Kleinboote an Land und bremst Fährverkehr vor Samui",
+          "Nathon Pier vor dem großen Umbau: Samuis wichtigstes Fährdrehkreuz rüstet für Kreuzfahrtschiffe auf",
+          "Full Moon Party direkt an Heiligabend: Koh Phangan erwartet tausende Feiernde am 24. Dezember",
+          "Pflicht-Galadinner als Preisfalle: Luxusresorts auf Koh Samui schnüren pralle Festtagskalender",
+          "Ang-Thong-Meeresnationalpark wieder offen und Codeshare-Flüge ausgebaut: Neue Impulse für die Insel"
+        ],
+        "koh-chang": [
+          "Vollbelegung zwischen weißem Sand und klarer Ostbrise: Koh Chang startet entspannt in die Weihnachtswoche",
+          "Versicherungscheck vor der Fahrt nach Trat: Was Reisende zu den regionalen Grenzhinweisen wissen sollten",
+          "Flug-Anbindung nach Trat wächst per Codeshare: Schneller vom Langstreckenflug an die Fähranleger",
+          "Fähr-Taktung auf Hochtouren: Autofähren zwischen Laem Ngop und Ao Sapparot fahren gegen den Feiertagsstau an",
+          "24-Stunden-Streifen auch auf den Ostinseln: Touristenpolizei und Nationalparkwächter verstärken Kontrollen"
+        ],
+        "phuket": [
+          "Beben im Provinzrathaus: Innenministerium versetzt Phukets Gouverneur Chotnarin Kerdsom nach Thalang-Affäre",
+          "Direkt am Passschalter vorbei zum Gepäckband: Flughafen Phuket gibt Bodenpersonal Schuld an TikTok-Panne",
+          "Drogenrazzia am Chalong Pier: Marinepolizei fasst vier Tauchboot-Mitarbeiter mit über 200 Meth-Pillen",
+          "Erneuter Brand in Patong-Rollerverleih und SOS-Rettung in Laem Panwa: Turbulente 24 Stunden für Einsatzkräfte",
+          "Nach dem 50.000-Gäste-Finale von EDC Thailand: Über 680 Sicherheitskräfte ziehen Bilanz und rüsten für Silvester"
+        ],
+        "chiang-mai": [
+          "Platz 15 der coolsten Straßen der Welt: Time Out adelt Chiang Mais historische Chang Moi Road",
+          "Globale Suchanfragen schießen hoch: Chiang Mai landet unter Thailands Top 3 – zweistelliges Plus aus Deutschland",
+          "Gipfelfrost bis fünf Grad und Wärmelampen im Zoo: Nordthailand im Griff der chinesischen Kaltluft",
+          "Razzien in Doi Saket und San Sai: Einwanderungsbehörde überprüft Mietshäuser und widerruft Visa",
+          "Trockene Winterluft im Blick: Behörden starten frühzeitige PM2.5-Überwachung vor der Brennsaison"
+        ],
+        "isaan": [
+          "14 Grad und eisige Böen im Nordosten: Der Isaan bekommt die chinesische Kältewelle am stärksten zu spüren",
+          "Das Funkschlüssel-Rätsel von Korat: Warum Autofahrer in Nakhon Ratchasima plötzlich vor verschlossenen Türen standen",
+          "Weihnachts-Heimreisewelle rollt an: Kostenlose Autobahnen und 24-Stunden-Polizeiposten entlang der Mittraphap-Route",
+          "Gesundheits- und Luft-Monitoring in Khon Kaen und Korat: Behörden warnen vor Kälte-Infekten und späten Dengue-Herden",
+          "Handwerk aus dem Nordosten auf der großen Bühne: Isaan-Manufakturen glänzen bei OTOP City 2026"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 10",
+      "dateLine": "วันอังคารที่ 22 ธันวาคม 2569",
+      "leadHeadline": "ปิดตำนาน “สำเนาถูกต้อง”: รัฐบาลไทยสั่งเลิกขอสำเนาเอกสารกระดาษทุกหน่วยงาน เริ่ม 4 มกราคม",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ปิดตำนาน “สำเนาถูกต้อง”: รัฐบาลไทยสั่งเลิกขอสำเนาเอกสารกระดาษทุกหน่วยงาน เริ่ม 4 มกราคม",
+          "ช่วยระทึก 240 ผู้อพยพกลางเกาะร้างกระบี่ หลังผู้ถูกกักขังยอมเสี่ยงชีวิตว่ายน้ำข้ามทะเลขอความช่วยเหลือ",
+          "เตือนภัยขบวนการหลอกทำงานรัสเซีย: พบเหยื่อแรงงานไทยแล้ว 18 ราย สลดเสียชีวิต 2 ศพ กระทรวงแรงงานเร่งประสานช่วย",
+          "ตำรวจท่องเที่ยวจัดชุดลาดตระเวน 24 ชั่วโมงรับเทศกาล พร้อมเปิดศึกคุมไข้เลือดออกช่วงปลายปีทั่วไทย",
+          "นักข่าวออสเตรเลีย “เมอร์เรย์ ฮันเตอร์” ยื่นคำร้อง กสม. ตรวจสอบปมถูกควบคุมตัวที่ สน.ยานนาวา"
+        ],
+        "bangkok": [
+          "กระทรวงคมนาคมเดินหน้าชง ครม. โอน “บีทีเอสสายสีเขียว-สีทอง” จาก กทม. สู่ รฟม. ปูทางตั๋วร่วม",
+          "ปภ. ประกาศเตือนด่วนน้ำทะเลหนุนสูง 23 ธ.ค.–1 ม.ค. เฝ้าระวังพื้นที่ลุ่มต่ำริมเจ้าพระยา กทม. และ 6 จังหวัด",
+          "เฮรับเทศกาล! ทางด่วน-มอเตอร์เวย์เปิดวิ่งฟรีช่วงปีใหม่ พร้อมขยายเวลาบีทีเอส-สายสีทองคืนเคานต์ดาวน์ถึงตีสอง",
+          "นายกฯ อนุทิน เปิดยิ่งใหญ่ “OTOP City 2026” ณ อิมแพ็ค เมืองทองธานี ระดมกว่า 2,900 ร้านค้าปลุกกำลังซื้อปลายปี",
+          "“ฟูจิอิ คาเสะ” เลื่อนคอนเสิร์ตสนามศุภชลาศัยไป 1 พ.ค. ด้านนักวิทย์เตือนเอลนีโญปี 2027 เสี่ยงดัชนีความร้อนแตะ 55 °C"
+        ],
+        "pattaya": [
+          "ศาลจังหวัดพัทยาสั่งประหารชีวิต 2 มือสังหาร คดีฆ่าโหดสองพี่น้องรัสเซียและครอบครัวไทย 3 ศพในชลบุรี",
+          "ระทึกถนนทัพพระยา! ชายชาวนอร์เวย์ซิ่งบีเอ็มดับเบิลยูชนกวาด 4 คันรวดรวมรถสองแถว เจ็บระนาว 8 ราย",
+          "ตำรวจพัทยาโชว์ฟอร์มเฉียบ! แกะรอย 2 ชั่วโมงตามคืนสร้อยคอทองคำมูลค่า 60,000 บาทใกล้ถนนเลียบชายหาด",
+          "คดีฆ่ายัดกระเป๋าชาวออสเตรเลียเข้าโค้งสุดท้าย: ทนายจำเลยค้านผลชันสูตร ศาลนัดฟังคำพิพากษา 16 กุมภาพันธ์",
+          "พัทยาส่งข่าวดีคู่: ท่าเรือประมง-ท่องเที่ยวนาเกลือยาว 390 เมตรสร้างเสร็จสมบูรณ์ พร้อมยืนยัน Tomorrowland กลับมาปี 2027"
+        ],
+        "koh-samui": [
+          "สมุยรับมือคลื่นมรสุม 2–3 เมตรและฝนฟ้าคะนอง 40%: เตือนเรือเล็กงดออกฝั่ง เร่งเก็บกวาดชายหาดหลังฝนหนัก",
+          "เดินหน้ายกเครื่อง “ท่าเรือหน้าทอน” ครั้งใหญ่ พร้อมขยายท่าเรือเกาะพะงันรับคลื่นนักเดินทางไฮซีซัน",
+          "ปีนี้พิเศษสุด! “ฟูลมูนปาร์ตี้” เกาะพะงันตรงกับคืนคริสต์มาสอีฟ 24 ธันวาคม คาดนักท่องเที่ยวทะลักหาดริ้น",
+          "รีสอร์ตหรูเกาะสมุยเปิดปฏิทินฉลองเทศกาลสุดอลังการ พร้อมเตือนนักท่องเที่ยวเช็ก “ค่าดินเนอร์กาล่าภาคบังคับ”",
+          "อุทยานฯ หมู่เกาะอ่างทองเปิดโซนหลักต้อนรับฤดูกาลใหม่ ด้านบางกอกแอร์เวย์สขยายโค้ดแชร์เชื่อมยุโรปเข้าสมุย"
+        ],
+        "koh-chang": [
+          "เกาะช้างเข้าสู่โหมดสวรรค์ปลายปี: แดดใสไร้ฝน 31 องศา ยอดจองหาดทรายขาว-คลองพร้าวพุ่งทะลุเพดาน",
+          "ย้ำนักเดินทางเช็กเงื่อนไขประกันภัยพื้นที่ชายแดนตราด ขณะเกาะช้าง-เกาะหมาก-เกาะกูดสงบปลอดภัย 100%",
+          "บางกอกแอร์เวย์สอัดแรงหนุนโค้ดแชร์สู่สนามบินตราด ย่นเวลาบินจากยุโรปสู่ชายหาดเกาะช้างเหลือเพียงไม่กี่ชั่วโมง",
+          "เฟอร์รี่แหลมงอบ–อ่าวสับปะรดวิ่งเต็มกำลังรับรถเทศกาล เตือนมือใหม่ใช้เกียร์ต่ำลงทางชันไก่แบ้-หาดทรายขาว",
+          "คุมเข้มหมู่เกาะช้าง: ตำรวจท่องเที่ยวเดินสายตรวจ 24 ชั่วโมง ควบคู่อุทยานฯ กวดขันพลาสติกใช้ครั้งเดียวและสมอเรือ"
+        ],
+        "phuket": [
+          "มหาดไทยสั่งย้ายด่วนผู้ว่าฯ ภูเก็ต “โชตินรินทร์ เกิดสม” สะเทือนปมสถานบันเทิงเถื่อนนอมินีกลางอำเภอถลาง",
+          "สนามบินภูเก็ตโร่แจงปมติ๊กต็อกเกอร์สิงคโปร์เดินทะลุเลี่ยงด่าน ตม. ชี้ความบกพร่องพนักงานภาคพื้นดินบริเวณทางเดินร่วม",
+          "บุกจับคาท่าเรือฉลอง! ตำรวจน้ำรวบ 4 ลูกเรือดำน้ำพร้อมยาบ้ากว่า 200 เม็ด คุมเข้มปลอดภัยทริปทะเลอันดามัน",
+          "ไฟไหม้ซ้ำร้านเช่ามอเตอร์ไซค์ป่าตองไร้คนเจ็บ ด้านโชเฟอร์รถตู้ออนไลน์ใจหล่อรุดช่วยนักท่องเที่ยวฟิลิปปินส์ส่ง SOS แหลมพันวา",
+          "ปิดฉาก EDC Thailand ยิ่งใหญ่วันละ 50,000 คน ภูเก็ตต่อยอดโมเดลกำลังพล 680 นายรับศึกคริสต์มาส-เคานต์ดาวน์"
+        ],
+        "chiang-mai": [
+          "“ถนนช้างม่อย” เชียงใหม่ผงาดติดอันดับ 15 ถนนที่เท่ที่สุดในโลกประจำปี 2026 จากการจัดอันดับของ Time Out",
+          "ยอดค้นหาเที่ยว “เชียงใหม่” พุ่งแรงติดท็อป 3 ของไทย นักเดินทางเยอรมนี-สหราชอาณาจักรโตระดับเลขสองหลัก",
+          "ลมหนาวจีนกดยอดดอยเชียงใหม่แตะ 5–15 °C สวนสัตว์เชียงใหม่เปิดโคมไฟอุ่น-ปูฟางช่วยสัตว์เมืองร้อนคลายหนาว",
+          "ตม. 5 บุกตรวจบ้านเช่าดอยสะเก็ด-สันทราย สั่งเพิกถอนวีซ่ากลุ่มฝ่าฝืน พร้อมย้ำเจ้าบ้านแจ้งที่พัก TM30 เคร่งครัด",
+          "เชียงใหม่เดินเครื่องเฝ้าระวังฝุ่น PM2.5 ต้นฤดูแล้ง เร่งดันทางเลือกจัดการเศษชีวมวลก่อนเข้าฤดูเผา"
+        ],
+        "isaan": [
+          "อีสานรับศึกหนักลมหนาวจากจีน: อุณหภูมิฮวบเหลือ 14–17 °C ลมกระโชกแรง ระดมแจกผ้าห่มพร้อมเตือนภัยไฟไหม้หน้าแล้ง",
+          "ปริศนารีโมตรถยนต์ใช้งานไม่ได้กลางเมืองโคราช! ชาวบ้านจอดรถแล้วล็อก-ปลดล็อกไม่ได้ คาดคลื่นวิทยุรบกวนย่านความถี่ใกล้เคียง",
+          "อีสานพร้อมรับคลื่นมหาชนกลับบ้านปีใหม่: มิตรภาพ–มอเตอร์เวย์ M6 เปิดวิ่งฟรี ผุดจุดพักรถและสายตรวจ 24 ชั่วโมง",
+          "โรงพยาบาลขอนแก่น-โคราชจับตา 3 โรคปลายปี: หวัดรับลมหนาว ไข้เลือดออกตกค้าง และฝุ่นควันช่วงต้นฤดูแล้ง",
+          "ผ้าไหมมัดหมี่-ผ้าย้อมครามสกลนครอวดโฉมเฉิดฉายบนเวที “OTOP City 2026” กลุ่มสตรีทอผ้าอีสานโกยออเดอร์ส่งท้ายปี"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 10",
+      "dateLine": "Tuesday, 22 December 2026",
+      "leadHeadline": "End of the Photocopy Marathon: Thai Government Offices Scrap Paper Copy Rules From 4 January",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "End of the Photocopy Marathon: Thai Government Offices Scrap Paper Copy Rules From 4 January",
+          "Dramatic Rescue Off Krabi: Authorities Free 240 Migrants From Hidden Island Camps",
+          "Deadly Job-Scam Trap Linked to Russia: Labour Ministry Reports 18 Thai Victims and Two Deaths",
+          "24-Hour Tourist Police Patrols and Nationwide Dengue Push: Kingdom Prepares for Holiday Surge",
+          "Petition to Human Rights Commission: Australian Journalist Murray Hunter Challenges Overnight Bangkok Detention"
+        ],
+        "bangkok": [
+          "Power Shift on the Elevated Tracks: Transport Ministry Moves to Transfer BTS Green and Gold Lines to MRTA",
+          "Chao Phraya High-Tide Alert: Disaster Agency Warns Bangkok and Six Provinces From 23 December",
+          "Toll-Free Expressways and 2 AM Skytrain Service: Capital Eases New Year Travel Crush",
+          "OTOP City 2026 Opens at Muang Thong Thani: PM Anutin Launches Giant Showcase With Over 2,900 Stalls",
+          "Fujii Kaze Sets New National Stadium Date—While Climate Scientists Warn of Extreme 2027 El Niño Heat"
+        ],
+        "pattaya": [
+          "Death Sentences at Pattaya Provincial Court: Judges Convict Two Men in Five-Victim Murder Case",
+          "Chain-Reaction Crash on Thapphraya Road: White BMW Strikes Four Vehicles in Jomtien, Injuring Eight",
+          "60,000-Baht Gold Necklace Recovered in Two Hours: Rapid Police Sweep Along Pattaya Beach Road",
+          "Defence Disputes Autopsy Findings: Verdict in Australian “Suitcase Murder” Trial Set for 16 February",
+          "390-Meter Naklua Pier Completed and Tomorrowland 2027 Confirmed: Eastern Seaboard Celebrates Boost"
+        ],
+        "koh-samui": [
+          "Three-Meter Breakers in the Gulf: Monsoon Keeps Small Boats Ashore and Slows Samui Ferry Crossings",
+          "Major Overhaul Ahead at Nathon Pier: Samui’s Busiest Ferry Hub Gears Up for Cruise and Peak Traffic",
+          "Full Moon Party Lands Directly on Christmas Eve: Koh Phangan Braces for 24 December Crowd",
+          "Mandatory Gala-Dinner Surcharges: Luxury Samui Resorts Roll Out Lavish—and Costly—Holiday Calendars",
+          "Ang Thong Marine Park Reopens and Codeshare Flights Expand: Fresh Tailwinds for Island Tourism"
+        ],
+        "koh-chang": [
+          "Full Occupancy Under Clear Eastern Skies: Koh Chang Glides Smoothly Into Christmas Week",
+          "Insurance Check Before Driving to Trat: What Travellers Should Know About Regional Border Notices",
+          "Trat Flight Links Strengthen via Codeshare: Faster Transfers From Long-Haul Jets to Island Ferries",
+          "Car Ferries Running Full Tilt: Laem Ngop to Ao Sapparot Vessels Battle Holiday Pier Queues",
+          "24-Hour Patrols Reach the Eastern Islands: Tourist Police and Park Rangers Step Up Holiday Checks"
+        ],
+        "phuket": [
+          "Shake-Up at Provincial Hall: Interior Ministry Transfers Phuket Governor Chotnarin Kerdsom After Thalang Row",
+          "Straight Past Immigration to Baggage Claim: Phuket Airport Blames Ground Staff After Viral TikTok Slip",
+          "Chalong Pier Drug Raid: Marine Police Arrest Four Dive-Boat Crew Members With Over 200 Meth Pills",
+          "Repeat Fire at Patong Bike Rental and Laem Panwa Villa SOS: Busy 24 Hours for Phuket Responders",
+          "After EDC Thailand’s 50,000-a-Day Finale: Over 680 Security Personnel Pivot Smoothly Toward New Year"
+        ],
+        "chiang-mai": [
+          "15th Coolest Street in the World: Time Out Crowns Chiang Mai’s Historic Chang Moi Road",
+          "Global Searches Surge: Chiang Mai Ranks Among Thailand’s Top Three With Double-Digit Growth From Germany",
+          "Five-Degree Peaks and Zoo Heat Lamps: Northern Thailand Embraces the Chinese Cold Surge",
+          "Raids in Doi Saket and San Sai: Immigration Division 5 Inspects Rental Homes and Revokes Visas",
+          "Eye on Dry Winter Air: Authorities Launch Early PM2.5 Monitoring Ahead of Burning Season"
+        ],
+        "isaan": [
+          "14 Degrees and Biting Gusts: Isaan Bears the Full Brunt of Thailand’s Chinese Cold Surge",
+          "The Key-Fob Mystery of Korat: Why Motorists in Nakhon Ratchasima Found Themselves Locked Out",
+          "Festive Homecoming Wave Builds: Free Expressways and 24-Hour Police Posts Along the Mittraphap Corridor",
+          "Health and Air Tracking in Khon Kaen and Korat: Officials Watch Cold-Season Bugs and Late Dengue Pockets",
+          "Northeastern Craftsmanship Takes Centre Stage: Isaan Cooperatives Shine at OTOP City 2026"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 10",
+      "dateLine": "Вторник, 22 декабря 2026 г.",
+      "leadHeadline": "Конец эпохи бумажных ксерокопий: с 4 января госучреждения Таиланда переходят на цифровую проверку",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Конец эпохи бумажных ксерокопий: с 4 января госучреждения Таиланда переходят на цифровую проверку",
+          "Спасены 240 мигрантов на островах Краби: пленники рискнули жизнью и доплыли до берега за помощью",
+          "Ловушка с работой в России: выявлены 18 пострадавших тайцев и двое погибших; индекс SET вырос до 1 452,85",
+          "Круглосуточные патрули туристической полиции и всенациональная кампания против лихорадки денге перед праздниками",
+          "Австралийский журналист Мюррей Хантер подал жалобу в Комиссию по правам человека из-за задержания в Яннаве"
+        ],
+        "bangkok": [
+          "Минтранс готовит передачу зелёной и золотой линий BTS от мэрии Бангкока под управление MRTA",
+          "Прилив на реке Чаупхрая: DDPM предупредил Бангкок и шесть провинций о риске подтоплений с 23 декабря по 1 января",
+          "Новогодний бонус для столицы: бесплатные платные трассы и работа BTS до двух часов ночи в ночь на 1 января",
+          "Премьер Анутин открыл «OTOP City 2026» в IMPACT: более 2 900 павильонов со всех провинций под одной крышей",
+          "Фудзии Кадзэ перенёс концерт в Бангкоке на 1 мая, а климатологи пугают индексом жары 54–55 °C в 2027 году"
+        ],
+        "pattaya": [
+          "Суд Паттайи приговорил двух мужчин к смертной казни за убийство двух российских сиблингов и тайской семьи из трёх человек",
+          "Авария на Таппрайя-роуд: 44-летний норвежец на BMW протаранил четыре автомобиля включая сонгтэу, ранены восемь человек",
+          "Два часа на всё про всё: полиция Паттайи вернула украденную золотую цепочку за 60 000 бат возле Бич-роуд",
+          "Дело об «убийстве в чемодане» в Паттайе выходит на финиш: защита оспорила вскрытие, вердикт назначен на 16 февраля",
+          "Двойной позитив для Паттайи: завершён 390-метровый пирс в Наклыа, а Tomorrowland вернётся в 2027 году"
+        ],
+        "koh-samui": [
+          "Волны 2–3 метра и грозы на Самуи: малые лодки оставлены у берега, остров наводит порядок после ливней",
+          "Масштабная модернизация пирса Натон и расширение причалов Пангана стартовали в заливе",
+          "Редкое совпадение календаря: Full Moon Party на Пангане пройдёт прямо в рождественский сочельник 24 декабря",
+          "Пятизвёздочные курорты Самуи представили праздничные программы, а эксперты напомнили об «обязательном гала-ужине»",
+          "Морской парк Ангтонг открыл главные зоны, а Bangkok Airways расширила код-шеринг для перелётов на Самуи"
+        ],
+        "koh-chang": [
+          "Ко Чанг в идеальной форме: сухое солнце 31 °C и аншлаг на Уайт-Сэнд-Бич и Клонг-Прао",
+          "Проверка страховки из-за приграничных сводок в Трате: Ко Чанг, Ко Мак и Ко Куд живут в полном спокойствии",
+          "Код-шеринг Bangkok Airways в аэропорт Трат сокращает путь из Европы до пляжей Ко Чанга",
+          "Автопаромы Лаем-Нгоп — Ао-Саппарот работают на полной мощности; водителям напомнили о торможении двигателем",
+          "Двойной дозор на Ко Чанге: круглосуточные патрули полиции и жёсткий контроль пластика и якорей в морском парке"
+        ],
+        "phuket": [
+          "МВД перевело губернатора Пхукета Чотнарина Кердсома из-за нелегального развлекательного клуба с номиналами в Таланге",
+          "Аэропорт Пхукета возложил вину на наземный персонал после того, как тиктокер из Сингапура миновал паспортный контроль",
+          "Рейд на пирсе Чалонг: морская полиция задержала четырёх членов экипажа дайв-бота с более чем 200 таблетками метамфетамина",
+          "Повторный пожар в прокате байков на Патонге обошёлся без жертв, а водитель минивэна спас филиппинского туриста на мысе Панва",
+          "После успеха EDC Thailand с 50 000 гостей в день Пхукет переводит схему из 680 силовиков на Рождество и Новый год"
+        ],
+        "chiang-mai": [
+          "Журнал Time Out включил улицу Чанг-Мой в Чиангмае в топ-15 самых крутых улиц мира 2026 года",
+          "Чиангмай вошёл в тройку самых популярных направлений Таиланда: спрос из Германии и Британии растёт двузначными темпами",
+          "Китайский холодный фронт принёс 5–15 °C на вершины Чиангмая: в зоопарке включили греющие лампы и постелили солому",
+          "Рейды Иммиграционного отдела 5 в Дой-Сакет и Сан-Сай: аннулированы визы нарушителей, владельцам жилья напомнили о TM30",
+          "Чиангмай запустил ранний мониторинг PM2.5 и программы переработки биомассы до начала сезона палов"
+        ],
+        "isaan": [
+          "Исан на острие китайского холода: 14–17 °C, шквалистый ветер, раздача одеял и пожарная тревога",
+          "Загадка запертых авто в Корате: радиопомехи массово блокируют брелоки и смарт-ключи водителей в Накхонратчасиме",
+          "Исан встречает новогоднюю волну: бесплатный проезд по Миттрапхап и моторвею M6 плюс круглосуточные посты отдыха",
+          "Больницы Кхонкэна и Кората отслеживают тройную нагрузку: зимние простуды, остаточная денге и ранняя пыль",
+          "Исанский шёлк матми и индиго из Саконнакхона стали звёздами «OTOP City 2026», принеся ткачихам крупные заказы"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 10 期",
+      "dateLine": "2026年12月22日 星期二",
+      "leadHeadline": "告别“蓝笔签字复印件”时代：泰国政府宣布自 1 月 4 日起全面停收纸质证件复印件",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "告别“蓝笔签字复印件”时代：泰国政府宣布自 1 月 4 日起全面停收纸质证件复印件",
+          "甲米外海荒岛惊险救出 240 名难民：被囚男子冒险泅渡求援揭开跨国人口贩运黑幕",
+          "赴俄高薪务工骗局曝光：已致 18 名泰人受害 2 人身亡；泰股 SET 稳步收高至 1,452.85 点",
+          "全泰旅游警察开启 24 小时不间断巡逻，卫生部同步加码岁末登革热防控",
+          "澳籍记者默里·亨特就然那哇警局羁押风波向泰国国家人权委员会正式申诉"
+        ],
+        "bangkok": [
+          "交通部拟向内阁提议签署备忘录：将 BTS 绿线与金线由曼谷市政府移交 MRTA 统筹运营",
+          "防灾减灾厅发布湄南河高潮警报：12 月 23 日至 1 月 1 日曼谷及中部六府严防河水倒灌",
+          "新年出行利好落地：曼谷多条高速免费通行，跨年夜 BTS 与金线延时运营至凌晨两点",
+          "总理阿努廷揭幕“OTOP City 2026”博览会：逾 2,900 家全国特色展商齐聚蒙通他尼",
+          "藤井风曼谷国立体育场演唱会改期至 5 月 1 日；科学家警告 2027 年厄尔尼诺或推高体感温度至 55 °C"
+        ],
+        "pattaya": [
+          "芭堤雅省法院判处两名男子死刑：涉春武里俄罗斯兄妹及泰国一家三口五尸命案",
+          "塔帕亚路连环撞车惊魂：44 岁挪威男子驾宝马连撞四车含双条车致 8 人受伤",
+          "两小时人赃并获！芭堤雅警方凭高清天网火速追回海滨路 6 万泰铢被抢金链",
+          "澳籍“行李箱谋杀案”庭审进入尾声：辩方质疑法医尸检结论，法院定于 2 月 16 日宣判",
+          "芭堤雅双喜临门：390 米纳克鲁阿渔业观光码头全面落成，Tomorrowland 官宣 2027 年重返春武里"
+        ],
+        "koh-samui": [
+          "苏梅岛迎来 2–3 米季风大浪与 40% 雷阵雨：小船禁航避风，全岛抓紧雨后清扫迎圣诞",
+          "纳通码头全面改造与帕岸岛码头扩容双线启动，全面提升海湾群岛通达力",
+          "罕见历法巧合！帕岸岛“满月派对”恰逢 12 月 24 日平安夜，哈林海滩迎双节狂欢",
+          "苏梅奢华度假村发布圣诞跨年日历，专家提醒留意“强制圣诞/跨年晚宴附加费”",
+          "安通国家海洋公园核心区重启迎客，曼谷航空拓展国际代码共享助欧洲客丝滑抵岛"
+        ],
+        "koh-chang": [
+          "象岛化身岁末艳阳天堂：干爽 31 °C 无雨好天气，白沙滩与孔抛海滩预订全线爆满",
+          "达叻府陆地边境提示引关注：象岛、麦岛与阁骨岛全程安宁，出发前宜核对旅游保险条款",
+          "曼谷航空代码共享扩容直通达叻机场，欧亚旅客免去五小时长途车程轻松登岛",
+          "兰鄂—菠萝湾汽车渡轮满负荷运转，岛上救援队叮嘱自驾新手下陡坡善用发动机制动",
+          "象岛旅游警察启动 24 小时巡逻，国家海洋公园严查一次性塑料与船只下锚伤礁"
+        ],
+        "phuket": [
+          "内政部紧急调离普吉府尹楚纳林：涉他朗县无照“代持人”娱乐场所被查风暴",
+          "新加坡网红拍视频称绕过边检走出普吉机场，机场方归咎地勤引导失误并急补漏洞",
+          "查龙码头突击缉毒：泰国水警抓获 4 名潜水船船员，当场起获逾 200 粒疯药",
+          "芭东摩托租车行二度起火幸无伤亡；网约商务车司机驰援攀瓦角求救菲律宾游客获全网点赞",
+          "EDC Thailand 日吸 5 万人圆满落幕，普吉无缝将 680 人联防模式转入圣诞跨年护航"
+        ],
+        "chiang-mai": [
+          "清迈“昌莫路”荣登《Time Out》2026 全球最酷街道第 15 名，藤编老铺与精品咖啡惊艳世界",
+          "全球旅行搜索飙升助清迈稳居泰国前三甲，德国与英国客源录得两位数强劲增长",
+          "中国冷空气令清迈高山低至 5–15 °C，清迈动物园亮起保温灯铺厚稻草助热带萌兽御寒",
+          "泰国第五移民局突击清查堆沙革与讪赛租住屋：吊销多名违规者签证并重申 TM30 申报义务",
+          "清迈抢在旱季焚烧季前启动 PM2.5 早期监测，大力扶持秸秆生物质回收替代焚烧"
+        ],
+        "isaan": [
+          "中国强冷空气正面席卷依善：晨温骤降 14–17 °C 伴强劲阵风，多府紧急派发冬被并拉响防火警报",
+          "呵叻街头怪事！无线电频率干扰令大批汽车遥控钥匙集体“罢工”，车主被迫被锁车外",
+          "依善备战新年返乡大潮：友谊公路与 M6 高速免费通行，全线设 24 小时警务驿站防疲劳驾驶",
+          "孔敬与呵叻医院严阵以待岁末三重健康考验：寒潮感冒、残余登革热与早季扬尘",
+          "依善手织泥染丝绸与沙功那空天然靛蓝闪耀“OTOP City 2026”，乡村织女喜迎年末大单"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 10",
+      "dateLine": "Mardi 22 décembre 2026",
+      "leadHeadline": "Fin du marathon des photocopies : les administrations thaïlandaises abandonnent les copies papier dès le 4 janvier",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Fin du marathon des photocopies : les administrations thaïlandaises abandonnent les copies papier dès le 4 janvier",
+          "Sauvetage dramatique au large de Krabi : les autorités libèrent 240 migrants de camps insulaires cachés",
+          "Piège mortel d’offres d’emploi en Russie : le ministère du Travail recense 18 Thaïlandais touchés et deux morts",
+          "Patrouilles de police touristique 24h/24 et offensive contre la dengue : le royaume prépare la vague des fêtes",
+          "Plainte devant la Commission des droits humains : le journaliste Murray Hunter dénonce sa nuit en garde à vue à Bangkok"
+        ],
+        "bangkok": [
+          "Passage de relais sur les viaducs : le ministère des Transports prépare le transfert des lignes BTS vers la MRTA",
+          "Alerte marée haute sur le Chao Phraya : la protection civile avertit Bangkok et six provinces dès le 23 décembre",
+          "Autoroutes gratuites et Skytrain jusqu’à 2 heures du matin : la capitale fluidifie le Nouvel An",
+          "OTOP City 2026 à Muang Thong Thani : le Premier ministre Anutin inaugure une foire géante de plus de 2 900 stands",
+          "Fujii Kaze fixe sa nouvelle date au Stade national — et les climatologues redoutent un El Niño brûlant en 2027"
+        ],
+        "pattaya": [
+          "Peines de mort au tribunal provincial de Pattaya : deux hommes reconnus coupables d’un quintuple meurtre",
+          "Carambolage sur Thapphraya Road : une BMW blanche percute quatre véhicules à Jomtien, huit blessés",
+          "Chaîne en or de 60 000 bahts retrouvée en deux heures : coup de filet éclair sur Beach Road",
+          "La défense conteste l’autopsie : le verdict du procès australien du « meurtre de la valise » fixé au 16 février",
+          "Jetée de 390 mètres achevée à Naklua et Tomorrowland 2027 confirmé : double élan pour la côte Est"
+        ],
+        "koh-samui": [
+          "Creux de trois mètres dans le golfe : la mousson cloue les petits bateaux au port autour de Koh Samui",
+          "Grand chantier à Nathon Pier : le principal port de ferries de Samui se prépare à l’affluence et aux croisières",
+          "Full Moon Party le soir même du réveillon : Koh Phangan attend des milliers de fêtards le 24 décembre",
+          "Dîners de gala obligatoires : les resorts de luxe de Koh Samui multiplient les fêtes… et les suppléments",
+          "Réouverture du parc marin d’Ang Thong et nouveaux vols en partage de code : double souffle pour l’île"
+        ],
+        "koh-chang": [
+          "Hôtels pleins sous un ciel limpide : Koh Chang aborde sereinement la semaine de Noël",
+          "Vérifier son assurance avant de partir pour Trat : ce qu’il faut savoir sur les avis frontaliers",
+          "Desserte aérienne de Trat renforcée par partage de code : plus vite de l’avion long-courrier aux ferries",
+          "Rotations à plein régime : les ferries entre Laem Ngop et Ao Sapparot luttent contre les files des fêtes",
+          "Patrouilles 24h/24 sur les îles de l’Est : police touristique et gardes du parc renforcent les contrôles"
+        ],
+        "phuket": [
+          "Séisme à la préfecture : le ministère de l’Intérieur mute le gouverneur de Phuket Chotnarin Kerdsom après l’affaire Thalang",
+          "Droit au tapis à bagages sans contrôle des passeports : l’aéroport de Phuket pointe le personnel au sol après une vidéo TikTok",
+          "Descente anti-drogue à Chalong Pier : la police maritime arrête quatre membres d’équipage avec plus de 200 pilules de méthamphétamine",
+          "Nouvel incendie dans un loueur de scooters à Patong et sauvetage SOS à Laem Panwa : 24 heures intenses pour les secours",
+          "Après les 50 000 festivaliers quotidiens d’EDC Thailand : plus de 680 agents dressent le bilan et préparent le Nouvel An"
+        ],
+        "chiang-mai": [
+          "15e rue la plus cool du monde : Time Out couronne l’historique Chang Moi Road de Chiang Mai",
+          "Les recherches mondiales s’envolent : Chiang Mai dans le top 3 thaïlandais avec une hausse à deux chiffres en Allemagne",
+          "Cinq degrés sur les cimes et lampes chauffantes au zoo : le Nord savoure l’air froid venu de Chine",
+          "Opérations à Doi Saket et San Sai : la division 5 de l’Immigration inspecte des locations et révoque des visas",
+          "Air sec sous surveillance : les autorités lancent un suivi précoce des PM2.5 avant la saison des brûlis"
+        ],
+        "isaan": [
+          "14 degrés et rafales glaciales : l’Isaan encaisse de plein fouet la vague de froid chinoise",
+          "Le mystère des clés sans contact à Korat : pourquoi des automobilistes se sont retrouvés bloqués devant leurs portières",
+          "La grande migration des fêtes s’élance : autoroutes gratuites et postes de police 24h/24 sur l’axe Mittraphap",
+          "Suivi sanitaire et atmosphérique à Khon Kaen et Korat : vigilance face aux rhumes hivernaux et aux foyers de dengue",
+          "Le savoir-faire du Nord-Est en pleine lumière : les coopératives de l’Isaan brillent à OTOP City 2026"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 10",
+      "dateLine": "Martes, 22 de diciembre de 2026",
+      "leadHeadline": "Fin al maratón de fotocopias: las oficinas públicas de Tailandia eliminan el papel a partir del 4 de enero",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Fin al maratón de fotocopias: las oficinas públicas de Tailandia eliminan el papel a partir del 4 de enero",
+          "Dramático rescate frente a Krabi: las autoridades liberan a 240 migrantes de campamentos ocultos en islas",
+          "Trampa laboral mortal vinculada a Rusia: el Ministerio de Trabajo confirma 18 tailandeses afectados y dos fallecidos",
+          "Patrullas de policía turística 24 horas y ofensiva contra el dengue: el reino se prepara para la avalancha festiva",
+          "Queja ante la Comisión de Derechos Humanos: el periodista Murray Hunter denuncia su noche detenido en Bangkok"
+        ],
+        "bangkok": [
+          "Relevo en las vías elevadas: el Ministerio de Transporte impulsa el traspaso de las líneas BTS a la MRTA",
+          "Alerta por marea alta en el Chao Phraya: Protección Civil advierte a Bangkok y seis provincias desde el 23 de diciembre",
+          "Autopistas gratuitas y Skytrain hasta las dos de la madrugada: la capital alivia el tráfico de Año Nuevo",
+          "OTOP City 2026 en Muang Thong Thani: el primer ministro Anutin inaugura una megamuestra con más de 2.900 puestos",
+          "Fujii Kaze fija nueva fecha en el Estadio Nacional mientras científicos alertan de un El Niño extremo en 2027"
+        ],
+        "pattaya": [
+          "Penas de muerte en el Tribunal Provincial de Pattaya: dos hombres condenados por un quíntuple asesinato",
+          "Colisión múltiple en Thapphraya Road: un BMW blanco embiste cuatro vehículos en Jomtien y deja ocho heridos",
+          "Cadena de oro de 60.000 bahts recuperada en dos horas: redada relámpago de la policía en Beach Road",
+          "La defensa cuestiona la autopsia: el veredicto del «caso de la maleta» australiano se dictará el 16 de febrero",
+          "Muelle de 390 metros terminado en Naklua y Tomorrowland 2027 confirmado: doble impulso para la costa este"
+        ],
+        "koh-samui": [
+          "Olas de tres metros en el golfo: el monzón deja en puerto a las barcas pequeñas y complica los ferries a Samui",
+          "Gran reforma en marcha para Nathon Pier: el principal nudo de ferries de Samui se prepara para cruceros y temporada alta",
+          "Full Moon Party justo en Nochebuena: Koh Phangan espera a miles de asistentes el 24 de diciembre",
+          "Cenas de gala obligatorias: los resorts de lujo de Koh Samui lanzan calendarios festivos... y recargos de vértigo",
+          "Reabre el Parque Marino de Ang Thong y crecen los vuelos en código compartido: nuevos vientos a favor para Samui"
+        ],
+        "koh-chang": [
+          "Lleno bajo un cielo despejado: Koh Chang entra con calma y sol en la semana de Navidad",
+          "Revisar el seguro antes de viajar a Trat: lo que conviene saber sobre los avisos fronterizos regionales",
+          "Conexiones aéreas a Trat impulsadas en código compartido: más rápido del vuelo intercontinental al ferry",
+          "Ferries a pleno rendimiento: los transbordadores entre Laem Ngop y Ao Sapparot combaten las colas festivas",
+          "Patrullas 24 horas en las islas del este: Policía Turística y guardas del parque refuerzan controles"
+        ],
+        "phuket": [
+          "Terremoto en la gobernación: Interior traslada al gobernador de Phuket Chotnarin Kerdsom tras el caso Thalang",
+          "Directo a las maletas sin pasar control de pasaportes: el aeropuerto de Phuket culpa al personal de tierra tras un vídeo en TikTok",
+          "Redada antidroga en Chalong Pier: la policía marítima detiene a cuatro tripulantes de un barco de buceo con más de 200 pastillas de metanfetamina",
+          "Nuevo incendio en un alquiler de motos en Patong y rescate SOS en Laem Panwa: 24 horas intensas para los servicios de urgencia",
+          "Tras el cierre con 50.000 asistentes diarios de EDC Thailand: más de 680 agentes hacen balance y preparan Nochevieja"
+        ],
+        "chiang-mai": [
+          "15.ª calle más cool del mundo: Time Out corona la histórica Chang Moi Road de Chiang Mai",
+          "Se disparan las búsquedas globales: Chiang Mai entra en el top 3 de Tailandia con alza de dos dígitos en Alemania",
+          "Cumbres a cinco grados y lámparas de calor en el zoo: el norte de Tailandia disfruta la ola fría china",
+          "Redadas en Doi Saket y San Sai: la División 5 de Inmigración inspecciona viviendas alquiladas y revoca visados",
+          "Vigilancia temprana sobre el aire seco: arrancan los controles preventivos de PM2.5 antes de la temporada de quemas"
+        ],
+        "isaan": [
+          "14 grados y rachas heladas: Isaan recibe de lleno el golpe de la ola de frío procedente de China",
+          "El misterio de las llaves electrónicas en Korat: por qué varios conductores quedaron bloqueados ante sus propios coches",
+          "Arranca la gran operación retorno festiva: peajes gratis y puestos policiales 24 horas en el corredor Mittraphap",
+          "Seguimiento sanitario y ambiental en Khon Kaen y Korat: alerta ante catarros invernales y focos tardíos de dengue",
+          "La artesanía del noreste brilla en el gran escaparate: cooperativas de Isaan destacan en OTOP City 2026"
+        ]
+      }
+    }
+  }
+}

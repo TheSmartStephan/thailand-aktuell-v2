@@ -1,0 +1,406 @@
+import type { ArticleData, LangCode, NewspaperEdition, RubricId } from '../data/types';
+import { getArticleSeo } from './articleSeo';
+import { estimateReadingMinutes } from './readerTools';
+import { buildArticleSpeechText } from './speechReader';
+
+export type BriefingQueueMode = 'briefing' | 'bookmarks' | 'edition';
+export type BriefingPlaybackRate = 0.85 | 1 | 1.15 | 1.3;
+
+export const BRIEFING_QUEUE_MODES: readonly BriefingQueueMode[] = ['briefing', 'bookmarks', 'edition'] as const;
+export const BRIEFING_PLAYBACK_RATES: readonly BriefingPlaybackRate[] = [0.85, 1, 1.15, 1.3] as const;
+
+export interface BriefingItem {
+  id: string;
+  anchorId: string;
+  rubricId: RubricId;
+  rubricTitle: string;
+  kicker: string;
+  location: string;
+  headline: string;
+  summary: string;
+  briefingSpeechText: string;
+  fullSpeechText: string;
+  readingMinutes: number;
+}
+
+export interface BriefingUiLabels {
+  toolbarButtonLabel: string;
+  drawerHeading: string;
+  drawerSubtitle: string;
+  closeLabel: string;
+  openDrawerLabel: string;
+  modeTabsAriaLabel: string;
+  modeBriefingLabel: (count: number) => string;
+  modeBookmarksLabel: (count: number) => string;
+  modeEditionLabel: (count: number) => string;
+  playQueueLabel: string;
+  playBriefingLabel: string;
+  pauseLabel: string;
+  resumeLabel: string;
+  stopLabel: string;
+  prevTrackLabel: string;
+  nextTrackLabel: string;
+  speedLabel: string;
+  trackProgressLabel: (current: number, total: number) => string;
+  durationApproxLabel: (minutes: number) => string;
+  readyStatusLabel: string;
+  playingStatusLabel: string;
+  pausedStatusLabel: string;
+  playFromHereLabel: string;
+  readArticleLabel: string;
+  nowPlayingLabel: string;
+  emptyBookmarksHeading: string;
+  emptyBookmarksBody: string;
+  unsupportedNotice: string;
+}
+
+export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
+  de: {
+    toolbarButtonLabel: 'Briefing',
+    drawerHeading: '60-Sekunden-Briefing & Audio-Warteschlange',
+    drawerSubtitle: 'Die 8 Aufmacher im Schnellüberblick — oder die Ausgabe fortlaufend anhören',
+    closeLabel: 'Briefing schließen',
+    openDrawerLabel: 'Briefing öffnen',
+    modeTabsAriaLabel: 'Wiedergabeliste wählen',
+    modeBriefingLabel: (n) => `60-Sek.-Briefing (${n})`,
+    modeBookmarksLabel: (n) => `Merkliste (${n})`,
+    modeEditionLabel: (n) => `Gesamte Ausgabe (${n})`,
+    playQueueLabel: 'Abspielen',
+    playBriefingLabel: 'Briefing anhören',
+    pauseLabel: 'Pause',
+    resumeLabel: 'Fortsetzen',
+    stopLabel: 'Stopp',
+    prevTrackLabel: 'Vorheriger Beitrag',
+    nextTrackLabel: 'Nächster Beitrag',
+    speedLabel: 'Tempo',
+    trackProgressLabel: (c, t) => `Beitrag ${c} von ${t}`,
+    durationApproxLabel: (m) => (m <= 1 ? 'ca. 1 Min.' : `ca. ${m} Min.`),
+    readyStatusLabel: 'Bereit',
+    playingStatusLabel: 'Läuft',
+    pausedStatusLabel: 'Pausiert',
+    playFromHereLabel: 'Ab hier hören',
+    readArticleLabel: 'Zum Artikel',
+    nowPlayingLabel: 'Audio-Warteschlange',
+    emptyBookmarksHeading: 'Noch keine Artikel in der Merkliste',
+    emptyBookmarksBody:
+      'Klicken Sie bei beliebigen Artikeln auf „Merken“, um Ihre persönliche Audio-Warteschlange zusammenzustellen.',
+    unsupportedNotice: 'Die Sprachausgabe wird von diesem Browser nicht unterstützt — der Schnellüberblick bleibt lesbar.',
+  },
+  th: {
+    toolbarButtonLabel: 'สรุปข่าว',
+    drawerHeading: 'สรุปข่าว 60 วินาที & คิวฟังต่อเนื่อง',
+    drawerSubtitle: '8 ข่าวเด่นประจำฉบับแบบกระชับ — หรือฟังต่อเนื่องทั้งฉบับ',
+    closeLabel: 'ปิดสรุปข่าว',
+    openDrawerLabel: 'เปิดสรุปข่าว',
+    modeTabsAriaLabel: 'เลือกเพลย์ลิสต์เสียง',
+    modeBriefingLabel: (n) => `สรุป 60 วิ (${n})`,
+    modeBookmarksLabel: (n) => `รายการที่บันทึก (${n})`,
+    modeEditionLabel: (n) => `ทั้งฉบับ (${n})`,
+    playQueueLabel: 'เล่น',
+    playBriefingLabel: 'ฟังสรุปข่าว',
+    pauseLabel: 'พัก',
+    resumeLabel: 'เล่นต่อ',
+    stopLabel: 'หยุด',
+    prevTrackLabel: 'ข่าวก่อนหน้า',
+    nextTrackLabel: 'ข่าวถัดไป',
+    speedLabel: 'ความเร็ว',
+    trackProgressLabel: (c, t) => `ข่าวที่ ${c} จาก ${t}`,
+    durationApproxLabel: (m) => `ประมาณ ${Math.max(1, m)} นาที`,
+    readyStatusLabel: 'พร้อมฟัง',
+    playingStatusLabel: 'กำลังอ่าน',
+    pausedStatusLabel: 'พักชั่วคราว',
+    playFromHereLabel: 'ฟังจากข่าวนี้',
+    readArticleLabel: 'อ่านข่าวเต็ม',
+    nowPlayingLabel: 'คิวฟังเสียง',
+    emptyBookmarksHeading: 'ยังไม่มีข่าวในรายการที่บันทึก',
+    emptyBookmarksBody: 'กดปุ่ม “บันทึก” ในบทความที่สนใจเพื่อสร้างคิวฟังส่วนตัวของคุณ',
+    unsupportedNotice: 'เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง แต่ยังสามารถอ่านสรุปข่าวได้ตามปกติ',
+  },
+  en: {
+    toolbarButtonLabel: 'Briefing',
+    drawerHeading: '60-Second Briefing & Audio Queue',
+    drawerSubtitle: 'All 8 lead stories at a glance — or listen straight through the edition',
+    closeLabel: 'Close briefing',
+    openDrawerLabel: 'Open briefing',
+    modeTabsAriaLabel: 'Choose audio queue',
+    modeBriefingLabel: (n) => `60-Sec. Briefing (${n})`,
+    modeBookmarksLabel: (n) => `Reading List (${n})`,
+    modeEditionLabel: (n) => `Full Edition (${n})`,
+    playQueueLabel: 'Play',
+    playBriefingLabel: 'Listen to Briefing',
+    pauseLabel: 'Pause',
+    resumeLabel: 'Resume',
+    stopLabel: 'Stop',
+    prevTrackLabel: 'Previous story',
+    nextTrackLabel: 'Next story',
+    speedLabel: 'Speed',
+    trackProgressLabel: (c, t) => `Story ${c} of ${t}`,
+    durationApproxLabel: (m) => (m <= 1 ? '~1 min' : `~${m} min`),
+    readyStatusLabel: 'Ready',
+    playingStatusLabel: 'Playing',
+    pausedStatusLabel: 'Paused',
+    playFromHereLabel: 'Play from here',
+    readArticleLabel: 'Read article',
+    nowPlayingLabel: 'Audio Queue',
+    emptyBookmarksHeading: 'Your Reading List is empty',
+    emptyBookmarksBody: 'Tap “Save” on any article to build your personal audio playlist.',
+    unsupportedNotice: 'Speech playback is not supported in this browser — the written digest remains available.',
+  },
+  ru: {
+    toolbarButtonLabel: 'Брифинг',
+    drawerHeading: 'Брифинг за 60 секунд и аудиоочередь',
+    drawerSubtitle: '8 главных тем номера кратко — или непрерывное прослушивание выпуска',
+    closeLabel: 'Закрыть брифинг',
+    openDrawerLabel: 'Открыть брифинг',
+    modeTabsAriaLabel: 'Выбрать аудиоочередь',
+    modeBriefingLabel: (n) => `Брифинг 60 сек. (${n})`,
+    modeBookmarksLabel: (n) => `Закладки (${n})`,
+    modeEditionLabel: (n) => `Весь выпуск (${n})`,
+    playQueueLabel: 'Слушать',
+    playBriefingLabel: 'Слушать брифинг',
+    pauseLabel: 'Пауза',
+    resumeLabel: 'Продолжить',
+    stopLabel: 'Стоп',
+    prevTrackLabel: 'Предыдущая статья',
+    nextTrackLabel: 'Следующая статья',
+    speedLabel: 'Скорость',
+    trackProgressLabel: (c, t) => `Материал ${c} из ${t}`,
+    durationApproxLabel: (m) => `~${Math.max(1, m)} мин.`,
+    readyStatusLabel: 'Готово',
+    playingStatusLabel: 'Воспроизведение',
+    pausedStatusLabel: 'На паузе',
+    playFromHereLabel: 'Слушать отсюда',
+    readArticleLabel: 'К статье',
+    nowPlayingLabel: 'Аудиоочередь',
+    emptyBookmarksHeading: 'В списке закладок пока пусто',
+    emptyBookmarksBody: 'Нажмите «Сохранить» у нужных статей, чтобы составить личную аудиоочередь.',
+    unsupportedNotice: 'Озвучивание не поддерживается этим браузером — краткий обзор доступен для чтения.',
+  },
+  zh: {
+    toolbarButtonLabel: '每日简报',
+    drawerHeading: '60秒每日简报与连播队列',
+    drawerSubtitle: '速览8大板块头条 — 或连续收听整期报纸',
+    closeLabel: '关闭简报',
+    openDrawerLabel: '打开简报',
+    modeTabsAriaLabel: '选择收听队列',
+    modeBriefingLabel: (n) => `60秒简报 (${n})`,
+    modeBookmarksLabel: (n) => `收藏夹 (${n})`,
+    modeEditionLabel: (n) => `整期连播 (${n})`,
+    playQueueLabel: '播放',
+    playBriefingLabel: '收听简报',
+    pauseLabel: '暂停',
+    resumeLabel: '继续',
+    stopLabel: '停止',
+    prevTrackLabel: '上一篇',
+    nextTrackLabel: '下一篇',
+    speedLabel: '语速',
+    trackProgressLabel: (c, t) => `第 ${c} / ${t} 篇`,
+    durationApproxLabel: (m) => `约 ${Math.max(1, m)} 分钟`,
+    readyStatusLabel: '就绪',
+    playingStatusLabel: '播放中',
+    pausedStatusLabel: '已暂停',
+    playFromHereLabel: '从此篇播放',
+    readArticleLabel: '阅读全文',
+    nowPlayingLabel: '音频连播',
+    emptyBookmarksHeading: '收藏夹暂无文章',
+    emptyBookmarksBody: '点击任意文章旁的“收藏”，即可创建您的专属连播列表。',
+    unsupportedNotice: '当前浏览器不支持语音朗读，您仍可阅读文字版60秒简报。',
+  },
+  fr: {
+    toolbarButtonLabel: 'Briefing',
+    drawerHeading: 'Briefing 60 secondes & file audio',
+    drawerSubtitle: 'Les 8 grands titres en un coup d’œil — ou écoute continue de l’édition',
+    closeLabel: 'Fermer le briefing',
+    openDrawerLabel: 'Ouvrir le briefing',
+    modeTabsAriaLabel: 'Choisir la file audio',
+    modeBriefingLabel: (n) => `Briefing 60 s (${n})`,
+    modeBookmarksLabel: (n) => `Liste de lecture (${n})`,
+    modeEditionLabel: (n) => `Édition complète (${n})`,
+    playQueueLabel: 'Lire',
+    playBriefingLabel: 'Écouter le briefing',
+    pauseLabel: 'Pause',
+    resumeLabel: 'Reprendre',
+    stopLabel: 'Arrêter',
+    prevTrackLabel: 'Article précédent',
+    nextTrackLabel: 'Article suivant',
+    speedLabel: 'Vitesse',
+    trackProgressLabel: (c, t) => `Article ${c} sur ${t}`,
+    durationApproxLabel: (m) => `~${Math.max(1, m)} min`,
+    readyStatusLabel: 'Prêt',
+    playingStatusLabel: 'Lecture',
+    pausedStatusLabel: 'En pause',
+    playFromHereLabel: 'Lire à partir d’ici',
+    readArticleLabel: 'Lire l’article',
+    nowPlayingLabel: 'File audio',
+    emptyBookmarksHeading: 'Votre liste de lecture est vide',
+    emptyBookmarksBody: 'Cliquez sur « Enregistrer » sur vos articles favoris pour créer votre file audio.',
+    unsupportedNotice: 'La lecture vocale n’est pas prise en charge par ce navigateur — le résumé écrit reste disponible.',
+  },
+  es: {
+    toolbarButtonLabel: 'Resumen',
+    drawerHeading: 'Resumen en 60 segundos y cola de audio',
+    drawerSubtitle: 'Los 8 titulares principales de un vistazo — o escucha continua de la edición',
+    closeLabel: 'Cerrar resumen',
+    openDrawerLabel: 'Abrir resumen',
+    modeTabsAriaLabel: 'Elegir lista de audio',
+    modeBriefingLabel: (n) => `Resumen 60 s (${n})`,
+    modeBookmarksLabel: (n) => `Guardados (${n})`,
+    modeEditionLabel: (n) => `Edición completa (${n})`,
+    playQueueLabel: 'Reproducir',
+    playBriefingLabel: 'Escuchar resumen',
+    pauseLabel: 'Pausa',
+    resumeLabel: 'Reanudar',
+    stopLabel: 'Detener',
+    prevTrackLabel: 'Artículo anterior',
+    nextTrackLabel: 'Artículo siguiente',
+    speedLabel: 'Velocidad',
+    trackProgressLabel: (c, t) => `Artículo ${c} de ${t}`,
+    durationApproxLabel: (m) => `~${Math.max(1, m)} min`,
+    readyStatusLabel: 'Listo',
+    playingStatusLabel: 'Reproduciendo',
+    pausedStatusLabel: 'En pausa',
+    playFromHereLabel: 'Escuchar desde aquí',
+    readArticleLabel: 'Ir al artículo',
+    nowPlayingLabel: 'Cola de audio',
+    emptyBookmarksHeading: 'Aún no hay artículos guardados',
+    emptyBookmarksBody: 'Pulse «Guardar» en cualquier artículo para crear su lista de reproducción personal.',
+    unsupportedNotice: 'Este navegador no admite lectura en voz alta — el resumen escrito sigue disponible.',
+  },
+};
+
+function ensureTerminalPunctuation(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  if (/[.!?。！？…]$/.test(clean)) return clean;
+  return `${clean}.`;
+}
+
+/**
+ * Extracts a crisp, natural 1-sentence digest for the 60-second briefing card and audio digest.
+ */
+export function extractBriefingSummary(article: Pick<ArticleData, 'subheadline' | 'paragraphs'>): string {
+  const sub = article.subheadline?.replace(/\s+/g, ' ').trim();
+  if (sub && sub.length >= 24) {
+    return sub.length > 200 ? `${sub.slice(0, 197).trim()}…` : sub;
+  }
+
+  const firstPara = (article.paragraphs[0] ?? '').replace(/\s+/g, ' ').trim();
+  if (!firstPara) return sub ?? '';
+
+  const sentenceMatch = firstPara.match(/^.+?[.!?。！？](?=\s|$)/);
+  const firstSentence = sentenceMatch ? sentenceMatch[0].trim() : firstPara;
+  if (firstSentence.length <= 210) {
+    return firstSentence;
+  }
+  const clipped = firstSentence.slice(0, 200);
+  const lastSpace = clipped.lastIndexOf(' ');
+  return `${(lastSpace > 120 ? clipped.slice(0, lastSpace) : clipped).trim()}…`;
+}
+
+function toBriefingItem(
+  article: ArticleData,
+  rubricId: RubricId,
+  rubricTitle: string,
+  lang: LangCode
+): BriefingItem {
+  const seo = getArticleSeo(article, rubricTitle, lang);
+  const summary = extractBriefingSummary(article);
+  const briefingSpeechText = [
+    `${rubricTitle}:`,
+    ensureTerminalPunctuation(article.headline),
+    summary ? ensureTerminalPunctuation(summary) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return {
+    id: article.id,
+    anchorId: seo.anchorId,
+    rubricId,
+    rubricTitle,
+    kicker: article.kicker,
+    location: article.location,
+    headline: article.headline,
+    summary,
+    briefingSpeechText,
+    fullSpeechText: buildArticleSpeechText(article),
+    readingMinutes: estimateReadingMinutes(article, lang),
+  };
+}
+
+/**
+ * Builds the 8-point 60-Second Daily Briefing (lead story from each of the 8 rubrics).
+ */
+export function buildDailyBriefingItems(edition: NewspaperEdition): BriefingItem[] {
+  const items: BriefingItem[] = [];
+  for (const rubric of edition.rubrics) {
+    const lead = rubric.articles[0];
+    if (!lead) continue;
+    items.push(toBriefingItem(lead, rubric.id, rubric.title, edition.lang));
+  }
+  return items;
+}
+
+/**
+ * Builds the complete ordered list of all articles in the edition for continuous audio playback.
+ */
+export function buildAllEditionAudioItems(edition: NewspaperEdition): BriefingItem[] {
+  const items: BriefingItem[] = [];
+  for (const rubric of edition.rubrics) {
+    for (const article of rubric.articles) {
+      items.push(toBriefingItem(article, rubric.id, rubric.title, edition.lang));
+    }
+  }
+  return items;
+}
+
+/**
+ * Resolves the ordered audio items for a selected queue mode.
+ */
+export function buildAudioQueueForMode(
+  edition: NewspaperEdition,
+  mode: BriefingQueueMode,
+  bookmarkedIds: readonly string[] = []
+): BriefingItem[] {
+  if (mode === 'briefing') {
+    return buildDailyBriefingItems(edition);
+  }
+  const allItems = buildAllEditionAudioItems(edition);
+  if (mode === 'edition') {
+    return allItems;
+  }
+
+  const byId = new Map<string, BriefingItem>();
+  for (const item of allItems) {
+    byId.set(item.id, item);
+  }
+  const ordered: BriefingItem[] = [];
+  for (const id of bookmarkedIds) {
+    const found = byId.get(id);
+    if (found) ordered.push(found);
+  }
+  return ordered;
+}
+
+/**
+ * Estimates total listening duration in rounded minutes for a given queue and playback speed.
+ */
+export function estimateQueueMinutes(
+  items: readonly BriefingItem[],
+  mode: BriefingQueueMode,
+  rate: number = 1
+): number {
+  if (items.length === 0) return 0;
+  const safeRate = rate > 0.25 ? rate : 1;
+  if (mode === 'briefing') {
+    const totalChars = items.reduce((sum, item) => sum + item.briefingSpeechText.length, 0);
+    // ~950 chars/min spoken comfortably at 1.0x (shortened proportionally by rate)
+    return Math.max(1, Math.round(totalChars / (950 * safeRate)));
+  }
+  const totalMinutes = items.reduce((sum, item) => sum + Math.max(1, item.readingMinutes), 0);
+  return Math.max(1, Math.round(totalMinutes / safeRate));
+}
+
+export function getSpeechTextForQueueMode(item: BriefingItem, mode: BriefingQueueMode): string {
+  return mode === 'briefing' ? item.briefingSpeechText : item.fullSpeechText;
+}

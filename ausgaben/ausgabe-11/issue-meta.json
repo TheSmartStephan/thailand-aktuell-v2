@@ -1,0 +1,461 @@
+{
+  "issueNumber": 11,
+  "slug": "ausgabe-11",
+  "isoDate": "2026-12-23",
+  "dateLine": "Mittwoch, 23. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 11 · Mittwoch, 23. Dezember 2026",
+  "leadHeadline": "Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“",
+  "photoCount": 10,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 11",
+      "dateLine": "Mittwoch, 23. Dezember 2026",
+      "leadHeadline": "Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Freie Fahrt, günstigere Flüge, neuer Bahntarif: Kabinett schnürt „BE HAPPY Transport 2027“",
+          "Ab März 2027 wird Markenmedizin teuer: Beamte müssen Preisdifferenz künftig selbst tragen",
+          "Nach der Rettung von 240 Migranten: Polizei durchkämmt Waldlager in Krabi und fasst Hauptverdächtige",
+          "Staatlicher Glanz für Seide und Tradition: Kabinett erklärt den 8. Januar zum Nationalen Chud-Thai-Tag",
+          "Anklage nach Russland-Rekrutierungsnetzwerk – und TMD warnt vor neuem Kälteschub ab dem 26. Dezember"
+        ],
+        "bangkok": [
+          "Sterne in 8K-Schärfe über Ekkamai: Bangkoks Planetarium feiert glanzvolle Wiedereröffnung",
+          "1,7 Milliarden Baht Bonus mit klarer Botschaft: Gouverneur Chadchart belohnt Straßenkehrer voll – Spitzenbeamte bekommen fünf Prozent",
+          "Über 538.000 Baht auf der Rückbank vergessen: Ehrlicher Bangkoker Taxifahrer wird landesweit gefeiert",
+          "Skytrain fährt zum Jahreswechsel bis 2 Uhr morgens – und BTS-Übernahme durch MRTA nimmt Gestalt an",
+          "Längste Nacht des Jahres über dem Chao Phraya: 12 Stunden und 41 Minuten Dunkelheit bescheren Bangkok goldene Winterstimmung"
+        ],
+        "pattaya": [
+          "Über 4.000 US-Seeleute und Marines auf Weihnachtsurlaub: Flaggschiff USS Boxer beschert Pattaya ein Millionen-Fest",
+          "Todesstrafe für beide Haupttäter: Provinzgericht Pattaya verurteilt Mörder russischer Geschwister und dreier Thais",
+          "„Festnehmen, zahlen, umschrauben“: Pattayas Polizei macht nachts Jagd auf 100-Dezibel-Auspuffrohre",
+          "Wohnzimmer als illegales Online-Casino: Polizei sprengt Glücksspiel-Zentrale an der Soi 12 in Süd-Pattaya",
+          "Dritter Tag der Suche vor Koh Sak: Drohnen, Spezialtaucher und Motorschirme fahnden nach vermisstem Taucher"
+        ],
+        "koh-samui": [
+          "Flucht über 500 Meter ins offene Meer: Polizei schnappt japanischen Rollerdieb vor Koh Phangan per Rettungsboot",
+          "16 Prozent mehr Kaufanfragen: Koh Samuis Luxusvillen ziehen internationale Käufer magisch an",
+          "Nathon Pier vor der Frischzellenkur: Großer Umbau für Fähren und Kreuzfahrttender startet im Januar 2027",
+          "Wellen bis über drei Meter: TMD verlängert Golf-Warnung und Kleinboot-Verbot bis Heiligabend",
+          "Sterne-Menüs unter Palmen und strenge Behörden-Checks: Samui und Phangan starten ins Weihnachts-Finale"
+        ],
+        "koh-chang": [
+          "Über 90 Prozent ausgebucht: Internationale Urlauber stürmen Koh Chang, Koh Kood und Koh Mak",
+          "Fünf Autofähren am Anschlag: Hohe Inlandsflugpreise treiben Selbstfahrer scharenweise nach Trat",
+          "3.000 Quadratmeter Strand weggespült: Hochrangige Inspektion in Trat nimmt Küstenerosion bei Ban Hat Lek und Koh Kood unter die Lupe",
+          "5,9 Kilometer Brücke über den Golf: Streit um feste Verbindung nach Koh Chang kocht über die Feiertage wieder hoch",
+          "Zurück zu alter Ruhe: Nach Grenz-Schlagzeilen Ende 2025 kehren Weihnachts-Stammgäste voll nach Trat zurück"
+        ],
+        "phuket": [
+          "170.000 Baht aus Poolvilla gestohlen: Nachbarn melden ganze Diebstahl-Serie zum EDC-Auftakt auf Phuket",
+          "Endstation Passkontrolle: Einwanderungspolizei fasst belgischen Drogenboss „Jeramy“ am Flughafen Phuket",
+          "Falsche Polizisten kassieren bis zu 30.000 Baht für E-Zigaretten: Influencer fordert Aufklärung auf Phuket",
+          "Nach der Versetzung von Gouverneur Chotnarin: Phukets Wirtschaft rechnet mit scharfen Kontrollen gegen Strohmann-Firmen",
+          "Spur auf E-Motorrad nach Brand bei Ohm Racing Patong – und Applaus für Van-Fahrer nach SOS-Rettung in Laem Panwa"
+        ],
+        "chiang-mai": [
+          "Schwermetalle aus Myanmar-Minen: Minister Suchart will Kok-, Sai- und Ruak-Fluss zu Schutz- und Kontrollzonen erklären",
+          "Blumenmeer, Lichtfontänen und Lanna-Weihnachtsbäume: Chiang Mai im rauschenden Dezember-Fieber",
+          "70 Kilo Crystal Meth im Pickup mit falschen Kennzeichen: Fahrer aus Mae Sai gesteht 200.000-Baht-Kurierlohn",
+          "8 bis 15,9 Grad am Morgen und knochentrockener Wind: TMD hält Kälte- und Brandwarnung im Norden aktiv",
+          "Vorschau auf das Botanic Festival 2027 und Benefiz-Abende in Nimman: Chiang Mai feiert kreativ ins neue Jahr"
+        ],
+        "isaan": [
+          "Wenn plötzlich kein Autoschlüssel mehr funkt: Polizei und Regulierer NBTC scannen Supermarkt-Parkplatz in Korat",
+          "Kurze Verschnaufpause vor dem nächsten Frost-Gefühl: Ab dem 26. Dezember stürzen Temperaturen im Isaan um bis zu sechs Grad",
+          "Blick nach dem Urteil am 24. Dezember: Aktivistin Jutatip Sirikhan erwartet Richterspruch nach Paragraf 112",
+          "Von der Blumen-Expo in Udon Thani zur großen Agrarmesse in Khon Kaen: Der Isaan zeigt seine grüne Zukunft",
+          "Mautfrei über M6 und Mittraphap in die Heimat: Kabinetts-Geschenk beflügelt die große Rückreisewelle in den Isaan"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 11",
+      "dateLine": "วันพุธที่ 23 ธันวาคม 2569",
+      "leadHeadline": "ครม. เคาะแพ็กเกจ “BE HAPPY Transport 2027” ขึ้นทางด่วน-มอเตอร์เวย์ฟรี ลดตั๋วเครื่องบินในประเทศ 20% พร้อมจัดระเบียบรถไฟฟ้า",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ครม. เคาะแพ็กเกจ “BE HAPPY Transport 2027” ขึ้นทางด่วน-มอเตอร์เวย์ฟรี ลดตั๋วเครื่องบินในประเทศ 20% พร้อมจัดระเบียบรถไฟฟ้า",
+          "กรมบัญชีกลางขีดเส้น 1 มีนาคม 2570 ข้าราชการเลือกใช้ “ยาแบรนด์เนม” นอกกรอบต้องจ่ายส่วนต่างเอง",
+          "ขยายผลช่วย 240 ผู้อพยพกระบี่: ตำรวจบุกค้นแคมป์ป่าทึบและรวบหญิงตัวการสำคัญหลายหมายจับค้ามนุษย์",
+          "ครม. เคาะวันที่ 8 มกราคม เป็น “วันชุดไทยแห่งชาติ” เชิดชูมรดกผ้าไหมและภูมิปัญญาการทอทั่วราชอาณาจักร",
+          "แจ้งข้อหาผู้ต้องหาเครือข่ายลวงคนไทยไปรบในรัสเซีย พร้อมเตือนอุณหภูมิฮวบอีก 3–6 องศา ช่วง 26–28 ธันวาคม"
+        ],
+        "bangkok": [
+          "ท้องฟ้าจำลองกรุงเทพเปิดโฉมใหม่ระดับ 8K Digistar 2026 ต้อนรับปีใหม่และวันเด็กเข้าชมฟรี",
+          "ผู้ว่าฯ ชัชชาติจัดโบนัส กทม. 1.7 พันล้านบาท สวนกระแสให้พนักงานกวาดถนน-เก็บขยะเต็ม 1 เดือน ส่วนผู้บริหารระดับสูงรับ 5%",
+          "แท็กซี่กรุงเทพฯ หัวใจทองคำ เก็บเงินสดกว่า 538,000 บาทที่ผู้โดยสารต่างชาติลืมไว้ส่งคืนครบทุกบาท",
+          "BTS ขยายเวลาเดินรถคืนส่งท้ายปีถึงตี 2 รองรับงาน One Bangkok และย่านใจกลางเมือง ขณะดีลโอนสายสีเขียว-ทองให้ รฟม. คืบหน้า",
+          "กรุงเทพฯ ผ่านค่ำคืนยาวนานสุดแห่งปี 12 ชั่วโมง 41 นาที รับเช้าหมอกบาง 22 องศาและแสงไฟคริสต์มาสสุดตระการตา"
+        ],
+        "pattaya": [
+          "ทหารเรือและนาวิกโยธินสหรัฐฯ กว่า 4,000 นายเยือนพัทยาฉลองคริสต์มาส หลังเรือธง USS Boxer เทียบท่าสัตหีบ",
+          "ศาลจังหวัดพัทยาพิพากษาประหารชีวิต 2 ผู้ต้องหาคดีฆ่าโหด 5 ศพรวมสองพี่น้องชาวรัสเซียและครอบครัวไทย",
+          "ตำรวจพัทยาเปิดยุทธการ “จับ-ปรับ-เปลี่ยน” ไล่กวดมอเตอร์ไซค์ท่อดัง 100 เดซิเบลกลางถนนพัทยาใต้",
+          "บุกค้นบ้านเช่า 2 หลังในซอย 12 พัทยาใต้ รวบชาวจีน 6 ราย อินโดนีเซีย 1 ราย เปิดฐานเว็บพนันออนไลน์เงินหมุนเวียนหลายล้านหยวน",
+          "วันที่ 3 ปูพรมค้นหานักดำน้ำชาวอินเดียวัย 31 ปีสูญหายใกล้เกาะสาก ระดมโดรน นักประดาน้ำ และร่มบินช่วยสำรวจ"
+        ],
+        "koh-samui": [
+          "หนุ่มญี่ปุ่นวัย 40 ปีขโมยรถจักรยานยนต์ที่หาดริ้น หนีตำรวจว่ายน้ำออกทะเลเกาะพะงันไกลกว่า 500 เมตร สุดท้ายกู้ภัยหิ้วขึ้นฝั่ง",
+          "ยอดสอบถามซื้ออสังหาฯ เกาะสมุยพุ่ง 16% ผู้ซื้อต่างชาติแห่ล่าพูลวิลล่าวิวทะเลรับปลายปี",
+          "ท่าเรือหน้าทอนเตรียมยกเครื่องใหญ่เดือนมกราคม 2570 ปรับปรุงชานชาลาเฟอร์รี่และจุดเทียบเรือสำราญ",
+          "กรมอุตุฯ ขยายเวลาเตือนคลื่นอ่าวไทยสูง 2–3 เมตร+ และห้ามเรือเล็กออกฝั่งถึง 24 ธันวาคม",
+          "รีสอร์ตหรูสมุย-พะงันจัดเต็มปฏิทินเคานต์ดาวน์ 2027 ควบคู่เจ้าหน้าที่เข้มตรวจวีซ่าและธุรกิจนอมินี"
+        ],
+        "koh-chang": [
+          "ยอดจองที่พักเกาะช้างทะลุ 90% นักท่องเที่ยวต่างชาติแห่ครองสัดส่วน 70–80% ทั่วเกาะช้าง เกาะกูด และเกาะหมาก",
+          "เฟอร์รี่เกาะช้างทั้ง 5 ลำวิ่งเต็มพิกัด หลังราคาตั๋วเครื่องบินในประเทศพุ่งสูงดันกระแสขับรถเที่ยวตราดคึกคัก",
+          "คณะผู้บริหารระดับสูงลงพื้นที่ตราดตรวจปัญหาชายฝั่งกัดเซาะ 3,000 ตร.ม. แถบบ้านหาดเล็กและเกาะกูด",
+          "โครงการสะพานข้ามทะเล 5.9 กิโลเมตรสู่เกาะช้างกลับมาเป็นประเด็นร้อนกลางช่วงคิวเฟอร์รี่เทศกาล",
+          "ความเชื่อมั่นฟื้นตัวสมบูรณ์ นักท่องเที่ยวขาประจำต่างชาติแห่กลับหมู่เกาะตราดฉลองคริสต์มาสและปีใหม่"
+        ],
+        "phuket": [
+          "ตีนแมวฉกเงินสด 170,000 บาทวันเปิดงาน EDC ภูเก็ต พบพูลวิลล่าข้างเคียงโดนยกเค้าอีกอย่างน้อย 3 หลัง",
+          "สิ้นลายกลางสนามบินภูเก็ต! ตม. จับกุม “เจเรมี” หนุ่มเบลเยียมหัวโจกแก๊งโคเคน-กัญชาข้ามชาติตามหมายแดง Interpol",
+          "อินฟลูเอนเซอร์ไทยจี้สอบปมชายอ้างเป็นตำรวจรีดเงินสด 20,000–30,000 บาทจากนักท่องเที่ยวต่างชาติเรื่องบุหรี่ไฟฟ้าในภูเก็ต",
+          "ภาคธุรกิจภูเก็ตเตรียมรับมือการตรวจเข้มทั่วเกาะ หลังมหาดไทยสั่งย้ายผู้ว่าฯ โชตินรินทร์ปมสถานประกอบการนอมินีที่ถลาง",
+          "ตำรวจแกะรอยชาย 2 คนขี่มอเตอร์ไซค์ไฟฟ้าหลังเพลิงไหม้ Ohm Racing ป่าตอง ด้านโชเฟอร์รถตู้รับคำชมช่วยนักท่องเที่ยวฟิลิปปินส์ผ่านแชต SOS"
+        ],
+        "chiang-mai": [
+          "รมว.สุชาติสั่ง คพ. เร่งประกาศ “แม่น้ำกก-สาย-รวก” เป็นเขตควบคุมมลพิษ หลังพบสารหนูและโลหะหนักจากเหมืองต้นน้ำเมียนมา",
+          "เทศกาลดอกไม้ Charming Chiang Mai น้ำพุแสงสี และต้นคริสต์มาสสไตล์ล้านนา ปลุกเชียงใหม่คึกคักรับลมหนาว",
+          "สอบเข้มหนุ่มแม่สายวัย 39 ปี ซุกไอซ์ 70 กิโลกรัมในกระบะสวมทะเบียนปลอม รับค่าจ้างขนเที่ยวละ 200,000 บาท",
+          "ภาคเหนือยังคงหนาว 8–15.9 องศาถึง 24 ธ.ค. กรมอุตุฯ เตือนระวังอัคคีภัยจากลมแห้งก่อนคลื่นหนาวใหม่ถล่ม 26–28 ธ.ค.",
+          "สวนพฤกษศาสตร์สมเด็จพระนางเจ้าสิริกิติ์อุ่นเครื่อง “Botanic Festival 2027” ด้านย่านนิมมานคึกคักคอนเสิร์ตการกุศลส่งท้ายปี"
+        ],
+        "isaan": [
+          "กุญแจรีโมตรถยนต์ใช้งานไม่ได้พร้อมกันทั้งลานจอด! ตำรวจและ กสทช. บุกสแกนคลื่นความถี่ห้างดังด่านขุนทด โคราช",
+          "อุดรธานี-ขอนแก่น-โคราชคลายหนาวสั้น ๆ 1–2 องศา ก่อนรับมืออากาศดิ่งฮวบ 3–6 องศา ช่วง 26–28 ธันวาคม",
+          "จับตาคำพิพากษา 24 ธันวาคม: นักกิจกรรม “จุฑาทิพย์ ศิริขันธ์” ลุ้นผลคดีมาตรา 112 จากการปราศรัยปี 2563",
+          "มหกรรมพืชสวนนานาชาติอุดรธานีเดินหน้าสู่ปี 2570 ด้าน ม.ขอนแก่นเร่งเครื่องเตรียม “งานเกษตรภาคอีสาน” ปลายมกราคม",
+          "แพ็กเกจฟรีค่าผ่านทาง “BE HAPPY Transport 2027” หนุนคลื่นคนอีสานกลับบ้านบนถนนมิตรภาพและมอเตอร์เวย์ M6"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 11",
+      "dateLine": "Wednesday, 23 December 2026",
+      "leadHeadline": "Toll-Free Highways, 20% Airfare Discounts and Rail Reform: Cabinet Launches “BE HAPPY Transport 2027”",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Toll-Free Highways, 20% Airfare Discounts and Rail Reform: Cabinet Launches “BE HAPPY Transport 2027”",
+          "Civil Servants Face Out-of-Pocket Co-Pays for Brand-Name Drugs Starting March 2027",
+          "Police Expand Forest Camp Raids in Krabi and Arrest Key Female Suspect After 240-Migrant Rescue",
+          "Silk in the Spotlight: Cabinet Designates 8 January as National Chud Thai Day",
+          "Suspect Formally Charged Over Russia Recruitment Ring as TMD Warns of 3–6 °C Cold Plunge From 26 December"
+        ],
+        "bangkok": [
+          "Stars in Razor-Sharp 8K: Historic Bangkok Planetarium Reopens With Digistar 2026 Dome",
+          "Governor Chadchart Flips the Bonus Script: Full Extra Month for Street Sweepers, 5% for Senior City Officials",
+          "Over 538,000 Baht Left in the Back Seat: Honest Bangkok Taxi Driver Wins Nationwide Praise",
+          "BTS Skytrain Extends Countdown Service Until 2:00 AM as Green and Gold Line Transfer to MRTA Advances",
+          "Bangkok Marks Year’s Longest Night With 12 Hours 41 Minutes of Darkness and Crisp 22 °C Mornings"
+        ],
+        "pattaya": [
+          "Over 4,000 US Sailors and Marines Pour Into Pattaya as Flagship USS Boxer Anchors for Christmas Leave",
+          "Pattaya Court Sentences Two Men to Death Over Five-Victim Murder Case Including Russian Siblings",
+          "“Arrest-Fine-Change”: Pattaya Police Target 100-Decibel Modified Motorbike Exhausts on South Pattaya Road",
+          "Police Bust Transnational Online Gambling Hub Inside Two Rented Houses Off Soi 12 in South Pattaya",
+          "Search Enters Day 3 Off Koh Sak for Missing 31-Year-Old Indian Scuba Diver"
+        ],
+        "koh-samui": [
+          "Swam Over 500 Metres Out to Sea: Police Retrieve Japanese Motorbike Theft Suspect Off Koh Phangan",
+          "Koh Samui Property Buying Inquiries Jump 16% as International Buyers Chase Sea-View Villas",
+          "Nathon Pier Set for Major January 2027 Upgrade With Modern Ferry Decks and Cruise-Tender Facilities",
+          "TMD Extends 2–3m+ Gulf Wave Warning and Small-Boat Ban Through 24 December",
+          "Gala Calendars Sparkle Across Samui and Phangan Luxury Resorts Amid Tight Immigration and Nominee Checks"
+        ],
+        "koh-chang": [
+          "Over 90% Occupancy on Koh Chang as International Visitors Surge Across Trat’s Islands",
+          "All Five Koh Chang Ferries Run Flat Out as Steep Airfares Drive Self-Driving Surge to Trat",
+          "Government Team Inspects 3,000 Square Metres of Coastal Erosion Around Ban Hat Lek and Koh Kood",
+          "5.9-Kilometre Expressway Bridge to Koh Chang Sparks Fresh Holiday Debate Between Growth and Preservation",
+          "Restored Confidence Brings International Christmas Regulars Back in Force to Trat’s Islands"
+        ],
+        "phuket": [
+          "170,000 Baht Stolen on EDC Opening Day as Phuket Pool-Villa Theft Spree Hits Four Neighbouring Homes",
+          "End of the Run at Phuket Airport: Immigration Arrests Belgian Fugitive “Jeramy” Wanted on Interpol Red Notice",
+          "Thai Influencer Demands Probe Over Bogus Police Demanding 20,000–30,000 Baht From Tourists Over Vapes",
+          "Phuket Business Chambers Brace for Sweeping Compliance Checks After Governor Chotnarin’s Transfer",
+          "Police Probe E-Motorbike Lead in Ohm Racing Patong Fire as Driver Eakbodin Earns Praise for Laem Panwa Rescue"
+        ],
+        "chiang-mai": [
+          "Minister Suchart Orders Fast-Track Pollution Control Zones for Kok, Sai and Ruak Rivers Over Myanmar Mining Contamination",
+          "Charming Chiang Mai Flower Festival, Holiday Markets and Lanna Christmas Trees Draw Joyful Winter Crowds",
+          "Mae Sai Driver Interrogated Over 70 Kg Crystal Meth Haul Hidden in Fake-Plate Pickup",
+          "8–15.9 °C Mornings and Dry-Wind Fire Warnings Keep Northern Thailand on Winter Alert",
+          "Queen Sirikit Botanic Garden Previews Botanic Festival 2027 as Nimman Venues Host Holiday Charity Nights"
+        ],
+        "isaan": [
+          "Car Remotes Suddenly Stop Working in Korat: Police and NBTC Scan Frequencies at Dan Khun Thot Supermarket",
+          "Brief 1–2 °C Relief Across Udon Thani, Khon Kaen and Korat Before 26–28 December Cold Plunge",
+          "Activist Jutatip Sirikhan Awaits Section 112 Court Verdict on 24 December Over 2020 Speech",
+          "Udon Thani Horticulture Expo Flows Into 2027 as Khon Kaen University Gears Up for Isan Agricultural Fair",
+          "Toll-Free “BE HAPPY Transport 2027” Fuels Christmas and New Year Return Travel Along Mittraphap Road and M6"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 11",
+      "dateLine": "Среда, 23 декабря 2026 г.",
+      "leadHeadline": "Бесплатные трассы, скидка 20 % на авиабилеты и реформа рельсов: кабмин запустил «BE HAPPY Transport 2027»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Бесплатные трассы, скидка 20 % на авиабилеты и реформа рельсов: кабмин запустил «BE HAPPY Transport 2027»",
+          "С марта 2027 года тайские госслужащие будут доплачивать из своего кармана за брендовые лекарства",
+          "После спасения 240 мигрантов полиция расширила рейды по лесным лагерям в Краби и задержала ключевую подозреваемую",
+          "Кабмин утвердил 8 января Национальным днём традиционного костюма Чут Тхай",
+          "В Таиланде предъявлены обвинения фигуранту сети вербовки в Россию, а TMD предупреждает о похолодании на 3–6 °C с 26 декабря"
+        ],
+        "bangkok": [
+          "Звёзды в чёткости 8K над Эккамаем: Бангкокский планетарий открылся после модернизации с куполом Digistar 2026",
+          "Губернатор Чадчарт перевернул схему премий: дворникам Бангкока — полный оклад, топ-чиновникам — 5 процентов",
+          "Свыше 538 000 бат на заднем сиденье: честного таксиста Бангкока прославляют по всему Таиланду",
+          "BTS Skytrain продлит работу до 2 часов ночи на Новый год, пока передача линий в MRTA набирает ход",
+          "Самая длинная ночь года подарила Бангкоку 12 часов 41 минуту темноты и бодрое утро при 22 °C"
+        ],
+        "pattaya": [
+          "Свыше 4 000 американских моряков и морпехов прибыли в Паттайю на Рождество: флагман USS Boxer оживил весь курорт",
+          "Суд Паттайи приговорил к смертной казни двоих убийц брата и сестры из России и троих граждан Таиланда",
+          "«Остановить, оштрафовать, заменить»: полиция Паттайи устроила ночную облаву на глушители громкостью 100 децибел",
+          "Полиция накрыла подпольный центр онлайн-казино в двух арендованных домах на Сой 12 в Южной Паттайе",
+          "Третий день поисков у острова Ко Сак: дроны, водолазы и парамоторы ищут пропавшего 31-летнего дайвера из Индии"
+        ],
+        "koh-samui": [
+          "Уплыл на 500 метров в открытое море: на Пангане спасательный катер выловил японца, бежавшего от полиции после угона байка",
+          "Спрос на покупку недвижимости на Самуи вырос на 16 % благодаря международному интересу к люксовым виллам",
+          "В январе 2027 года начнётся масштабная реконструкция пирса Натон для паромов и круизных тендеров",
+          "Волны 2–3 метра и выше: TMD продлил штормовое предупреждение в заливе и запрет для малых судов до 24 декабря",
+          "Люксовые курорты Самуи и Пангана утвердили новогодние гала-программы 2027 на фоне жёстких проверок иммиграции"
+        ],
+        "koh-chang": [
+          "Загрузка отелей Ко Чанга превысила 90 %: иностранные гости обеспечивают 70–80 % потока на островах Трата",
+          "Все пять паромов Ко Чанга работают на пределе: дорогие внутренние перелёты подстегнули поток автотуристов в Трат",
+          "Правительственная комиссия осмотрела 3 000 кв. м размытого берега в районе Бан Хат Лек и у Ко Куда",
+          "Проект 5,9-километрового моста на Ко Чанг вновь разжёг спор между экономическим ростом и сохранением острова",
+          "Восстановленное доверие вернуло постоянных рождественских туристов на острова Трата"
+        ],
+        "phuket": [
+          "Украдено 170 000 бат в день открытия EDC: на Пхукете серия краж наличных затронула сразу четыре соседние виллы",
+          "Финиш на паспортном контроле Пхукета: иммиграция задержала бельгийского беглеца «Джерами» по красной карточке Интерпола",
+          "Тайский блогер потребовал расследования на Пхукете из-за вымогательства 20–30 тыс. бат за вейпы у туристов",
+          "Деловые круги Пхукета готовятся к жёстким проверкам после перевода губернатора Чотнарина в Бангкок",
+          "Полиция проверяет след электромотоцикла в пожаре Ohm Racing Patong, а водителя минивэна благодарят за спасение туристки по SOS-чату"
+        ],
+        "chiang-mai": [
+          "Министр Сучат ускорил признание рек Кок, Сай и Руак зонами контроля загрязнения из-за рудников в Мьянме",
+          "Фестиваль цветов Charming Chiang Mai, световые фонтаны и ёлки Ланна собирают толпы зимних гостей",
+          "Водитель из Мэсая допрошен по делу о 70 кг метамфетамина в пикапе с поддельными номерами",
+          "Утренние 8–15,9 °C и сухой ветер: на севере Таиланда действуют предупреждения о холоде и пожарах",
+          "Ботанический сад королевы Сирикит анонсирует Botanic Festival 2027, а заведения Ниммана проводят благотворительные вечера"
+        ],
+        "isaan": [
+          "В Корате массово перестали работать автобрелоки: полиция и регулятор NBTC просканировали парковку супермаркета",
+          "Короткая передышка на 1–2 °C в Удонтхани, Кхонкэне и Корате перед резким падением температуры 26–28 декабря",
+          "Активистка Джутатхип Сирикхан ожидает 24 декабря приговора по статье 112 за выступление 2020 года",
+          "Садоводческая выставка в Удонтхани переходит в 2027 год, а Университет Кхонкэна готовит большую Аграрную ярмарку Исана",
+          "Бесплатный проезд по программе «BE HAPPY Transport 2027» ускоряет возвращение домой по трассе Миттрапхап и M6"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 11 期",
+      "dateLine": "2026年12月23日 星期三",
+      "leadHeadline": "泰国推出“BE HAPPY Transport 2027”计划：免费高速、国内机票八折优惠与轨交整合同步落地",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "泰国推出“BE HAPPY Transport 2027”计划：免费高速、国内机票八折优惠与轨交整合同步落地",
+          "明年 3 月 1 日起实施：泰国公务员医保选用高价原研药须自付差价",
+          "甲米 240 名移民获救后续：警方突袭多处丛林藏匿营地并抓获关键女性涉案人",
+          "泰国内阁宣布 1 月 8 日为“国家泰服日”：致敬思蕊梵娜瓦瑞公主殿下诞辰并弘扬丝绸工艺",
+          "赴俄非法招工案嫌犯落网；气象局警告 26 至 28 日气温骤降 3–6 °C；泰股 SET 收报 1,454.66 点"
+        ],
+        "bangkok": [
+          "曼谷天文馆重磅焕新开放：全新 8K Digistar 2026 穹顶投影震撼亮相，新年与儿童节免费入场",
+          "曼谷市长查察拍板 17 亿泰铢市政奖金：街头环卫工人喜提整月全额奖金，高层主管仅拿 5%",
+          "拾金不昧感动全城：曼谷诚信出租车司机完璧归赵逾 53.8 万泰铢外籍乘客遗失现金",
+          "跨年夜 BTS 延时运营至凌晨两点，绿线与金线正式迈入移交 MRTA 快车道",
+          "曼谷迎来全年最长之夜：12 小时 41 分钟夜色叠加 22 °C 清爽晨风，市民直呼“像在欧洲过冬”"
+        ],
+        "pattaya": [
+          "逾 4,000 名美军水兵与陆战队员乘“拳师号”等三舰抵达春武里休整过圣诞，芭堤雅商圈全面沸腾",
+          "芭堤雅府法院一审宣判五尸灭门惨案：主犯塔纳获判死刑，同伙通猜领受两项无期徒刑",
+          "南芭堤雅路打响“抓拍、重罚、现场拆改”攻坚战：警方严打 100 分贝改装摩托炸街噪音",
+          "警方突袭芭堤雅 12 巷两处出租独栋屋：端掉面向中国客群的跨境网赌窝点，7 名外籍嫌犯落网",
+          "萨克岛外海失联印度潜水员搜救进入第三天：无人机、潜水队与动力伞海空立体拉网排查"
+        ],
+        "koh-samui": [
+          "偷走俄游客摩托遭围堵：40 岁日籍男子在帕岸岛纵身入海狂游逾 500 米逃避警方，终被救援艇捞起",
+          "苏梅岛豪宅与度假房产询盘大涨 16%：9 至 11 月海外买家逆势涌入，波普与查汶山景最抢手",
+          "纳通码头将于 2027 年 1 月启动大规模改造工程：全面提升汽车渡轮效率与国际邮轮接驳体验",
+          "泰国气象局延长泰国湾 2–3 米大浪警报至 12 月 24 日：严禁小型船只出海，大型渡轮加强安检",
+          "苏梅岛顶级度假村跨年盛典一席难求，移民与商务部门同步推进外资代持合规抽查"
+        ],
+        "koh-chang": [
+          "象岛圣诞酒店入住率冲破 90% 大关：达叻府均值达 86%，外籍度假客占比高达七至八成",
+          "国内机票高企催热自驾游：象岛国际汽渡 5 艘主力船与莱姆索快艇全线满负荷运转",
+          "达叻府高层实地勘查空艾与阁骨岛海岸侵蚀危机：班哈勒约 3,000 平方米沙滩亟待紧急防护",
+          "全长 5.9 公里象岛跨海大桥方案再掀热议：交通效率与“慢节奏海岛灵魂”该如何平衡？",
+          "走出去年底边境杂音阴霾：信心全面修复迎回大批圣诞老熟客，达叻群岛重现往日从容"
+        ],
+        "phuket": [
+          "EDC 音乐节开幕夜传出别墅连环窃案：泳池别墅遭窃 17 万泰铢，周边至少三栋邻居同遭黑手",
+          "普吉国际机场精准拦截：移民警察当场抓获 28 岁比利时籍国际刑警“红通”逃犯",
+          "假警察借查电子烟勒索游客 2 万至 3 万泰铢？泰国网红怒促严查，多位外籍博主发声揭露",
+          "前府尹调任后商界紧盯新风向：普吉各大商会积极备战新一轮外资代持与合规大检查",
+          "警方追查芭东 Ohm Racing 火情电动摩托线索；拉姆潘瓦包车司机凭求救短信勇救菲律宾女游客"
+        ],
+        "chiang-mai": [
+          "环境部长素察下令加急推进：拟将科河、赛河与洛河划定为污染控制区，严防缅甸采矿重金属砷污染",
+          "“迷人清迈花卉节”惊艳盛放至 1 月 3 日：“品鉴佳节”主题展与兰纳风格圣诞树点亮古城冬夜",
+          "美塞 39 岁司机大城府落网供出惊人内幕：假牌皮卡藏匿 70 公斤冰毒，单趟运费高达 20 万泰铢",
+          "气象局第 13 号公告持续生效：清迈 8–15.9 °C 晨寒伴干燥大风火险至 24 日，26 日起再迎更强冷锋",
+          "诗丽吉王后植物园抢先预热“2027 植物盛典”，宁曼社区岁末慈善之夜汇聚多元暖流"
+        ],
+        "isaan": [
+          "呵叻超市停车场惊现“全员车钥匙失灵”奇案：数十名车主被锁车外，警方与 NBTC 携仪扫频排障",
+          "乌隆、孔敬与呵叻迎来 48 小时短暂回暖，26 至 28 日强冷空气将再掀 3–6 °C 骤降潮",
+          "出身孔敬的社运人士朱塔提普静候 12 月 24 日刑法第 112 条案宣判，引发海内外人权与学界高度关注",
+          "乌隆他尼国际园艺博览会热潮跨年延续，孔敬大学紧锣密鼓筹备 2027 年 1 月底依善农业大展",
+          "“快乐出行 2027”免收通行费惠及百万游子：友谊公路与 M6 呵叻高速迎接岁末依善返乡潮"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 11",
+      "dateLine": "Mercredi 23 décembre 2026",
+      "leadHeadline": "Autoroutes gratuites, vols intérieurs à -20 % et rail unifié : le gouvernement lance « BE HAPPY Transport 2027 »",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Autoroutes gratuites, vols intérieurs à -20 % et rail unifié : le gouvernement lance « BE HAPPY Transport 2027 »",
+          "Médicaments de marque : dès mars 2027, les fonctionnaires devront régler la différence de leur poche",
+          "Suite au sauvetage de 240 migrants à Krabi : la police ratisse des camps forestiers et arrête une suspecte clé",
+          "La soie à l’honneur : le gouvernement instaure le 8 janvier comme Journée nationale du Chud Thai",
+          "Un recruteur inculpé dans l’affaire des Thaïlandais envoyés en Russie, tandis que le TMD annonce un coup de froid de 3 à 6 °C dès le 26 décembre"
+        ],
+        "bangkok": [
+          "Les étoiles en 8K à Ekkamai : le planétarium de Bangkok rouvre en majesté avec son dôme Digistar 2026",
+          "Prime de 1,7 milliard de bahts à Bangkok : le gouverneur Chadchart offre un mois complet aux balayeurs et limite les hauts cadres à 5 %",
+          "Plus de 538 000 bahts oubliés sur la banquette : un chauffeur de taxi honnête de Bangkok salué dans tout le pays",
+          "Le BTS Skytrain prolongé jusqu’à 2 heures du matin au Nouvel An tandis que le transfert vers la MRTA progresse",
+          "La plus longue nuit de l’année offre 12 h 41 d’obscurité et une douceur de 22 °C au petit matin sur Bangkok"
+        ],
+        "pattaya": [
+          "Plus de 4 000 marins et Marines américains en permission de Noël : le navire amiral USS Boxer dynamise Pattaya",
+          "Peine de mort confirmée à Pattaya pour les deux meurtriers d’un frère et d’une sœur russes et de trois Thaïlandais",
+          "Opération « Arrêter, Verbaliser, Remplacer » : la police de Pattaya traque les pots d’échappement à 100 décibels",
+          "Descente policière sur Soi 12 à Pattaya Sud : un réseau de casinos en ligne démantelé dans deux maisons louées",
+          "Troisième jour de recherches au large de Koh Sak pour retrouver un plongeur indien de 31 ans porté disparu"
+        ],
+        "koh-samui": [
+          "Il nage plus de 500 mètres au large de Koh Phangan pour fuir la police après un vol de scooter",
+          "Les demandes d’achat immobilier grimpent de 16 % à Koh Samui, portées par l’appétit international pour les villas de luxe",
+          "Le quai de Nathon entame sa grande modernisation en janvier 2027 pour les ferries et navettes de croisière",
+          "Houle de 2 à 3 mètres et plus : le TMD maintient l’alerte dans le golfe et l’interdiction des petits bateaux jusqu’au 24 décembre",
+          "Réveillons de gala dans les palaces de Samui et Phangan sur fond de contrôles stricts de l’immigration"
+        ],
+        "koh-chang": [
+          "Plus de 90 % d’occupation à Koh Chang : la clientèle internationale afflue sur les îles de Trat",
+          "Les cinq ferries de Koh Chang tournent à pleine capacité face à l’afflux d’automobilistes fuyant les vols intérieurs chers",
+          "Une délégation gouvernementale inspecte 3 000 m² d’érosion côtière autour de Ban Hat Lek et Koh Kood",
+          "Le projet de pont autoroutier de 5,9 km vers Koh Chang ravive le duel entre essor économique et préservation",
+          "Calme retrouvé à Trat : les habitués européens reviennent en force après les tensions frontalières de fin 2025"
+        ],
+        "phuket": [
+          "170 000 bahts volés dès l’ouverture d’EDC : une série de cambriolages frappe quatre villas avec piscine à Phuket",
+          "Fin de cavale à l’aéroport de Phuket : la police arrête le fugitif belge « Jeramy » visé par une notice rouge d’Interpol",
+          "Faux policiers et racket de 20 000 à 30 000 bahts autour des cigarettes électroniques : un influenceur réclame une enquête à Phuket",
+          "Après la mutation du gouverneur Chotnarin, les milieux d’affaires de Phuket se préparent à une vague de contrôles anti-prête-noms",
+          "Piste d’une moto électrique après l’incendie d’Ohm Racing Patong, tandis qu’un chauffeur sauve une touriste à Laem Panwa"
+        ],
+        "chiang-mai": [
+          "Pollution minière venue du Myanmar : le ministre Suchart accélère le classement des rivières Kok, Sai et Ruak en zones de contrôle",
+          "Festival floral, fontaines lumineuses et sapins Lanna : Chiang Mai vibre au rythme de son hiver enchanté",
+          "70 kilos de crystal meth dans un pick-up à fausses plaques : un chauffeur de Mae Sai avoue 200 000 bahts par trajet",
+          "Matins entre 8 et 15,9 °C et vents secs : le Nord reste sous vigilance froid et risque d’incendie",
+          "Aperçu du Botanic Festival 2027 à Mae Rim et soirées caritatives à Nimman pour clore l’année à Chiang Mai"
+        ],
+        "isaan": [
+          "Clés de voiture soudainement muettes à Korat : police et NBTC scannent les fréquences d’un supermarché à Dan Khun Thot",
+          "Court répit de 1 à 2 °C à Udon Thani, Khon Kaen et Korat avant le plongeon thermique du 26 au 28 décembre",
+          "L’activiste Jutatip Sirikhan attend le 24 décembre son verdict au titre de l’article 112 pour un discours de 2020",
+          "De l’exposition horticole d’Udon Thani à la foire agricole de Khon Kaen : l’Isaan cultive sa vitrine d’avenir",
+          "Péages gratuits sur la M6 et la route Mittraphap : « BE HAPPY Transport 2027 » facilite le retour au pays en Isaan"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 11",
+      "dateLine": "Miércoles, 23 de diciembre de 2026",
+      "leadHeadline": "Autopistas sin peaje, vuelos domésticos con 20 % de descuento y reforma ferroviaria: el Gabinete lanza «BE HAPPY Transport 2027»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Autopistas sin peaje, vuelos domésticos con 20 % de descuento y reforma ferroviaria: el Gabinete lanza «BE HAPPY Transport 2027»",
+          "Los funcionarios tailandeses pagarán la diferencia por medicamentos de marca a partir de marzo de 2027",
+          "Tras el rescate de 240 migrantes en Krabi, la policía rastrea campamentos selváticos y detiene a una sospechosa clave",
+          "Orgullo en seda tailandesa: el Gabinete declara el 8 de enero Día Nacional del Chud Thai",
+          "Imputado un sospechoso por la red de reclutamiento hacia Rusia mientras el TMD alerta de un desplome térmico de 3 a 6 °C desde el 26 de diciembre"
+        ],
+        "bangkok": [
+          "Estrellas en nitidez 8K sobre Ekkamai: el Planetario de Bangkok reabre con su cúpula Digistar 2026",
+          "Bono de 1.700 millones de bahts con mensaje claro: el gobernador Chadchart da un mes extra a barrenderos y un 5 % a altos cargos",
+          "Más de 538.000 bahts olvidados en el asiento trasero: un taxista honesto de Bangkok emociona a todo el país",
+          "El BTS Skytrain ampliará servicio hasta las 2:00 en Nochevieja mientras avanza el traspaso de líneas a la MRTA",
+          "La noche más larga del año deja 12 horas y 41 minutos de oscuridad y mañanas frescas de 22 °C en Bangkok"
+        ],
+        "pattaya": [
+          "Más de 4.000 marinos y Marines de EE. UU. animan la Navidad en Pattaya tras la llegada del buque insignia USS Boxer",
+          "El Tribunal de Pattaya condena a muerte a dos hombres por el quíntuple asesinato que incluye a dos hermanos rusos",
+          "«Detener, multar y cambiar»: la policía de Pattaya persigue los escapes de moto de 100 decibelios en South Pattaya Road",
+          "Desmantelan un centro de apuestas en línea en dos casas alquiladas junto a Soi 12 en Pattaya Sur",
+          "Entra en su tercer día la búsqueda frente a Koh Sak de un buceador indio de 31 años desaparecido"
+        ],
+        "koh-samui": [
+          "Nada más de 500 metros mar adentro para escapar de la policía en Koh Phangan tras robar una moto",
+          "Las consultas de compra de vivienda en Koh Samui suben un 16 % impulsadas por el apetito extranjero por villas de lujo",
+          "El muelle de Nathon iniciará en enero de 2027 una profunda reforma para ferris y lanchas de cruceros",
+          "Olas de 2 a 3 metros y más: el TMD extiende la alerta en el golfo y el veto a barcos pequeños hasta el 24 de diciembre",
+          "Cenas de gala en los resorts de lujo de Samui y Phangan junto a estrictos controles de inmigración y empresas pantalla"
+        ],
+        "koh-chang": [
+          "Más del 90 % de ocupación en Koh Chang con un fuerte regreso del turismo internacional a las islas de Trat",
+          "Los cinco ferris de Koh Chang trabajan al máximo mientras los vuelos caros disparan los viajes en coche hacia Trat",
+          "Inspección gubernamental en Trat analiza 3.000 metros cuadrados de erosión costera en Ban Hat Lek y Koh Kood",
+          "El proyectado puente de 5,9 kilómetros hacia Koh Chang reabre el pulso entre desarrollo económico y calma insular",
+          "La calma en Trat devuelve en bloque a los clientes internacionales habituales de Navidad y Año Nuevo"
+        ],
+        "phuket": [
+          "Roban 170.000 bahts el día inaugural de EDC en una serie de hurtos que golpea cuatro villas con piscina en Phuket",
+          "Fin de la fuga en el aeropuerto de Phuket: Inmigración detiene al prófugo belga «Jeramy» con notificación roja de Interpol",
+          "Un influyente tailandés exige investigar a supuestos falsos policías que exigen hasta 30.000 bahts por cigarrillos electrónicos en Phuket",
+          "Las cámaras empresariales de Phuket se preparan para inspecciones más duras tras el traslado del gobernador Chotnarin",
+          "Investigan pista de una moto eléctrica tras el incendio en Ohm Racing Patong y aplauden a un conductor por un rescate SOS en Laem Panwa"
+        ],
+        "chiang-mai": [
+          "Contaminación minera desde Myanmar: el ministro Suchart acelera declarar zonas de control a los ríos Kok, Sai y Ruak",
+          "Festival de las Flores, fuentes de luz y árboles navideños Lanna llenan de magia diciembre en Chiang Mai",
+          "Interrogan a un conductor de Mae Sai sorprendido con 70 kilos de metanfetamina cristalina en una camioneta con matrículas falsas",
+          "Amaneceres de 8 a 15,9 °C y viento seco mantienen al norte bajo alerta por frío y riesgo de incendios",
+          "El Jardín Botánico Queen Sirikit adelanta el Botanic Festival 2027 mientras Nimman acoge noches solidarias de fin de año"
+        ],
+        "isaan": [
+          "Dejan de funcionar los mandos de los coches en Korat: policía y NBTC escanean frecuencias en un supermercado de Dan Khun Thot",
+          "Breve tregua de 1–2 °C en Udon Thani, Khon Kaen y Korat antes de un descenso de hasta 6 °C del 26 al 28 de diciembre",
+          "La activista Jutatip Sirikhan espera el 24 de diciembre el veredicto por el artículo 112 sobre un discurso de 2020",
+          "La Expo Hortícola de Udon Thani avanza hacia 2027 mientras la Universidad de Khon Kaen prepara la gran Feria Agrícola de Isaan",
+          "Los peajes gratuitos de «BE HAPPY Transport 2027» impulsan el regreso a casa por la carretera Mittraphap y la autopista M6"
+        ]
+      }
+    }
+  }
+}

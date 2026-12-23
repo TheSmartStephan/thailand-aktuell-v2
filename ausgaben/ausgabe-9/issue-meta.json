@@ -1,0 +1,461 @@
+{
+  "issueNumber": 9,
+  "slug": "ausgabe-9",
+  "isoDate": "2026-12-21",
+  "dateLine": "Montag, 21. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 9 · Montag, 21. Dezember 2026",
+  "leadHeadline": "Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok",
+  "photoCount": 10,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 9",
+      "dateLine": "Montag, 21. Dezember 2026",
+      "leadHeadline": "Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Abschied von einem politischen Urgestein: Ex-Premier General Chavalit Yongchaiyudh stirbt mit 94 Jahren in Bangkok",
+          "Wäschetrommel-Pass und Sechs-Stunden-Märchen: Suvarnabhumi räumt mit Einreise-Mythen auf – und öffnet E-Gates für 33 Länder",
+          "Rekord-Drehjahr im Königreich: Ausländische Film- und Serien-Teams lassen 10,1 Milliarden Baht in Thailand",
+          "Über 41.500 Dengue-Fälle im Land: Gesundheitsbehörden schlagen in zehn Schwerpunkt-Provinzen Alarm",
+          "450-Baht-Einreisegebühr in der Kritik: Hotelverband THA und Reisebüros ATTA zweifeln an Timing und Versicherungspaket"
+        ],
+        "bangkok": [
+          "Freie Fahrt auf den Expressways zum Jahreswechsel – und Machtprobe um BTS Green und Gold Line",
+          "Interpol-Fahndung und 5,9 Millionen Baht im Koffer: Doppelter Zugriff am Flughafen Suvarnabhumi",
+          "Endlich wieder Durchatmen am Chao Phraya: Kräftiger Nordostwind bläst Bangkoks Feinstaub-Glocke auf",
+          "Zweiter Tag am Sanam Luang: Zehntausende Besucher strömen geordnet zum Königlichen Krematorium",
+          "Feiertags-Offensive auf Bangkoks Straßen: Polizei startet scharfe Helm-, Gurt- und Promille-Kontrollen"
+        ],
+        "pattaya": [
+          "55.660 Baht auf der Walking Street und Fußweg-Razzia an der Soi 6: Pattaya räumt vor Weihnachten auf",
+          "Festnahme in der Hotellobby: Polizei schnappt zwei von New York gesuchte Betrüger und einen Interpol-Flüchtigen in Pattaya",
+          "Visum futsch nach Livestream-Eklat: Behörden schieben russischen Influencer nach Flaschenwurf ab",
+          "Übergriff nahe Tukcom auf der South Pattaya Road: Polizei verstärkt Streifen in der Vorweihnachtswoche",
+          "Weihnachts-Stammtisch unter Palmen: Deutschsprachige Gemeinde und Wintergäste feiern Festwoche in Pattaya und Jomtien"
+        ],
+        "koh-samui": [
+          "Drei Meter hohe Wellen im Golf: Behörden halten Kleinboote bis Heiligabend im Hafen – große Fähren fahren nach Wetterlage",
+          "Heiligabend-Vollmond auf Koh Phangan: Ansturm auf Fähren und Galadinner-Zuschläge bis 14.000 Baht auf Samui",
+          "Illegales „Tantra“-Studio auf Koh Phangan ausgehoben: Touristenpolizei nimmt russischen Betreiber fest",
+          "Baustart im Januar am Nathon Pier: Samui rüstet wichtigstes Fähr-Drehkreuz und Hochwasserschutz auf",
+          "Zwischen Monsun-Resten und Sonnenschein: Warum Samuis Spitzenwoche dennoch volle Buchungsbücher meldet"
+        ],
+        "koh-chang": [
+          "Weihnachtssprint am Sandstrand: Koh Chang lockt mit „Bikini Run“ an Heiligabend und über 90 Prozent Buchungsquote",
+          "Brücke vom Festland nach Koh Chang: Neue Debatte zwischen Fährstau-Ende und Schutz des Regenwalds",
+          "Ruhige Strände trotz Grenz-Schlagzeilen: Trat trennt strikte Grenzposten sauber vom entspannten Inselbetrieb",
+          "Kühle Ostbrise und klare Sicht: Schnorchel-Touren nach Koh Rang profitieren vom trockenen Hochdruck",
+          "Fähren-Fahrplan für die Festtage: Betreiber an den Anlegern in Trat warnen vor Stoßzeiten am 24. und 31. Dezember"
+        ],
+        "phuket": [
+          "5,6 Milliarden Baht für die Insel: Nach dem EDC-Finale rückt Phuket die E-Gates am Flughafen und die Chalong-Patong-Straße in den Fokus",
+          "Korruptionsverdacht in Kamala: Antikorruptionsbehörde NACC nimmt frühere Gemeindebeamte ins Visier",
+          "Zechpreller auf Video und Jagd auf jugendliche Straßenraser: Phukets Polizei im Doppel-Einsatz",
+          "Offene Fragen nach dem Brand von Patong: Öffentlichkeit fordert Aufklärung über das Feuer mit elf Toten",
+          "Hoffnungszeichen nördlich von Phuket: Drittes Lederschildkröten-Nest der Saison am Strand von Phang Nga entdeckt"
+        ],
+        "chiang-mai": [
+          "50.000 Baht Prämie für null Feuer: Chiang Mai startet Früh-Offensive gegen den Super-El-Niño-Smog 2027",
+          "Arsen-Wert 28-mal über dem Grenzwert: Thailand drängt China auf Prüfung von 50 Minen im Norden Myanmars",
+          "Hausverbot wegen Quesadilla-Streit und Brand in San Kamphaeng: Aufregung in Chiang Mais Gastro- und Expat-Szene",
+          "Ausreißer auf eigenen Pfoten: Entlaufenes Capybara in Pai spaziert seelenruhig von selbst nach Hause",
+          "Fünf Grad auf den Gipfeln, 16 Grad in der Altstadt: Kältefront verwandelt den Norden in Thailands Winter-Märchen"
+        ],
+        "isaan": [
+          "14 Grad und eisige Böen: Kältefront trifft den Isaan mit voller Wucht – Warnungen in allen Provinzen",
+          "Neue reine Eisenbahnbrücke über den Mekong bis 2030: Thailand, Laos und China besiegeln Schienen-Schulterschluss",
+          "„Bus to Air“ rollt an: Kombi-Ticket von AirAsia und BKS verknüpft den Isaan ab 2.500 Baht nahtlos mit Laos",
+          "Warnung aus Buriram nach Jahrmarkt-Piercing: Ärzte mahnen vor unhygienischen Ständen auf Winterfesten",
+          "Ruhige Wintertage zwischen Korat, Khon Kaen und Udon Thani: Wie der Nordosten sich auf die Feiertags-Heimkehrer vorbereitet"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 9",
+      "dateLine": "วันจันทร์ที่ 21 ธันวาคม 2569",
+      "leadHeadline": "ปิดตำนานนักการเมืองอาวุโส: อดีตนายกฯ พล.อ.ชวลิต ยงใจยุทธ ถึงแก่อสัญกรรมอย่างสงบในวัย 94 ปี",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ปิดตำนานนักการเมืองอาวุโส: อดีตนายกฯ พล.อ.ชวลิต ยงใจยุทธ ถึงแก่อสัญกรรมอย่างสงบในวัย 94 ปี",
+          "พาสปอร์ตเข้าเครื่องซักผ้าและตำนานคิว 6 ชั่วโมง: สุวรรณภูมิสยบดราม่า พร้อมเปิด E-Gate รับ 33 ประเทศ",
+          "ปีทองกองถ่ายต่างชาติ: ภาพยนตร์และซีรีส์ต่างประเทศทุ่มงบถ่ายทำในไทยทะลุสถิติ 10,100 ล้านบาท",
+          "ยอดผู้ป่วยไข้เลือดออกทะลุ 41,500 ราย: สาธารณสุขเฝ้าระวังเข้มใน 10 จังหวัดเสี่ยงสูง",
+          "เอกชนท่องเที่ยวติงค่าเหยียบแผ่นดิน 450 บาท: THA และ ATTA ห่วงจังหวะเวลาและระบบประกัน ด้านหุ้น SET ขยับขึ้น 1,448.62 จุด"
+        ],
+        "bangkok": [
+          "ขึ้นทางด่วนฟรีรับปีใหม่เพื่อคนกรุง — พร้อมจับตาศึกโอนย้ายรถไฟฟ้า BTS สายสีเขียวและสีทองสู่ รฟม.",
+          "รวบผู้ต้องหาหมายแดงอินเตอร์โพลและยึดเงินสด 5.9 ล้านบาทในกระเป๋า: ปฏิบัติการซ้อนที่สุวรรณภูมิ",
+          "หายใจเต็มปอดริมเจ้าพระยา: ลมตะวันออกเฉียงเหนือแรงพัดไล่โดมฝุ่น PM2.5 เหนือกรุงเทพฯ",
+          "วันที่สอง ณ ท้องสนามหลวง: พสกนิกรนับหมื่นทยอยเข้าชมพระเมรุมาศอย่างเป็นระเบียบ",
+          "ตำรวจเปิดปฏิบัติการคุมเข้มถนนกรุงรับเทศกาล: กวดขันเมาแล้วขับ หมวกกันน็อก และเข็มขัดนิรภัย"
+        ],
+        "pattaya": [
+          "บิลวอล์กกิ้งสตรีท 55,660 บาท และลุยจัดระเบียบทางเท้าซอย 6: พัทยาเข้มก่อนคลื่นคริสต์มาส",
+          "บุกรวบกลางล็อบบี้โรงแรม: ตม. บางละมุงจับสองผู้ต้องหาหมายจับนิวยอร์กและหมายแดงคดีฆาตกรรมในพัทยา",
+          "เพิกถอนวีซ่าทันทีหลังไลฟ์สดป่วน: ตม. ขึ้นบัญชีดำและเตรียมผลักดันอินฟลูเอนเซอร์รัสเซียปาขวดใส่หญิง",
+          "เหตุทำร้ายนักท่องเที่ยวใกล้ตึกคอมพัทยาใต้: ตำรวจเพิ่มสายตรวจเข้มรับสัปดาห์คริสต์มาส",
+          "ฉลองคริสต์มาสใต้ร่มมะพร้าว: ชุมชนชาวต่างชาติและนักท่องเที่ยวฤดูหนาวคึกคักทั่วพัทยาและจอมเทียน"
+        ],
+        "koh-samui": [
+          "คลื่นอ่าวไทยสูง 2–3 เมตร: ทางการเตือนเรือเล็กงดออกจากฝั่งถึงคริสต์มาสอีฟ ส่วนเฟอร์รีใหญ่ปรับตารางตามสภาพอากาศ",
+          "ฟูลมูนปาร์ตี้คืนคริสต์มาสอีฟเกาะพะงัน: เรือข้ามเกาะคึกคัก ขณะที่รีสอร์ตหรูสมุยคิดค่ากาล่าดินเนอร์สูงถึง 14,000 บาท",
+          "บุกจับสตูดิโอนวด “ตันตระ” เถื่อนบนเกาะพะงัน: ตำรวจท่องเที่ยวรวบชายรัสเซียลักลอบเปิดบริการในบ้านพัก",
+          "ดีเดย์มกราคมปรับปรุงท่าเรือหน้าทอน: สมุยเดินหน้ายกระดับศูนย์กลางเฟอร์รีและระบบระบายน้ำ",
+          "ระหว่างหางมรสุมกับแสงแดดปลายปี: ทำไมยอดจองโรงแรมเกาะสมุยช่วงเทศกาลยังเต็มแน่น"
+        ],
+        "koh-chang": [
+          "วิ่งฉลองคริสต์มาสบนหาดทรายขาว: เกาะช้างคึกคักรับ “Bikini Run” คืนคริสต์มาสอีฟและยอดจองทะลุ 90%",
+          "สะพานเชื่อมแผ่นดินใหญ่สู่เกาะช้าง: ข้อถกเถียงปะทุอีกรอบระหว่างจบคิวเฟอร์รีกับการอนุรักษ์ป่าฝน",
+          "ชายหาดสงบแม้มีข่าวด่านชายแดน: ตราดแยกพื้นที่เฝ้าระวังแนวชายแดนออกจากแหล่งท่องเที่ยวเกาะอย่างชัดเจน",
+          "ลมตะวันออกเย็นใสและน้ำทะเลเคลียร์: ทริปดำน้ำเกาะรังรับอานิสงส์อากาศแห้ง พร้อมเข้มกฎอนุรักษ์ปะการัง",
+          "เตือนชั่วโมงเร่งด่วนท่าเรือตราดวันที่ 24 และ 31 ธันวาคม: แนะผู้ขับรถมาถึงอ่าวธรรมชาติแต่เช้า"
+        ],
+        "phuket": [
+          "เม็ดเงินสะพัด 5.6 พันล้านหลังจบ EDC Thailand: ภูเก็ตเดินหน้า E-Gate สนามบินและเพิ่มงบถนนฉลอง–ป่าตองอีก 33 ล้าน",
+          "ป.ป.ช. ชี้มูลอดีตเจ้าหน้าที่ อบต.กมลา: พบมูลความผิดอาญาปมออกใบอนุญาตก่อสร้างบนที่ดินสาธารณะ",
+          "ล่าสองฝรั่งชักดาบกลางร้านอาหารและกวาดล้างเด็กแว้น 12 ราย: ตำรวจภูเก็ตทำงานหนักสองแนวรบ",
+          "คำถามที่ยังไร้คำตอบหลังไฟไหม้ป่าตอง 11 ศพ: สังคมกดดันหน่วยงานรัฐเร่งเปิดเผยสาเหตุที่แท้จริง",
+          "สัญญาณแห่งความหวังเหนือภูเก็ต: พบแม่เต่ามะเฟืองวางไข่รังที่ 3 ของฤดูกาลบนหาดพังงา"
+        ],
+        "chiang-mai": [
+          "รางวัล 50,000 บาทหมู่บ้านปลอดไฟ: เชียงใหม่เปิดแผนเชิงรุกสกัดไฟป่าและซูเปอร์เอลนีโญปี 2570",
+          "สารหนูแม่น้ำสายเกินค่ามาตรฐาน 28 เท่า: ไทยกดดันจีนตรวจสอบนักลงทุนเหมือง 50 แห่งในเมียนมา",
+          "แบนตลอดชีพปมเคซาดิยาและไฟไหม้บ้านสันกำแพง: เรื่องร้อนในแวดวงร้านอาหารและชาวต่างชาติเชียงใหม่",
+          "หนีเที่ยวเองกลับเองได้: คาปิบาราหลุดคอกที่ปายเดินชิลกลับบ้านเองเรียกรอยยิ้มทั้งประเทศ",
+          "ยอดดอย 5 องศา คูเมือง 16 องศา: ลมหนาวเนรมิตภาคเหนือเป็นดินแดนฤดูหนาวรับสัปดาห์คริสต์มาส"
+        ],
+        "isaan": [
+          "หนาวสะท้าน 14 องศาพร้อมลมแรง: คลื่นความเย็นซัดอีสานเต็มแรง ประกาศเตือนภัยหนาวครบทุกจังหวัด",
+          "ปักหมุดปี 2573 สร้างสะพานรถไฟข้ามโขงแห่งใหม่: ไทย–ลาว–จีน เคาะแผนเชื่อมรางหนองคาย–เวียงจันทน์",
+          "เปิดบริการ “Bus to Air”: แอร์เอเชียจับมือ บขส. เชื่อมภาคอีสานสู่ลาวแบบไร้รอยต่อเริ่มต้น 2,500 บาท",
+          "อุทาหรณ์จากบุรีรัมย์หลังเจาะหูงานวัด: แพทย์เตือนวัยรุ่นระวังแผงลอยไร้ความสะอาดในงานฤดูหนาว",
+          "วันหนาวอันเงียบสงบจากโคราชถึงอุดรฯ: อีสานเตรียมพร้อมรับคลื่นลูกหลานคืนถิ่นฉลองปีใหม่"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 9",
+      "dateLine": "Monday, 21 December 2026",
+      "leadHeadline": "Farewell to a Political Veteran: Former Prime Minister General Chavalit Yongchaiyudh Dies at 94 in Bangkok",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Farewell to a Political Veteran: Former Prime Minister General Chavalit Yongchaiyudh Dies at 94 in Bangkok",
+          "Washed Passport and Six-Hour Myth: Suvarnabhumi Clears the Air — and Opens E-Gates for 33 Nations",
+          "Record Filming Year in the Kingdom: Foreign Film and TV Productions Inject 10.1 Billion Baht into Thailand",
+          "Over 41,500 Dengue Cases Nationwide: Health Authorities Sound the Alarm Across Ten Priority Provinces",
+          "450-Baht Tourist Fee Under Fire: THA and ATTA Question Rollout Timing and Insurance Mechanics"
+        ],
+        "bangkok": [
+          "Free New Year Expressway Rides for Drivers — and Cabinet Showdown Over BTS Green and Gold Lines",
+          "Interpol Red Notice and 5.9 Million Baht in Suitcases: Double Arrest Operation at Suvarnabhumi",
+          "Fresh Air Returns to the Chao Phraya: Brisk Northeast Winds Sweep Away Bangkok’s PM2.5 Haze",
+          "Second Day at Sanam Luang: Tens of Thousands Visit the Royal Crematorium in Quiet Order",
+          "Holiday Safety Offensive on Bangkok Roads: Police Ramp Up Drunk-Driving, Helmet and Seatbelt Checks"
+        ],
+        "pattaya": [
+          "55,660-Baht Walking Street Bill and Soi 6 Footpath Sweep: Pattaya Cleans Up Before Christmas",
+          "Hotel Lobby Arrests: Police Capture Two Fugitives Wanted in New York and an Interpol Murder Suspect in Pattaya",
+          "Visa Revoked After Livestream Outburst: Authorities Move to Deport Russian Influencer Over Bottle Throw",
+          "Assault Near Tukcom on South Pattaya Road Prompts Heightened Pre-Christmas Police Patrols",
+          "Christmas Gatherings Under Palms: Expat Clubs and Winter Visitors Celebrate Festive Week in Pattaya and Jomtien"
+        ],
+        "koh-samui": [
+          "Three-Metre Waves in the Gulf: Authorities Keep Small Boats Ashore Through Christmas Eve While Big Ferries Watch Forecasts",
+          "Christmas Eve Full Moon on Koh Phangan: Ferry Surge Meets 14,000-Baht New Year Gala Surcharges on Samui",
+          "Unlicensed “Tantric” Studio Raided on Koh Phangan: Tourist Police Arrest Russian Operator",
+          "January Start for Nathon Pier Upgrade: Samui Modernizes Key Ferry Hub and Flood Defences",
+          "Between Lingering Monsoon Clouds and Sunshine: Why Samui’s Holiday Order Books Stay Packed"
+        ],
+        "koh-chang": [
+          "Christmas Sprint on White Sand: Koh Chang Draws Crowds with Christmas Eve “Bikini Run” and 90%-Plus Occupancy",
+          "Mainland Bridge to Koh Chang: Debate Reignites Between Ending Ferry Queues and Protecting Island Rainforest",
+          "Calm Beaches Despite Frontier Headlines: Trat Keeps Strict Border Checks Distinct from Peaceful Island Life",
+          "Crisp Easterly Breeze and Clear Water: Koh Rang Snorkel Trips Thrive Under Dry High-Pressure Skies",
+          "Holiday Ferry Timetable Alert: Trat Pier Operators Warn of Peak Queues on 24 and 31 December"
+        ],
+        "phuket": [
+          "5.6 Billion Baht Boost: After EDC Thailand Wraps Up, Phuket Focuses on Airport E-Gates and Chalong–Patong Road",
+          "Graft Probe in Kamala: NACC Finds Grounds for Criminal Charges Against Former Local Officials",
+          "Dine-and-Dash on CCTV and Street-Racing Crackdown: Phuket Police Busy on Two Fronts",
+          "Unanswered Questions Over Patong Blaze: Public Demands Transparency After Fire Claimed Eleven Lives",
+          "Beacon of Hope North of Phuket: Third Leatherback Turtle Nest of the Season Discovered in Phang Nga"
+        ],
+        "chiang-mai": [
+          "50,000-Baht Reward for Zero Fires: Chiang Mai Launches Early Offensive Against 2027 Super El Niño Smog",
+          "Arsenic 28 Times Above Safe Limit: Thailand Presses China to Investigate 50 Myanmar Mines",
+          "Lifetime Ban Over Quesadilla Dispute and San Kamphaeng House Fire Stir Chiang Mai",
+          "Homeward Bound on Four Paws: Runaway Capybara in Pai Calmly Walks Itself Back Home",
+          "Five Degrees on Mountain Peaks, 16 in Town: Cold Surge Turns the North into Thailand’s Winter Wonderland"
+        ],
+        "isaan": [
+          "14 Degrees and Biting Gusts: Cold Front Hits Isaan Full Force with Alerts Across Every Province",
+          "Dedicated Mekong Railway Bridge Set for 2030: Thailand, Laos and China Seal Cross-Border Rail Plan",
+          "“Bus to Air” Rolls Out: AirAsia and Transport Co. Link Isaan Straight to Laos from 2,500 Baht",
+          "Buriram Festival Piercing Warning: Doctors Caution Against Unhygienic Fairground Stalls",
+          "Quiet Winter Days from Korat to Udon Thani: How the Northeast Prepares for the New Year Homecoming Wave"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 9",
+      "dateLine": "Понедельник, 21 декабря 2026 г.",
+      "leadHeadline": "Ушла эпоха тайской политики: бывший премьер генерал Чавалит Йонгчайют скончался в Бангкоке в возрасте 94 лет",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Ушла эпоха тайской политики: бывший премьер генерал Чавалит Йонгчайют скончался в Бангкоке в возрасте 94 лет",
+          "Постиранный паспорт и сказка о шести часах: Суварнабхуми развенчивает мифы и открывает E-Gate для 33 стран",
+          "Рекордный киногод в королевстве: зарубежные съёмочные группы оставили в Таиланде 10,1 миллиарда батов",
+          "Свыше 41 500 случаев лихорадки денге: медики бьют тревогу в десяти приоритетных провинциях Таиланда",
+          "Критика вокруг сбора в 450 батов: отельеры THA и туроператоры ATTA сомневаются в сроках и страховке"
+        ],
+        "bangkok": [
+          "Бесплатные скоростные трассы на Новый год — и борьба за передачу линий BTS Green и Gold под крыло MRTA",
+          "Красное уведомление Интерпола и 5,9 миллиона батов в багаже: двойной улов силовиков в Суварнабхуми",
+          "Наконец можно дышать полной грудью: свежий северо-восточный ветер разогнал смог над Бангкоком",
+          "Второй день на Санам Луанг: десятки тысяч посетителей идут к Королевскому крематорию, а Ратчапрасонг сияет огнями",
+          "Предпраздничный рейд на дорогах Бангкока: полиция ужесточает проверки на алкоголь, шлемы и ремни"
+        ],
+        "pattaya": [
+          "Счёт на 55 660 батов на Уокинг-стрит и зачистка тротуаров на Сой 6: Паттайя наводит порядок перед праздниками",
+          "Задержание в лобби отеля: в Паттайе поймали двух мошенников, разыскиваемых судом Нью-Йорка, и беглеца Интерпола",
+          "Виза аннулирована после скандального стрима: российского блогера депортируют из Паттайи за бросок бутылки",
+          "Нападение у Tukcom на Южной улице Паттайи: полиция усиливает пешие патрули в предрождественскую неделю",
+          "Рождество под пальмами при 31 градусе: европейские общины и зимовщики отмечают праздничную неделю в Паттайе и Джомтьене"
+        ],
+        "koh-samui": [
+          "Трёхметровые волны в заливе: малые суда оставили в гаванях до сочельника, крупные паромы идут по погоде",
+          "Полнолуние в сочельник на Пангане: наплыв на паромы и обязательные гала-ужины на Самуи до 14 000 батов",
+          "Нелегальную студию «тантрического массажа» закрыли на Пангане: полиция задержала российского организатора",
+          "Старт работ на пирсе Натхон в январе: Самуи обновляет главный порт и усиливает защиту от наводнений",
+          "Между остатками муссона и солнцем: почему пиковая неделя на Самуи всё равно проходит при полных отелях"
+        ],
+        "koh-chang": [
+          "Рождественский забег на песке: Ко Чанг зовёт на «Bikini Run» в сочельник при загрузке отелей свыше 90 процентов",
+          "Мост с материка на Ко Чанг: вновь вспыхнул спор между концом очередей на паром и защитой джунглей",
+          "Спокойные пляжи на фоне пограничных сводок: Трат чётко отделяет сухопутный контроль от безмятежных островов",
+          "Свежий восточный бриз и прозрачная вода: снорклинг у Ко Ранга выигрывает от сухого антициклона",
+          "Праздничное расписание паромов: операторы Трата предупреждают о пиковых очередях 24 и 31 декабря"
+        ],
+        "phuket": [
+          "5,6 миллиарда батов для острова: после финала EDC Пхукет запускает E-Gate в аэропорту и добавляет 33 миллиона на дорогу Чалонг — Патонг",
+          "Подозрения в коррупции в Камале: комиссия NACC нашла основания для обвинений против экс-чиновников муниципалитета",
+          "Беглецы без оплаты на камерах и облава на юных уличных гонщиков: полиция Пхукета работает на два фронта",
+          "Вопросы без ответов после трагедии в Патонге: общественность требует назвать причину пожара с одиннадцатью погибшими",
+          "Доброе знамение к северу от Пхукета: на пляже Пхангнга нашли уже третье гнездо кожистой черепахи за сезон"
+        ],
+        "chiang-mai": [
+          "50 000 батов премии за ноль пожаров: Чиангмай запускает раннюю оборону от супер-Эль-Ниньо и смога 2027 года",
+          "Мышьяк в 28 раз выше нормы: Таиланд требует от Китая проверить около 50 рудников на севере Мьянмы",
+          "Пожизненный бан за спор о кесадилье и пожар в Сан-Кампхэнге: беспокойные выходные в Чиангмае",
+          "Побег на своих четырёх: сбежавшая капибара в Пае невозмутимо вернулась домой сама",
+          "Пять градусов на вершинах и 16 в старом городе: холодный фронт превратил Север в зимнюю сказку Таиланда"
+        ],
+        "isaan": [
+          "14 градусов и пронизывающие порывы: холодный фронт обрушился на Исан — предупреждения объявлены во всех провинциях",
+          "Чисто железнодорожный мост через Меконг к 2030 году: Таиланд, Лаос и Китай утвердили график стройки",
+          "Запуск «Bus to Air»: единый билет AirAsia и госкомпании BKS связывает Исан с Лаосом от 2 500 батов",
+          "Тревога из Бурирама после ярмарочного пирсинга: врачи предостерегают от нестерильных ларьков на зимних фестивалях",
+          "Тихие зимние дни между Коратом, Кхонкэном и Удонтхани: Северо-Восток готовится встречать сотни тысяч земляков"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 9 期",
+      "dateLine": "2026年12月21日 星期一",
+      "leadHeadline": "泰国政坛一代元老谢幕：前总理差瓦立·永猜裕上将在曼谷逝世，享年 94 岁",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "泰国政坛一代元老谢幕：前总理差瓦立·永猜裕上将在曼谷逝世，享年 94 岁",
+          "“洗衣机护照”与六小时排队谣言：素万那普击碎边检传闻，并向 33 国旅客开放自动通关 E-Gate",
+          "海外剧组狂砸 101 亿泰铢：泰国影视取景创历史新高，提前一月超额完成年度目标",
+          "全国登革热病例突破 4.15 万例：泰国卫生部门在十大重点府拉响防蚊警报",
+          "450 泰铢入境费再遭业界质疑：酒店协会 THA 与旅行社协会 ATTA 担忧时机与保险方案"
+        ],
+        "bangkok": [
+          "跨年高速公路免收通行费，BTS 绿线与金线移交 MRTA 方案送上内阁桌面",
+          "国际刑警红通嫌犯与 590 万泰铢未申报现金：素万那普机场接连上演双重截获",
+          "湄南河畔终于畅快深呼吸：强劲东北风吹散曼谷雾霾罩，清晨迎来 22 度清爽空气",
+          "王家田皇家火化亭开放次日人潮井然，拉差帕颂商圈同期点亮璀璨圣诞灯海",
+          "节前道路安全大整治打响：曼谷警方严查酒驾、头盔与安全带，强化长途客运筛查"
+        ],
+        "pattaya": [
+          "步行街 55,660 泰铢天价账单引热议，市政府同步清理六巷与二路违占人行道",
+          "酒店大堂精准收网：芭堤雅警方抓获两名纽约通缉电诈嫌犯及一名国际刑警谋杀逃犯",
+          "直播砸瓶丢掉签证：俄罗斯网红因涉暴力直播被泰国撤销签证并列入黑名单",
+          "南芭堤雅路 Tukcom 附近发生游客遇袭事件：警方全面加派圣诞周市中心巡逻",
+          "31 度海风中的椰林圣诞：欧陆侨民与冬季度假客共庆芭堤雅与中天海滩佳节周"
+        ],
+        "koh-samui": [
+          "泰国湾掀两至三米巨浪：当局要求小型船只留港避风至平安夜，大型渡轮视海况灵活开航",
+          "帕岸岛平安夜满月派对引爆渡轮客流，苏梅多家奢华度假村强制圣诞晚宴附加费最高达 1.4 万泰铢",
+          "帕岸岛查处无证居家“密宗按摩”窝点：旅游警方逮捕涉案俄罗斯籍经营者",
+          "那通码头明年一月启动全面升级：苏梅岛汲取 180 毫米暴雨教训补齐港口与排涝短板",
+          "风浪难挡圣诞热情：为何苏梅岛顶峰周酒店与航班依旧全线飘红"
+        ],
+        "koh-chang": [
+          "白沙海滩平安夜“比基尼跑”点燃热情，象岛、阁骨岛与麦岛入住率冲破九成",
+          "达叻至象岛跨海大桥再掀辩论：终结渡轮长龙，还是守住雨林净土？",
+          "内陆边检严密不扰海岛宁静：达叻与尖竹汶稳健区隔边境管控与海滨度假",
+          "干爽东风带来清澈能见度：象岛国家公园与阁兰岛浮潜迎来绝佳窗口，巡护严护珊瑚礁",
+          "圣诞跨年渡轮高峰预警：达叻运营商提醒 12 月 24 日与 31 日提前抵达奥塔玛查码头"
+        ],
+        "phuket": [
+          "56 亿泰铢狂欢红利落袋：EDC 电音节收官，普吉启用 33 国机场 E-Gate 并为查龙—芭东新路追加 3,300 万预算",
+          "卡马拉爆出公地批建弊案：国家反贪委 NACC 认定前地方官员涉嫌违法发放建筑许可",
+          "监控追缉外籍“霸王餐”二人组，夜查飙车党登记十二名未成年人：普吉警方双线出击",
+          "芭东 11 死致命火灾满月仍缺官方结论：社会各界强烈要求彻查真相、公开起火原因",
+          "普吉以北传来喜讯：攀牙海滩发现本季第三窝珍稀棱皮龟蛋"
+        ],
+        "chiang-mai": [
+          "零火情村庄奖励五万泰铢：清迈提前打响 2027“超级厄尔尼诺”山火与雾霾保卫战",
+          "界河砷含量超标 28 倍：泰国敦促中方核查缅北约 50 处矿场，并携手 UN-FAO 启动 30 点土壤修复",
+          "为墨西哥馅饼加肉费推搡员工遭终身拉黑、山甘烹民宅失火伤及夫妇：清迈周末风波不断",
+          "慢悠悠离家又慢悠悠回家：拜县出逃水豚凭本能自寻归途，逗乐全泰网友",
+          "峰顶 5 度、古城 16 度：强冷空气将泰北点化为泰国人心中的冬日童话"
+        ],
+        "isaan": [
+          "清晨 14 度叠加凛冽阵风：强冷空气猛击依善，东北全境各府拉响低温与防火双警报",
+          "泰老中敲定 2030 年建成廊开—万象纯铁路湄公河新桥，依善高铁与双轨建设稳步提速",
+          "“空巴联运”上线：亚航联手国营巴士 BKS 推出 2,500 泰铢起一票通，依善直连老挝更省心",
+          "武里南庙会打耳洞险致耳廓软骨重度感染：医生急呼远离冬季集市无消毒流动摊",
+          "呵叻、孔敬与乌隆他尼的宁静冬日：泰东北严阵以待数十万跨年返乡大军"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 9",
+      "dateLine": "Lundi 21 décembre 2026",
+      "leadHeadline": "Adieu à un vétéran de la politique : l’ex-Premier ministre général Chavalit Yongchaiyudh s’est éteint à 94 ans à Bangkok",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Adieu à un vétéran de la politique : l’ex-Premier ministre général Chavalit Yongchaiyudh s’est éteint à 94 ans à Bangkok",
+          "Passeport essoré et légende des six heures d’attente : Suvarnabhumi tord le cou aux rumeurs et ouvre ses E-Gates à 33 pays",
+          "Année record pour les tournages : les productions étrangères injectent 10,1 milliards de bahts en Thaïlande",
+          "Plus de 41 500 cas de dengue recensés : les autorités sanitaires sonnent l’alerte dans dix provinces prioritaires",
+          "Taxe touristique de 450 bahts sous le feu des critiques : hôteliers (THA) et agences (ATTA) doutent du calendrier et de l’assurance"
+        ],
+        "bangkok": [
+          "Autoroutes urbaines gratuites pour le Nouvel An — et dossier brûlant du transfert des lignes BTS Green et Gold vers la MRTA",
+          "Notice rouge d’Interpol et 5,9 millions de bahts non déclarés : double coup de filet à l’aéroport Suvarnabhumi",
+          "Enfin un grand bol d’air sur le Chao Phraya : un vent soutenu du nord-est disperse le smog de Bangkok",
+          "Deuxième journée à Sanam Luang : des dizaines de milliers de visiteurs affluent vers le crématorium royal, Ratchaprasong scintille pour Noël",
+          "Offensive pré-fêtes sur les routes de Bangkok : la police durcit les contrôles d’alcoolémie, de casque et de ceinture"
+        ],
+        "pattaya": [
+          "Addition de 55 660 bahts sur Walking Street et grand ménage sur les trottoirs de Soi 6 : Pattaya remet de l’ordre avant Noël",
+          "Interpellation dans le hall d’un hôtel : deux fraudeurs recherchés par New York et un fugitif d’Interpol arrêtés à Pattaya",
+          "Visa révoqué après un dérapage en direct : un streameur russe expulsé et inscrit sur liste noire à Pattaya",
+          "Agression près de Tukcom sur South Pattaya Road : la police renforce les patrouilles pour la semaine de Noël",
+          "Noël sous les palmiers par 31 degrés : expatriés européens et hivernants célèbrent la semaine festive à Pattaya et Jomtien"
+        ],
+        "koh-samui": [
+          "Vagues de deux à trois mètres dans le golfe : petits bateaux consignés au port jusqu’au 24 décembre, grands ferries sous vigilance",
+          "Pleine lune le soir de Noël à Koh Phangan : ruée sur les ferries et dîners de gala obligatoires jusqu’à 14 000 bahts à Samui",
+          "Studio illégal de « massage tantrique » démantelé à Koh Phangan : un ressortissant russe arrêté par la police touristique",
+          "Chantier dès janvier au pier de Nathon : Samui modernise son port clé et tire les leçons des pluies record de 180 mm",
+          "Entre houle résiduelle et éclaircies : pourquoi les carnets de réservation de Samui restent pleins pour Noël"
+        ],
+        "koh-chang": [
+          "Course festive sur le sable : Koh Chang organise son « Bikini Run » du 24 décembre avec plus de 90 % d’occupation hôtelière",
+          "Un pont entre le continent et Koh Chang ? Le vieux débat renaît entre fin des bouchons aux ferries et préservation de la forêt",
+          "Plages sereines loin des tensions frontalières : Trat sépare nettement les contrôles terrestres du tourisme insulaire",
+          "Brise d’est fraîche et eaux limpides : le snorkeling autour de Koh Rang profite de l’anticyclone sec",
+          "Horaires des ferries pour les fêtes : les opérateurs de Trat préviennent des pics d’affluence les 24 et 31 décembre"
+        ],
+        "phuket": [
+          "5,6 milliards de bahts pour l’île : après l’EDC, Phuket mise sur les E-Gates à l’aéroport et ajoute 33 millions pour la route Chalong–Patong",
+          "Soupçons de corruption à Kamala : la commission NACC vise d’anciens responsables municipaux pour des permis sur terrain public",
+          "Resquilleurs filmés au restaurant et chasse aux rodéos nocturnes : la police de Phuket sur deux fronts",
+          "Zones d’ombre après l’incendie de Patong : l’opinion réclame la vérité sur le sinistre qui a coûté onze vies",
+          "Signe d’espoir au nord de Phuket : un troisième nid de tortue luth découvert cette saison sur une plage de Phang Nga"
+        ],
+        "chiang-mai": [
+          "50 000 bahts de prime pour zéro incendie : Chiang Mai lance son plan anticipé face au super El Niño de 2027",
+          "Arsenic 28 fois au-dessus de la norme : la Thaïlande presse la Chine d’inspecter une cinquantaine de mines au nord du Myanmar",
+          "Banni à vie pour une querelle de quesadilla et incendie à San Kamphaeng : week-end agité à Chiang Mai",
+          "Fugue sur quatre pattes : un capybara échappé à Pai rentre tranquillement chez lui tout seul",
+          "Cinq degrés sur les sommets, 16 degrés dans la vieille ville : la vague froide transforme le Nord en conte d’hiver"
+        ],
+        "isaan": [
+          "14 degrés et rafales mordantes : le front froid frappe l’Isaan de plein fouet avec des alertes dans chaque province",
+          "Un pont exclusivement ferroviaire sur le Mékong d’ici 2030 : Thaïlande, Laos et Chine scellent leur calendrier",
+          "Lancement de « Bus to Air » : AirAsia et la compagnie publique BKS relient l’Isaan au Laos dès 2 500 bahts",
+          "Alerte à Buriram après un piercing de fête foraine : les médecins mettent en garde contre les stands non stériles",
+          "Douce quiétude hivernale entre Korat, Khon Kaen et Udon Thani : le Nord-Est se prépare à accueillir des centaines de milliers de siens"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 9",
+      "dateLine": "Lunes, 21 de diciembre de 2026",
+      "leadHeadline": "Adiós a un referente político: fallece en Bangkok a los 94 años el ex primer ministro general Chavalit Yongchaiyudh",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Adiós a un referente político: fallece en Bangkok a los 94 años el ex primer ministro general Chavalit Yongchaiyudh",
+          "Pasaporte lavado y bulo de seis horas de cola: Suvarnabhumi desmonta mitos y abre sus puertas E-Gate a 33 países",
+          "Año récord de rodajes en el reino: producciones extranjeras de cine y series dejan 10.100 millones de bahts en Tailandia",
+          "Más de 41.500 casos de dengue en el país: las autoridades sanitarias dan la voz de alarma en diez provincias prioritarias",
+          "Críticas a la tasa turística de 450 bahts: hoteleros (THA) y agencias (ATTA) cuestionan el calendario y el seguro vinculado"
+        ],
+        "bangkok": [
+          "Autopistas gratuitas por Año Nuevo — y pulso político para transferir las líneas BTS Green y Gold a la MRTA",
+          "Alerta roja de Interpol y 5,9 millones de bahts sin declarar: doble golpe policial y aduanero en Suvarnabhumi",
+          "Por fin se respira hondo junto al Chao Phraya: el viento fuerte del noreste despeja la campana de polvo fino en Bangkok",
+          "Segunda jornada en Sanam Luang: decenas de miles acuden en calma al Crematorio Real mientras Ratchaprasong brilla por Navidad",
+          "Ofensiva navideña en las calles de Bangkok: la policía endurece los controles de alcohol, casco y cinturón"
+        ],
+        "pattaya": [
+          "Cuenta de 55.660 bahts en Walking Street y barrido de aceras en Soi 6: Pattaya pone orden antes de Navidad",
+          "Arresto en el vestíbulo del hotel: caen en Pattaya dos estafadores reclamados por Nueva York y un fugitivo de Interpol",
+          "Sin visado por un directo violento: Tailandia revoca el permiso y deporta a un streamer ruso tras lanzar una botella",
+          "Agresión cerca de Tukcom en South Pattaya Road: la policía refuerza las patrullas en la semana navideña",
+          "Navidad entre palmeras a 31 grados: expatriados europeos y veraneantes celebran la semana festiva en Pattaya y Jomtien"
+        ],
+        "koh-samui": [
+          "Olas de hasta tres metros en el golfo: barcos pequeños amarrados hasta Nochebuena mientras los grandes ferris operan según el parte",
+          "Luna llena en Nochebuena en Koh Phangan: avalancha en los ferris y cenas de gala obligatorias de hasta 14.000 bahts en Samui",
+          "Desmantelado un estudio ilegal de «masaje tántrico» en Koh Phangan: la policía turística arresta a un ciudadano ruso",
+          "Obras desde enero en el muelle de Nathon: Samui moderniza su puerto clave tras las lluvias de 180 mm en Chaweng",
+          "Entre restos del monzón y claros de sol: por qué los hoteles de Samui siguen llenos en la semana clave de Navidad"
+        ],
+        "koh-chang": [
+          "Carrera navideña sobre la arena: Koh Chang celebra su «Bikini Run» en Nochebuena con más del 90 % de ocupación",
+          "El puente entre tierra firme y Koh Chang vuelve al debate: acabar con las colas de ferry frente a proteger la selva",
+          "Playas tranquilas al margen de la frontera: Trat separa con claridad la vigilancia terrestre del turismo insular",
+          "Brisa seca y agua cristalina: el esnórquel en Mu Ko Chang y Koh Rang disfruta de condiciones ideales",
+          "Aviso por horas punta en los ferris de Trat: prevén largas filas los días 24 y 31 de diciembre en Ao Thammachat"
+        ],
+        "phuket": [
+          "5.600 millones de bahts para la isla: tras el cierre de EDC, Phuket activa los E-Gate en el aeropuerto y suma 33 millones para la vía Chalong–Patong",
+          "Sospechas de corrupción en Kamala: la comisión NACC ve base penal contra ex cargos municipales por permisos en suelo público",
+          "«Simpas» grabados en vídeo y redada contra carreras ilegales: la policía de Phuket redobla esfuerzos en doble frente",
+          "Preguntas sin respuesta tras el incendio de Patong: crece la presión social por conocer la causa del fuego con once muertos",
+          "Señal de esperanza al norte de Phuket: descubren en Phang Nga el tercer nido de tortuga laúd de la temporada"
+        ],
+        "chiang-mai": [
+          "50.000 bahts de premio por cero incendios: Chiang Mai adelanta su ofensiva ante el super El Niño de 2027",
+          "Arsénico 28 veces por encima del límite: Tailandia presiona a China para revisar 50 minas en el norte de Myanmar",
+          "Vetado de por vida por una disputa por quesadilla e incendio en San Kamphaeng: fin de semana movido en Chiang Mai",
+          "Fuga por su propio pie: un capibara escapado en Pai regresa tranquilamente solo a casa",
+          "Cinco grados en las cumbres y 16 en la ciudad vieja: el frente frío convierte al Norte en el cuento invernal de Tailandia"
+        ],
+        "isaan": [
+          "14 grados y rachas heladas: el frente frío golpea de lleno al Isaan con avisos activos en cada provincia",
+          "Puente exclusivamente ferroviario sobre el Mekong para 2030: Tailandia, Laos y China sellan su calendario común",
+          "Arranca «Bus to Air»: el billete combinado de AirAsia y la estatal BKS conecta Isaan con Laos desde 2.500 bahts",
+          "Alerta sanitaria en Buriram por un piercing de feria: médicos advierten contra puestos sin esterilización en fiestas invernales",
+          "Serenidad invernal entre Korat, Khon Kaen y Udon Thani: el Noreste se prepara para recibir a cientos de miles de paisanos"
+        ]
+      }
+    }
+  }
+}

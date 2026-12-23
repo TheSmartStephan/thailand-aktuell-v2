@@ -1,0 +1,87 @@
+name: Build and Deploy THAILAND AKTUELL to GitHub Pages
+
+on:
+  # Automatisch bei jedem Push auf den Hauptbranch ausführen
+  push:
+    branches: ["main"]
+
+  # Manuelles Auslösen über den Tab "Actions" auf GitHub ermöglichen
+  workflow_dispatch:
+
+# Erforderliche Berechtigungen für GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Immer nur ein aktives Deployment gleichzeitig; laufende Deployments nicht abbrechen
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Generate Static Editions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: TypeScript type-check
+        run: npm run lint
+
+      - name: Generate static editions, article pages, archive and SEO feeds
+        run: npm run generate:static
+
+      - name: Run unit tests
+        run: npx tsx --test src/utils/newspaper.test.ts
+
+      - name: Build Vite editorial application
+        run: npm run build
+
+      - name: Prepare GitHub Pages output (CNAME, .nojekyll, HTTPS redirects)
+        run: |
+          set -euo pipefail
+          for dir in ausgaben/ausgabe-*; do
+            if [ -d "$dir" ] && [ -f "$dir/thailand-aktuell-de.html" ] && [ ! -f "$dir/index.html" ]; then
+              SLUG=$(basename "$dir")
+              printf '<!DOCTYPE html>\n<html lang="de">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <script>(function(){var h=location.hostname;var isLocal=!h||h==="localhost"||h==="127.0.0.1"||/^192\\.168\\.|^10\\./.test(h);if(!isLocal){if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);return;}var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="upgrade-insecure-requests";document.head.appendChild(m);}})();</script>\n  <meta http-equiv="refresh" content="0; url=thailand-aktuell-de.html" />\n  <link rel="canonical" href="https://trindo.de/%s/thailand-aktuell-de.html" />\n  <title>THAILAND AKTUELL — Deutsche Ausgabe</title>\n  <script>window.location.replace("thailand-aktuell-de.html");</script>\n</head>\n<body>\n  <p>Weiterleitung: <a href="thailand-aktuell-de.html">THAILAND AKTUELL (Deutsch) öffnen</a></p>\n</body>\n</html>\n' "$SLUG" > "$dir/index.html"
+            fi
+          done
+          if [ -f "CNAME" ]; then
+            cp CNAME ausgaben/CNAME
+          fi
+          touch ausgaben/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "ausgaben"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

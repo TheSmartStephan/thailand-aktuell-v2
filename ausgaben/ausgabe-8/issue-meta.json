@@ -1,0 +1,461 @@
+{
+  "issueNumber": 8,
+  "slug": "ausgabe-8",
+  "isoDate": "2026-12-20",
+  "dateLine": "Sonntag, 20. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 8 · Sonntag, 20. Dezember 2026",
+  "leadHeadline": "Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche",
+  "photoCount": 10,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 8",
+      "dateLine": "Sonntag, 20. Dezember 2026",
+      "leadHeadline": "Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sanam Luang öffnet heute das Königliche Krematorium – Kältefront erreicht Thailand pünktlich zur Weihnachtswoche",
+          "Schluss mit Wartemarken: Verkehrsamt startet ab 30. Dezember landesweite Online-Führerscheinverlängerung",
+          "JSCCIB sieht 2,6 Prozent Wachstum dank Elektronik-Boom – doch die Haushaltsschulden mahnen zur Vorsicht",
+          "Null Toleranz vor dem Fest: Behörden warnen Urlauber vor E-Zigaretten-Strafen und abgegriffenen Reisepässen",
+          "Aktienhandel ab 15, Rekord-Gold bei 59.400 Baht und Supermond an Heiligabend: Thailands kuriose Weihnachtswoche"
+        ],
+        "bangkok": [
+          "„Bus to Air“ ab Don Mueang: AirAsia und Transport Co. schmieden Kombi-Ticket bis nach Laos",
+          "Cannabis-Extrakt in Schokoladenpapier und 66 Kilo Blüten: Fahnder stellen zwei Vietnamesen in Bangkok",
+          "Kollaps-Gefahr am 4. Januar? Verkehrsausschuss warnt vor Gedränge unter dem neuen 17–45-Baht-Bahntarif",
+          "Feinstaub hängt zäh über dem Chao Phraya: BMA verschärft Kontrollen bis zur kühlen Nordost-Brise",
+          "Ausgesetztes Neugeborenes in Bang Khun Thian: Schnelle Festnahme weckt Debatte über Notfallhilfen für Mütter"
+        ],
+        "pattaya": [
+          "Bis zu 90 Prozent Bettenauslastung: Nach Tomorrowland rollt in Pattaya die Weihnachts- und Silvesterwelle",
+          "Falscher Durchzug am Kartenterminal: Polizei in Pattaya hebt organisierte Kreditkarten-Betrugsringe aus",
+          "90-Tage-Ultimatum im Ostkorridor: Industrieministerium jagt Risikofabriken und illegale Müllkippen",
+          "Langzeit-Overstay am Golf beendet: Einwanderungspolizei nimmt Ausländer bei Schwerpunkt-Kontrolle fest",
+          "Kaviar-Menü trifft Som Tam: Kühle Abendbrise an der Beach Road beschert Gastronomen volle Terrassen"
+        ],
+        "koh-samui": [
+          "Hanglage mit Meerblick heiß begehrt: Ausländische Investoren treiben Villen-Boom auf Samui und Phangan",
+          "Enge Fahndungsachse im Golf: Polizei auf Koh Samui verschärft Zusammenarbeit mit internationalen Ermittlern",
+          "Sonne, Wolken, kurze Schauer: Fährbetreiber zwischen Samui und Festland sichern den Weihnachtsverkehr",
+          "317 Schwarzspitzen-Riffhaie in der Maya Bay gezählt – Rückenwind für Meeresschutz rund um Ang Thong",
+          "Wellness statt Massentrubel: Wie Samuis Boutique-Resorts von Thailands Gesundheitstourismus-Offensive profitieren"
+        ],
+        "koh-chang": [
+          "Milliarden-Masterplan für die Elefanteninsel: Regierung will Koh Chang zur Ökotourismus-Vorzeigeregion machen",
+          "5,9 Kilometer Beton übers Meer: EXAT treibt Machbarkeitsstudien für die mautpflichtige Koh-Chang-Brücke voran",
+          "Grüne Auszeichnungen zahlen sich aus: Hohe Festtags-Buchungen auf Koh Chang, Koh Mak und Koh Kood",
+          "Hochsaison ohne Müllberg: Nationalpark Mu Ko Chang und Hoteliers kämpfen gemeinsam für saubere Riffe",
+          "32 Grad und frische Ostbrise: Der White Sand Beach startet strahlend in die Weihnachtswoche"
+        ],
+        "phuket": [
+          "Hunderte Polizisten im Dauereinsatz: Nach dem Festival EDC Thailand 2026 lenkt Phuket die Weihnachtswelle",
+          "Bremsversagen in Karon, Crash auf der Thepkrasattri Road: Phukets Straßenverkehr sorgt erneut für Entsetzen",
+          "Konsequenzen nach dem Feuer-Drama von Patong: Behörden verschärfen Brandschutz-Prüfungen nach elf Todesopfern",
+          "Rote Flaggen ernst nehmen: Rettungsschwimmer mahnen nach jüngsten Badeunfällen zu mehr Respekt vor der Strömung",
+          "Sandelholzblüten im Sonnenschein: Phukets Tempel gedenken Königinmutter Sirikit bei 33 Grad"
+        ],
+        "chiang-mai": [
+          "Blütenpracht, Weihnachtsmarkt und Lanna-Laternen: Chiang Mai feiert das große Dezember-Finale",
+          "Umweltzonen für die Rose des Nordens: Stadt und Provinz feilen an strengeren Regeln gegen Winter-Smog",
+          "Vom Marathon in die Kunstgassen: Design Week und Läufer füllen die Altstadt rund um den Wassergraben",
+          "18 Grad zum Morgenkaffee, Nebelmeer am Gipfel: Doi Inthanon, Nan und Mae Hong Son im Winterrausch",
+          "Gänsebraten neben Khao Soi: Festliche Community-Dinners lassen Chiang Mais Lokale aufblühen"
+        ],
+        "isaan": [
+          "Böiger Nordostwind mit bis zu 75 km/h: Kältefront stürzt Isaan in trockene Winterkühle und erhöht Brandgefahr",
+          "Vollgas bis 2031: Sportbehörde SAT verteidigt Milliarden-Budget für die MotoGP-Rennen in Buriram",
+          "Kampf um Thailands größten Wählerblock: Pheu Thai, Bhumjaithai und Herausforderer machen im Isaan mobil",
+          "Entwarnung für Kunden und Mieter: The Mall Korat läuft trotz laufender Pachtprüfungen stabil weiter",
+          "Klare Nächte bei 16 Grad: Korat, Udon Thani und Khon Kaen werden zum ruhigen Weihnachtsziel für Familien"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 8",
+      "dateLine": "วันอาทิตย์ที่ 20 ธันวาคม 2569",
+      "leadHeadline": "ท้องสนามหลวงเปิดให้ประชาชนเข้าชมพระเมรุมาศวันแรก – มวลอากาศเย็นแผ่ปกคลุมไทยรับสัปดาห์คริสต์มาส",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ท้องสนามหลวงเปิดให้ประชาชนเข้าชมพระเมรุมาศวันแรก – มวลอากาศเย็นแผ่ปกคลุมไทยรับสัปดาห์คริสต์มาส",
+          "บอกลาบัตรคิวหน้าเคาน์เตอร์: กรมการขนส่งทางบกเปิดระบบต่อใบขับขี่ออนไลน์ทั่วประเทศเริ่ม 30 ธันวาคมนี้",
+          "กกร. คาดจีดีพีไทยโต 2.6% รับแรงส่งอิเล็กทรอนิกส์ – แต่ภาระหนี้ครัวเรือนยังเตือนให้ต้องระวัง",
+          "ไม่มีข้อยกเว้นก่อนเทศกาล: ทางการเตือนนักท่องเที่ยวระวังโทษบุหรี่ไฟฟ้าและหนังสือเดินทางชำรุด",
+          "เทรดหุ้นตั้งแต่อายุ 15 ทองคำพุ่ง 59,400 บาท และซูเปอร์มูนคืนคริสต์มาสอีฟ: สัปดาห์ก่อนเทศกาลสุดมีสีสันของไทย"
+        ],
+        "bangkok": [
+          "“Bus to Air” จากดอนเมือง: แอร์เอเชียจับมือ บขส. ผุดตั๋วร่วมเชื่อมเที่ยวบินถึง สปป.ลาว",
+          "ซุกสารสกัดกัญชาในห่อช็อกโกแลตพร้อมช่อดอก 66 กิโลฯ: ตำรวจรวบสองหนุ่มเวียดนามกลางกรุงเทพฯ",
+          "หวั่นสถานีแตก 4 มกราคม? กมธ.คมนาคมเตือนความแออัดใต้โครงสร้างค่าโดยสารรถไฟฟ้า 17–45 บาท",
+          "ฝุ่น PM2.5 ยังคลุมแม่น้ำเจ้าพระยา: กทม. เข้มตรวจควันดำระหว่างรอลมหนาวตะวันออกเฉียงเหนือช่วยพัดไล่",
+          "พบทารกแรกเกิดถูกทิ้งย่านบางขุนเทียน: ตำรวจตามจับแม่ได้เร็ว จุดกระแสถกเรื่องศูนย์ช่วยเหลือฉุกเฉิน"
+        ],
+        "pattaya": [
+          "ยอดจองโรงแรมพุ่งแตะ 90%: หลังจบ Tomorrowland พัทยารับคลื่นนักท่องเที่ยวคริสต์มาสและปีใหม่ต่อเนื่อง",
+          "แฉเครื่องรูดบัตรดัดแปลง: ตำรวจพัทยากวาดล้างแก๊งโจรกรรมข้อมูลบัตรเครดิตข้ามชาติ",
+          "ขีดเส้นตาย 90 วันใน EEC: กระทรวงอุตสาหกรรมลุยตรวจโรงงานเสี่ยงและบ่อทิ้งกากพิษเถื่อน",
+          "สิ้นสุดการอยู่เกินกำหนดยาวนานริมอ่าวไทย: ตม. พัทยาจับกุมชาวต่างชาติกลางแผนกวาดล้างก่อนเทศกาล",
+          "เมนูคาเวียร์เคียงคู่ส้มตำ: ลมเย็นยามค่ำริมถนนชายหาดพัทยาเติมเต็มโต๊ะร้านอาหารคึกคัก"
+        ],
+        "koh-samui": [
+          "ที่ดินเนินเขาวิวทะเลเนื้อหอมสุดขีด: นักลงทุนต่างชาติหนุนตลาดพูลวิลล่าสมุย–พะงันพุ่งแรง",
+          "ยกระดับเครือข่ายสืบสวนกลางอ่าวไทย: ตำรวจเกาะสมุยกระชับความร่วมมือหน่วยงานความมั่นคงนานาชาติ",
+          "แดดสลับเมฆและฝนสั้น: ผู้ให้บริการเฟอร์รีสมุย–ฝั่งสุราษฎร์ฯ เดินเรือตามแผนรับเทศกาลคริสต์มาส",
+          "พบฉลามหูดำถึง 317 ตัวในอ่าวมาหยา – เติมพลังใจโครงการอนุรักษ์แนวปะการังรอบหมู่เกาะอ่างทอง",
+          "ฟื้นฟูสุขภาพแทนความวุ่นวาย: บูทีกรีสอร์ตบนสมุยรับอานิสงส์เต็มๆ จากยุทธศาสตร์ท่องเที่ยวเชิงสุขภาพของไทย"
+        ],
+        "koh-chang": [
+          "แผนแม่บทหลายพันล้านเพื่อเกาะช้าง: รัฐบาลมุ่งปั้นหมู่เกาะตราดสู่ต้นแบบการท่องเที่ยวเชิงนิเวศระดับโลก",
+          "สะพานคอนกรีต 5.9 กิโลเมตรข้ามทะเล: กทพ. เดินหน้าศึกษาความเป็นไปได้โครงการสะพานเก็บค่าผ่านทางเกาะช้าง",
+          "รางวัลท่องเที่ยวสีเขียวผลิดอกออกผล: ยอดจองเทศกาลบนเกาะช้าง เกาะหมาก และเกาะกูดพุ่งคึกคัก",
+          "ไฮซีซันไร้ภูเขาขยะ: อุทยานฯ หมู่เกาะช้างจับมือโรงแรมร่วมแรงรักษาความสะอาดแนวปะการัง",
+          "32 องศาพร้อมลมตะวันออกสดชื่น: หาดทรายขาวเปิดสัปดาห์คริสต์มาสใต้ท้องฟ้าสวยดั่งโปสการ์ด"
+        ],
+        "phuket": [
+          "ระดมตำรวจหลายร้อยนายคุมเข้มตลอด 24 ชั่วโมง: หลังจบ EDC Thailand 2026 ภูเก็ตเดินหน้ารับคลื่นคริสต์มาส",
+          "รถโม่ปูนเบรกแตกพุ่งชนร้านอาหารกะรน และเหตุขับปาดหน้าชนสิบล้อถนนเทพกระษัตรี: ถนนภูเก็ตน่าห่วงซ้ำ",
+          "บทเรียนโศกนาฏกรรมไฟไหม้ป่าตอง: ทางการเข้มงวดตรวจระบบป้องกันอัคคีภัยหลังคร่าชีวิต 11 ศพ",
+          "อย่ามองข้ามธงแดง: ไลฟ์การ์ดเตือนนักท่องเที่ยวเคารพกระแสน้ำวนหลังเกิดเหตุฉุกเฉินริมหาด",
+          "ดอกไม้จันทน์กลางแสงแดดอบอุ่น: วัดต่างๆ ในภูเก็ตร่วมรำลึกพระมหากรุณาธิคุณสมเด็จพระพันปีหลวงท่ามกลางอากาศ 33 องศา"
+        ],
+        "chiang-mai": [
+          "ทุ่งดอกไม้ ตลาดคริสต์มาส และโคมล้านนา: เชียงใหม่ฉลองโค้งสุดท้ายเดือนธันวาคมสุดตระการตา",
+          "เขตอากาศสะอาดเพื่อกุหลาบเวียงพิงค์: เมืองและจังหวัดเชียงใหม่เร่งวางกฎเข้มรับมือหมอกควันล่วงหน้า",
+          "จากสนามมาราธอนสู่ตรอกศิลปะ: เทศกาลดีไซน์และนักวิ่งเติมสีสันย่านคูเมืองเชียงใหม่คึกคัก",
+          "กาแฟยามเช้า 18 องศา ทะเลหมอกเต็มยอดดอย: ดอยอินทนนท์ น่าน และแม่ฮ่องสอนคึกคักรับลมหนาว",
+          "ห่านอบเคียงข้างข้าวซอย: ดินเนอร์ชุมชนเทศกาลคริสต์มาสเติมความอบอุ่นให้ร้านอาหารเชียงใหม่"
+        ],
+        "isaan": [
+          "ลมหนาวกระโชกแรงสูงสุด 75 กม./ชม.: มวลอากาศเย็นดึงอุณหภูมิอีสานลดฮวบพร้อมเพิ่มความเสี่ยงไฟไหม้",
+          "บิดเต็มคันเร่งถึงปี 2574: กกท. ปกป้องงบหลายพันล้านจัดศึก MotoGP ที่บุรีรัมย์ระยะยาว",
+          "ศึกชิงฐานเสียงใหญ่ที่สุดของประเทศ: เพื่อไทย ภูมิใจไทย และขั้วท้าชิงเดินหน้าปลุกกระแสทั่วภาคอีสาน",
+          "คลายกังวลลูกค้าและผู้เช่า: เดอะมอลล์ โคราช เดินหน้าเปิดบริการตามปกติท่ามกลางการตรวจสอบสัญญาเช่า",
+          "ค่ำคืนฟ้าใส 16 องศา: โคราช อุดรธานี และขอนแก่น ขึ้นแท่นจุดหมายคริสต์มาสสุดสงบของครอบครัว"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 8",
+      "dateLine": "Sunday, 20 December 2026",
+      "leadHeadline": "Sanam Luang Opens Royal Crematorium Today as Cold Front Reaches Thailand for Christmas Week",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sanam Luang Opens Royal Crematorium Today as Cold Front Reaches Thailand for Christmas Week",
+          "No More Queue Tickets: Land Transport Department Launches Nationwide Online Driving-Licence Renewal on 30 December",
+          "JSCCIB Projects 2.6 Percent Growth on Electronics Boom — Yet Household Debt Urges Caution",
+          "Zero Tolerance Before the Holidays: Authorities Warn Travellers Over E-Cigarette Penalties and Worn Passports",
+          "Stock Trading at 15, Record Gold at 59,400 Baht and a Christmas Eve Supermoon: Thailand’s Quirky Holiday Week"
+        ],
+        "bangkok": [
+          "“Bus to Air” From Don Mueang: AirAsia and Transport Co. Forge Combined Ticket All the Way to Laos",
+          "Cannabis Extract in Chocolate Wrappers and 66 Kilos of Buds: Investigators Arrest Two Vietnamese Suspects in Bangkok",
+          "Crush Risk on 4 January? Transport Committee Warns of Crowding Under New 17–45 Baht Rail Fare",
+          "Stubborn Haze Lingers Over the Chao Phraya: BMA Tightens Emissions Checks Ahead of Northeast Breeze",
+          "Abandoned Newborn in Bang Khun Thian: Swift Arrest Sparks Debate Over Emergency Support for Mothers"
+        ],
+        "pattaya": [
+          "Up to 90 Percent Hotel Occupancy: After Tomorrowland, Christmas and New Year Wave Rolls Into Pattaya",
+          "Rigged Card Terminals Exposed: Pattaya Police Target Organised Credit-Card Fraud Rings",
+          "90-Day Ultimatum in the Eastern Corridor: Industry Ministry Hunts High-Risk Factories and Illegal Dumps",
+          "Long-Term Overstay Ends on the Gulf: Immigration Police Arrest Foreigner During Targeted Sweep",
+          "Caviar Menus Meet Som Tam: Cool Evening Breeze Along Beach Road Fills Pattaya’s Terraces"
+        ],
+        "koh-samui": [
+          "Hillside Sea Views in Hot Demand: Foreign Investors Drive Villa Boom Across Samui and Phangan",
+          "Tighter Gulf Enforcement: Koh Samui Police Deepen Cooperation With International Investigators",
+          "Sun, Clouds and Brief Showers: Ferry Operators Keep Christmas Links Running Between Samui and the Mainland",
+          "317 Blacktip Reef Sharks Counted in Maya Bay — Fresh Momentum for Marine Protection Around Ang Thong",
+          "Wellness Over Crowds: How Samui’s Boutique Resorts Gain From Thailand’s Health-Tourism Push"
+        ],
+        "koh-chang": [
+          "Multi-Billion Master Plan for Elephant Island: Government Aims to Make Koh Chang an Eco-Tourism Showcase",
+          "5.9 Kilometres of Concrete Over the Sea: EXAT Advances Feasibility Studies for Tolled Koh Chang Bridge",
+          "Green Credentials Pay Off: Strong Festive Bookings Across Koh Chang, Koh Mak and Koh Kood",
+          "High Season Without the Waste Mountain: Mu Ko Chang Park and Hoteliers Join Forces for Cleaner Reefs",
+          "32 Degrees and a Crisp East Breeze: White Sand Beach Enters Christmas Week Under Picture-Book Skies"
+        ],
+        "phuket": [
+          "Hundreds of Police Deployed Around the Clock: After EDC Thailand 2026, Phuket Guides the Christmas Surge",
+          "Brake Failure in Karon, Crash on Thepkrasattri Road: Phuket’s Roads Spark Fresh Alarm",
+          "Reckoning After the Patong Fire Tragedy: Authorities Tighten Building Fire Audits After Eleven Deaths",
+          "Respect the Red Flags: Lifeguards Urge Greater Caution Against Currents After Recent Swim Incidents",
+          "Sandalwood Flowers in the Sunshine: Phuket’s Temples Honour Queen Mother Sirikit Under 33-Degree Skies"
+        ],
+        "chiang-mai": [
+          "Blossoms, Christmas Markets and Lanna Lanterns: Chiang Mai Celebrates Its Grand December Finale",
+          "Clean-Air Zones for the Rose of the North: City and Province Craft Stricter Rules Against Winter Smog",
+          "From Marathon Strides to Craft Alleys: Design Week and Runners Fill the Old City Around the Moat",
+          "18 Degrees Over Morning Coffee, Sea of Mist on the Peaks: Doi Inthanon, Nan and Mae Hong Son Embrace Winter",
+          "Roast Goose Beside Khao Soi: Festive Community Dinners Light Up Chiang Mai’s Dining Scene"
+        ],
+        "isaan": [
+          "Gusty Northeast Winds Up to 75 km/h: Cold Front Plunges Isaan Into Dry Winter Chill and Raises Fire Risk",
+          "Full Throttle Through 2031: Sports Authority Defends Multi-Billion Budget for Buriram’s MotoGP",
+          "Battle for Thailand’s Largest Voting Bloc: Pheu Thai, Bhumjaithai and Challengers Mobilise Across Isaan",
+          "Reassurance for Shoppers and Tenants: The Mall Korat Operates Steadily Amid Ongoing Lease Reviews",
+          "Crisp Nights at 16 Degrees: Korat, Udon Thani and Khon Kaen Emerge as Peaceful Christmas Family Getaways"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 8",
+      "dateLine": "Воскресенье, 20 декабря 2026 г.",
+      "leadHeadline": "Королевский крематорий на Санам Луанг открылся сегодня — холодный фронт приходит в Таиланд к рождественской неделе",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Королевский крематорий на Санам Луанг открылся сегодня — холодный фронт приходит в Таиланд к рождественской неделе",
+          "Конец эпохи талончиков: Департамент транспорта с 30 декабря запускает общенациональное онлайн-продление водительских прав",
+          "JSCCIB прогнозирует рост ВВП на 2,6 % благодаря электронике — но долги населения заставляют проявлять осторожность",
+          "Нулевая терпимость перед праздниками: власти предупреждают туристов о штрафах за вейпы и изношенных паспортах",
+          "Биржа с 15 лет, рекордное золото по 59 400 батов и суперлуние в сочельник: необычная предрождественская неделя в Таиланде"
+        ],
+        "bangkok": [
+          "«Bus to Air» из Донмыанга: AirAsia и Transport Co. запустили единый билет до самого Лаоса",
+          "Экстракт каннабиса в обёртках от шоколада и 66 килограммов соцветий: в Бангкоке задержаны двое граждан Вьетнама",
+          "Угроза давки 4 января? Транспортный комитет предупреждает о перегрузке станций BTS и MRT при новом тарифе 17–45 батов",
+          "Смог цепляется за Чаупхраю: мэрия Бангкока усиливает проверки в ожидании свежего северо-восточного ветра",
+          "Брошенная новорождённая в Банг-Кхун-Тхиане: быстрое задержание вызвало дискуссию о срочной помощи матерям"
+        ],
+        "pattaya": [
+          "Загрузка отелей до 90 %: после Tomorrowland на Паттайю накатывает рождественская и новогодняя волна",
+          "Поддельные терминалы разоблачены: полиция Паттайи наносит удар по организованным бандам карточных мошенников",
+          "90-дневный ультиматум в Восточном коридоре: Минпром охотится за опасными заводами и нелегальными свалками",
+          "Конец долгого оверстея на заливе: иммиграционная полиция Паттайи задержала иностранца в ходе рейда",
+          "Икорное меню рядом с сом-тамом: прохладный вечерний бриз на Бич-роуд заполняет террасы Паттайи"
+        ],
+        "koh-samui": [
+          "Склоны с видом на море нарасхват: иностранные инвесторы разгоняют бум вилл на Самуи и Пангане",
+          "Усиление координации в заливе: полиция Самуи углубляет сотрудничество с международными следователями",
+          "Солнце, облака и краткие ливни: паромные компании надёжно держат рождественское сообщение Самуи с материком",
+          "317 чернопёрых рифовых акул насчитали в бухте Майя — мощный импульс для защиты морей вокруг Ангтхонга",
+          "Оздоровление вместо толпы: как бутик-курорты Самуи выигрывают от курса Таиланда на медицинский и велнес-туризм"
+        ],
+        "koh-chang": [
+          "Многомиллиардный мастер-план для «Острова слона»: правительство хочет сделать Ко Чанг витриной экотуризма",
+          "5,9 километра бетона над морем: EXAT продвигает технико-экономическое обоснование платного моста на Ко Чанг",
+          "Зелёная репутация окупается: высокий спрос на праздники на Ко Чанге, Ко Маке и Ко Куде",
+          "Высокий сезон без гор мусора: нацпарк Му-Ко-Чанг и отельеры объединяют усилия ради чистых рифов",
+          "32 градуса и свежий восточный бриз: пляж Уайт-Сэнд встречает рождественскую неделю под открыточным небом"
+        ],
+        "phuket": [
+          "Сотни полицейских на круглосуточном дежурстве: после фестиваля EDC Thailand 2026 Пхукет принимает рождественский поток",
+          "Отказ тормозов в Кароне и авария на Тхепкрасаттри-роуд: дороги Пхукета вновь вызывают тревогу",
+          "Уроки трагедии пожара в Патонге: власти усиливают противопожарные проверки после гибели одиннадцати человек",
+          "Не игнорируйте красные флаги: спасатели призывают уважать течения после недавних ЧП на воде",
+          "Цветы сандалового дерева под солнцем: храмы Пхукета чтут память Королевы-матери Сирикит при 33 градусах"
+        ],
+        "chiang-mai": [
+          "Море цветов, рождественские ярмарки и фонари Ланна: Чиангмай празднует большой декабрьский финал",
+          "Экозоны для «Розы Севера»: город и провинция готовят более жёсткие меры против зимнего смога",
+          "С марафона в переулки художников: Design Week и бегуны наполняют старый город вокруг рва",
+          "18 градусов к утреннему кофе и море тумана на вершинах: Дой-Интханон, Нан и Мэхонгсон встречают зиму",
+          "Рождественский гусь рядом с кхао-сой: праздничные общественные ужины украшают гастрономию Чиангмая"
+        ],
+        "isaan": [
+          "Порывы ветра до 75 км/ч: холодный фронт приносит в Исан сухую зимнюю прохладу и повышает пожарную опасность",
+          "Полный газ до 2031 года: спортивное ведомство SAT защищает многомиллиардный бюджет для MotoGP в Бурираме",
+          "Борьба за крупнейший электорат Таиланда: Пхыа Тхаи, Бхумджайтхай и соперники мобилизуются в Исане",
+          "Спокойствие для покупателей и арендаторов: The Mall Korat стабильно работает несмотря на проверку договоров аренды",
+          "Ясные ночи при 16 градусах: Корат, Удонтхани и Кхонкэн становятся тихим рождественским выбором для семей"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 8 期",
+      "dateLine": "2026年12月20日 星期日",
+      "leadHeadline": "王家田皇家火化亭今日正式向公众开放，强冷空气如期抵泰迎接圣诞周",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "王家田皇家火化亭今日正式向公众开放，强冷空气如期抵泰迎接圣诞周",
+          "告别排队取号：泰国陆路交通厅12月30日起全国推行驾照在线续期",
+          "工商业联合会预测电子出口带动全年增长2.6%，但高企家庭债务仍敲响警钟",
+          "节前零容忍：当局严厉提醒游客切勿携带电子烟并警惕破损护照遭拒登机",
+          "15岁可炒股、金价逼近6万铢与平安夜超级月亮：泰国趣味横生的圣诞前周"
+        ],
+        "bangkok": [
+          "廊曼机场推出“空巴联运”：亚航联手泰国国营巴士打造直达老挝联程票",
+          "巧克力包装暗藏大麻浓缩物及66公斤花苞：曼谷警方逮捕两名越南籍嫌犯",
+          "1月4日恐现拥挤危机？交通委员会警示17至45泰铢轨交新票价下的站台承压风险",
+          "灰霾顽固笼罩湄南河上空：曼谷市政厅加严尾气抽查，静候东北清风解围",
+          "曼谷挽坤天区弃婴获救警方迅速破案，社会呼吁完善困境母亲应急救助体系"
+        ],
+        "pattaya": [
+          "酒店入住率飙升至九成：明日世界电音节余热未散，圣诞与跨年客流无缝涌入芭堤雅",
+          "暗改刷卡机曝光：芭堤雅警方重拳打击有组织信用卡盗刷团伙",
+          "东部走廊90天最后通牒：泰国工业部严查高风险工厂与非法工业垃圾倾倒点",
+          "海湾长期逾期居留画上句号：芭堤雅移民警察专项排查抓获涉案外籍人员",
+          "鱼子酱盛宴邂逅青木瓜沙拉：海滨路傍晚清风带火芭堤雅餐饮露台"
+        ],
+        "koh-samui": [
+          "海景山坡地一地难求：外资热潮推高苏梅岛与帕岸岛别墅开发",
+          "织密海湾追逃协作网：苏梅岛警方深化与国际执法机构联合排查",
+          "晴云交替偶有阵雨：苏梅与本土渡轮运营商全力保障圣诞航线畅通",
+          "玛雅湾单日记录317条黑鳍礁鲨，为安通群岛海洋保护注入强劲信心",
+          "以疗愈胜过喧嚣：苏梅岛精品度假村借力泰国医疗康养战略迎来高增长"
+        ],
+        "koh-chang": [
+          "数十亿泰铢总体规划出炉：政府力推象岛成为国际一流生态旅游典范",
+          "5.9公里跨海大桥蓝图推进：泰国高速公路局深化象岛收费大桥可行性研究",
+          "绿色口碑变现真金白银：象岛、玛岛与阁骨岛圣诞新年预订全线飘红",
+          "旺季拒绝垃圾山：象岛国家公园联手酒店业共护洁净珊瑚礁",
+          "32度配清爽东风：白沙滩在明信片般蓝天下喜迎圣诞周"
+        ],
+        "phuket": [
+          "数百警力昼夜值守：EDC Thailand 2026落幕无缝衔接圣诞高峰，普吉岛全力疏导客流",
+          "卡伦搅拌车刹车失灵冲进餐馆、帖卡萨提路路怒撞大货：普吉路况再度引发震动",
+          "芭东十一人遇难火灾余震未平：当局全面收紧建筑消防核查并面临问责压力",
+          "敬畏红旗警示：近期涉水险情频发，普吉救生员敦促游客警惕暗流",
+          "晴阳下敬献檀香花：普吉各寺庙在33度暖阳中肃穆缅怀诗丽吉王太后"
+        ],
+        "chiang-mai": [
+          "繁花盛放、圣诞市集与兰纳灯笼：清迈迎来精彩纷呈的十二月压轴季",
+          "为“泰北玫瑰”划定环保区：清迈市与府政提前打磨冬季防霾新规",
+          "从马拉松跑道到创意小巷：设计周与跑者热潮让护城河古城活力满满",
+          "18度晨间咖啡与山巅云海：茵他侬山、难府与夜丰颂掀起泰北追冬潮",
+          "烤鹅飘香配咖喱面：温馨社区圣诞晚宴令清迈餐桌暖意融融"
+        ],
+        "isaan": [
+          "东北阵风高达75公里/小时：强冷空气令依善骤入干冷并显著推高火险",
+          "全速续航至2031年：泰国体育局力挺武里南MotoGP长期数十亿泰铢预算",
+          "角逐泰国最大票仓：为泰党、自豪泰党与改革挑战者在依善全面动员",
+          "给顾客与商户吃下定心丸：呵叻The Mall在租约审查期间照常稳健营业",
+          "16度清朗冬夜：呵叻、乌隆他尼与孔敬悄然走红家庭静谧圣诞游"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 8",
+      "dateLine": "Dimanche 20 décembre 2026",
+      "leadHeadline": "Sanam Luang ouvre aujourd’hui le crématorium royal alors qu’un front froid rafraîchit la Thaïlande pour Noël",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sanam Luang ouvre aujourd’hui le crématorium royal alors qu’un front froid rafraîchit la Thaïlande pour Noël",
+          "Fini les tickets d’attente : les Transports lancent le 30 décembre le renouvellement du permis de conduire en ligne",
+          "Le JSCCIB table sur 2,6 % de croissance grâce à l’électronique, mais la dette des ménages appelle à la prudence",
+          "Tolérance zéro avant les fêtes : les autorités avertissent sur les amendes liées aux vapoteuses et les passeports abîmés",
+          "Bourse dès 15 ans, or record à 59 400 bahts et super lune le soir de Noël : l’insolite semaine thaïlandaise"
+        ],
+        "bangkok": [
+          "« Bus to Air » au départ de Don Mueang : AirAsia et Transport Co. lancent un billet combiné jusqu’au Laos",
+          "Extrait de cannabis dans des papiers de chocolat et 66 kilos de fleurs : deux Vietnamiens arrêtés à Bangkok",
+          "Risque de saturation le 4 janvier ? La commission des transports alerte sur le nouveau tarif ferroviaire de 17 à 45 bahts",
+          "Les particules fines s’accrochent au-dessus du Chao Phraya : la BMA durcit les contrôles en attendant la brise du nord-est",
+          "Nouveau-né abandonné à Bang Khun Thian : l’arrestation rapide relance le débat sur les aides d’urgence aux mères"
+        ],
+        "pattaya": [
+          "Jusqu’à 90 % d’occupation hôtelière : après Tomorrowland, la vague de Noël et du Nouvel An déferle sur Pattaya",
+          "Terminaux truqués : la police de Pattaya démantèle des réseaux organisés de fraude à la carte bancaire",
+          "Ultimatum de 90 jours dans le corridor de l’Est : le ministère de l’Industrie traque usines à risque et décharges illégales",
+          "Fin d’un long dépassement de séjour sur le Golfe : la police de l’immigration arrête un étranger lors d’un contrôle ciblé",
+          "Menu au caviar et Som Tam : la brise fraîche du soir sur Beach Road remplit les terrasses des restaurateurs"
+        ],
+        "koh-samui": [
+          "Collines avec vue mer très convoitées : les investisseurs étrangers alimentent le boom des villas à Samui et Phangan",
+          "Coopération policière resserrée dans le Golfe : Koh Samui renforce ses liens avec les enquêteurs internationaux",
+          "Soleil, nuages et brèves averses : les compagnies de ferries assurent le trafic de Noël entre Samui et le continent",
+          "317 requins à pointes noires recensés à Maya Bay : un élan précieux pour la protection marine autour d’Ang Thong",
+          "Bien-être plutôt que tourisme de masse : comment les hôtels-boutiques de Samui profitent de l’offensive santé thaïlandaise"
+        ],
+        "koh-chang": [
+          "Plan directeur de plusieurs milliards pour l’île Éléphant : le gouvernement veut faire de Koh Chang un modèle d’écotourisme",
+          "5,9 kilomètres de béton sur la mer : l’EXAT fait avancer les études pour le pont à péage vers Koh Chang",
+          "Les labels verts portent leurs fruits : fortes réservations de fêtes à Koh Chang, Koh Mak et Koh Kood",
+          "Haute saison sans montagne de déchets : le parc de Mu Ko Chang et les hôteliers s’unissent pour des récifs propres",
+          "32 degrés et fraîche brise d’est : White Sand Beach entame la semaine de Noël sous un ciel de carte postale"
+        ],
+        "phuket": [
+          "Des centaines de policiers mobilisés sans relâche : après le festival EDC Thailand 2026, Phuket gère la vague de Noël",
+          "Rupture de freins à Karon, collision sur Thepkrasattri Road : la route à Phuket inquiète de nouveau",
+          "Suites du drame de l’incendie de Patong : contrôles incendie durcis après onze décès",
+          "Prendre les drapeaux rouges au sérieux : les sauveteurs appellent à respecter les courants après de récents accidents",
+          "Fleurs de bois de santal sous le soleil : les temples de Phuket rendent hommage à la Reine Mère Sirikit par 33 degrés"
+        ],
+        "chiang-mai": [
+          "Fleurs éclatantes, marché de Noël et lanternes Lanna : Chiang Mai célèbre son grand final de décembre",
+          "Zones à faibles émissions pour la Rose du Nord : ville et province préparent des règles plus strictes contre le smog hivernal",
+          "Du marathon aux ruelles d’artistes : Design Week et coureurs animent la vieille ville autour des douves",
+          "18 degrés au café du matin, mer de nuages sur les sommets : Doi Inthanon, Nan et Mae Hong Son en pleine fièvre hivernale",
+          "Oie rôtie et Khao Soi : les dîners communautaires festifs font rayonner les tables de Chiang Mai"
+        ],
+        "isaan": [
+          "Rafales de nord-est jusqu’à 75 km/h : le front froid plonge l’Isaan dans un froid sec et accroît le risque d’incendie",
+          "Plein gaz jusqu’en 2031 : l’Autorité des sports SAT défend le budget de plusieurs milliards pour le MotoGP à Buriram",
+          "Bataille pour le plus grand bloc électoral de Thaïlande : Pheu Thai, Bhumjaithai et challengers se mobilisent dans l’Isaan",
+          "Soulagement pour clients et commerçants : The Mall Korat poursuit sereinement son activité malgré les examens de baux",
+          "Nuits limpides à 16 degrés : Korat, Udon Thani et Khon Kaen séduisent les familles pour un Noël au calme"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 8",
+      "dateLine": "Domingo, 20 de diciembre de 2026",
+      "leadHeadline": "Sanam Luang abre hoy el crematorio real mientras un frente frío refresca Tailandia para la semana navideña",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sanam Luang abre hoy el crematorio real mientras un frente frío refresca Tailandia para la semana navideña",
+          "Adiós a los números de espera: Tráfico estrena el 30 de diciembre la renovación en línea del carné de conducir",
+          "El JSCCIB prevé un 2,6 % de crecimiento gracias al auge electrónico, aunque la deuda familiar llama a la cautela",
+          "Tolerancia cero antes de las fiestas: advierten a los viajeros sobre multas por vapeadores y pasaportes deteriorados",
+          "Bolsa desde los 15 años, oro récord a 59.400 bahts y superluna en Nochebuena: la curiosa semana navideña tailandesa"
+        ],
+        "bangkok": [
+          "«Bus to Air» desde Don Mueang: AirAsia y Transport Co. lanzan un billete combinado hasta Laos",
+          "Extracto de cannabis en envoltorios de chocolate y 66 kilos de cogollos: detenidos dos vietnamitas en Bangkok",
+          "¿Riesgo de colapso el 4 de enero? La comisión de transportes alerta sobre aglomeraciones bajo la nueva tarifa ferroviaria de 17–45 bahts",
+          "La neblina se aferra al Chao Phraya: la BMA endurece controles hasta la llegada de la brisa del noreste",
+          "Recién nacida abandonada en Bang Khun Thian: la rápida detención reabre el debate sobre ayudas urgentes para madres"
+        ],
+        "pattaya": [
+          "Hasta un 90 % de ocupación hotelera: tras Tomorrowland llega a Pattaya la gran oleada de Navidad y Año Nuevo",
+          "Lectores manipulados al descubierto: la policía de Pattaya golpea a redes organizadas de fraude con tarjetas",
+          "Ultimátum de 90 días en el corredor oriental: Industria persigue fábricas de riesgo y vertederos ilegales",
+          "Fin a un largo overstay en el Golfo: Inmigración detiene a un extranjero en un operativo selectivo en Pattaya",
+          "Menú de caviar y Som Tam: la brisa fresca de la tarde en Beach Road llena las terrazas de Pattaya"
+        ],
+        "koh-samui": [
+          "Laderas con vistas al mar muy codiciadas: inversores extranjeros impulsan el auge de villas en Samui y Phangan",
+          "Cooperación policial más estrecha en el Golfo: Koh Samui refuerza lazos con investigadores internacionales",
+          "Sol, nubes y chubascos breves: los ferris aseguran el tráfico navideño entre Samui y el continente",
+          "317 tiburones de arrecife de punta negra contados en Maya Bay: impulso a la protección marina en Ang Thong",
+          "Bienestar frente a multitudes: cómo los resorts boutique de Samui ganan con el turismo de salud tailandés"
+        ],
+        "koh-chang": [
+          "Plan maestro multimillonario para la Isla Elefante: el Gobierno quiere convertir Koh Chang en referente del ecoturismo",
+          "5,9 kilómetros de hormigón sobre el mar: EXAT avanza los estudios de viabilidad para el puente de peaje a Koh Chang",
+          "Los sellos verdes dan frutos: elevadas reservas navideñas en Koh Chang, Koh Mak y Koh Kood",
+          "Temporada alta sin montaña de basura: el Parque Mu Ko Chang y los hoteleros se unen por arrecifes limpios",
+          "32 grados y fresca brisa del este: White Sand Beach arranca la semana navideña bajo cielos de postal"
+        ],
+        "phuket": [
+          "Cientos de policías en despliegue continuo: tras el festival EDC Thailand 2026, Phuket encauza la ola navideña",
+          "Fallo de frenos en Karon y choque en Thepkrasattri Road: el tráfico de Phuket vuelve a desatar alarma",
+          "Consecuencias tras la tragedia del incendio de Patong: endurecen inspecciones contra incendios tras once víctimas mortales",
+          "Respetar las banderas rojas: socorristas llaman a extremar prudencia ante las corrientes tras recientes accidentes",
+          "Flores de sándalo bajo el sol: los templos de Phuket honran a la Reina Madre Sirikit con 33 grados"
+        ],
+        "chiang-mai": [
+          "Flores vibrantes, mercadillo navideño y linternas Lanna: Chiang Mai celebra su gran final de diciembre",
+          "Zonas de bajas emisiones para la Rosa del Norte: ciudad y provincia perfilan reglas más duras contra el smog",
+          "Del maratón a los callejones creativos: Design Week y corredores llenan el casco antiguo junto al foso",
+          "18 grados con el café matinal y mar de niebla en las cumbres: Doi Inthanon, Nan y Mae Hong Son celebran el invierno",
+          "Asado navideño junto al Khao Soi: cenas comunitarias festivas hacen brillar las mesas de Chiang Mai"
+        ],
+        "isaan": [
+          "Rachas del noreste de hasta 75 km/h: el frente frío sume a Isaan en frescor seco y eleva el riesgo de incendios",
+          "Gas a fondo hasta 2031: la Autoridad Deportiva SAT defiende el presupuesto multimillonario para MotoGP en Buriram",
+          "Pulso por el mayor bloque electoral del país: Pheu Thai, Bhumjaithai y rivales se movilizan en Isaan",
+          "Alivio para clientes y locales: The Mall Korat opera con normalidad pese a las revisiones de arrendamiento",
+          "Noches limpias a 16 grados: Korat, Udon Thani y Khon Kaen despuntan como destino navideño tranquilo para familias"
+        ]
+      }
+    }
+  }
+}

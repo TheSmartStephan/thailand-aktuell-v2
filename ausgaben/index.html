@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <script>(function(){var h=location.hostname;var isLocal=!h||h==='localhost'||h==='127.0.0.1'||/^192\.168\.|^10\./.test(h);if(!isLocal){if(location.protocol==='http:'){location.replace('https://'+location.host+location.pathname+location.search+location.hash);return;}var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);}})();</script>
+  <noscript><meta http-equiv="refresh" content="0; url=ausgabe-9/thailand-aktuell-de.html" /></noscript>
+  <link rel="canonical" href="https://trindo.de/ausgabe-9/thailand-aktuell-de.html" />
+  <title>THAILAND AKTUELL — Ausgabe Nr. 9 · Montag, 21. Dezember 2026</title>
+  <script>
+    (function () {
+      var fallbackTarget = "ausgabe-9/thailand-aktuell-de.html";
+      var allowedPattern = /^ausgabe-\d+\/thailand-aktuell-(?:de|th|en|ru|zh|fr|es)\.html$/;
+      var redirected = false;
+      function pickRequestedLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var lang = (params.get('lang') || '').toLowerCase();
+          return /^(?:de|th|en|ru|zh|fr|es)$/.test(lang) ? lang : 'de';
+        } catch (e) {
+          return 'de';
+        }
+      }
+      function go(nextTarget) {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(nextTarget && allowedPattern.test(nextTarget) ? nextTarget : fallbackTarget);
+      }
+      var lang = pickRequestedLang();
+      var localizedFallback = lang === 'de' ? fallbackTarget : fallbackTarget.replace('-de.html', '-' + lang + '.html');
+      if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+        go(localizedFallback);
+        return;
+      }
+      var timer = window.setTimeout(function () {
+        go(localizedFallback);
+      }, 1500);
+      try {
+        window
+          .fetch('latest.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            return res && res.ok ? res.json() : null;
+          })
+          .then(function (data) {
+            window.clearTimeout(timer);
+            var candidate =
+              data && data.targets && typeof data.targets[lang] === 'string'
+                ? data.targets[lang]
+                : data && typeof data.defaultTarget === 'string'
+                  ? data.defaultTarget
+                  : localizedFallback;
+            go(candidate);
+          })
+          .catch(function () {
+            window.clearTimeout(timer);
+            go(localizedFallback);
+          });
+      } catch (e) {
+        window.clearTimeout(timer);
+        go(localizedFallback);
+      }
+    })();
+  </script>
+  <style>
+    body { font-family: Georgia, 'Times New Roman', serif; background: #faf6ee; color: #161412; margin: 0; padding: 36px 20px; }
+    .card { max-width: 680px; margin: 0 auto; background: #fffdf8; border: 1px solid #d4cab8; border-top: 4px solid #161412; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .04em; }
+    p { margin: 0 0 18px; color: #544d42; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid #161412; color: #161412; text-decoration: none; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+    .btn-primary { background: #161412; color: #fff; }
+    .btn:hover { background: #8c1d18; border-color: #8c1d18; color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>THAILAND AKTUELL — Ausgabe Nr. 9</h1>
+    <p>Montag, 21. Dezember 2026 · Weiterleitung zur aktuellen deutschen Ausgabe…</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="ausgabe-9/thailand-aktuell-de.html">Aktuelle Ausgabe (Deutsch) öffnen</a>
+      <a class="btn" href="archiv.html">Alle Ausgaben im Archiv</a>
+    </div>
+  </main>
+</body>
+</html>

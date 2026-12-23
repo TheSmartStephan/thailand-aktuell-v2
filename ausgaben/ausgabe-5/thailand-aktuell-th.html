@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="th" data-edition-lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAILAND AKTUELL — ฉบับที่ 5 · วันพุธที่ 16 ธันวาคม 2569</title>
+  <meta name="description" content="THAILAND AKTUELL ฉบับที่ 5 ประจำวันที่ 16 ธันวาคม 2026 — บรรณาธิการบริหาร: Stephan Schmidt หนังสือพิมพ์ดิจิทัลรายวันสำหรับประเทศไทย" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;700&family=Noto+Serif+Thai:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#F8F5EE; --tint:#EFECE3; --ink:#161412; --muted:#524B42; --rule:#CBC4B6; --accent:#8B1E24; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4','Noto Serif Thai','Noto Serif SC',Georgia,serif; line-height:1.65; }
+    .page { max-width:1360px; margin:0 auto; padding:16px 24px 48px; }
+    .flag-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:12px; }
+    .flag-list { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .flag-link { display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--muted); padding:4px 8px; border:1px solid transparent; transition:background .15s,border-color .15s; }
+    .flag-link:hover { background:var(--tint); color:var(--ink); }
+    .flag-link.is-active { border-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+    .flag-img { width:18px; height:12px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); flex-shrink:0; }
+    .bar-actions { display:flex; align-items:center; gap:8px; }
+    .print-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; background:var(--accent); color:var(--paper); border:0; padding:6px 12px; cursor:pointer; }
+    .print-btn:hover { background:#6E161B; }
+    .masthead { text-align:center; padding:20px 0 14px; border-bottom:3px solid var(--ink); }
+    .masthead-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4.3rem); margin:8px 0 4px; letter-spacing:.04em; line-height:1; }
+    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+    .rubric-nav { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; padding:10px 4px; border-bottom:1px solid var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .rubric-nav a { text-decoration:none; color:var(--ink); }
+    .rubric-nav a:hover { color:var(--accent); text-decoration:underline; }
+    .nav-sep { color:#ADA596; font-weight:400; }
+    .front-weather { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; padding:12px; margin:16px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .weather-city { font-weight:700; font-size:13px; }
+    .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; }
+    .weather-desc { font-size:11px; color:var(--muted); }
+    .rubric { border-top:3px solid var(--ink); padding-top:24px; margin-top:32px; }
+    .rubric-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+    .rubric-head h2 { font-family:'Playfair Display',serif; font-size:28px; margin:0; }
+    .rubric-sub { font-style:italic; font-size:13px; color:var(--muted); margin:2px 0 0; }
+    .rubric-weather { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:12px; background:var(--tint); border:1px solid var(--rule); margin-bottom:18px; font-size:12px; }
+    .rubric-weather p { margin:4px 0 0; color:var(--muted); }
+    .wday-grid { display:grid; grid-template-columns:repeat(3,minmax(110px,1fr)); gap:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; }
+    .broadsheet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .broadsheet-bottom { margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
+    .article { border-bottom:1px solid var(--rule); padding-bottom:18px; }
+    .broadsheet-top .article, .broadsheet-bottom .article { border-bottom:0; padding-bottom:6px; }
+    .article.span-2 { grid-column:span 2; }
+    .article-meta { font-family:system-ui,sans-serif; font-size:11px; color:var(--muted); margin-bottom:6px; }
+    .kicker { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .article h3 { font-family:'Playfair Display',serif; font-size:22px; line-height:1.18; margin:0 0 8px; }
+    .article.span-2 h3 { font-size:30px; }
+    .subhead { font-style:italic; color:var(--muted); margin:0 0 10px; }
+    .article-body { font-size:15px; text-align:justify; }
+    .article-body.two-col-text { columns:2; column-gap:26px; column-rule:1px solid var(--rule); }
+    .dateline { font-family:system-ui,sans-serif; font-size:11px; text-transform:uppercase; }
+    .pullquote { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:10px 14px; margin:14px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:18px; text-align:center; }
+    .photo-slot { margin:12px 0; }
+    .photo-slot img { width:100%; display:block; border:1px solid var(--ink); }
+    .ph-frame { border:1px dashed #8A8275; background:#F4F1E9; padding:22px; text-align:center; }
+    .ph-path { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin:6px 0 0; }
+    .prompt-box { background:#E9E4D8; border:1px solid var(--rule); border-top:0; padding:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; }
+    .prompt-label { font-family:system-ui,sans-serif; font-weight:700; font-size:10px; text-transform:uppercase; margin-bottom:4px; color:var(--muted); }
+    figcaption { font-size:12px; color:var(--muted); margin-top:6px; }
+    .ai-tag { font-family:system-ui,sans-serif; font-size:10px; }
+    .markets-banner { width:100%; margin:24px 0; padding:18px 20px; background:var(--tint); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); border-left:1px solid var(--rule); border-right:1px solid var(--rule); }
+    .markets-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+    .markets-head h3 { font-family:'Playfair Display',serif; font-size:21px; margin:0; }
+    .markets-head p { margin:0; }
+    .markets-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+    .markets-col { padding:0 20px; border-left:1px solid var(--rule); min-width:0; }
+    .markets-col:first-child { padding-left:0; border-left:0; }
+    .markets-col:last-child { padding-right:0; }
+    .markets-col-fuel { display:flex; flex-direction:column; justify-content:space-between; }
+    .markets-banner h4 { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:4px; margin:0 0 6px; }
+    .markets-banner h4.markets-sub-h4 { margin-top:14px; padding-top:10px; border-top:1px solid #D6D0C4; }
+    .markets-note { margin:14px 0 0; padding-top:8px; border-top:1px solid #D6D0C4; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+    .market-row { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #DDD7C9; font-size:12px; }
+    .market-val { text-align:right; font-family:'IBM Plex Mono',monospace; font-size:11px; white-space:nowrap; }
+    .mono-sym, .meta-mono { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); }
+    .delta-up { color:#185A37; } .delta-down { color:#8B1E24; }
+    .media-satire-row { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:stretch; margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
+    .video-slot, .cartoon-box { margin:0; height:100%; display:flex; flex-direction:column; padding:16px 18px; border:1px solid var(--ink); background:var(--tint); }
+    .video-head, .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .video-head .box-kicker, .cartoon-head .box-kicker { margin:0; }
+    .cartoon-box h3 { font-family:'Playfair Display',serif; font-size:19px; line-height:1.25; margin:0 0 12px; }
+    .cartoon-frame { margin:auto 0; border:1px solid var(--ink); background:var(--paper); overflow:hidden; }
+    .cartoon-frame img { width:100%; height:auto; display:block; }
+    .cartoon-box figcaption { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; font-size:12px; color:#3A352E; line-height:1.5; }
+    .video-live iframe, .video-live video { width:100%; aspect-ratio:16/9; border:1px solid var(--ink); display:block; }
+    .video-placeholder { border:1px dashed #8A8275; background:var(--paper); padding:28px; text-align:center; aspect-ratio:16/9; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    .video-meta { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; }
+    .video-meta strong { display:block; font-family:'Playfair Display',serif; font-size:17px; line-height:1.25; color:var(--ink); }
+    .video-meta p { margin:4px 0 0; font-style:italic; font-size:12px; color:var(--muted); }
+    .box-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
+    footer { margin-top:44px; padding:28px 32px 34px; border-top:3px solid var(--ink); border-left:1px solid var(--rule); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); background:var(--tint); font-size:13px; break-inside:avoid; }
+    .impressum-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--ink); }
+    .impressum-head h2 { font-family:'Playfair Display',serif; font-size:24px; margin:0; line-height:1.15; }
+    .back-to-top { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; color:var(--muted); text-decoration:none; }
+    .back-to-top:hover { color:var(--accent); }
+    .ai-notice { padding:14px 16px; background:var(--paper); border:1px solid var(--ink); font-size:14px; font-weight:600; line-height:1.55; margin-bottom:22px; }
+    .impressum-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; font-size:12.5px; color:#3A352E; line-height:1.6; }
+    .impressum-col h3 { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:0 0 8px; }
+    .impressum-col p { margin:0 0 8px; }
+    .impressum-intro { color:var(--muted); }
+    .impressum-chief { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--ink); margin-bottom:6px; }
+    .impressum-address { font-style:normal; font-weight:600; color:var(--ink); line-height:1.45; margin-bottom:8px; }
+    .impressum-contact-label { font-family:system-ui,sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#6E665B; margin-right:6px; }
+    .impressum-mail { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink); text-underline-offset:2px; }
+    .impressum-mail:hover { color:var(--accent); }
+    .impressum-links { margin-top:22px; padding-top:14px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .footer-lang-list { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .footer-lang-link { display:inline-flex; align-items:center; gap:5px; font-family:system-ui,sans-serif; font-size:11px; text-decoration:none; color:var(--muted); padding:2px 4px; }
+    .footer-lang-link:hover { color:var(--ink); }
+    .footer-lang-link.is-active { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+    .footer-flag-img { width:14px; height:10px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
+    @media (max-width: 960px) {
+      .broadsheet-grid, .markets-cols, .media-satire-row, .impressum-grid { grid-template-columns:1fr; }
+      .markets-col { padding:14px 0 0; border-left:0; border-top:1px solid var(--rule); }
+      .markets-col:first-child { padding-top:0; border-top:0; }
+      .article.span-2 { grid-column:span 1; }
+      .article-body.two-col-text { columns:1; }
+      footer { padding:22px 18px; }
+    }
+    @media print {
+      body { background:#fff; }
+      .page { max-width:none; padding:0; }
+      .flag-bar, .rubric-nav, .no-print { display:none !important; }
+      .rubric { page-break-before:auto; }
+      article, figure, aside { break-inside:avoid; }
+    }
+  </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:START -->
+<style data-archive-return-style="true">
+    .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:#EFECE3; border:1px solid #CBC4B6; border-left:4px solid #8B1E24; font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:#161412; }
+    .archive-return-bar[hidden] { display:none !important; }
+    .archive-return-bar.is-footer-return { margin:28px 0 0; }
+    .archive-return-info { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-badge { display:inline-block; padding:2px 7px; background:#8B1E24; color:#F8F5EE; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .archive-return-meta { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:#524B42; }
+    .archive-return-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-primary { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#8B1E24; color:#F8F5EE; text-decoration:none; font-weight:700; font-size:12px; border:1px solid #8B1E24; transition:background .15s; }
+    .archive-return-primary:hover { background:#6E161B; color:#F8F5EE; }
+    .archive-return-secondary { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; background:#F8F5EE; color:#161412; text-decoration:none; font-weight:600; font-size:12px; border:1px solid #161412; transition:background .15s,color .15s; }
+    .archive-return-secondary:hover { background:#161412; color:#F8F5EE; }
+    @media print { .archive-return-bar { display:none !important; } }
+  </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:END -->
+</head>
+<body id="top" data-active-lang="th">
+  <div class="page">
+    <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
+    <nav class="flag-bar" aria-label="เลือกภาษาฉบับหนังสือพิมพ์">
+      <div class="flag-list">
+        <a href="thailand-aktuell-de.html" data-lang="de" hreflang="de" class="flag-link"><img src="img/flag-de.svg" alt="" class="flag-img" width="18" height="12" /><span>Deutsch</span></a>
+        <a href="thailand-aktuell-th.html" data-lang="th" hreflang="th" class="flag-link is-active" aria-current="page"><img src="img/flag-th.svg" alt="" class="flag-img" width="18" height="12" /><span>ไทย</span></a>
+        <a href="thailand-aktuell-en.html" data-lang="en" hreflang="en" class="flag-link"><img src="img/flag-en.svg" alt="" class="flag-img" width="18" height="12" /><span>English</span></a>
+        <a href="thailand-aktuell-ru.html" data-lang="ru" hreflang="ru" class="flag-link"><img src="img/flag-ru.svg" alt="" class="flag-img" width="18" height="12" /><span>Русский</span></a>
+        <a href="thailand-aktuell-zh.html" data-lang="zh" hreflang="zh-CN" class="flag-link"><img src="img/flag-zh.svg" alt="" class="flag-img" width="18" height="12" /><span>中文</span></a>
+        <a href="thailand-aktuell-fr.html" data-lang="fr" hreflang="fr" class="flag-link"><img src="img/flag-fr.svg" alt="" class="flag-img" width="18" height="12" /><span>Français</span></a>
+        <a href="thailand-aktuell-es.html" data-lang="es" hreflang="es" class="flag-link"><img src="img/flag-es.svg" alt="" class="flag-img" width="18" height="12" /><span>Español</span></a>
+      </div>
+      <div class="bar-actions">
+        <span class="meta-mono">วันพุธที่ 16 ธันวาคม 2569 · กรุงเทพฯ / ฮันโนเวอร์</span>
+        <button type="button" class="print-btn no-print" onclick="window.print()">พิมพ์ / PDF</button>
+      </div>
+    </nav>
+
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:START -->
+<div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-5" data-issue-number="5" data-lang="th" role="region" aria-label="ฉบับย้อนหลัง">
+      <div class="archive-return-info">
+        <span class="archive-return-badge" data-archive-return-badge="true">ฉบับย้อนหลัง</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">ฉบับที่ 5 · วันพุธที่ 16 ธันวาคม 2569</span>
+      </div>
+      <div class="archive-return-actions">
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-11/thailand-aktuell-th.html">← กลับสู่ฉบับปัจจุบัน (ฉบับที่ 11)</a>
+        <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=th">ทุกฉบับ</a>
+      </div>
+    </div>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
+<header class="masthead">
+      <div class="masthead-meta">
+        <span>ฉบับที่ 5 · ปีที่ 1</span>
+        <span>บรรณาธิการบริหาร: Stephan Schmidt</span>
+        <span>วันพุธที่ 16 ธันวาคม 2569 · กรุงเทพฯ / ฮันโนเวอร์</span>
+      </div>
+      <h1>THAILAND AKTUELL</h1>
+      <div class="masthead-sub">หนังสือพิมพ์ดิจิทัลรายวันอิสระสำหรับประเทศไทย</div>
+    </header>
+
+    <nav class="rubric-nav" aria-label="Rubriken">
+      <a href="#ueberregional">THAILAND ÜBERREGIONAL · ทั่วประเทศ</a><span class="nav-sep" aria-hidden="true">·</span><a href="#bangkok">BANGKOK · กรุงเทพมหานคร</a><span class="nav-sep" aria-hidden="true">·</span><a href="#pattaya">PATTAYA · พัทยาและภาคตะวันออก</a><span class="nav-sep" aria-hidden="true">·</span><a href="#koh-samui">KOH SAMUI · เกาะสมุยและหมู่เกาะอ่าวไทย</a><span class="nav-sep" aria-hidden="true">·</span><a href="#koh-chang">KOH CHANG · เกาะช้างและหมู่เกาะตราด</a><span class="nav-sep" aria-hidden="true">·</span><a href="#phuket">PHUKET · ภูเก็ตและอันดามัน</a><span class="nav-sep" aria-hidden="true">·</span><a href="#chiang-mai">CHIANG MAI · เชียงใหม่และภาคเหนือ</a><span class="nav-sep" aria-hidden="true">·</span><a href="#isaan">ISAAN · ภาคอีสาน</a>
+      <span class="nav-sep" aria-hidden="true">·</span>
+      <a href="#impressum">ข้อมูลทางกฎหมายและกองบรรณาธิการ (Impressum)</a>
+    </nav>
+
+    <section class="front-weather">
+      <div class="weather-cell">
+        <div class="weather-city">กรุงเทพฯ</div>
+        <div class="weather-temp">35° / 25°C</div>
+        <div class="weather-desc">ร้อนและแห้ง แดดจัด</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">พัทยา</div>
+        <div class="weather-temp">33° / 24°C</div>
+        <div class="weather-desc">โปร่งใสหลังฝนตกหนัก</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">ภูเก็ต</div>
+        <div class="weather-temp">32° / 24°C</div>
+        <div class="weather-desc">ทะเลสงบ แดดจ้า</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">เกาะสมุย</div>
+        <div class="weather-temp">30° / 24°C</div>
+        <div class="weather-desc">มรสุม มีฝนฟ้าคะนองบางแห่ง</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">เกาะช้าง</div>
+        <div class="weather-temp">32° / 24°C</div>
+        <div class="weather-desc">อากาศแห้ง เหมาะเที่ยวทะเล</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">เชียงใหม่</div>
+        <div class="weather-temp">29° / 15°C</div>
+        <div class="weather-desc">หมอกเช้า อากาศเย็น 15°C</div>
+      </div>
+      <div class="weather-cell">
+        <div class="weather-city">อีสาน (โคราช)</div>
+        <div class="weather-temp">31° / 19°C</div>
+        <div class="weather-desc">ลมเย็น อากาศแห้ง</div>
+      </div></section>
+
+    <main>
+        <section id="ueberregional" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>THAILAND ÜBERREGIONAL · ทั่วประเทศ</h2>
+              <p class="rubric-sub">พระราชพิธี เศรษฐกิจ นโยบายรัฐ และข่าวสำคัญระดับชาติ</p>
+            </div>
+            <span class="meta-mono">หน้า 1–2</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · ภาพรวมทั่วประเทศ (กรมอุตุนิยมวิทยา)</strong><p>กรมอุตุนิยมวิทยา (TMD) รายงานว่ามรสุมตะวันออกเฉียงเหนือยังคงทำให้ภาคเหนือและภาคอีสานมีอากาศเย็นและมีหมอกในตอนเช้า ส่วนบริเวณอ่าวไทยตอนล่างมีฝนฟ้าคะนองกระจายบางแห่ง</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>35° / 15°C</div>
+            <div>เหนือเย็น กลางร้อนแห้ง (☂ 15%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>34° / 15°C</div>
+            <div>ทรงตัว อ่าวไทยมีฝน (☂ 20%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>34° / 14°C</div>
+            <div>อากาศแห้ง ท้องฟ้าโปร่ง (☂ 10%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">วันหยุดราชการและพระราชพิธี</span> · กรุงเทพฯ · กองบรรณาธิการการเมือง</div>
+              <h3>ประวัติศาสตร์ ณ ท้องสนามหลวง: พสกนิกรทั่วไทยน้อมส่งเสด็จสมเด็จพระบรมราชชนนีพันปีหลวงสู่สวรรคาลัย</h3>
+              <p class="subhead">พระบาทสมเด็จพระเจ้าอยู่หัวและสมเด็จพระนางเจ้าฯ พระบรมราชินี เสด็จฯ นำริ้วขบวนพระบรมราชอิสริยยศ พร้อมจุดวางดอกไม้จันทน์ 973 แห่งทั่วราชอาณาจักร</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_nat_cremation">
+              <div class="photo-live">
+                <img src="img/photo_nat_cremation.jpg" alt="ริ้วขบวนพระบรมราชอิสริยยศอันสมพระเกียรติมุ่งสู่พระเมรุมาศ ณ ท้องสนามหลวง กรุงเทพมหานคร" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ริ้วขบวนพระบรมราชอิสริยยศอันสมพระเกียรติมุ่งสู่พระเมรุมาศ ณ ท้องสนามหลวง กรุงเทพมหานคร</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_nat_cremation.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Editorial photojournalism wide shot of a solemn Thai royal ceremonial procession advancing toward an ornate golden royal crematorium pavilion at Sanam Luang in Bangkok on a bright December morning, respectful crowds in black mourning attire lining Ratchadamnoen Avenue, gleaming golden spires against a soft sky, 35mm documentary lens, natural film grain, realistic newspaper photography.</code>
+                </div>
+              </div>
+              <figcaption><em>ริ้วขบวนพระบรมราชอิสริยยศอันสมพระเกียรติมุ่งสู่พระเมรุมาศ ณ ท้องสนามหลวง กรุงเทพมหานคร</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“พสกนิกรในชุดไว้ทุกข์สีดำนับแสนหลั่งไหลเรียงรายสองข้างทางตั้งแต่ก่อนรุ่งสาง ทั่วทั้งราชอาณาจักรหยุดนิ่งเพื่อน้อมรำลึกด้วยความสงบ”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">กรุงเทพฯ —</strong> วันพุธที่ 16 ธันวาคม 2569 ทั่วทั้งราชอาณาจักรไทยตกอยู่ในความสงบอันเปี่ยมด้วยความอาลัย รัฐบาลได้ประกาศให้วันนี้เป็นวันหยุดราชการกรณีพิเศษเพื่อให้พสกนิกรหลายล้านคนสามารถร่วมน้อมส่งเสด็จในวันสำคัญที่สุดของพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง ซึ่งจัดขึ้นอย่างสมพระเกียรติรวมห้าวัน ตามรายงานของ Bangkok Post, Der Farang และสำนักข่าวต่างประเทศ พระบาทสมเด็จพระเจ้าอยู่หัวและสมเด็จพระนางเจ้าฯ พระบรมราชินี พร้อมด้วยพระบรมวงศานุวงศ์ เสด็จพระราชดำเนินนำริ้วขบวนพระบรมราชอิสริยยศตามโบราณราชประเพณีในช่วงเช้าจากพระบรมมหาราชวัง ผ่านวัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์) มุ่งสู่พระเมรุมาศอันวิจิตรงดงาม ณ ท้องสนามหลวง โดยตั้งแต่ก่อนดวงอาทิตย์ขึ้น ประชาชนในชุดดำสุภาพนับแสนคนได้ทยอยมานั่งรอตลอดแนวรั้วกั้นเพื่อถวายความอาลัยแด่แม่ของแผ่นดินเป็นครั้งสุดท้าย</p>
+<p>วาระประวัติศาสตร์ครั้งนี้ยังได้รับความสนใจอย่างกว้างขวางในเวทีนานาชาติ โดยมีพระประมุข พระราชวงศ์ และคณะผู้แทนระดับสูงจาก 15 ประเทศเดินทางมาร่วมพระราชพิธีในกรุงเทพมหานคร อาทิ สมเด็จพระราชาธิบดีจิกมี เคเซอร์ นัมเกล วังชุก แห่งราชอาณาจักรภูฏาน และเจ้าชายอากิชิโนะ มกุฎราชกุมารแห่งประเทศญี่ปุ่น เพื่อให้ประชาชนในทุกภูมิภาคได้ร่วมแสดงความจงรักภักดีอย่างทั่วถึง ทางการจึงจัดเตรียมซุ้มวางดอกไม้จันทน์อย่างเป็นทางการรวมทั้งสิ้น 973 แห่งทั่วประเทศ ซึ่งเฉพาะในเขตกรุงเทพมหานครและปริมณฑลมีมากถึง 93 จุด สำนักงานตำรวจแห่งชาติได้วางแผนรักษาความปลอดภัยและจัดการจราจรขนาดใหญ่ ซึ่งสามารถควบคุมฝูงชนจำนวนมหาศาลได้อย่างเงียบสงบและเป็นระเบียบเรียบร้อยอย่างน่าประทับใจ</p>
+<p>ในเวลาเดียวกัน มาตรการยกเว้นค่าผ่านทางมอเตอร์เวย์และทางพิเศษสายหลักตลอด 24 ชั่วโมง ช่วยให้ครอบครัวจากต่างจังหวัดสามารถเดินทางมาร่วมพระราชพิธีได้สะดวกยิ่งขึ้นโดยไม่เพิ่มภาระค่าใช้จ่าย ผู้ที่คุ้นเคยกับเสียงแตรรถ ป้ายโฆษณาไฟกะพริบ และความคึกคักไม่เคยหลับใหลของประเทศไทย จะได้สัมผัสบรรยากาศอีกด้านหนึ่งในวันพุธนี้ เมื่อทั้งประเทศพร้อมใจกันลดความเร่งรีบและน้อมรำลึกด้วยความสงบ แม้แต่ในเมืองท่องเที่ยวชื่อดัง ร้านค้าและสถานประกอบการจำนวนมากต่างลดเสียงเพลงและปรับบรรยากาศให้สอดคล้องกับความสำรวมของวันสำคัญ ทั้งนี้ พระราชพิธีอันเกี่ยวเนื่องจะยังคงดำเนินต่อไปจนถึงวันเสาร์ที่ 19 ธันวาคมนี้</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">นโยบายการท่องเที่ยว</span> · กรุงเทพฯ · กองบรรณาธิการเศรษฐกิจ</div>
+              <h3>450 บาทค่าผ่านประตูสู่สวรรค์เมืองร้อน: คณะรัฐมนตรีเคาะจัดเก็บค่าเหยียบแผ่นดินอย่างเป็นทางการ</h3>
+              
+              
+            <figure class="photo-slot" data-slot-id="photo_nat_tourism_fee">
+              <div class="photo-live">
+                <img src="img/photo_nat_tourism_fee.jpg" alt="ท่าอากาศยานสุวรรณภูมิ: ผู้โดยสารทางอากาศจะเป็นกลุ่มแรกที่เริ่มชำระค่าธรรมเนียม 450 บาทในระยะที่หนึ่ง" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ท่าอากาศยานสุวรรณภูมิ: ผู้โดยสารทางอากาศจะเป็นกลุ่มแรกที่เริ่มชำระค่าธรรมเนียม 450 บาทในระยะที่หนึ่ง</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_nat_tourism_fee.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Documentary editorial photograph inside Suvarnabhumi International Airport arrivals concourse in Bangkok, international travelers rolling suitcases past modern glass-and-steel architecture and glowing Thai immigration and welcome signage, natural daylight streaming through skylights, candid journalistic perspective, 50mm lens, authentic travel reportage.</code>
+                </div>
+              </div>
+              <figcaption><em>ท่าอากาศยานสุวรรณภูมิ: ผู้โดยสารทางอากาศจะเป็นกลุ่มแรกที่เริ่มชำระค่าธรรมเนียม 450 บาทในระยะที่หนึ่ง</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> ตลอดหลายปีที่ผ่านมา นโยบายจัดเก็บค่าธรรมเนียมการท่องเที่ยวของไทยเปรียบเสมือนเมฆฝนเขตร้อนที่ลอยอยู่ตรงขอบฟ้า เดี๋ยวประกาศ เดี๋ยวเลื่อน เดี๋ยวเปลี่ยนชื่อ แล้วก็พับเก็บไปอีกรอบ แต่ในที่สุดคณะรัฐมนตรีก็ได้ประทับตราเห็นชอบอย่างเป็นทางการเสียที ตามรายงานของ Der Farang, Khaosod English และ ScandAsia ที่ประชุม ครม. เมื่อวันอังคารมีมติอนุมัติอัตราค่าธรรมเนียมขาเข้าแบบเหมาจ่าย 450 บาทสำหรับนักท่องเที่ยวชาวต่างชาติ เงินจำนวนดังกล่าวซึ่งคิดเป็นราว 12 ยูโร จะถูกนำไปใช้พัฒนาและปรับปรุงแหล่งท่องเที่ยวกับโครงสร้างพื้นฐาน ควบคู่ไปกับการมอบความคุ้มครองประกันอุบัติเหตุและการเดินทางขั้นพื้นฐานแบบจำกัดระยะเวลาให้แก่ผู้มาเยือน จุดที่น่าพอใจสำหรับนักเดินทางขาประจำและผู้ที่เดินทางเชื่อมโยงในภูมิภาคคือกฎการเข้าออกหลายครั้ง กล่าวคือภายใน 30 วันนับจากการชำระครั้งแรก นักท่องเที่ยวสามารถเดินทางออกนอกประเทศและกลับเข้ามาใหม่ได้ไม่จำกัดจำนวนครั้งโดยไม่ต้องจ่ายซ้ำอีก</p>
+<p>อย่างไรก็ตาม นักท่องเที่ยวที่กำลังจัดกระเป๋ามาเที่ยวช่วงนี้ยังไม่ต้องรีบควักเงินในทันที เพราะระบบราชการไทยขอเวลาเตรียมความพร้อมอย่างเป็นขั้นตอน ระยะที่หนึ่งจะเริ่มต้นขึ้นหลังจากประกาศลงในราชกิจจานุเบกษาไปแล้ว 180 วัน โดยจะจัดเก็บเฉพาะผู้ที่เดินทางเข้ามาทางอากาศก่อน ส่วนผู้ที่ข้ามพรมแดนทางบกหรือเดินทางมาทางเรือยังได้เวลาหายใจเพิ่มอีกหนึ่งปีเต็มก่อนที่มาตรการจะขยายไปครอบคลุมทุกด่าน ขณะที่กลุ่มผู้ได้รับการยกเว้นประกอบด้วยนักการทูต เด็กเล็ก รวมถึงชาวต่างชาติที่ถือใบอนุญาตทำงานในประเทศไทยอย่างถูกต้องตามกฎหมาย ในกลุ่มชุมชนชาวต่างชาติที่พำนักในไทยต่างพากันถกเถียงอย่างติดตลกว่าค่าธรรมเนียมนี้จะถูกบวกเนียนๆ ไว้ในราคาตั๋วเครื่องบิน หรือจะกลายเป็นต้นกำเนิดวัฒนธรรมการต่อแถวรูปแบบใหม่ที่สนามบิน ด้านภาคธุรกิจท่องเที่ยวส่วนใหญ่มองมาตรการนี้ด้วยความสงบและคาดหวังว่าวงเงินประกันภัยที่พ่วงมาด้วยจะช่วยลดข่าวระดมทุนช่วยเหลือนักท่องเที่ยวที่เกิดอุบัติเหตุรถจักรยานยนต์โดยไร้ประกันลงได้อย่างเป็นรูปธรรม</p></div>
+            </article>
+          </div>
+          
+    <aside class="markets-banner" aria-label="ตลาดหุ้น อัตราแลกเปลี่ยน และพลังงาน">
+      <div class="markets-head">
+        <h3>ตลาดหุ้น อัตราแลกเปลี่ยน และพลังงาน</h3>
+        <p class="meta-mono">ข้อมูลอ้างอิงกรุงเทพฯ · 16 ธ.ค. 2026 (SET, ธปท., สมาคมค้าทองคำ, สนพ.)</p>
+      </div>
+      <div class="markets-cols">
+        <div class="markets-col">
+          <h4>ตลาดหลักทรัพย์แห่งประเทศไทย</h4>
+          
+        <div class="market-row">
+          <div><span class="mono-sym">SET</span> ดัชนี SET (กรุงเทพฯ)</div>
+          <div class="market-val"><strong>1.441,49</strong><br><span class="delta-down">-8,94 (-0,62 %)</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">SET50</span> ดัชนี SET50 หุ้นใหญ่</div>
+          <div class="market-val"><strong>982,32</strong><br><span class="delta-down">-6,37 (-0,64 %)</span></div>
+        </div>
+          <h4 class="markets-sub-h4">ทองคำและน้ำมันดิบ</h4>
+          
+        <div class="market-row">
+          <div><span class="mono-sym">GOLD TH</span> ทองคำแท่งไทย 96.5% (1 บาท)</div>
+          <div class="market-val"><strong>59.400 ฿</strong><br><span class="delta-down">-250 ฿</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">XAU/USD</span> ทองคำตลาดโลก (ออนซ์)</div>
+          <div class="market-val"><strong>3.686,00 $</strong><br><span class="delta-down">-0,41 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">BRENT</span> น้ำมันดิบเบรนท์ (บาร์เรล)</div>
+          <div class="market-val"><strong>84,65 $</strong><br><span class="delta-up">+2,15 %</span></div>
+        </div>
+        </div>
+        <div class="markets-col">
+          <h4>อัตราแลกเปลี่ยน (บาท)</h4>
+          
+        <div class="market-row">
+          <div><span class="mono-sym">EUR/THB</span> 1 ยูโร</div>
+          <div class="market-val"><strong>36,45 ฿</strong><br><span class="delta-down">-0,08 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">USD/THB</span> 1 ดอลลาร์สหรัฐ</div>
+          <div class="market-val"><strong>34,01 ฿</strong><br><span class="delta-down">-0,12 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">CHF/THB</span> 1 ฟรังก์สวิส</div>
+          <div class="market-val"><strong>39,31 ฿</strong><br><span class="delta-down">-0,10 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">GBP/THB</span> 1 ปอนด์อังกฤษ</div>
+          <div class="market-val"><strong>43,54 ฿</strong><br><span class="delta-down">-0,14 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">CNY/THB</span> 1 หยวนจีน</div>
+          <div class="market-val"><strong>5,07 ฿</strong><br><span class="delta-down">-0,20 %</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">RUB/THB</span> 1 รูเบิลรัสเซีย</div>
+          <div class="market-val"><strong>0,41 ฿</strong><br><span class="delta-flat">0,00 %</span></div>
+        </div>
+        </div>
+        <div class="markets-col markets-col-fuel">
+          <div>
+            <h4>ราคาน้ำมันขายปลีก (กรุงเทพฯ)</h4>
+            
+        <div class="market-row">
+          <div><span class="mono-sym">G95</span> แก๊สโซฮอล์ 95 (PTT / บางจาก)</div>
+          <div class="market-val"><strong>38,19 ฿/L</strong><br><span class="delta-flat">0,00 ฿</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">G91</span> แก๊สโซฮอล์ 91</div>
+          <div class="market-val"><strong>37,82 ฿/L</strong><br><span class="delta-flat">0,00 ฿</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">E20</span> แก๊สโซฮอล์ E20</div>
+          <div class="market-val"><strong>29,60 ฿/L</strong><br><span class="delta-flat">0,00 ฿</span></div>
+        </div>
+        <div class="market-row">
+          <div><span class="mono-sym">DIESEL</span> ดีเซล B7 มาตรฐาน</div>
+          <div class="market-val"><strong>38,64 ฿/L</strong><br><span class="delta-flat">0,00 ฿</span></div>
+        </div>
+          </div>
+          <p class="markets-note">ข้อมูลอ้างอิงกรุงเทพฯ · 16 ธ.ค. 2026 (SET, ธปท., สมาคมค้าทองคำ, สนพ.)</p>
+        </div>
+      </div>
+    </aside>
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">กองทัพและโลกดิจิทัล</span> · กรุงเทพฯ · กองบรรณาธิการข่าวในประเทศ</div>
+              <h3>บัญญัติ 11 ประการสำหรับสมาร์ตโฟน: กระทรวงกลาโหมคุมเข้มกำลังพลใช้โซเชียลมีเดีย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> ภาพการรวมแถวตรวจสอบระเบียบวินัยกลางลานฝึกในอดีต ดูเหมือนจะย้ายสมรภูมิมาอยู่บน TikTok และ Facebook มากขึ้นทุกทีในปี 2026 จนทำให้ผู้บังคับบัญชาระดับสูงต้องออกโรงเบรกอย่างจริงจัง ตามรายงานของ Khaosod English กระทรวงกลาโหมได้ประกาศใช้ข้อบังคับการใช้สื่อสังคมออนไลน์อย่างเข้มงวดรวม 11 ข้อ ซึ่งกำลังพลทุกเหล่าทัพต้องปฏิบัติตามอย่างไม่มีข้อยกเว้น ชนวนเหตุของชุดมาตรการทางวินัยยุคดิจิทัลครั้งนี้มาจากคลิปวิดีโอของทหารในเครื่องแบบที่เผยแพร่ออกมาอย่างต่อเนื่อง ไม่ว่าจะเป็นการเต้นตามกระแส การแสดงความเห็นทางการเมืองแบบไม่ยั้งคิด ไปจนถึงการถ่ายภาพที่เผลอเปิดเผยพื้นที่หรือกิจการภายในหน่วยทหารจนสร้างความไม่สบายใจแก่กระทรวง นับจากนี้หลักการสำคัญจึงถูกขีดเส้นชัดเจนว่า ขั้นตอนการปฏิบัติราชการอันอ่อนไหว รวมถึงถ้อยคำดูหมิ่นผู้บังคับบัญชา สถาบันทางการเมือง หรือการกระทำที่กระทบต่อภาพลักษณ์ของกองทัพ จะต้องไม่ปรากฏบนโลกออนไลน์โดยเด็ดขาด</p>
+<p>ผู้ร่างระเบียบดังกล่าวยังลงรายละเอียดอย่างพิถีพิถันในเรื่องการเปิดเผยพิกัดสถานที่ ภาพถ่ายจากเขตหวงห้าม ตลอดจนเส้นแบ่งที่ว่าบัญชีส่วนตัวของกำลังพลจะถือว่าเป็นเรื่องส่วนตัวได้มากน้อยเพียงใด เพราะในมุมมองของกระทรวง ทันทีที่กำลังพลปรากฏตัวหน้ากล้องมือถือในเครื่องแบบก็ย่อมเป็นตัวแทนของกองทัพทั้งระบบโดยอัตโนมัติ แม้เจ้าตัวจะแค่อยากรีวิวถาดอาหารกลางวันในโรงเลี้ยงก็ตาม หากพบการฝ่าฝืนจะมีบทลงโทษทางวินัยที่หนักหน่วงกว่าแค่สั่งให้ลบคลิปน่าอายทิ้งเสียมาก นักวิจารณ์ด้านเสรีภาพสื่อตั้งข้อสังเกตว่าหลักเกณฑ์ลักษณะนี้มักถูกตีความอย่างกว้างขวางได้ง่ายในระบบราชการ แต่สำหรับพลทหารทั่วไปแล้ว ข้อคิดสั้นๆ ที่จำง่ายที่สุดก็คงหนีไม่พ้นว่า ล็อกเอาต์ก่อนค่อยยิ้ม และเก็บความลับราชการไว้ในตู้ล็อกเกอร์จะปลอดภัยกว่ามาก</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">กระบวนการยุติธรรมและปราบปรามทุจริต</span> · กรุงเทพฯ · กองบรรณาธิการกฎหมายและการเมือง</div>
+              <h3>ป.ป.ช. เดินหน้าเอาผิด “บิ๊กโจ๊ก”: ลุยดำเนินคดีปมสงสัยปกปิดบัญชีทรัพย์สิน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> มหากาพย์ดราม่าสืบสวนระดับผู้บริหารสูงสุดของสำนักงานตำรวจแห่งชาติที่ยืดเยื้อยาวนานที่สุดเรื่องหนึ่ง ได้เปิดฉากบทใหม่ที่ร้อนแรงยิ่งขึ้นในคืนก่อนวันหยุดราชการ ตามรายงานของ Der Farang ที่อ้างอิงข้อมูลจากคณะกรรมการป้องกันและปราบปรามการทุจริตแห่งชาติ (ป.ป.ช.) พนักงานไต่สวนได้เริ่มดำเนินการทางกฎหมายอย่างเป็นทางการต่อ พล.ต.อ.สุรเชษฐ์ “บิ๊กโจ๊ก” หักพาล อดีตรองผู้บัญชาการตำรวจแห่งชาติ ประเด็นสำคัญอยู่ที่ข้อกล่าวหาอันหนักหน่วงว่าอดีตนายตำรวจคนดังซึ่งเคยปรากฏตัวแทบทุกหน้าสื่อ อาจจงใจปกปิดและยื่นแสดงบัญชีทรัพย์สินมูลค่าหลายร้อยล้านบาทต่อหน่วยงานตรวจสอบอย่างไม่ครบถ้วน ความเคลื่อนไหวครั้งนี้ของ ป.ป.ช. นับเป็นการยกระดับคดีอย่างมีนัยสำคัญ ท่ามกลางกระแสที่สั่นคลอนความเชื่อมั่นต่อวงการสีกากีระดับสูงมาตลอดหลายเดือน</p>
+<p>พล.ต.อ.สุรเชษฐ์ ซึ่งในอดีตเคยเป็นที่คุ้นหน้าคุ้นตาในข่าวภาคค่ำจากการแถลงข่าวปราบปรามแก๊งคอลเซ็นเตอร์และขบวนการหลอกลวงวีซ่าอย่างต่อเนื่อง เคยยืนกรานปฏิเสธข้อกล่าวหาเรื่องความไม่ชอบมาพากลทุกประการมาโดยตลอด นักกฎหมายในกรุงเทพฯ ชี้ว่ากระบวนการดำเนินคดีอย่างเป็นทางการของ ป.ป.ช. ในข้อหายื่นบัญชีทรัพย์สินอันเป็นเท็จนั้น ไม่เพียงอาจนำไปสู่โทษทางอาญา แต่ยังอาจส่งผลให้ถูกตัดสิทธิ์ดำรงตำแหน่งทางการเมืองและราชการไปอีกหลายปี นักวิเคราะห์มองว่าท่าทีของคณะกรรมการชุดนี้ยังเป็นการส่งสัญญาณไปยังข้าราชการทั้งระบบว่า ยศถาบรรดาศักดิ์ระดับสูงไม่ได้เป็นเกราะคุ้มกันตลอดกาลอีกต่อไป ส่วนตามร้านกาแฟการเมืองในเมืองหลวง ต่างพากันจับตาอย่างออกรสว่าอดีตนายพลจอมบู๊รายนี้จะงัดกลยุทธ์ทางกฎหมายใดมาโต้กลับอีก ที่แน่ๆ คือบรรยากาศรอบสำนักงานตำรวจแห่งชาติในปีหน้าคงไม่มีคำว่าน่าเบื่ออย่างแน่นอน</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ปฏิรูปเศรษฐกิจและความปลอดภัยทางถนน</span> · กรุงเทพฯ / ประจวบคีรีขันธ์ · กองบรรณาธิการเศรษฐกิจและข่าวทั่วไป</div>
+              <h3>“Fast Pass” ปลุกจีดีพีโต 3% — และโศกนาฏกรรมรถอีวีชนเสาไฟฟ้าบนถนนเพชรเกษม</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ / ประจวบคีรีขันธ์ —</strong> แม้ตลาดหลักทรัพย์แห่งประเทศไทยเมื่อวันอังคารจะปรับตัวลดลงเล็กน้อย 0.62 เปอร์เซ็นต์ ปิดที่ระดับ 1,441.49 จุด แต่รัฐบาลก็ได้กางแผนปฏิรูปและกระตุ้นเศรษฐกิจระยะยาวอันทะเยอทะยานออกมาอย่างเป็นรูปธรรม ตามรายงานของ The Thaiger คณะรัฐมนตรีตั้งเป้าหมายภายในปี 2030 ให้เศรษฐกิจไทยเติบโตได้อย่างมั่นคงไม่น้อยกว่าปีละ 3 เปอร์เซ็นต์ พร้อมผลักดันประเทศก้าวขึ้นสู่กลุ่ม 20 อันดับแรกของโลกด้านขีดความสามารถในการแข่งขัน หัวใจสำคัญของแผนรุกครั้งนี้คือการปฏิรูปกฎหมายแบบ “Fast Pass” เพื่อปลดล็อกขั้นตอนการขอใบอนุญาตอันล่าช้าสำหรับนักลงทุนต่างชาติให้หลุดพ้นจากเขาวงกตระบบราชการเสียที สมาคมภาคธุรกิจต่างขานรับเจตนารมณ์ทางการเมืองดังกล่าว แต่ก็อดกระเซ้าเบาๆ ไม่ได้ว่า ในอดีต “ช่องทางด่วน” ของราชการไทยหลายโครงการก็มักไปติดแหง็กอยู่ที่โต๊ะประทับตราถัดไปอยู่ดี</p>
+<p>ขณะเดียวกัน ข่าวเศร้าสลดก็ได้บดบังเช้าวันพุธบนถนนเพชรเกษม เส้นทางสายหลักลงสู่ภาคใต้ในพื้นที่จังหวัดประจวบคีรีขันธ์ ตามรายงานของ Thai Examiner รถยนต์ไฟฟ้าสีขาวคันหนึ่งเกิดเสียหลักพุ่งชนราวกั้นถนนก่อนกระแทกเข้ากับเสาไฟฟ้าข้างทางอย่างรุนแรง แรงปะทะอันน่าสะเทือนใจส่งผลให้มีผู้เสียชีวิตถึง 3 ราย หนึ่งในนั้นเป็นเด็กเล็กอายุเพียงสองขวบเท่านั้น ตำรวจทางหลวงจึงออกประกาศเตือนอย่างเร่งด่วนก่อนเข้าสู่ช่วงเทศกาลเดินทางคริสต์มาสและปีใหม่ ขอให้ผู้ขับขี่ใช้ความเร็วอย่างเหมาะสมและหยุดพักเป็นระยะเมื่อต้องขับรถระยะไกล โศกนาฏกรรมครั้งนี้ย้ำเตือนอีกครั้งว่าเทคโนโลยีรถยนต์อันทันสมัยเพียงลำพังไม่อาจชดเชยความอ่อนล้าหลังพวงมาลัยได้เลย</p></div>
+            </article>
+          </div>
+          
+          <div class="media-satire-row">
+            
+          <section class="video-slot" data-video-slot="true">
+            <div class="video-head">
+              <div class="box-kicker">วิดีโอรายงานพิเศษจากกองบรรณาธิการ</div>
+            </div>
+            <div class="video-live" style="display:none"></div>
+            <div class="video-placeholder">
+              <strong>พื้นที่ฝังวิดีโอ (ข่าวระดับประเทศ)</strong>
+              <p>วางลิงก์ YouTube, Vimeo หรือ MP4 เพื่อแสดงรายงานวิดีโอประจำฉบับที่ 5 ในหมวดข่าวระดับประเทศ</p>
+              <p class="meta-mono">Video-URL: https://youtu.be/jmewEXp4_8A?is=TW-O-fxQNA6Wnd7S</p>
+            </div>
+            <div class="video-meta">
+              <p>รายงานวิดีโอพิเศษเนื่องในวันหยุดราชการและเหตุการณ์สำคัญทั่วราชอาณาจักร</p>
+            </div>
+          </section>
+            
+    <figure class="cartoon-box">
+      <div class="cartoon-head">
+        <span class="box-kicker">การ์ตูนล้อเลียนประจำวัน</span>
+        <span class="meta-mono">ภาพประกอบสร้างด้วย AI</span>
+      </div>
+      <h3>“ไม่เผ็ด” — มาตรวัดความเผ็ดแบบไทย</h3>
+      <div class="cartoon-frame">
+        <img src="img/cartoon.jpg" alt="“ไม่เผ็ด” — มาตรวัดความเผ็ดแบบไทย" />
+      </div>
+      <figcaption><em>“ไม่ต้องห่วงค่ะคุณลูกค้า นี่สูตรอ่อนโยนสำหรับนักท่องเที่ยว ใส่พริกขี้หนูแค่หกเม็ดแทนสิบสองเม็ดเองค่ะ”</em> <span class="ai-tag">(ภาพประกอบสร้างด้วย AI)</span></figcaption>
+    </figure>
+          </div>
+        </section>
+
+        <section id="bangkok" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>BANGKOK · กรุงเทพมหานคร</h2>
+              <p class="rubric-sub">เมืองหลวง การจราจร ความปลอดภัยงานก่อสร้าง และชีวิตประจำวัน</p>
+            </div>
+            <span class="meta-mono">หน้า 3</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · กรุงเทพมหานครและปริมณฑล</strong><p>อากาศร้อนจัดและแห้ง มีแดดแรงในช่วงบ่าย การระบายอากาศค่อนข้างอ่อนส่งผลให้ค่าฝุ่นละอองขนาดเล็ก PM2.5 สะสมเพิ่มขึ้นในบางพื้นที่</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>35° / 25°C</div>
+            <div>ร้อนจัด ฟ้าโปร่ง มีหมอกแดด (☂ 5%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>35° / 26°C</div>
+            <div>แดดจ้า มีเมฆบางส่วน (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>34° / 25°C</div>
+            <div>แห้งและอากาศร้อนจัด (☂ 5%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">เกาะรัตนโกสินทร์และการจราจร</span> · กรุงเทพฯ · กองบรรณาธิการข่าวกรุงเทพฯ</div>
+              <h3>เกาะรัตนโกสินทร์เข้มมาตรการพิเศษ: ปิดจราจร 16 สาย ตั้งซุ้มดอกไม้จันทน์ 93 จุดทั่วเมืองหลวง</h3>
+              <p class="subhead">พสกนิกรทยอยเดินผ่านจุดคัดกรองความปลอดภัยอย่างเป็นระเบียบตั้งแต่เช้ามืด มุ่งหน้าสู่พื้นที่รอบพระบรมมหาราชวัง</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_bkk_rattanakosin">
+              <div class="photo-live">
+                <img src="img/photo_bkk_rattanakosin.jpg" alt="ความสงบและเป็นระเบียบรอบเกาะรัตนโกสินทร์ ประชาชนร่วมวางดอกไม้จันทน์ตามซุ้ม 93 แห่งทั่วกรุงเทพฯ" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ความสงบและเป็นระเบียบรอบเกาะรัตนโกสินทร์ ประชาชนร่วมวางดอกไม้จันทน์ตามซุ้ม 93 แห่งทั่วกรุงเทพฯ</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_bkk_rattanakosin.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Wide-angle photojournalism view of Rattanakosin Island and the white walls of the Grand Palace in Bangkok on a solemn national holiday morning, neat ceremonial flower pavilions with citizens in black holding white sandalwood flowers, uniformed Thai traffic officers guiding calm pedestrian crowds, warm tropical morning light, crisp editorial color grading.</code>
+                </div>
+              </div>
+              <figcaption><em>ความสงบและเป็นระเบียบรอบเกาะรัตนโกสินทร์ ประชาชนร่วมวางดอกไม้จันทน์ตามซุ้ม 93 แห่งทั่วกรุงเทพฯ</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“ถนนสายหลักสิบหกสายถูกปิดการจราจรอย่างเด็ดขาด ทว่าย่านเมืองเก่าของกรุงเทพฯ กลับสงบงามและเป็นระเบียบอย่างที่หาชมได้ยากตลอดทั้งปี”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">กรุงเทพฯ —</strong> หากใครพยายามขับรถยนต์ส่วนตัวฝ่าเข้าไปยังพื้นที่ประวัติศาสตร์เกาะรัตนโกสินทร์ในวันพุธนี้ ก็คงต้องมีทั้งความมองโลกในแง่ดีขั้นสุดหรือไม่ก็ไม่ได้ติดตามข่าวสารเลยแม้แต่น้อย ตามรายงานของ The Nation, Time Out Bangkok และ The Thaiger เจ้าหน้าที่ได้ประกาศปิดการจราจรอย่างเข้มงวดบนถนนสายหลักและสายรองมากกว่า 16 เส้นทางรอบพระบรมมหาราชวังและท้องสนามหลวง พร้อมสั่งห้ามจอดรถโดยเด็ดขาด ตำรวจ อาสาสมัคร และเจ้าหน้าที่กรุงเทพมหานครหลายพันนายร่วมกันอำนวยความสะดวกและนำทางฝูงชนจำนวนมหาศาลผ่านจุดคัดกรองความปลอดภัยสู่พื้นที่พระราชพิธีอย่างเป็นระบบ ส่วนผู้ที่ไม่สามารถเข้าไปยังพื้นที่ชั้นในรอบพระเมรุมาศได้ ก็สามารถเดินทางไปร่วมวางดอกไม้จันทน์ตามซุ้มอย่างเป็นทางการทั้ง 93 แห่งที่กระจายอยู่ครบทุกเขตทั่วกรุงเทพมหานคร</p>
+<p>สำหรับชาวกรุงและนักท่องเที่ยวในมหานครหลายสิบล้านคน ภาพเมืองหลวงที่ปกติเต็มไปด้วยความวุ่นวายกลับแปรเปลี่ยนเป็นทิวทัศน์อันเงียบสงบและเรียบร้อยในอาภรณ์สีดำ รถชัตเทิลบัสบริการฟรีและเรือโดยสารด่วนเจ้าพระยาที่เพิ่มเที่ยววิ่งถี่ขึ้นกลายเป็นเส้นเลือดหลักในการลำเลียงผู้คน หลังจากรถยนต์ส่วนตัวถูกกันออกนอกย่านเมืองเก่าอย่างกว้างขวาง ท่ามกลางอุณหภูมิช่วงบ่ายที่ร้อนระอุราว 35 องศาเซลเซียส เหล่าจิตอาสาต่างช่วยกันแจกจ่ายน้ำดื่มเย็น พัด และอาหารกล่องให้แก่ผู้สูงอายุที่ยืนเข้าแถวอย่างไม่รู้จักเหน็ดเหนื่อย ในช่วงเวลาพิเศษเช่นนี้เองที่กรุงเทพฯ เผยให้เห็นเสน่ห์อันน่าทึ่งของการผสมผสานระหว่างการแก้ปัญหาเฉพาะหน้าอย่างคล่องแคล่วกับน้ำใจอันอบอุ่น ซึ่งไม่มีตำราผังเมืองเล่มใดในโลกจะออกแบบขึ้นมาได้</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ความปลอดภัยเขตก่อสร้าง</span> · กรุงเทพฯ-บางเขน · โต๊ะข่าวท้องถิ่นกรุงเทพฯ</div>
+              <h3>เครนถล่มริมถนนพหลโยธิน: หญิง 3 รายได้รับบาดเจ็บในไซต์งานก่อสร้างเขตบางเขน</h3>
+              
+              
+            <figure class="photo-slot" data-slot-id="photo_bkk_ferry">
+              <div class="photo-live">
+                <img src="img/photo_bkk_ferry.jpg" alt="ถนนพหลโยธินทางตอนเหนือของกรุงเทพฯ: เจ้าหน้าที่เข้าตรวจสอบความปลอดภัยไซต์ก่อสร้างหลังเหตุเครนล้ม" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ถนนพหลโยธินทางตอนเหนือของกรุงเทพฯ: เจ้าหน้าที่เข้าตรวจสอบความปลอดภัยไซต์ก่อสร้างหลังเหตุเครนล้ม</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_bkk_ferry.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Editorial documentary photograph of Bangkok skyline along Phahon Yothin Road and elevated transit tracks in Bang Khen district under a pale December winter haze, emergency barriers near an urban construction site with calm traffic moving past, authentic photojournalism, 35mm lens, realistic daylight tones.</code>
+                </div>
+              </div>
+              <figcaption><em>ถนนพหลโยธินทางตอนเหนือของกรุงเทพฯ: เจ้าหน้าที่เข้าตรวจสอบความปลอดภัยไซต์ก่อสร้างหลังเหตุเครนล้ม</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ-บางเขน —</strong> ท่ามกลางบรรยากาศวันหยุดราชการที่เงียบสงบ กลับเกิดอุบัติเหตุในสถานที่ทำงานอันน่าตกใจขึ้นในเขตบางเขนทางตอนเหนือของกรุงเทพฯ ตามรายงานของ Khaosod English ปั้นจั่นก่อสร้างภายในไซต์งานที่ตั้งอยู่ติดกับถนนพหลโยธินซึ่งมีการจราจรพลุกพล่านได้เกิดพังถล่มลงมา สร้างความแตกตื่นให้แก่คนงานและผู้ที่สัญจรผ่านไปมาในบริเวณดังกล่าว อุบัติเหตุครั้งนี้ส่งผลให้หญิงจำนวน 3 รายได้รับบาดเจ็บที่บริเวณมือ โดยหน่วยกู้ภัยได้เร่งเข้าปฐมพยาบาลและนำตัวส่งโรงพยาบาลภูมิพลอดุลยเดชซึ่งอยู่ใกล้เคียงอย่างเร่งด่วน นับเป็นความโชคดีที่เหตุการณ์นี้ไม่มีผู้ได้รับบาดเจ็บสาหัสถึงขั้นเป็นอันตรายต่อชีวิต แต่ความหวาดผวาจากเหตุเฉียดตายยังคงฝังใจชาวบ้านในละแวกนั้นอย่างมาก</p>
+<p>เจ้าหน้าที่ตำรวจและฝ่ายโยธาของกรุงเทพมหานครได้เข้าปิดกั้นพื้นที่อันตรายทันที พร้อมตั้งคณะกรรมการสอบสวนทางเทคนิคเพื่อหาสาเหตุที่แท้จริงของการพังถล่ม ในกรุงเทพฯ ทุกครั้งที่มีข่าวเครนเอนหรือชิ้นส่วนคอนกรีตร่วงหล่น มักปลุกความกังวลขึ้นมาในทันที เพราะความทรงจำจากอุบัติเหตุก่อสร้างตามถนนสายหลักในอดีตยังคงสดใหม่เกินกว่าจะลืมได้ สมาคมวิศวกรรมจึงออกมาเรียกร้องซ้ำอีกครั้งให้มีการลงพื้นที่สุ่มตรวจความปลอดภัยของบริษัทผู้รับเหมาช่วงโดยไม่แจ้งล่วงหน้า โดยเฉพาะในช่วงที่หลายโครงการเร่งปิดงานให้ทันก่อนสิ้นปี ระหว่างรอผลตรวจสอบอย่างเป็นทางการ งานก่อสร้างในจุดเกิดเหตุเขตบางเขนถูกสั่งระงับไว้ชั่วคราว ส่วนผู้ใช้รถใช้ถนนบนถนนพหลโยธินช่วงนี้คงต้องเพิ่มความระมัดระวังเป็นพิเศษ และทางที่ดีอย่าจอดติดไฟแดงใต้แขนเครนโดยตรงจะอุ่นใจที่สุด</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">เหตุระทึกบนทางด่วน</span> · กรุงเทพฯ · กองบรรณาธิการจราจร</div>
+              <h3>ไฟลุกท่วมบนทางด่วนกรุงเทพฯ: ซูเปอร์คาร์หรูวอดเป็นเถ้าถ่าน บาดเจ็บ 2 ราย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> เหตุการณ์ระทึกขวัญที่มีราคาแพงลิบลิ่วสร้างความตกตะลึงให้แก่ผู้ใช้รถใช้ถนนบนทางด่วนสายหนึ่งในกรุงเทพมหานคร ตามรายงานของ Khaosod English รถสปอร์ตสมรรถนะสูงซึ่งข้อมูลเบื้องต้นคาดว่าเป็นรถยนต์ยี่ห้อเฟอร์รารี เกิดเพลิงลุกไหม้ขึ้นอย่างกะทันหันขณะกำลังแล่นอยู่บนทางพิเศษ ก่อนจะกลายเป็นกลุ่มควันดำหนาทึบพวยพุ่งขึ้นสู่ท้องฟ้าภายในเวลาเพียงไม่กี่นาที ผู้โดยสารภายในรถ 2 รายได้รับบาดเจ็บจากเหตุเพลิงไหม้และได้รับการปฐมพยาบาลอย่างเร่งด่วน ขณะที่เจ้าหน้าที่ดับเพลิงเร่งระดมฉีดโฟมเพื่อสกัดเปลวเพลิงที่โหมกระหน่ำกลางผิวถนน คลิปวิดีโอที่ผู้ขับขี่รายอื่นถ่ายไว้ขณะแล่นผ่านถูกแชร์ต่ออย่างรวดเร็วบนโลกออนไลน์</p>
+<p>ตำรวจทางด่วนจำเป็นต้องปิดการจราจรหลายช่องทางรอบจุดเกิดเหตุเพื่อให้รถดับเพลิงและรถยกเข้าปฏิบัติงานได้อย่างปลอดภัย ส่งผลให้เกิดการจราจรติดขัดสะสมชั่วคราว ผู้เชี่ยวชาญด้านเทคนิคกำลังเร่งตรวจสอบซากรถเพื่อหาสาเหตุว่าเพลิงไหม้เกิดจากน้ำมันเชื้อเพลิงรั่วไหล ชิ้นส่วนเครื่องยนต์ร้อนจัด หรือไฟฟ้าลัดวงจร ภาพรถในฝันที่ไหม้เกรียมเป็นตอตะโกสร้างทั้งความเห็นใจและอารมณ์ขันแบบขื่นๆ ในหมู่คนขับรถชาวกรุง เพราะแม้แต่เจ้าของรถเก๋งธรรมดาก็รู้ดีว่า ท่ามกลางแดดร้อน 35 องศาเซลเซียสและสภาพรถติดสลับหยุดนิ่งบนทางด่วนกรุงเทพฯ ไม่ใช่แค่อารมณ์คนขับเท่านั้นที่เดือดง่าย แต่ระบบระบายความร้อนของเครื่องยนต์ก็มักถูกทดสอบถึงขีดจำกัดอยู่เสมอ ยังดีที่ผู้บาดเจ็บทั้งสองสามารถหนีออกจากตัวรถได้อย่างปลอดภัยทันเวลา</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">คุณภาพอากาศและสุขภาพ</span> · กรุงเทพฯ · กองบรรณาธิการสิ่งแวดล้อม</div>
+              <h3>ฝุ่นพิษปกคลุมลุ่มเจ้าพระยา: กทม. เดินหน้ารณรงค์เวิร์กฟรอมโฮมลดรถบนท้องถนน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> แม้แสงแดดสดใสกลางเดือนธันวาคมที่สาดส่องลงบนยอดหลังคาอุโบสถสีทองจะดูราวกับภาพโปสการ์ด แต่ฤดูหนาวอันแสนสั้นของกรุงเทพฯ ก็ไม่เคยพลาดที่จะพาม่านหมอกสีเทาอันคุ้นเคยกลับมาปกคลุมเส้นขอบฟ้าอีกครั้ง เมื่อนักอุตุนิยมวิทยาคาดการณ์ว่าช่วงวันที่ 16 ธันวาคมจะมีสภาพอากาศปิดและลมอ่อนผิดปกติ กรุงเทพมหานคร (กทม.) จึงได้ออกประกาศเชิญชวนหน่วยงานราชการ บริษัทเอกชน และสถานศึกษาตั้งแต่ต้นสัปดาห์ให้พิจารณามาตรการการทำงานจากที่บ้าน (Work from Home) เป้าหมายสำคัญคือช่วยลดปริมาณไอเสียจากขบวนรถสัญจรยามเช้าให้น้อยลงอย่างเห็นได้ชัด ควบคู่ไปกับคำเตือนจากกระทรวงสาธารณสุขผ่านแอปพลิเคชัน Air4Thai ที่แนะนำให้เด็กเล็ก ผู้สูงอายุ และผู้ป่วยโรคระบบทางเดินหายใจเลื่อนการออกกำลังกายหนักกลางแจ้งออกไปก่อน</p>
+<p>แม้ว่าวันหยุดราชการกรณีพิเศษในวันนี้จะช่วยให้สถานีตรวจวัดคุณภาพอากาศตามถนนสายหลักได้หายใจโล่งขึ้นเล็กน้อย แต่นักวิชาการด้านสิ่งแวดล้อมเตือนว่าอย่าเพิ่งวางใจเร็วเกินไป เพราะทันทีที่การจราจรในวันทำงานปกติกลับมาคึกคักในวันพฤหัสบดี บวกกับกลุ่มควันจากการเผาในพื้นที่เกษตรกรรมรอบนอกที่พัดเข้ามาสมทบ ค่าฝุ่น PM2.5 ก็พร้อมจะดีดกลับขึ้นสู่ระดับสีส้มอีกครั้ง ตามร้านขายยาย่านสุขุมวิทและสีลม หน้ากากกรองฝุ่นมาตรฐาน N95 กลายเป็นสินค้าจำเป็นประจำฤดูไม่ต่างจากร่มกันฝนในเดือนกันยายน ยังดีที่อาคารสำนักงานขนาดใหญ่จำนวนมากขึ้นเริ่มปรับตัวเปิดทางให้พนักงานทำงานแบบยืดหยุ่นทันทีที่ค่าฝุ่นขยับแตะโซนสีแดง ถึงอย่างนั้นชาวกรุงส่วนใหญ่ก็คงเห็นตรงกันว่า ลมมรสุมสดชื่นจากทิศตะวันออกเฉียงใต้สักระลอกน่าจะช่วยได้ดีกว่าหนังสือเวียนที่หวังดีที่สุดเสียอีก</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">วิถีเมืองในวันพิเศษ</span> · กรุงเทพฯ · คอลัมน์ชีวิตเมืองกรุงเทพฯ</div>
+              <h3>ห้างเงียบสงบ ทางด่วนเปิดโล่ง: ภาพวันพุธอันเปี่ยมความสำรวมของกรุงเทพมหานคร</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">กรุงเทพฯ —</strong> หากเป็นวันพุธกลางเดือนธันวาคมตามปกติ ผู้ที่เดินทอดน่องตามศูนย์การค้ายักษ์ใหญ่ย่านสยาม ราชประสงค์ หรือพร้อมพงษ์ ย่อมต้องได้ยินเสียงเพลงคริสต์มาสเปิดวนซ้ำไม่รู้จบ ท่ามกลางซุ้มไฟประดับอลังการและกระแสการจับจ่ายอันคึกคัก ทว่าในวันนี้ มหานครแห่งนี้กลับปกคลุมไปด้วยบรรยากาศที่สงบ สำรวม และเปี่ยมด้วยความเคารพ ห้างสรรพสินค้า คาเฟ่ และร้านอาหารส่วนใหญ่ยังคงเปิดประตูต้อนรับชาวเมืองและนักท่องเที่ยวต่างชาติตามปกติ แต่พร้อมใจกันงดเปิดเพลงเสียงดัง งดกิจกรรมส่งเสริมการขาย และงดการแสดงบนเวทีอย่างพร้อมเพรียง พนักงานตามร้านค้าจำนวนมากต่างสวมใส่เสื้อผ้าสีดำหรือโทนสีสุภาพเพื่อร่วมแสดงความอาลัยอย่างเงียบงาม</p>
+<p>บนทางด่วนซึ่งปกติขึ้นชื่อเรื่องรถติดเรื้อรัง มาตรการยกเว้นค่าผ่านทาง 24 ชั่วโมงทำให้การเดินทางวันนี้ลื่นไหลอย่างผิดหูผิดตา อย่างน้อยก็ในเส้นทางที่หลีกเลี่ยงเขตปิดการจราจรรอบเกาะรัตนโกสินทร์ได้อย่างชาญฉลาด แม้แต่โชเฟอร์แท็กซี่บางรายที่ขึ้นชื่อเรื่องความใจร้อนก็ดูจะลดคันเร่งลงและขับขี่อย่างใจเย็นตามบรรยากาศอันสงบของเมือง ส่วนนักท่องเที่ยวต่างชาติที่อาจประหลาดใจเมื่อพบว่าพิพิธภัณฑ์หรือสถานที่ท่องเที่ยวรอบพระบรมมหาราชวังปิดทำการหรือปรับเวลาเปิด ก็ได้รับคำแนะนำเส้นทางท่องเที่ยวทางเลือกอย่างสุภาพจากเจ้าหน้าที่ตำรวจท่องเที่ยวและจิตอาสา ตั้งแต่พรุ่งนี้เป็นต้นไป ชีพจรอันเร่งรีบของมหานครแห่งนี้จะค่อยๆ กลับมาเต้นตามจังหวะเดิมอีกครั้ง แต่วันพุธอันเงียบสงบวันนี้จะยังคงตราตรึงอยู่ในความทรงจำของผู้พบเห็นไปอีกนาน</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="pattaya" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>PATTAYA · พัทยาและภาคตะวันออก</h2>
+              <p class="rubric-sub">ชายฝั่งตะวันออก ฟ้าฝนแปรปรวน เทศกาลระดับโลก และข่าวท้องถิ่น</p>
+            </div>
+            <span class="meta-mono">หน้า 4</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · พัทยาและชายฝั่งตะวันออก</strong><p>หลังพายุฝนฟ้าคะนองผิดฤดูช่วงค่ำ สภาพอากาศกลับมาสงบอย่างรวดเร็ว แดดอุ่นและแห้งเป็นส่วนใหญ่พร้อมลมทะเลเย็นสบาย</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>33° / 24°C</div>
+            <div>โปร่งใสและแห้งขึ้น (☂ 15%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>33° / 24°C</div>
+            <div>แดดจัด ลมทะเลอ่อนๆ (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>33° / 25°C</div>
+            <div>เหมาะเที่ยวทะเล ฟ้าใส (☂ 10%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">พายุฝนหลงฤดู</span> · พัทยา · กองบรรณาธิการชายฝั่งตะวันออก</div>
+              <h3>น้ำท่วมฉับพลันมื้อค่ำ: พายุฝนเดือนธันวาคมสุดประหลาดถล่มพัทยาจมบาดาล</h3>
+              <p class="subhead">ถนนเลียบทางรถไฟ ซอยเขาน้อย และพัทยาซอย 3 น้ำท่วมสูงกว่า 50 เซนติเมตร เมืองพัทยาส่งรถไฟวับวาบออกเตือนผู้ใช้ถนน</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_pty_tomorrowland">
+              <div class="photo-live">
+                <img src="img/photo_pty_tomorrowland.jpg" alt="พายุฝนเดือนธันวาคมที่เกิดขึ้นได้ยากในพัทยา เจ้าหน้าที่กู้ภัยเร่งดูแลความปลอดภัยตามถนนที่ถูกน้ำท่วมยามค่ำ" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>พายุฝนเดือนธันวาคมที่เกิดขึ้นได้ยากในพัทยา เจ้าหน้าที่กู้ภัยเร่งดูแลความปลอดภัยตามถนนที่ถูกน้ำท่วมยามค่ำ</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_pty_tomorrowland.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Dramatic evening photojournalism shot of a sudden heavy December rainstorm in Pattaya, Thailand, glistening flooded street reflecting neon shop signs and flashing amber lights of municipal rescue pickup trucks warning motorists, pedestrians holding umbrellas along elevated sidewalks, realistic documentary night photography.</code>
+                </div>
+              </div>
+              <figcaption><em>พายุฝนเดือนธันวาคมที่เกิดขึ้นได้ยากในพัทยา เจ้าหน้าที่กู้ภัยเร่งดูแลความปลอดภัยตามถนนที่ถูกน้ำท่วมยามค่ำ</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“เดือนธันวาคมควรเป็นไฮซีซันที่แห้งและแดดสวย แต่ตอนหนึ่งทุ่มครึ่ง ครึ่งเมืองพัทยากลับกลายเป็นสระว่ายน้ำภายในไม่กี่นาที”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">พัทยา —</strong> อันที่จริงทั้งนักท่องเที่ยวและชาวบ้านริมชายฝั่งตะวันออกต่างเก็บเสื้อกันฝนเข้าตู้ลึกสุดไปนานแล้ว เพราะช่วงนี้ประเทศไทยอยู่ในกลางฤดูแล้งที่ควรมีแต่แดดจ้า ทว่าช่วงค่ำวันอังคารเวลาประมาณ 19.30 น. พายุฝนฟ้าคะนองเดือนธันวาคมที่เกิดขึ้นได้ยากกลับกระหน่ำลงมาสั่งสอนเมืองพัทยาและอำเภอบางละมุงแบบไม่ทันตั้งตัว ตามรายงานของ The Pattaya News ปริมาณน้ำฝนมหาศาลที่เทลงมาอย่างหนักในช่วงเวลาสั้นๆ ได้พิชิตระบบระบายน้ำขึ้นชื่อของเมืองอย่างราบคาบ ตามจุดลุ่มต่ำเจ้าประจำอย่างถนนเลียบทางรถไฟหลังวัดธรรมสามัคคี ซอยเขาน้อย และพัทยาซอย 3 ระดับน้ำพุ่งสูงขึ้นเกินกว่า 50 เซนติเมตรอย่างรวดเร็ว</p>
+<p>รถจักรยานยนต์จำนวนมากจมน้ำจนมิดท่อไอเสีย ขณะที่รถยนต์หลายคันเครื่องยนต์ดับสนิทจอดนิ่งอยู่กลางถนนที่เต็มไปด้วยน้ำสีขุ่น เมืองพัทยาตอบสนองอย่างทันท่วงทีด้วยการส่งรถสายตรวจพร้อมสัญญาณไฟวับวาบและเสียงไซเรนไปประจำตามแยกสำคัญ เพื่อแจ้งเตือนผู้ขับขี่ที่ไม่รู้เส้นทางไม่ให้หลงเข้าไปในแอ่งน้ำลึก ส่วนตามร้านอาหารริมทางแถวซอยบัวขาว เหล่าชาวต่างชาติที่พำนักในพัทยามานานต่างรับมือปรากฏการณ์นี้ด้วยความนิ่งสงบราวกับมืออาชีพ เพียงแค่ถอดรองเท้าแตะแล้วพับขากางเกงขึ้น เพราะใครอยู่ชายฝั่งตะวันออกย่อมรู้ดีว่าน้ำท่วมขังมาตรงเวลาพอๆ กับพระอาทิตย์ขึ้น แม้เช้าวันพุธระดับน้ำจะลดลงจนกลับสู่ภาวะปกติแล้ว แต่เสียงเรียกร้องให้แก้ปัญหาระบบระบายน้ำอย่างยั่งยืนก็ยังคงดังก้องไปถึงศาลาว่าการเมืองพัทยาอีกครั้ง</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ดราม่าจราจร</span> · พัทยา · โต๊ะข่าวท้องถิ่นพัทยา</div>
+              <h3>ไล่ล่าเดือดถึงถนนพัทยาสายสาม: แก๊งไบเกอร์กว่าสิบคันล้อมสกัดเก๋งต่างชาติหลังชนแล้วหนี</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">พัทยา —</strong> คลิปวิดีโอจากกล้องหน้ารถในเมืองพัทยาที่กลายเป็นไวรัลในวันนี้จุดกระแสวิพากษ์วิจารณ์ไปไกลเกินขอบเขตจังหวัดชลบุรี ตามรายงานของ The Thaiger กลุ่มผู้ขับขี่รถจักรยานยนต์ชาวไทยและไรเดอร์แอป Bolt มากกว่าสิบคันได้ขี่รถไล่ติดตามรถยนต์ของชายชาวต่างชาติไปทั่วกลางเมืองอย่างดุเดือด ชนวนเหตุของฉากไล่ล่าอันโกลาหลครั้งนี้เริ่มจากอุบัติเหตุเฉี่ยวชนและการกระทบกระทั่งกันบริเวณใกล้ถนนคนเดินวอล์กกิ้งสตรีท ซึ่งมีรายงานว่ารถของชาวต่างชาติรายนี้ได้ไปเฉี่ยวชนรถสองแถวโดยสาร แทนที่จะจอดรอตำรวจจราจรมาเคลียร์ในจุดเกิดเหตุ คนขับกลับเลือกเหยียบคันเร่งหนี ซึ่งถือเป็นการตัดสินใจที่แทบไม่เคยเอาชนะฝูงรถจักรยานยนต์สุดคล่องตัวในสภาพการจราจรเมืองพัทยาได้เลยสักครั้ง</p>
+<p>การไล่ล่าสุดระทึกสิ้นสุดลงบนถนนพัทยาสายสาม เมื่อกลุ่มผู้ขับขี่รถจักรยานยนต์ที่อยู่ในอารมณ์เดือดดาลสามารถขี่รถปาดหน้าและล้อมกรอบรถยนต์คันดังกล่าวไว้ได้ โชคดีที่พลเมืองดีและชาวบ้านในละแวกนั้นยังคงมีสติ รีบเข้าไกล่เกลี่ยห้ามทัพและแจ้งเจ้าหน้าที่ตำรวจให้มาถึงจุดเกิดเหตุได้ทันก่อนที่สถานการณ์จะบานปลาย เจ้าหน้าที่ตำรวจได้เชิญคู่กรณีทั้งสองฝ่ายไปสอบปากคำที่โรงพัก พร้อมเร่งตรวจสอบภาพจากกล้องวงจรปิดทุกมุมเพื่อชี้ขาดความผิด บนโลกโซเชียล เสียงวิจารณ์แตกออกเป็นสองฝ่ายอย่างชัดเจน ทั้งฝั่งที่ตำหนิพฤติกรรมชนแล้วหนี และฝั่งที่เตือนสติว่าไม่ควรตั้งศาลเตี้ยกลางถนน สำหรับใครที่จับพวงมาลัยในพัทยา บทเรียนนี้ชัดเจนยิ่งกว่าอะไรทั้งหมด: หากเกิดอุบัติเหตุควรจอดรออย่างสงบ เพราะการซิ่งหนีมักทำให้ค่าเสียหายแพงขึ้นและเจ็บตัวมากขึ้นเสมอ</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">สรุปยอดเทศกาลระดับโลก</span> · พัทยา / วิสดอมแวลลีย์ · กองบรรณาธิการท่องเที่ยวและเศรษฐกิจ</div>
+              <h3>เงินสะพัด 5 พันล้านบาท: ททท. ปลื้มกระแส Tomorrowland ประเดิมไทย พร้อมปักหมุดปี 2027 ทันที</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">พัทยา / วิสดอมแวลลีย์ —</strong> เสียงเบสสุดท้ายในหุบเขาวิสดอมแวลลีย์เพิ่งจะเงียบลงได้ไม่ทันไร การท่องเที่ยวแห่งประเทศไทย (ททท.) ก็ยิ้มแก้มปริกับตัวเลขผลประกอบการอันน่าทึ่ง ตามรายงานของ The Thaiger ที่อ้างอิงรายงานสรุปของ ททท. เมื่อวันที่ 15 ธันวาคม การจัดเทศกาลดนตรีอิเล็กทรอนิกส์ระดับโลก Tomorrowland เป็นครั้งแรกในประเทศไทย สามารถสร้างรายได้หมุนเวียนเข้าสู่ธุรกิจโรงแรม ร้านอาหาร ภาคบริการ และสายการบินได้สูงถึงประมาณ 5,000 ล้านบาท ตลอดวันจัดงานมียอดผู้เข้าร่วมงานรวมกว่า 200,000 คน-ครั้ง โดยราว 85 เปอร์เซ็นต์เป็นนักท่องเที่ยวสายปาร์ตี้ที่บินตรงมาจากต่างประเทศ จากความสำเร็จอันถล่มทลาย ททท. จึงไม่รอช้า ประกาศยืนยันกำหนดการจัดงานครั้งต่อไปอย่างเป็นทางการทันที โดย Tomorrowland จะกลับมาเขย่าเมืองพัทยาอีกครั้งระหว่างวันที่ 10–12 ธันวาคม 2027</p>
+<p>แน่นอนว่ามหกรรมขนาดยักษ์ย่อมมีบันทึกคดีจากตำรวจพ่วงมาเป็นสีสันบ้างเล็กน้อย โดยบริเวณประตูทางเข้าด้านทิศตะวันตกของงาน ตำรวจภูธรจังหวัดชลบุรีสามารถจับกุมชายชาวอเมริกันวัย 39 ปี พร้อมของกลางยาอี เคตามีน และยาจีเอชบีชนิดน้ำอีก 11 ขวด เจ้าหน้าที่ย้ำว่าการตรวจค้นอย่างเข้มงวดรอบพื้นที่งานมีเป้าหมายเพื่อสกัดกั้นผู้ก่อความไม่สงบลักษณะนี้โดยเฉพาะ กระนั้นบรรดาผู้ประกอบการโรงแรมในพัทยาเหนือและจอมเทียนยังคงฉลองกันอย่างชื่นมื่นกับอัตราการเข้าพักเดือนธันวาคมที่ทุบสถิติและเชื่อมต่อยาวไปยังสัปดาห์คริสต์มาสและปีใหม่แบบไร้รอยต่อ แม้แต่ชาวบ้านสายขี้ระแวงที่ตอนแรกหวั่นใจเรื่องรถติดมโหฬารก็จำต้องยอมรับว่าพัทยาสามารถยกระดับภาพลักษณ์สู่เวทีอีเวนต์ระดับโลกได้อย่างสง่างาม สิ่งเดียวที่แฟนเพลงต้องกังวลสำหรับปี 2027 คงเป็นการรีบจองห้องพักให้ทันก่อนราคาจะพุ่งทะลุฟ้าอีกรอบ</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">นโยบายเมืองและการเดินทาง</span> · พัทยา · โต๊ะข่าวท้องถิ่นพัทยา</div>
+              <h3>จัดระเบียบสังคมริมถนนเลียบหาด — และขับฟรีมอเตอร์เวย์ M7 ตลอดวันหยุดราชการ</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">พัทยา —</strong> ก่อนที่คลื่นนักท่องเที่ยวช่วงคริสต์มาสและปีใหม่จะหลั่งไหลเข้ามาอย่างเต็มพิกัด เมืองพัทยาได้เร่งเดินหน้าจัดระเบียบพื้นที่สาธารณะอย่างจริงจัง ตามรายงานของ Pattaya Mail เมื่อวันอังคาร ทีมปฏิบัติการร่วมซึ่งประกอบด้วยเจ้าหน้าที่เมืองพัทยา หน่วยงานด้านการพัฒนาสังคม และตัวแทนจังหวัด ได้ลงพื้นที่เชิงรุกทั้งในด้านการช่วยเหลือสังคมและการจัดระเบียบตามย่านท่องเที่ยวสำคัญ จุดที่ได้รับความสนใจเป็นพิเศษได้แก่ ถนนเลียบชายหาดพัทยา วอล์กกิ้งสตรีท ซอยบัวขาว และซอย 15 ภายหลังได้รับเสียงร้องเรียนจากชาวบ้านและผู้ประกอบการอย่างต่อเนื่องเกี่ยวกับปัญหาคนไร้บ้านและผู้ที่ต้องการความช่วยเหลือ เป้าหมายของปฏิบัติการคือการนำผู้ประสบปัญหาเข้าสู่ศูนย์คุ้มครองและสวัสดิการสังคมอย่างเหมาะสม พร้อมดูแลทางเท้าและแนวชายหาดให้สะอาดเรียบร้อยน่าเดินสำหรับครอบครัวและผู้มาเยือน</p>
+<p>ในเวลาเดียวกัน ยังมีข่าวดีสำหรับผู้ที่ต้องเดินทางไปมาระหว่างกรุงเทพฯ และชายฝั่งตะวันออก เนื่องในวันหยุดราชการกรณีพิเศษวันนี้ รัฐบาลได้ประกาศยกเว้นค่าผ่านทางบนทางหลวงพิเศษสายสำคัญตลอด 24 ชั่วโมงเต็ม ซึ่งครอบคลุมตลอดแนวทางหลวงพิเศษหมายเลข 7 (มอเตอร์เวย์ M7) เชื่อมต่อกรุงเทพฯ ชลบุรี พัทยา และมาบตาพุด ดังนั้นใครที่ขับรถเข้าเมืองหลวงเพื่อร่วมพระราชพิธี หรือขับกลับมายังชายทะเลอย่างสบายใจ จึงสามารถผ่านด่านเก็บเงินได้โดยไม่ต้องควักกระเป๋าจ่ายค่าทางด่วน ตำรวจทางหลวงยังคงขอความร่วมมือให้ผู้ขับขี่ใช้ความระมัดระวังเป็นพิเศษ เนื่องจากวันวิ่งฟรีมักมีปริมาณรถหนาแน่นขึ้นอย่างชัดเจน ก่อนที่อัตราค่าผ่านทางปกติจะกลับมาเริ่มเก็บอีกครั้งอย่างตรงเวลาในวันพฤหัสบดี</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">บรรยากาศเทศกาลและแฟ้มอาชญากรรม</span> · พัทยา / จอมเทียน · กองบรรณาธิการภูมิภาคตะวันออก</div>
+              <h3>ตุ๊กตาหมีคริสต์มาสยักษ์ริมชายหาด — ขณะที่ตำรวจพัทยาเร่งคลี่คลายคดีอุกฉกรรจ์ย่านจอมเทียน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">พัทยา / จอมเทียน —</strong> ในเมืองพัทยา เส้นแบ่งระหว่างความสุขสดใสแบบเทศกาลคริสต์มาสริมทะเลกับพาดหัวข่าวอาชญากรรมสุดเข้มข้นมักห่างกันเพียงไม่กี่หัวมุมถนน ขณะที่ Der Farang และ Wochenblitz เริ่มโหมโรงบรรยากาศงานยักษ์ “Pattaya Countdown Festival 2027” ริมชายหาด และนักท่องเที่ยวต่างพากันถ่ายรูปอย่างสนุกสนานกับตุ๊กตาหมีคริสต์มาสขนาดยักษ์บนผืนทราย ฝ่ายสืบสวนของเมืองตากอากาศแห่งนี้กลับต้องทำงานกันมือเป็นระวิงตลอด 48 ชั่วโมงที่ผ่านมา โดยในซอยเวลคัม ย่านจอมเทียน ตำรวจสามารถจับกุมชายวัย 26 ปีจากกรุงเทพฯ หลังก่อเหตุทะเลาะวิวาทเลือดสาดในบาร์เบียร์เพราะปมหึงหวงอดีตแฟนสาว จนใช้มีดแทงนักท่องเที่ยวชาวออสเตรเลียวัย 38 ปีได้รับบาดเจ็บ นอกจากนี้ ชุมชนชาวต่างชาติในท้องถิ่นยังต้องเศร้าสลดกับเหตุการณ์ชายชาวฝรั่งเศสวัย 86 ปีจมน้ำเสียชีวิตในสระว่ายน้ำส่วนตัวภายในหมู่บ้านจัดสรรใกล้ซอยเขาตาโลเมื่อวันอังคาร</p>
+<p>ขณะเดียวกัน คดีดังที่สื่อต่างประเทศจับตามองอย่างกรณีการจับกุมชายชาวเกาหลีใต้วัย 28 ปีภายในคอนโดมิเนียมหรูทางตอนใต้ของพัทยาก็ยังคงอยู่ในขั้นตอนการขยายผลของพนักงานสอบสวน ส่วนเหตุการณ์ที่จบลงอย่างโล่งอกขึ้นมาหน่อยคือนาทีระทึกนานครึ่งชั่วโมงบนระเบียงชั้น 7 ของคอนโดแห่งหนึ่ง เมื่อเจ้าหน้าที่กู้ภัยสามารถเกลี้ยกล่อมและช่วยเหลือหญิงนักท่องเที่ยววัย 29 ปีที่เกิดอารมณ์เครียดจากปากเสียงเรื่องเงิน 8,000 บาท กลับเข้าห้องได้อย่างปลอดภัย ตำรวจพัทยาประกาศเพิ่มกำลังสายตรวจให้ถี่ขึ้นตลอดแนวชายหาด บาร์เบียร์ และย่านที่พักอาศัยรับช่วงวันหยุดยาว สมกับความเป็นเมืองพัทยาที่เต็มไปด้วยความต่างสุดขั้วในทุกฉบับ</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="koh-samui" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>KOH SAMUI · เกาะสมุยและหมู่เกาะอ่าวไทย</h2>
+              <p class="rubric-sub">เกาะท่องเที่ยวอ่าวไทย บูมไฮซีซัน การทูต และโครงสร้างพื้นฐาน</p>
+            </div>
+            <span class="meta-mono">หน้า 5</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · เกาะสมุย เกาะพะงัน และเกาะเต่า</strong><p>สภาพอากาศช่วงเปลี่ยนผ่านตามแบบฉบับอ่าวไทยตอนล่าง มรสุมตะวันออกเฉียงเหนือยังมีกำลังทำให้มีแดดสลับกับฝนฟ้าคะนองเป็นช่วงๆ</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>30° / 24°C</div>
+            <div>แดดสลับฝนบางแห่ง (☂ 55%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>30° / 24°C</div>
+            <div>แปรปรวน ลมพัดแรง (☂ 45%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>31° / 24°C</div>
+            <div>อากาศดีขึ้นตามลำดับ (☂ 30%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">ไฮซีซันและอีเวนต์ใหญ่</span> · เกาะสมุย / เกาะพะงัน · กองบรรณาธิการข่าวหมู่เกาะ</div>
+              <h3>ฟีเวอร์ฮาล์ฟมูนปาร์ตี้รับคลื่นคริสต์มาส: เรือเฟอร์รี่และเที่ยวบินสู่หมู่เกาะอ่าวไทยแน่นขนัดเต็มพิกัด</h3>
+              <p class="subhead">เทศกาล Halfmoon Festival วันที่ 16–17 ธันวาคมบนเกาะพะงัน ดันยอดจองเรือลมพระยาและเที่ยวบินสนามบินสมุยพุ่งทะยาน</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_samui_pier">
+              <div class="photo-live">
+                <img src="img/photo_samui_pier.jpg" alt="บรรยากาศคึกคักที่ท่าเรือหน้าทอน เรือคาตามารันเร่งลำเลียงนักท่องเที่ยวช่วงเทศกาลสู่เกาะสมุยและเกาะพะงันทุกชั่วโมง" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>บรรยากาศคึกคักที่ท่าเรือหน้าทอน เรือคาตามารันเร่งลำเลียงนักท่องเที่ยวช่วงเทศกาลสู่เกาะสมุยและเกาะพะงันทุกชั่วโมง</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_samui_pier.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Editorial travel photograph of Nathon Pier on Koh Samui at bright tropical morning, a sleek white high-speed passenger catamaran docking beside turquoise Gulf of Thailand waters loaded with festive pre-Christmas travelers heading toward Koh Phangan, lush coconut-palm hills rising under scattered monsoon clouds, crisp documentary lighting.</code>
+                </div>
+              </div>
+              <figcaption><em>บรรยากาศคึกคักที่ท่าเรือหน้าทอน เรือคาตามารันเร่งลำเลียงนักท่องเที่ยวช่วงเทศกาลสู่เกาะสมุยและเกาะพะงันทุกชั่วโมง</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“ใครคิดจะมาหาที่นั่งริมหน้าต่างบินไปสมุยแบบฉุกละหุกก่อนคริสต์มาส คงต้องพึ่งทั้งดวงดี หรือไม่ก็งบประมาณที่ยืดหยุ่นแบบสุดๆ”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">เกาะสมุย / เกาะพะงัน —</strong> บนไข่มุกทั้งสามแห่งอ่าวไทย ได้แก่ เกาะสมุย เกาะพะงัน และเกาะเต่า บรรยากาศไฮซีซันกำลังเร่งเครื่องเต็มกำลังรับสัปดาห์ก่อนคริสต์มาส ตามรายงานของ The Thaiger และ Khaosod English นอกเหนือจากคลื่นนักท่องเที่ยวหนีหนาวจากยุโรปที่หลั่งไหลเข้ามาตามฤดูกาลแล้ว งานยอดฮิตอย่าง Halfmoon Festival บนเกาะพะงันในวันนี้ (16 ธ.ค.) และวันพรุ่งนี้ (17 ธ.ค.) ยังเป็นตัวเร่งสำคัญที่ทำให้ท่าเรือทุกแห่งเนืองแน่นและรถรับส่งถูกจองเต็มเกือบหมด ผู้ให้บริการเรือเร็วรายใหญ่อย่างลมพระยารายงานอัตราการบรรทุกผู้โดยสารสูงเป็นพิเศษในเส้นทางเชื่อมแผ่นดินใหญ่จังหวัดสุราษฎร์ธานี เกาะสมุย และเกาะใกล้เคียง เช่นเดียวกับสนามบินสมุยอันเปี่ยมเสน่ห์ที่มีเครื่องบินขึ้นลงถี่ยิบตลอดวัน ขณะที่โรงแรมย่านเฉวง บ่อผุด และละไมต่างเร่งตระเตรียมเมนูพิเศษสำหรับคืนคริสต์มาสกันอย่างขะมักเขม้น</p>
+<p>สิ่งเดียวที่แวะมาทักทายอย่างมีเสน่ห์เพื่อเตือนว่ายังอยู่กลางเดือนธันวาคมก็คือลมมรสุมตะวันออกเฉียงเหนือในอ่าวไทยที่ยังไม่ยอมปลดระวางไปง่ายๆ ทำให้ยังคงมีฝนตกหนักสลับกับช่วงแดดอุ่นเป็นระยะ กัปตันเรือเฟอร์รี่ต่างติดตามสภาพลมและคลื่นอย่างใกล้ชิด แต่การเดินเรือโดยสารตามตารางยังคงให้บริการได้ค่อนข้างเสถียร บริษัทนำเที่ยวจึงย้ำเตือนผู้ที่มีแผนเดินทางข้ามเกาะในช่วงเทศกาลว่าควรสำรองตั๋วเรือและรถแท็กซี่ล่วงหน้าให้เรียบร้อย ด้านบาร์ริมทะเลในย่านฟิชเชอร์แมนวิลเลจเต็มไปด้วยรอยยิ้มและเสียงเครื่องคิดเงินที่ดังไม่ขาดสาย เพราะต่อให้ฝนโปรยลงมาสักห่าใหญ่ ก็ทำได้เพียงไล่แขกไปหลบใต้หลังคาใบจากสักสิบห้านาทีก่อนจะกลับมาสนุกกันต่อเหมือนเดิม</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">การทูตระดับภูมิภาค</span> · สุราษฎร์ธานี / กรุงเทพฯ · กองบรรณาธิการการเมืองและภูมิภาค</div>
+              <h3>เสียงสะท้อนจากกัวลาลัมเปอร์: นายกฯ มาเลเซียหยิบยกข้อกังวลด้านความมั่นคงบนเกาะท่องเที่ยวภาคใต้</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">สุราษฎร์ธานี / กรุงเทพฯ —</strong> ประเด็นทางการทูตที่น่าจับตาจากการหารือระดับผู้นำระหว่างไทยและมาเลเซียครั้งล่าสุด ได้กลายเป็นหัวข้อสนทนาอย่างกว้างขวางบนเกาะสมุยและเกาะพะงัน ตามรายงานของ Bangkok Post นายกรัฐมนตรีอันวาร์ อิบราฮิม ของมาเลเซีย ได้หยิบยกความกังวลเกี่ยวกับการขยายตัวของชุมชนชาวอิสราเอลในเมืองท่องเที่ยวทางภาคใต้ของไทยขึ้นหารือกับนายกรัฐมนตรีอนุทิน ชาญวีรกูล ที่กรุงเทพฯ โดยเอ่ยชื่อจังหวัดภูเก็ต เกาะสมุย และเกาะพะงันอย่างชัดเจน ในมุมมองของกรุงกัวลาลัมเปอร์ การรวมตัวของชุมชนชาวต่างชาติขนาดใหญ่ในพื้นที่ซึ่งอยู่ไม่ไกลจากแนวชายแดนไทย-มาเลเซีย เป็นเรื่องที่ฝ่ายความมั่นคงติดตามประเมินอย่างใกล้ชิด</p>
+<p>ด้านฝ่ายไทยรีบชี้แจงด้วยท่าทีที่สุขุมและตั้งอยู่บนข้อเท็จจริง เพื่อรักษาสมดุลทั้งมิตรภาพกับประเทศเพื่อนบ้านและผลประโยชน์ของอุตสาหกรรมท่องเที่ยวที่เป็นเส้นเลือดหลักของประเทศ หน่วยงานภาครัฐของไทยอธิบายว่ายอดนักท่องเที่ยวชาวอิสราเอลที่เดินทางเข้ามาราว 390,000 คนจนถึงสิ้นปี 2026 ส่วนใหญ่คือนักท่องเที่ยวทั่วไป ครอบครัว และผู้พำนักระยะยาวกลุ่มดิจิทัลโนแมด ซึ่งทุกคนอยู่ภายใต้กฎหมายไทยอย่างเท่าเทียมกับนักท่องเที่ยวชาติอื่น ขณะเดียวกัน ฝ่ายความมั่นคงในจังหวัดสุราษฎร์ธานียืนยันว่าการตรวจสอบคนเข้าเมืองและการบังคับใช้กฎหมายท้องถิ่นบนเกาะยังคงดำเนินการอย่างเคร่งครัดกับทุกสัญชาติโดยไม่เลือกปฏิบัติ สำหรับเจ้าของร้านอาหารและผู้ประกอบการบนเกาะสมุยแล้ว สิ่งที่พวกเขาต้องการที่สุดมีเพียงไม่กี่ข้อ นั่นคือแขกที่รักสงบ การอยู่ร่วมกันอย่างให้เกียรติ และความสุขสงบของเกาะสวรรค์แห่งนี้</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ธุรกิจโรงแรมและการลงทุน</span> · เกาะสมุย · กองบรรณาธิการเศรษฐกิจภาคใต้</div>
+              <h3>เชื่อมั่นตลาดท่องเที่ยวหรู: เครือเซ็นทาราเดินหน้าขยายพอร์ตโรงแรมบนเกาะสมุย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เกาะสมุย —</strong> ขณะที่นักลงทุนในบางพื้นที่ยังต้องกดเครื่องคิดเลขทบทวนแผนอย่างระมัดระวัง กลุ่มโรงแรมยักษ์ใหญ่ของไทยบนเกาะสมุยกลับเดินหน้าขยายการลงทุนอย่างมั่นใจ ตามรายงานของ Bangkok Post เมื่อวันที่ 15 ธันวาคม กลุ่มโรงแรมเซ็นทาราอันเลื่องชื่อกำลังเร่งขยายพอร์ตโครงการบนเกาะมะพร้าวแห่งนี้ ซึ่งสะท้อนความเชื่อมั่นอย่างแรงกล้าต่อฤดูกาลท่องเที่ยวหน้าหนาว 2026/27 โดยเฉพาะในตลาดโรงแรมระดับสี่และห้าดาว เกาะสมุยกำลังเนื้อหอมอย่างมากในกลุ่มนักท่องเที่ยวกำลังซื้อสูงจากยุโรป ตะวันออกกลาง และออสเตรเลีย ระยะเวลาการเข้าพักเฉลี่ยที่ยาวนานขึ้นควบคู่กับอัตราค่าห้องพักที่ขยับสูงขึ้น กำลังเปลี่ยนโฉมเกาะสมุยจากตำนานเมืองแบ็กแพ็กเกอร์ในอดีตให้กลายเป็นจุดหมายปลายทางไลฟ์สไตล์ระดับเอ็กซ์คลูซีฟอย่างเต็มตัว</p>
+<p>ผู้ประกอบการก่อสร้างและภาคบริการในท้องถิ่นต่างยินดีกับเม็ดเงินลงทุนรอบใหม่ เพราะช่วยสร้างงานที่มีทักษะและก่อให้เกิดรายได้หมุนเวียนบนเกาะตลอดทั้งปี อย่างไรก็ตาม ผู้เชี่ยวชาญในอุตสาหกรรมก็อดเตือนไม่ได้ว่า ทุกครั้งที่มีรีสอร์ตหรูผุดขึ้นมาใหม่ แรงกดดันต่อระบบไฟฟ้า แหล่งน้ำจืด และการจัดการขยะบนเกาะก็ย่อมเพิ่มสูงขึ้นตามไปด้วย เหล่าผู้จัดการโรงแรมจึงหันมาให้ความสำคัญกับระบบบำบัดน้ำทันสมัย แผงโซลาร์เซลล์บนหลังคา และห่วงโซ่อุปทานที่เป็นมิตรต่อสิ่งแวดล้อมมากขึ้นจนกลายเป็นมาตรฐานที่ขาดไม่ได้ ใครที่เคยรู้จักสมุยยุคเก้าศูนย์ที่มีแต่กระท่อมไม้ไผ่ริมหาดอาจอดอมยิ้มกับสระว่ายน้ำอินฟินิตี้สุดหรูไม่ได้ แต่ในแง่เศรษฐกิจแล้ว กลยุทธ์เน้นคุณภาพกำลังพยุงเกาะสมุยให้เดินหน้าได้อย่างแข็งแกร่งตลอดทั้งปี</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">โครงสร้างพื้นฐาน</span> · เกาะสมุย · กองบรรณาธิการโครงสร้างพื้นฐาน</div>
+              <h3>ท่าเรือหน้าทอน ท่าเรือสำราญ และแหล่งน้ำจืด: โจทย์ใหญ่แห่งอนาคตของเกาะสมุย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เกาะสมุย —</strong> ตัวเลขนักท่องเที่ยวที่พุ่งทะยานคือความฝันของทุกสมาคมท่องเที่ยว แต่ในอีกด้านหนึ่งก็เป็นบททดสอบสุดหินสำหรับท่อประปาและท่าเทียบเรือทุกแห่งบนเกาะ ด้วยเหตุนี้ เบื้องหลังความคึกคักของเกาะสมุยจึงเต็มไปด้วยความเคลื่อนไหวเพื่อผลักดันโครงการโครงสร้างพื้นฐานสำคัญหลายโครงการ ตามที่รายงานของ Bangkok Post และ The Thaiger สรุปไว้ เป้าหมายเร่งด่วนในระยะสั้นคือการปรับปรุงท่าเรือหน้าทอนอันเก่าแก่ให้ทันสมัย ควบคู่กับมาตรการเสริมความมั่นคงด้านน้ำประปาและพลังงานไฟฟ้าเพื่อรองรับช่วงฤดูแล้งที่ความต้องการพุ่งสูงสุดตั้งแต่เดือนมกราคมเป็นต้นไป ส่วนแผนระยะยาวที่ปลุกกระแสถกเถียงอย่างเข้มข้นในหมู่ชาวเกาะคือโครงการท่าเทียบเรือสำราญขนาดใหญ่ และโครงการในฝันอย่างสะพานเชื่อมเกาะสมุยกับแผ่นดินใหญ่</p>
+<p>ฝ่ายสนับสนุนการเชื่อมโยงคมนาคมชี้ว่าโครงการเหล่านี้จะช่วยลดต้นทุนค่าขนส่งสินค้า เพิ่มความรวดเร็วในการส่งต่อผู้ป่วยฉุกเฉิน และทำให้ราคาสินค้าอุปโภคบริโภคในซูเปอร์มาร์เก็ตบนเกาะถูกลงอย่างเป็นรูปธรรม ในทางกลับกัน ฝ่ายคัดค้านหวั่นเกรงว่าปริมาณคอนกรีตและรถทัวร์จำนวนมหาศาลอาจกลืนกินเสน่ห์ความสงบแบบเกาะเขตร้อน ซึ่งเป็นเหตุผลหลักที่ทำให้นักท่องเที่ยวยอมบินข้ามทวีปมาไกลหลายพันกิโลเมตร ฝ่ายปกครองท้องถิ่นให้คำมั่นว่าจะเปิดรับฟังความคิดเห็นของประชาชนอย่างโปร่งใสและบังคับใช้เกณฑ์สิ่งแวดล้อมอย่างเข้มงวดในทุกขั้นตอน กว่าสะพานในอนาคตจะกลายเป็นความจริงได้จริง คงยังต้องใช้เวลาอีกหลายปี ระหว่างนี้เรือเฟอร์รี่ เรือเร็ว และสนามบินสมุยจะยังคงเป็นเส้นเลือดหลักของเกาะต่อไป และการปรับปรุงท่าเรือหน้าทอนแต่ละจุดก็ถือเป็นข่าวดีที่ช่วยบรรเทาความลำบากให้ผู้สัญจรได้ทันที</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">การจัดระเบียบและตรวจสอบ</span> · เกาะสมุย / สุราษฎร์ธานี · โต๊ะข่าวท้องถิ่นภาคใต้</div>
+              <h3>จับตาธุรกิจนอมินี: สุราษฎร์ธานีคุมเข้มกฎหมายธุรกิจต่างด้าวบนสมุยและพะงัน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เกาะสมุย / สุราษฎร์ธานี —</strong> ใครที่แอบเปิดกิจการเล็กๆ บนหมู่เกาะอ่าวไทยโดยไม่เคารพกฎหมายการถือครองกรรมสิทธิ์และใบอนุญาตทำงานอันเข้มงวดของไทย ช่วงหลายสัปดาห์มานี้คงนอนหลับไม่สนิทเท่าไรนัก ชุดปฏิบัติการร่วมซึ่งประกอบด้วยตำรวจตรวจคนเข้าเมือง ฝ่ายปกครองจังหวัดสุราษฎร์ธานี และเจ้าหน้าที่กระทรวงพาณิชย์ ยังคงเดินหน้าปูพรมตรวจสอบโครงสร้างธุรกิจนอมินีและกิจการเถื่อนบนเกาะสมุยและเกาะพะงันอย่างต่อเนื่อง เป้าหมายหลักมุ่งเน้นไปที่ธุรกิจปล่อยเช่าวิลล่าที่ไร้ใบอนุญาต บริการนำเที่ยวที่จัดกันเองแบบไม่จดทะเบียน รวมถึงบริษัทรับเหมาก่อสร้างและบริการขนาดเล็กที่ใช้ชื่อคนไทยถือหุ้นบังหน้า โดยเฉพาะก่อนเข้าสู่จุดสูงสุดของไฮซีซัน ทางการต้องการสร้างสนามแข่งขันที่เป็นธรรมให้แก่ผู้ประกอบการท้องถิ่นที่ทำธุรกิจอย่างถูกกฎหมาย</p>
+<p>นอกจากนี้ ตำรวจภูธรและตำรวจท่องเที่ยวยังเพิ่มกำลังตั้งจุดตรวจตามท้องถนนและจุดชมวิวยอดนิยมเพื่อกวดขันใบขับขี่ การสวมหมวกนิรภัย และใบอนุญาตประกอบธุรกิจอย่างเข้มข้น นักธุรกิจชาวต่างชาติที่ดำเนินการถูกต้องตามกฎหมายบนเกาะสมุยส่วนใหญ่กลับสนับสนุนท่าทีเด็ดขาดนี้อย่างเปิดเผย เพราะมองว่ากลุ่มผู้ทำผิดกฎหมายไม่กี่รายทำให้ภาพลักษณ์ของชุมชนชาวต่างชาติทั้งหมดต้องพลอยเสื่อมเสีย ด้านสำนักงานบัญชีและสำนักงานกฎหมายบนเกาะต่างรายงานตรงกันว่าช่วงนี้มีลูกค้าแห่เข้ามาปรึกษาด้วยความร้อนรนเกี่ยวกับการจัดโครงสร้างบริษัทและใบอนุญาตทำงานให้ถูกต้องมากขึ้นเป็นประวัติการณ์ สารที่ส่งตรงมาจากจังหวัดสุราษฎร์ธานีชัดเจนไร้ข้อกังขา: ยินดีต้อนรับสู่สวรรค์บนดิน แต่เอกสารทุกใบต้องประทับตราอย่างถูกต้องตามกฎหมาย</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="koh-chang" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>KOH CHANG · เกาะช้างและหมู่เกาะตราด</h2>
+              <p class="rubric-sub">หมู่เกาะตราด การเดินเรือเฟอร์รี่ ธรรมชาติ และชีวิตบนเกาะ</p>
+            </div>
+            <span class="meta-mono">หน้า 6</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · เกาะช้างและหมู่เกาะตราด</strong><p>อากาศดีเยี่ยมตามแบบฉบับฤดูแล้งฝั่งอ่าวไทยตะวันออก แดดสดใส ทะเลสีเขียวมรกตเรียบสงบ เหมาะอย่างยิ่งสำหรับเรือเฟอร์รี่และทริปดำน้ำตื้น</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>32° / 24°C</div>
+            <div>แดดสวย ทะเลเรียบสงบ (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>32° / 24°C</div>
+            <div>อากาศแห้ง เหมาะลงเล่นน้ำ (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>32° / 23°C</div>
+            <div>โปร่งใส ลมพัดเย็นสบาย (☂ 15%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">ไฮซีซันหมู่เกาะตราด</span> · เกาะช้าง / ตราด · ผู้สื่อข่าวประจำจังหวัดตราด</div>
+              <h3>ยอดจองพุ่งทะลุ 90%: เกาะช้าง เกาะกูด และเกาะหมาก จ่อทำสถิติคริสต์มาสสุดคึกคัก</h3>
+              <p class="subhead">ผู้ประกอบการเรือเฟอร์รี่และการท่องเที่ยวจังหวัดตราดเตือนนักท่องเที่ยวรีบจองห้องพักและคิวรถข้ามฟากล่วงหน้า</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_chang_bay">
+              <div class="photo-live">
+                <img src="img/photo_chang_bay.jpg" alt="ไฮซีซันคึกคักที่ท่าเรือเฟอร์รี่: เรือขนส่งรถยนต์พานักท่องเที่ยวช่วงคริสต์มาสข้ามผืนน้ำอันเงียบสงบสู่เกาะช้าง" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ไฮซีซันคึกคักที่ท่าเรือเฟอร์รี่: เรือขนส่งรถยนต์พานักท่องเที่ยวช่วงคริสต์มาสข้ามผืนน้ำอันเงียบสงบสู่เกาะช้าง</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_chang_bay.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Wide scenic photojournalism shot of a classic white-and-blue Thai roll-on car ferry crossing calm emerald waters toward the steep jungle-covered mountains of Koh Chang in Trat province, holidaymakers and vehicles lining the deck under bright mid-December sunshine, natural editorial colors.</code>
+                </div>
+              </div>
+              <figcaption><em>ไฮซีซันคึกคักที่ท่าเรือเฟอร์รี่: เรือขนส่งรถยนต์พานักท่องเที่ยวช่วงคริสต์มาสข้ามผืนน้ำอันเงียบสงบสู่เกาะช้าง</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“บังกะโลริมหาดสวยๆ บนเกาะช้างและเกาะกูดช่วงคริสต์มาสแทบจะถูกจองเต็มหมดแล้ว เกาะช้างกำลังคึกคักอย่างถึงที่สุด”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">เกาะช้าง / ตราด —</strong> บนเกาะช้างทางตะวันออกสุดของประเทศไทย บรรยากาศกลางเดือนธันวาคมกำลังอบอวลไปด้วยส่วนผสมอันลงตัวระหว่างความคึกคักทางการค้าและความสงบผ่อนคลายริมหาดที่ทำให้เจ้าของโรงแรมยิ้มออกกันถ้วนหน้า หลังจากอัตราการเข้าพักพุ่งทะลุระดับ 90 เปอร์เซ็นต์ไปตั้งแต่ช่วงวันหยุดยาวต้นเดือนธันวาคม ยอดการจองห้องพักบนเกาะช้าง เกาะกูด และเกาะหมากยังคงไต่ระดับต่อเนื่องไม่หยุดยั้งมุ่งสู่จุดสูงสุดในช่วงคริสต์มาสและปีใหม่ หน่วยงานท่องเที่ยวท้องถิ่นและผู้ประกอบการเรือเฟอร์รี่ขนาดใหญ่บริเวณอำเภอแหลมงอบจึงออกโรงเตือนนักท่องเที่ยวอย่างจริงจังให้รีบวางแผนจองทั้งที่พักและคิวรถยนต์ข้ามเกาะไว้ล่วงหน้า อย่ารอจนถึงนาทีสุดท้าย เพราะใครที่ขับรถเช่ามาต่อแถวหน้าท่าเรือช่วงสุดสัปดาห์หน้าโดยไม่ได้เตรียมการ ควรพกหนังสือสนุกๆ สักเล่มและกาแฟเย็นไว้ในรถให้พร้อมสำหรับการรอคิวด้วย</p>
+<p>กลุ่มที่พักที่ได้รับความนิยมสูงเป็นพิเศษในหน้าหนาวปีนี้คือบูติกรีสอร์ตสไตล์ครอบครัวบริเวณหาดคลองพร้าว หาดไก่แบ้ รวมถึงอ่าวอันเงียบสงบบนเกาะกูดที่อยู่ใกล้เคียง นอกเหนือจากนักท่องเที่ยวชาวยุโรปที่หนีอากาศหนาวมาพักผ่อนแล้ว นักท่องเที่ยวกำลังซื้อสูงจากกรุงเทพฯ ก็หันมาเลือกจังหวัดตราดเป็นจุดหมายปลายทางสุดสัปดาห์มากขึ้นเรื่อยๆ เพราะเดินทางสะดวก ร้านอาหารตลอดแนวชายฝั่งตะวันตกต่างเสริมทัพพ่อครัวและเติมอาหารทะเลสดๆ เตรียมพร้อมรับเทศกาลอย่างเต็มที่ ด้วยแสงแดดเจิดจ้าและท้องทะเลที่เรียบราวกระจก หมู่เกาะช้างในเวลานี้จึงกำลังอวดโฉมความงามที่ดีที่สุดให้ผู้มาเยือนได้สัมผัสอย่างเต็มอิ่ม</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">การวางแผนคมนาคม</span> · ตราด / เกาะช้าง · กองบรรณาธิการโครงสร้างพื้นฐานตะวันออก</div>
+              <h3>โครงการสะพานข้ามเกาะช้าง: ระหว่างความเบื่อหน่ายคิวเรือเฟอร์รี่กับความห่วงใยธรรมชาติอันเขียวชอุ่ม</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ตราด / เกาะช้าง —</strong> แทบไม่มีประเด็นใดที่ปลุกวงสนทนายามค่ำระหว่างหาดทรายขาวกับหาดท่าน้ำให้แบ่งข้างถกเถียงกันได้อย่างถึงพริกถึงขิงเท่ากับแผนก่อสร้างสะพานเชื่อมแผ่นดินใหญ่สู่เกาะช้างอีกแล้ว ตามรายงานของ Bangkok Post นักวางแผนด้านคมนาคมยังคงเดินหน้าศึกษาความเป็นไปได้ทางเศรษฐกิจและเทคนิคของอภิมหาโครงการนี้อย่างต่อเนื่อง เพื่อยกระดับระบบโลจิสติกส์ของจังหวัดตราดและยุติปัญหารถติดรอลงเรือเฟอร์รี่ยาวเหยียดในช่วงวันหยุดยาวเสียที สำหรับช่างฝีมือ ซัพพลายเออร์ขนส่งสินค้า และรถพยาบาลฉุกเฉิน การมีเส้นทางรถยนต์เชื่อมตรงโดยไม่ต้องเสียเวลารอเรือที่ท่าเรือย่อมเป็นความเปลี่ยนแปลงครั้งประวัติศาสตร์ ขณะที่นักพัฒนาอสังหาริมทรัพย์และหอการค้าบางส่วนก็มองว่าสะพานจะช่วยจุดกระแสการเติบโตทางเศรษฐกิจให้ทั้งภูมิภาคได้อย่างมหาศาล</p>
+<p>ทว่าบนเกาะเอง ท่ามกลางเสียงเชียร์กลับมีเสียงทักท้วงหนักแน่นจากกลุ่มนักอนุรักษ์ ผู้อยู่อาศัยระยะยาว และเจ้าของรีสอร์ตขนาดเล็ก พวกเขาเตือนว่าถนนคดเคี้ยวและลาดชันตามแนวชายฝั่งตะวันตกของเกาะในปัจจุบันก็แทบจะรับมือปริมาณรถในวันพีคไม่ไหวอยู่แล้ว หากเปิดทางให้ขบวนรถยนต์จากแผ่นดินใหญ่ทะลักเข้ามาโดยไร้ตัวกรอง เกาะช้างอันแสนสงบอาจกลายเป็นคอขวดจราจรแห่งใหม่ในพริบตา ยิ่งไปกว่านั้น องค์กรด้านสิ่งแวดล้อมยังเรียกร้องให้มีการศึกษาผลกระทบอย่างรอบด้านเพื่อปกป้องป่าชายเลนอันเปราะบางและกระแสน้ำในช่องแคบ กว่าเสาตอม่อต้นแรกจะมีโอกาสได้ปักลงทะเลจริงๆ คงต้องผ่านการพิจารณาอีกหลายปี ระหว่างนี้ การนั่งเรือเฟอร์รี่รับลมทะเลเค็มๆ ราวครึ่งชั่วโมงก็ยังคงเป็น “เครื่องกรองความเร่งรีบ” ที่มีเสน่ห์ที่สุดแห่งหนึ่งของเมืองไทยต่อไป</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ความปลอดภัยการเดินทาง</span> · ตราด / เกาะช้าง · กองบรรณาธิการภูมิภาคตะวันออก</div>
+              <h3>เคลียร์ชัดคลายกังวลนักท่องเที่ยว: เกาะช้างและเกาะกูดสงบสุข เปิดบริการไฮซีซันตามปกติ 100%</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ตราด / เกาะช้าง —</strong> ช่วงหลายสัปดาห์ที่ผ่านมา โรงแรมหลายแห่งในจังหวัดตราดได้รับอีเมลสอบถามด้วยความกังวลจากนักท่องเที่ยวชาวยุโรปอยู่ประปราย สืบเนื่องจากพาดหัวข่าวเก่าเกี่ยวกับสถานการณ์ความมั่นคงในพื้นที่อำเภอชายแดนบนแผ่นดินใหญ่ที่ติดกับประเทศกัมพูชาซึ่งถูกนำมาแชร์วนซ้ำในโลกออนไลน์ ล่าสุดหน่วยงานด้านการท่องเที่ยวและสื่ออย่าง The Thaiger ออกมายืนยันอย่างชัดเจนอีกครั้งว่า เกาะท่องเที่ยวอย่างเกาะช้าง เกาะกูด และเกาะหมาก ตั้งอยู่ห่างไกลจากประเด็นชายแดนดังกล่าวอย่างสิ้นเชิง และกำลังเปิดให้บริการในช่วงไฮซีซันอย่างสงบสุขโดยไม่มีข้อจำกัดใดๆ ทั้งสิ้น ไม่ว่าจะเป็นเรือเฟอร์รี่จากแหลมงอบ สนามบินตราด หรือชายหาดทุกแห่ง ล้วนดำเนินงานตามปกติโดยไร้ผลกระทบต่อผู้เดินทาง ด้านตำรวจท่องเที่ยวในพื้นที่ก็ยืนยันตรงกันว่าทั่วทั้งหมู่เกาะอยู่ในภาวะปลอดภัยและเรียบร้อยอย่างสมบูรณ์</p>
+<p>มัคคุเทศก์ท้องถิ่นเล่าอย่างขบขันว่า นักท่องเที่ยวหน้าใหม่หลายคนพอเดินทางมาถึงหาดคลองพร้าวและเห็นผืนน้ำทะเลสีฟ้าเทอร์ควอยซ์อันเงียบสงบตรงหน้า ก็ถึงกับหันมาถามตัวเองว่าตอนอยู่บ้านจะมานั่งกังวลไปทำไม จังหวัดตราดจึงถือโอกาสที่นักท่องเที่ยวกำลังหลั่งไหลเข้ามา เดินหน้าสื่อสารข้อมูลสถานการณ์จริงอย่างโปร่งใสเพื่อสร้างความเชื่อมั่นและสยบข่าวลือบนโซเชียลมีเดีย เรือทัวร์ดำน้ำตื้นไปยังหมู่เกาะทางตอนใต้ยังคงออกเดินทางตามตารางทุกวัน เช่นเดียวกับตลาดนัดกลางคืนย่านหาดทรายขาวและไก่แบ้ที่เต็มไปด้วยบรรยากาศผ่อนคลายและโต๊ะอาหารที่แน่นขนัด ใครที่กำลังมองหาวันหยุดหนีหนาวอันเงียบสงบห่างไกลจากแหล่งปาร์ตี้สุดอึกทึก หมู่เกาะตราดในยามนี้มอบความลงตัวได้อย่างน่าประทับใจที่สุด</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">วันหยุดราชการบนเกาะ</span> · เกาะช้าง · โต๊ะข่าวท้องถิ่นเกาะช้าง</div>
+              <h3>ความสงบงามใต้ร่มมะพร้าว: พิธีวางดอกไม้จันทน์ตามวัดและค่ำคืนอันสำรวมที่หาดทรายขาว</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เกาะช้าง —</strong> แม้จะเป็นเกาะท่องเที่ยวที่ขึ้นชื่อเรื่องความผ่อนคลาย แต่ในวันพุธนี้ภาพบรรยากาศสาธารณะบนเกาะช้างต่างอบอวลไปด้วยความสำรวมเนื่องในวันหยุดราชการกรณีพิเศษสำหรับพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระบรมราชชนนีพันปีหลวง ตามวัดวาอารามบนเกาะรวมถึงซุ้มพิธีอย่างเป็นทางการบนฝั่งจังหวัดตราด ชาวเกาะ พนักงานโรงแรม และตัวแทนชุมชนต่างพร้อมใจกันสวมใส่ชุดดำสุภาพมาร่วมวางดอกไม้จันทน์ด้วยความสงบ ชาวบ้านจำนวนมากต่างรำลึกด้วยความซาบซึ้งในพระมหากรุณาธิคุณตลอดหลายทศวรรษที่พระองค์ทรงส่งเสริมงานศิลปาชีพและพัฒนาคุณภาพชีวิตของชุมชนชนบท เหล่าจิตอาสาต่างคอยแจกน้ำดื่มบริเวณทางเข้าวัดและช่วยประคองผู้สูงอายุไปยังที่นั่งอย่างใกล้ชิด</p>
+<p>ส่วนในย่านท่องเที่ยวสำคัญอย่างหาดทรายขาว ไชยเชษฐ์ และไก่แบ้ รีสอร์ต ร้านอาหาร และโรงเรียนสอนดำน้ำส่วนใหญ่ยังคงเปิดให้บริการตามปกติเพื่ออำนวยความสะดวกแก่นักท่องเที่ยวต่างชาติ แต่พร้อมใจกันงดการแสดงดนตรีสดเสียงดัง ปาร์ตี้ริมหาด และโชว์ควงกระบองไฟในค่ำคืนนี้ นักท่องเที่ยวต่างชาติต่างตอบรับบรรยากาศอันสงบและเปี่ยมด้วยความเคารพด้วยความเข้าใจเป็นอย่างดี และเลือกดื่มด่ำกับมื้อค่ำอันเงียบสงบท่ามกลางเสียงคลื่นแทน เจ้าของเกสต์เฮาส์ชาวเยอรมันและชาวยุโรปหลายรายบนเกาะได้ช่วยอธิบายความสำคัญของวันประวัติศาสตร์นี้ให้แขกทราบอย่างสุภาพตั้งแต่เมื่อวาน ขณะที่ร้านค้าและร้านขายยาจำนวนมากต่างประดับริบบิ้นสีขาว-ดำอย่างเรียบง่ายที่หน้าร้าน โลกใบเล็กของเกาะช้างจึงพิสูจน์ให้เห็นอีกครั้งว่าน้ำใจไมตรีแบบเจ้าบ้านกับความเคารพอันลึกซึ้งสามารถหลอมรวมกันได้อย่างงดงาม</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">อุทยานแห่งชาติทางทะเล</span> · อุทยานแห่งชาติหมู่เกาะช้าง · กองบรรณาธิการสิ่งแวดล้อมและท่องเที่ยว</div>
+              <h3>เจ้าหน้าที่อุทยานฯ ลุยเข้ม: ปกป้องแนวปะการังและกวดขันกฎเดินเรือรอบเกาะรัง</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">อุทยานแห่งชาติหมู่เกาะช้าง —</strong> เมื่อจำนวนเรือนำเที่ยวที่เต็มไปด้วยนักท่องเที่ยวเพิ่มขึ้นในช่วงไฮซีซัน ความรับผิดชอบในการดูแลแนวปะการังอันเปราะบางรอบเกาะรังและเกาะยักษ์ในเขตอุทยานแห่งชาติหมู่เกาะช้างก็ยิ่งทวีความสำคัญตามไปด้วย เจ้าหน้าที่พิทักษ์อุทยานฯ จึงเพิ่มความถี่ในการลาดตระเวนทางทะเลรับช่วงเทศกาลคริสต์มาส และบังคับใช้กฎระเบียบเรื่องทุ่นจอดเรือและการทิ้งสมออย่างเข้มงวด กัปตันเรือนำเที่ยวทุกลำถูกสั่งห้ามทิ้งสมอลงบนแนวปะการังโดยเด็ดขาด และต้องผูกเรือไว้กับทุ่นจอดเรือที่กำหนดไว้ซึ่งได้รับการตรวจสอบบำรุงรักษาโดยนักประดาน้ำของอุทยานฯ อย่างสม่ำเสมอ พร้อมกันนี้ เจ้าหน้าที่ยังตรวจตราอย่างเคร่งครัดเพื่อกันพลาสติกแบบใช้ครั้งเดียว กล่องโฟม และครีมกันแดดที่มีสารทำลายปะการังไม่ให้เล็ดลอดเข้าสู่เขตอ่าวอนุรักษ์</p>
+<p>ศูนย์ดำน้ำและผู้ประกอบการทริปดำน้ำตื้นบนเกาะช้างต่างสนับสนุนมาตรการตรวจสอบนี้อย่างเต็มที่ เพราะแนวปะการังที่สมบูรณ์เต็มไปด้วยปลาการ์ตูน ปลานกแก้ว และเต่าทะเลที่แวะเวียนมาให้เห็นเป็นครั้งคราว คือสินทรัพย์ล้ำค่าที่สุดของทั้งเกาะ นักท่องเที่ยวจะได้รับคำแนะนำอย่างสุภาพตั้งแต่ก่อนเรือออกจากท่าเรือบางเบ้า ให้รักษาระยะห่างจากปะการังขณะดำน้ำ และห้ามนำขนมปังมาโปรยให้อาหารปลาโดยเด็ดขาด แม้ปลาบางฝูงจะดูเหมือนยังจดจำบุฟเฟต์ฟรีในอดีตได้ดีอยู่ก็ตาม ทัศนวิสัยใต้น้ำอันใสกระจ่างกลางเดือนธันวาคมกำลังมอบรางวัลตอบแทนความทุ่มเทของนักอนุรักษ์ด้วยภาพโลกใต้ทะเลอันน่าตื่นตา การท่องเที่ยวอย่างยั่งยืนอาจเริ่มต้นจากวินัยเล็กๆ น้อยๆ แต่ผลลัพธ์ของมันปรากฏชัดอยู่ตรงหน้าในผืนน้ำใสแจ๋วรอบเกาะรังนี่เอง</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="phuket" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>PHUKET · ภูเก็ตและอันดามัน</h2>
+              <p class="rubric-sub">ชายฝั่งอันดามัน คลื่นผู้โดยสารสนามบิน คดีความ และอนุรักษ์ทะเล</p>
+            </div>
+            <span class="meta-mono">หน้า 7</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · ภูเก็ตและชายฝั่งอันดามัน</strong><p>อากาศฤดูแล้งสมบูรณ์แบบทางฝั่งตะวันตก แดดสดใส ฝนแทบไม่มี และคลื่นลมสงบเหมาะอย่างยิ่งสำหรับการล่องเรือเที่ยวอ่าวพังงา</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>32° / 24°C</div>
+            <div>ฟ้าใส แดดจัด ทะเลสงบ (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>32° / 24°C</div>
+            <div>เหมาะเล่นน้ำและออกเรือ (☂ 10%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>32° / 25°C</div>
+            <div>แดดดี มีเมฆประปราย (☂ 15%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">พิธีถวายอาลัยและคลื่นการเดินทาง</span> · ภูเก็ต · กองบรรณาธิการภูเก็ต</div>
+              <h3>ถวายความอาลัยอันสงบ ณ วัดฉลอง — ขณะสนามบินภูเก็ตเตรียมรับมือผู้โดยสาร 6.28 แสนคน</h3>
+              <p class="subhead">ผู้ว่าราชการจังหวัดโชตินรินทร์ เกิดสม นำพิธีวางดอกไม้จันทน์ที่วัดหลัก ก่อนเกาะภูเก็ตจะเข้าสู่คลื่นนักท่องเที่ยวคริสต์มาสและปีใหม่</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_phuket_traffic">
+              <div class="photo-live">
+                <img src="img/photo_phuket_traffic.jpg" alt="บรรยากาศอันสงบเปี่ยมความเคารพภายในลานวัดฉลอง ประชาชนร่วมวางดอกไม้จันทน์ในวันหยุดราชการ" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>บรรยากาศอันสงบเปี่ยมความเคารพภายในลานวัดฉลอง ประชาชนร่วมวางดอกไม้จันทน์ในวันหยุดราชการ</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_phuket_traffic.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Editorial photojournalism wide shot of Wat Chalong temple courtyard in Phuket on a solemn December day, respectful local residents in black attire queuing peacefully with white sandalwood flowers beneath gleaming red-and-gold Thai temple roofs, bright Andaman sunlight, authentic documentary reportage.</code>
+                </div>
+              </div>
+              <figcaption><em>บรรยากาศอันสงบเปี่ยมความเคารพภายในลานวัดฉลอง ประชาชนร่วมวางดอกไม้จันทน์ในวันหยุดราชการ</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“ระหว่างวันที่ 25 ธันวาคมถึง 3 มกราคม ท่าอากาศยานภูเก็ตคาดว่าจะรองรับเที่ยวบินเกือบ 3,800 เที่ยว — คลื่นเทศกาลลูกใหญ่กำลังมาถึง”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">ภูเก็ต —</strong> ในวันหยุดราชการกรณีพิเศษวันนี้ เกาะท่องเที่ยวขนาดใหญ่ที่สุดของไทยเผยให้เห็นทั้งความสงบสำรวมและการบริหารจัดการที่เป็นระบบอย่างยอดเยี่ยม ตามรายงานของ The Phuket News ประชาชนหลายพันคนในชุดไว้ทุกข์สีดำได้เดินทางมารวมตัวกันที่วัดไชยธาราราม หรือที่รู้จักกันดีในชื่อวัดฉลอง โดยมีนายโชตินรินทร์ เกิดสม ผู้ว่าราชการจังหวัดภูเก็ต เป็นประธานนำพิธีวางดอกไม้จันทน์เพื่อถวายความอาลัยแด่สมเด็จพระบรมราชชนนีพันปีหลวง นอกจากนี้ ยังมีการจัดพิธีพร้อมกันที่วัดมณีศรีมหาธาตุ (วัดบ้านดอน/วัดมนิก) ในอำเภอถลาง และวัดกะทู้ โดยมีบริการรถชัตเทิลบัสฟรีจากสะพานหินคอยรับส่งเพื่อไม่ให้ประชาชนต้องติดแหง็กอยู่ท่ามกลางการจราจรที่หนาแน่นบนเกาะ</p>
+<p>ทันทีที่ผ่านพ้นวันพุธอันเปี่ยมความหมายนี้ไป หน่วยงานด้านการคมนาคมและการท่องเที่ยวของภูเก็ตก็ต้องหันไปเตรียมรับมือกับช่วงเวลาที่คึกคักที่สุดของทั้งปี ตามรายงานของ The Thaiger ท่าอากาศยานนานาชาติภูเก็ตกำลังเตรียมความพร้อมรับคลื่นผู้เดินทางมหาศาล โดยคาดการณ์ว่าเฉพาะช่วง 10 วันระหว่างวันที่ 25 ธันวาคม ถึง 3 มกราคม จะมีผู้โดยสารผ่านเข้าออกมากกว่า 628,000 คน และเที่ยวบินเกือบ 3,800 เที่ยวบิน การเพิ่มเคาน์เตอร์ตรวจคนเข้าเมือง กำลังเจ้าหน้าที่รักษาความปลอดภัย และการประสานระบบรถแท็กซี่อย่างใกล้ชิด มีเป้าหมายเพื่อป้องกันไม่ให้ความสุขในวันหยุดต้องมาสะดุดตั้งแต่หน้าสายพานรับกระเป๋า กระนั้นใครที่มีแผนบินออกจากภูเก็ตในช่วงสองสัปดาห์ข้างหน้าก็ควรฟังคำแนะนำด้วยความหวังดีของการท่าฯ และเผื่อเวลาไว้เต็มๆ อย่างน้อยหนึ่งชั่วโมงสำหรับรถติดระดับตำนานของเกาะภูเก็ตด้วย</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ดราม่าไวรัล</span> · ป่าตอง / ภูเก็ต · โต๊ะข่าวท้องถิ่นภูเก็ต</div>
+              <h3>ขี่มอเตอร์ไซค์เช่าลงทะเลป่าตอง: คลิปนักท่องเที่ยวสามรายเรียกเสียงส่ายหัวจนตำรวจต้องออกโรงเตือน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ป่าตอง / ภูเก็ต —</strong> บางครั้งเราก็อดสงสัยไม่ได้ว่านักท่องเที่ยวบางคนตอนลงจากเครื่องบิน นอกจากจะถอดเสื้อโค้ตกันหนาวเก็บไว้แล้ว เผลอลืมสามัญสำนึกทิ้งไว้บนช่องเก็บสัมภาระเหนือศีรษะด้วยหรือเปล่า ตามรายงานของ The Thaiger คลิปวิดีโอที่เพิ่งถูกบันทึกได้บริเวณหาดป่าตองได้จุดกระแสวิพากษ์วิจารณ์อย่างดุเดือดไปทั่วโลกโซเชียลของไทย ในคลิปเผยให้เห็นนักท่องเที่ยวชาวต่างชาติสามคนขี่รถจักรยานยนต์เช่าแล่นฉิวไปบนผืนทรายของหาดป่าตองที่พลุกพล่าน แถมยังขี่ลุยลงไปในน้ำทะเลตื้นอย่างไม่สะทกสะท้าน ท่ามกลางเด็กเล็กที่กำลังเล่นทราย นักท่องเที่ยวที่นอนอาบแดด และเตียงผ้าใบ การขี่รถแช่น้ำเค็มเช่นนี้ไม่ได้ดูไร้มารยาทเท่านั้น แต่ยังเข้าขั้นอันตรายอย่างยิ่ง จนผู้เห็นเหตุการณ์จำนวนมากต้องหยิบสมาร์ตโฟนขึ้นมาถ่ายเก็บไว้ด้วยความไม่อยากเชื่อสายตา</p>
+<p>ชาวบ้านในพื้นที่ นักท่องเที่ยว และคนขับแท็กซี่ท้องถิ่นต่างพากันเรียกร้องให้ตำรวจป่าตองเร่งกวดขันและปรับเงินให้หนักหน่วง นอกจากความเสี่ยงอุบัติเหตุต่อคนเดินเท้าอย่างเห็นได้ชัดแล้ว นักอนุรักษ์สิ่งแวดล้อมยังชี้ว่าคราบน้ำมันเครื่องและน้ำมันเชื้อเพลิงไม่มีสิทธิ์มาปนเปื้อนในน้ำทะเลบริเวณชายหาดสาธารณะโดยเด็ดขาด ส่วนร้านให้เช่ารถจักรยานยนต์เองพอเห็นคลิปนี้ก็คงกุมขมับไม่แพ้กัน เพราะน้ำทะเลอันดามันอุ่นๆ ไม่เคยอยู่ในรายการน้ำยาบำรุงรักษาจานเบรกและระบบไฟจุดระเบิดแต่อย่างใด ด้านเทศบาลป่าตองเตรียมติดตั้งป้ายห้ามบริเวณทางลงหาดให้เห็นเด่นชัดยิ่งขึ้น ขณะที่ตำรวจภูเก็ตย้ำเตือนแขกผู้มาเยือนทุกคนว่าชายหาดคือพื้นที่สำหรับคนเดินเท้า หากอยากเปียกน้ำกรุณาสวมชุดว่ายน้ำ ไม่ใช่ขี่สกู๊ตเตอร์เกียร์ออโต้ลงทะเล</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">อาชญากรรมทางเศรษฐกิจ</span> · ถลาง / ภูเก็ต · กองบรรณาธิการยุติธรรมภาคใต้</div>
+              <h3>รวบคาโรงแรมหรูเชิงทะเล: ตำรวจตามตะครุบนักธุรกิจหญิงหนีคดีฉ้อโกงมูลค่ากว่า 200 ล้านบาท</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ถลาง / ภูเก็ต —</strong> วันพักผ่อนอันแสนสุขริมทะเลของนักธุรกิจหญิงชาวไทยวัย 43 ปีต้องจบลงอย่างกะทันหัน เมื่อเสียงเคาะประตูห้องพักกลับกลายเป็นเจ้าหน้าที่ชุดสืบสวนแทนที่จะเป็นพนักงานรูมเซอร์วิส ตามรายงานของ The Phuket News และ The Thaiger เจ้าหน้าที่ตำรวจภูธรและตำรวจศาลได้แกะรอยจนพบตัวผู้ต้องหาหลบหนีรายนี้กบดานอยู่ในโรงแรมหรูริมชายหาดย่านเชิงทะเล อำเภอถลาง และเข้าจับกุมได้สำเร็จ หญิงรายนี้มีหมายจับค้างเก่าติดตัวมากถึง 10 หมายจับในข้อหาฉ้อโกง เช็คเด้ง และปลอมแปลงเอกสาร โดยพนักงานสอบสวนประเมินว่ามูลค่าความเสียหายรวมจากพฤติการณ์อันน่าสงสัยของเธอสูงเกินกว่า 200 ล้านบาท</p>
+<p>ดูเหมือนผู้ต้องหาจะตั้งความหวังไว้ว่าความคึกคักของชุมชนนานาชาติตามแนวชายฝั่งตะวันตกของภูเก็ตจะช่วยพรางตัวเธอได้อย่างแนบเนียน ซึ่งเป็นแผนการที่นับวันยิ่งใช้ไม่ได้ผลมากขึ้นทุกทีด้วยระบบตรวจสอบฐานข้อมูลการแจ้งเข้าพักของโรงแรมที่ทันสมัย หลังการจับกุม เจ้าหน้าที่ได้ควบคุมตัวผู้ต้องหาส่งมอบให้หน่วยงานยุติธรรมที่เกี่ยวข้องเพื่อดำเนินคดีตามกฎหมายต่อไป ฝ่ายตำรวจชูความสำเร็จในการติดตามจับกุมครั้งนี้เป็นหลักฐานยืนยันว่า การตรวจสอบประวัติและข้อมูลผู้เข้าพักอย่างเข้มงวดในธุรกิจโรงแรมไม่เพียงช่วยยกระดับความปลอดภัยให้แก่นักท่องเที่ยว แต่ยังช่วยกวาดล้างผู้ต้องหาคดีเศรษฐกิจรายใหญ่ระดับประเทศได้อีกด้วย วิวทะเลราคาแพงแค่ไหนก็ไม่อาจคุ้มครองใครจากนัดขึ้นศาลที่ราคาแพงยิ่งกว่าได้</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">การสอบสวนและโศกนาฏกรรม</span> · ภูเก็ต / พังงา · กองบรรณาธิการข่าวอาชญากรรมอันดามัน</div>
+              <h3>ไต่สวนการเสียชีวิตที่ สภ.ฉลอง คลี่คลายคดีเรือยอชต์ และเหตุสลดนักท่องเที่ยวจมน้ำหมู่เกาะสิมิลัน</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ภูเก็ต / พังงา —</strong> เจ้าหน้าที่ในจังหวัดภูเก็ตและจังหวัดพังงาซึ่งอยู่ติดกันกำลังเร่งคลี่คลายคดีการเสียชีวิตของชาวต่างชาติ 3 กรณีที่มีบริบทแตกต่างกันอย่างละเอียดรอบคอบ ตามรายงานของ The Phuket News และ Thai Examiner ศาลได้เริ่มกระบวนการไต่สวนการชันสูตรพลิกศพอย่างเป็นทางการต่อการเสียชีวิตของ น.ส.เยคาเทรินา อิสโตมินา ชาวรัสเซียวัย 32 ปี ซึ่งเสียชีวิตภายในห้องควบคุมตัวของสถานีตำรวจภูธรฉลอง ภาพจากกล้องวงจรปิดเบื้องต้นปรากฏพฤติกรรมผิดปกติและเหตุพลัดตกจากลูกกรงห้องขังโดยไม่พบร่องรอยการถูกทำร้ายจากผู้อื่น ทั้งนี้ผลการชันสูตรโดยนิติเวชโรงพยาบาลวชิระภูเก็ตจะเป็นข้อสรุปสุดท้ายถึงสาเหตุที่แท้จริง ขณะเดียวกัน ที่อ่าวฉลอง แพทย์ได้สรุปสาเหตุการเสียชีวิตของนายอัลแบร์โต โรซา นักบัญชีชาวอิตาลีวัย 61 ปีที่ถูกพบนอนเสียชีวิตบนเรือยอชต์ส่วนตัวแล้วว่าเป็นการเสียชีวิตตามธรรมชาติจากโรคหัวใจขณะนอนหลับ</p>
+<p>นอกจากนี้ ยังเกิดเหตุสะเทือนใจเมื่อวันอังคารระหว่างทริปท่องเที่ยวแบบไปเช้าเย็นกลับที่หมู่เกาะสิมิลันอันโด่งดัง เมื่อนักท่องเที่ยวหนุ่มชาวจีนวัยเพียง 20 ปีจมน้ำเสียชีวิตขณะลงว่ายน้ำในทะเลเปิด แม้เจ้าหน้าที่จะเร่งทำซีพีอาร์ช่วยชีวิตบนเรือของอุทยานแห่งชาติทันที แต่แพทย์ที่ศูนย์การแพทย์เขาหลักก็ไม่สามารถยื้อชีวิตไว้ได้ หน่วยงานด้านความปลอดภัยทางทะเลและผู้ประกอบการนำเที่ยวจึงออกโรงเตือนนักท่องเที่ยวทุกคนอีกครั้งให้สวมเสื้อชูชีพอย่างเคร่งครัดทุกครั้ง และอย่าประเมินกระแสน้ำหรือพละกำลังของตนเองในทะเลเปิดต่ำเกินไป แม้ในวันที่ทะเลดูเรียบสงบราวภาพฝัน ความไม่ประมาทก็ยังคงเป็นเพื่อนร่วมทางที่สำคัญที่สุดเสมอ</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">สิ่งแวดล้อมและการทูต</span> · ภูเก็ต · กองบรรณาธิการภูมิภาคและสิ่งแวดล้อม</div>
+              <h3>วางปะการังเทียมนับร้อยจุดในทะเลอันดามัน — พร้อมกระชับความร่วมมือภูเก็ต-อินโดนีเซีย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ภูเก็ต —</strong> พักจากข่าวจราจรและแฟ้มคดีอาชญากรรม ภูเก็ตยังมีข่าวดีเชิงสร้างสรรค์สองเรื่องใหญ่เพื่ออนาคตอันยั่งยืนของเกาะ ตามรายงานของ Wochenblitz หน่วยงานภาครัฐและกลุ่มอนุรักษ์ทะเลในท้องถิ่นกำลังเดินหน้าฟื้นฟูระบบนิเวศใต้ท้องทะเลนอกชายฝั่งอย่างแข็งขัน ด้วยการนำโครงสร้างปะการังเทียมหลายร้อยชุดลงไปจัดวางใต้น้ำ โครงสร้างที่ออกแบบและจัดวางอย่างเป็นระบบเหล่านี้จะกลายเป็นบ้านหลังใหม่ให้แก่ปะการังวัยอ่อน ฝูงปลา และสัตว์น้ำมีเปลือกอย่างรวดเร็ว พร้อมช่วยแบ่งเบาภาระจากแหล่งดำน้ำธรรมชาติรอบเกาะที่รับนักท่องเที่ยวหนาแน่นอยู่เดิม ในอีกไม่กี่ปีข้างหน้า นักดำน้ำลึกและนักดำน้ำตื้นจะได้สัมผัสภูมิทัศน์ใต้น้ำแห่งใหม่ที่อุดมสมบูรณ์ไปด้วยความหลากหลายทางชีวภาพ</p>
+<p>ในเวทีการทูตท้องถิ่น นายโชตินรินทร์ เกิดสม ผู้ว่าราชการจังหวัดภูเก็ต ยังได้ให้การต้อนรับนายวินาร์ดี ฮานาฟี ลัคกี กงสุลใหญ่อินโดนีเซีย เพื่อหารือข้อราชการอย่างเข้มข้นเมื่อวันอังคาร ตามรายงานของ The Thaiger ทั้งสองฝ่ายเห็นพ้องที่จะขยายความร่วมมือระหว่างเมืองศูนย์กลางอันดามันกับเมืองคู่ค้าในอินโดนีเซียทั้งด้านการท่องเที่ยวคุณภาพอย่างยั่งยืน การแลกเปลี่ยนทางวัฒนธรรม และการศึกษา โดยตั้งเป้าผลักดันเส้นทางบินตรงและการจัดแสดงนิทรรศการร่วมกันเพื่อเชื่อมโยงนักเดินทางระหว่างสองจุดหมายปลายทางในฝันของเอเชียตะวันออกเฉียงใต้ให้แน่นแฟ้นยิ่งขึ้น หลังเปิดฉากไฮซีซันอย่างสวยงามจากงานเทศกาลเปิดฤดูกาลท่องเที่ยวป่าตองครั้งที่ 40 ภูเก็ตจึงก้าวเข้าสู่ปีใหม่ด้วยความมั่นใจเต็มเปี่ยม</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="chiang-mai" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>CHIANG MAI · เชียงใหม่และภาคเหนือ</h2>
+              <p class="rubric-sub">ภาคเหนือ พื้นที่สูง การอนุรักษ์สิ่งแวดล้อม และอากาศหนาวเย็น</p>
+            </div>
+            <span class="meta-mono">หน้า 8</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · เชียงใหม่และภาคเหนือ</strong><p>อากาศหนาวเย็นสุดประทับใจพร้อมหมอกบางยามเช้าตามหุบเขา อุณหภูมิต่ำสุด 14–16 องศาเซลเซียส ส่วนยอดดอยอากาศหนาวจัด</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>29° / 15°C</div>
+            <div>หมอกเช้า แล้วฟ้าใสเย็นสบาย (☂ 5%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>28° / 14°C</div>
+            <div>เช้าหนาว 14°C แดดสวย (☂ 5%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>29° / 15°C</div>
+            <div>อากาศแห้ง ฟ้าโปร่งใส (☂ 5%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">ภาพซึ้งใจแดนล้านนา</span> · เชียงใหม่ · กองบรรณาธิการภาคเหนือ</div>
+              <h3>พี่น้อง 7 ชนเผ่ากว่า 650 ชีวิต ร่วมถวายอาลัย “แม่ของแผ่นดิน” อย่างสุดซึ้งที่เชียงใหม่</h3>
+              <p class="subhead">ชาวอาข่า กะเหรี่ยง ลาหู่ ลีซู ไทใหญ่ คะฉิ่น และปะโอ สวมชุดประจำเผ่าปักมืออย่างวิจิตร เดินทางลงดอยด้วยทุนส่วนตัวเพื่อร่วมพิธี</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_cm_doitung">
+              <div class="photo-live">
+                <img src="img/photo_cm_doitung.jpg" alt="ความผูกพันอันลึกซึ้งแห่งขุนเขา: ตัวแทนพี่น้องชาติพันธุ์ 7 ชนเผ่าในภาคเหนือร่วมวางดอกไม้จันทน์ที่เชียงใหม่" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>ความผูกพันอันลึกซึ้งแห่งขุนเขา: ตัวแทนพี่น้องชาติพันธุ์ 7 ชนเผ่าในภาคเหนือร่วมวางดอกไม้จันทน์ที่เชียงใหม่</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_cm_doitung.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Moving documentary editorial photograph in Chiang Mai, Northern Thailand, showing elders and community members from Akha, Karen, Lahu, and Lisu highland ethnic groups dressed in richly embroidered traditional tribal attire holding white sandalwood tribute flowers with serene dignity, crisp cool morning light, 50mm photojournalism.</code>
+                </div>
+              </div>
+              <figcaption><em>ความผูกพันอันลึกซึ้งแห่งขุนเขา: ตัวแทนพี่น้องชาติพันธุ์ 7 ชนเผ่าในภาคเหนือร่วมวางดอกไม้จันทน์ที่เชียงใหม่</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“พี่น้อง 650 ชีวิตเดินทางลงมาจากหมู่บ้านห่างไกลบนดอยสูงด้วยทุนทรัพย์ของตนเอง เพื่อกราบขอบพระคุณพระองค์ผู้ไม่เคยทอดทิ้งผืนแผ่นดินบ้านเกิดของพวกเขา”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">เชียงใหม่ —</strong> หนึ่งในภาพที่สะเทือนอารมณ์และงดงามที่สุดของวันหยุดราชการแห่งประวัติศาสตร์ไม่ได้เกิดขึ้นเฉพาะในกรุงเทพฯ เท่านั้น แต่ยังปรากฏขึ้นทางตอนเหนือสุด ณ เชิงเขาเมืองเชียงใหม่ด้วย ตามรายงานของ The Nation และ Chiang Mai Citylife ตัวแทนพี่น้องชาติพันธุ์บนพื้นที่สูงจาก 7 ชนเผ่าราว 650 คน ได้มารวมตัวกัน ณ ศูนย์ประชุมและแสดงสินค้านานาชาติเฉลิมพระเกียรติ 7 รอบ พระชนมพรรษา จังหวัดเชียงใหม่ ในจำนวนนี้ประกอบด้วยพี่น้องชาวอาข่า ไทใหญ่ ลาหู่ คะฉิ่น กะเหรี่ยง ลีซู และปะโอ ที่พร้อมใจกันมาร่วมวางดอกไม้จันทน์ถวายแด่สมเด็จพระบรมราชชนนีพันปีหลวง ผู้อาวุโสและหลายครอบครัวต่างรวบรวมเงินออกค่าเดินทางจากหมู่บ้านบนดอยอันห่างไกลด้วยตนเองทั้งหมด พร้อมสวมใส่ชุดประจำเผ่าทอมือและปักลวดลายหลากสีสันอย่างภาคภูมิใจเพื่อแสดงความเคารพสูงสุด</p>
+<p>สำหรับชุมชนบนพื้นที่สูง ตลอดหลายทศวรรษที่ผ่านมาสมเด็จพระบรมราชชนนีพันปีหลวงทรงเป็นยิ่งกว่าพระมหากษัตริย์ผู้ประทับอยู่ในเมืองหลวงอันไกลโพ้น จากการเสด็จพระราชดำเนินเยี่ยมเยียนราษฎรบนยอดดอยนับครั้งไม่ถ้วน การก่อตั้งโครงการศิลปาชีพที่ยั่งยืน ตลอดจนพระราชปณิธานด้านการศึกษาและการอนุรักษ์ป่าต้นน้ำ ทำให้พสกนิกรเทิดทูนพระองค์ด้วยความรักในพระนาม “แม่ของแผ่นดิน” หลายครอบครัวที่มาร่วมงานต่างกล่าวย้ำตรงกันว่า โครงการพระราชดำริคือจุดเปลี่ยนสำคัญที่ทำให้หมู่บ้านบนดอยมีรายได้ที่มั่นคงหลุดพ้นจากความยากจนในอดีต ก่อนหน้านี้ จิตอาสา นักเรียน และชุมชนทั่วจังหวัดเชียงใหม่ยังได้ร่วมแรงร่วมใจกันประดิษฐ์ดอกไม้จันทน์ด้วยมือมากถึงราว 1.1 ล้านดอกเพื่อรองรับพิธีทั่วประเทศ ท่ามกลางลมหนาวเดือนธันวาคม เสียงกรุ๊งกริ๊งเบาๆ ของเครื่องเงินประดับชุดชนเผ่า และความซาบซึ้งใจอันเงียบสงบ ศูนย์ประชุมแห่งนี้ได้บันทึกอีกหนึ่งความทรงจำอันมิอาจลืมเลือนของแผ่นดินล้านนา</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">สิ่งแวดล้อมข้ามพรมแดน</span> · เชียงใหม่ / กรุงเทพฯ · กองบรรณาธิการสิ่งแวดล้อมและการเมือง</div>
+              <h3>วิกฤตแม่น้ำปนเปื้อนจากเมียนมา: สส.เชียงใหม่ชงใช้กองทุนพิเศษแม่น้ำโขงสร้างระบบบำบัดน้ำเสีย</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เชียงใหม่ / กรุงเทพฯ —</strong> ความกังวลเกี่ยวกับสารโลหะหนักและสารเคมีที่ปนเปื้อนในแม่น้ำสายสำคัญทางภาคเหนือของไทยซึ่งไหลมาจากเขตเหมืองแร่นอกพรมแดน กำลังได้รับข้อเสนอแนวทางจัดหาแหล่งเงินทุนที่เป็นรูปธรรมในรัฐสภาเสียที ตามรายงานของ Thai PBS World นายภัทรพงษ์ ลีลาภัทร์ สส.เชียงใหม่ พรรคประชาชน ในฐานะประธานคณะกรรมาธิการป้องกันและบรรเทาผลกระทบจากภัยธรรมชาติฯ ได้เสนอให้ไทยผลักดันการดึงงบประมาณจากกองทุนพิเศษความร่วมมือล้านช้าง-แม่น้ำโขง (Lancang-Mekong Cooperation Special Fund) มาใช้แก้ปัญหาอย่างจริงจัง โดยเขาเร่งเร้าไม่ให้มีการประวิงเวลาแนวทางแก้ไขปัญหาข้ามพรมแดนอีกต่อไป เงินกองทุนระดับภูมิภาคดังกล่าวควรถูกนำไปสร้างระบบบำบัดน้ำเสียที่ได้มาตรฐานบริเวณเหมืองแร่หายากและเหมืองแร่โลหะในรัฐฉานของเมียนมา เพื่อดักจับสารพิษตั้งแต่ต้นทาง หลังจากหลายเดือนที่ผ่านมาชาวบ้านริมลำน้ำภาคเหนือต่างส่งเสียงเตือนถึงความเสี่ยงต่อน้ำดื่มและพื้นที่เกษตรกรรมอย่างต่อเนื่อง</p>
+<p>ที่ผ่านมา หน่วยงานราชการและท้องถิ่นในเชียงใหม่กับเชียงรายมักตกอยู่ในภาวะจนปัญญาอย่างน่าอึดอัด เพราะอำนาจกฎหมายไทยสิ้นสุดลงแค่เส้นเขตแดน แต่น้ำเสียไม่เคยต้องพกพาสปอร์ตเวลาไหลข้ามประเทศ กลุ่มอนุรักษ์สิ่งแวดล้อมและเกษตรกรภาคเหนือต่างขานรับข้อเสนอที่จับต้องได้ของประธานกรรมาธิการ แต่ก็ย้ำว่าแรงกดดันทางการทูตต่อประเทศเพื่อนบ้านที่เกี่ยวข้องทั้งหมดยังคงเป็นสิ่งจำเป็นอย่างยิ่ง ขณะเดียวกัน การประปาในท้องถิ่นยังคงเรียกร้องให้มีการตรวจวัดคุณภาพน้ำทางห้องปฏิบัติการอย่างต่อเนื่องและจัดตั้งระบบเตือนภัยล่วงหน้าที่ชัดเจนสำหรับหมู่บ้านริมน้ำ หากกองทุนแม่น้ำโขงถูกนำมาใช้สร้างน้ำสะอาดได้จริงแทนที่จะจบลงแค่โบรชัวร์งานประชุม นี่จะเป็นจุดเปลี่ยนครั้งสำคัญของคนภาคเหนือทั้งภูมิภาค</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ตรวจคนเข้าเมืองและกฎหมายพาณิชย์</span> · เชียงใหม่ · โต๊ะข่าวท้องถิ่นเชียงใหม่</div>
+              <h3>บุกทลายเครือข่ายย่านหายยา: ตม.เชียงใหม่รวบแก๊งนอมินีต่างชาติเงินหมุนเวียนกว่า 3 ล้านบาท</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เชียงใหม่ —</strong> ไม่ใช่แค่บนเกาะท่องเที่ยวภาคใต้เท่านั้น แต่ในมหานครแห่งวัฒนธรรมอย่างภาคเหนือ เจ้าหน้าที่สืบสวนก็กำลังเพ่งเล็งโครงสร้างธุรกิจต่างด้าวอย่างละเอียดถี่ถ้วนเช่นกัน ตามรายงานของ The Thaiger ตำรวจตรวจคนเข้าเมืองจังหวัดเชียงใหม่แถลงผลการจับกุมชาวเมียนมา 6 ราย หลังนำกำลังบุกตรวจค้นในย่านหายยากลางเมืองเชียงใหม่ เจ้าหน้าที่สามารถทลายเครือข่ายธุรกิจนอมินีผิดกฎหมายที่ลักลอบเปิดกิจการครบวงจรทั้งโรงแรม บริษัททัวร์ และร้านอาหาร ซึ่งทำรายได้หมุนเวียนไปแล้วมากกว่า 3 ล้านบาทภายในเวลาเพียงสิบเดือน การจับกุมครั้งนี้สอดรับต่อเนื่องกับการบุกตรวจค้นแพลตฟอร์มปล่อยเช่าและอสังหาริมทรัพย์ของชาวต่างชาติที่ไม่ได้รับอนุญาตในอำเภอดอยสะเก็ดและอำเภอสันทรายก่อนหน้านี้</p>
+<p>เบื้องหลังปฏิบัติการกวาดล้างอย่างเข้มข้นมาจากเสียงร้องเรียนที่สะสมมานานของผู้ประกอบการโรงแรมและร้านอาหารท้องถิ่น ซึ่งรู้สึกว่าถูกเบียดบังส่วนแบ่งตลาดจากคู่แข่งราคาถูกที่ไร้ใบอนุญาตและไม่แบกรับภาระภาษีอย่างถูกต้องตามกฎหมาย ขณะนี้เจ้าหน้าที่กำลังเร่งตรวจสอบเส้นทางการเงินในบัญชีธนาคาร สัญญาเช่า รวมถึงบุคคลสัญชาติไทยที่อาจรับจ้างเป็นหุ้นส่วนบังหน้าแลกค่าคอมมิชชัน ที่ปรึกษากฎหมายในเชียงใหม่เตือนนักลงทุนต่างชาติอย่างหนักแน่นว่าอย่าหลงเชื่อแพ็กเกจจดทะเบียนบริษัทแบบ “เหมาเบ็ดเสร็จ” ที่น่าสงสัย เพราะหากคิดจะทำธุรกิจระยะยาวในภาคเหนือ การทำบัญชีอย่างโปร่งใสและปรึกษาทนายความผู้เชี่ยวชาญย่อมคุ้มค่าและประหยัดกว่าการต้องมารอต้อนรับตำรวจตรวจคนเข้าเมืองแบบไม่ได้นัดหมายอย่างแน่นอน</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ชายแดนและอาชญากรรมข้ามชาติ</span> · เชียงราย / ภาคเหนือ · กองบรรณาธิการภูมิภาคเหนือ</div>
+              <h3>รับตัวกลับทางเชียงราย: ช่วยเหลือคนไทย 27 ชีวิตหลุดพ้นขุมนรกแก๊งสแกมเมอร์ในฝั่งลาว</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เชียงราย / ภาคเหนือ —</strong> หน่วยงานด้านความมั่นคงของไทยทางตอนเหนือสุดของประเทศสร้างผลงานอันน่าชื่นชมอีกครั้งในการปราบปรามขบวนการแก๊งคอลเซ็นเตอร์ข้ามพรมแดน ตามรายงานของ Khaosod English เจ้าหน้าที่สืบสวนในจังหวัดเชียงรายได้ดำเนินการรับตัวพลเมืองไทยรวมทั้งสิ้น 27 รายกลับคืนสู่มาตุภูมิ ภายหลังปฏิบัติการประสานงานปราบปรามฐานปฏิบัติการหลอกลวงออนไลน์ในฝั่งประเทศลาวริมแม่น้ำโขง ทันทีที่ข้ามแดนกลับมา ผู้เดินทางกลับทั้งหมดต้องเข้าสู่กระบวนการคัดกรองมาตรฐานโดยเจ้าหน้าที่ตำรวจและกระทรวงการพัฒนาสังคมฯ เพื่อแยกแยะอย่างละเอียดรอบคอบระหว่างเหยื่อที่ถูกหลอกลวงเข้าข่ายค้ามนุษย์กับผู้ที่สมัครใจเข้าไปร่วมขบวนการ สำหรับครอบครัวที่เฝ้ารออยู่ที่บ้าน การส่งตัวกลับครั้งนี้ช่วยยุติความทุกข์ทรมานนานหลายเดือนที่ไม่เคยได้รับข่าวคราวที่แน่นอนจากลูกหลาน</p>
+<p>กลุ่มอาชญากรในพื้นที่สามเหลี่ยมทองคำยังคงใช้กลอุบายประกาศรับสมัครงานปลอม อ้างว่าเป็นงานออฟฟิศหรืองานบริการลูกค้าต่างประเทศที่ให้ค่าตอบแทนสูงลิ่ว ก่อนจะยึดหนังสือเดินทางและบังคับให้ผู้หลงเชื่อทำงานหลอกลวงทางออนไลน์ ตำรวจและเจ้าหน้าที่สังคมสงเคราะห์กำลังรวบรวมคำให้การของผู้รอดชีวิตเพื่อนำไปขยายผลทลายเครือข่ายตัวการใหญ่ นายหน้าจัดหางาน และบัญชีม้าฟอกเงินภายในประเทศไทยอย่างถอนรากถอนโคน ควบคู่ไปกับการเร่งรณรงค์ให้ความรู้ตามโรงเรียนและชุมชนชนบทในภาคเหนือเพื่อไม่ให้คนหนุ่มสาวหลงเชื่อข้อเสนอเงินเดือนสูงผิดปกติในกลุ่มแชต ทุกชีวิตที่ได้รับอิสรภาพกลับคืนมาคือแสงสว่างเล็กๆ แต่เจ้าหน้าที่ก็ตระหนักดีว่าสงครามกับโรงงานหลอกลวงดิจิทัลนี้ยังต้องใช้ความอดทนอีกยาวไกล</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">มนต์เสน่ห์ลมหนาวภาคเหนือ</span> · เชียงใหม่ · คอลัมน์ชีวิตและวัฒนธรรมภาคเหนือ</div>
+              <h3>เช้าหนาว 14 องศา หมอกคลุมดอยอินทนนท์: ชาวเชียงใหม่ได้ฤกษ์หยิบเสื้อกันหนาวออกมาอวดโฉม</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">เชียงใหม่ —</strong> ขณะที่ผู้คนในกรุงเทพฯ ยังต้องเดินหลบแดด 35 องศาหาประตูห้างแอร์เย็นๆ ในช่วงบ่าย เมืองเชียงใหม่กลางเดือนธันวาคมกลับกำลังดื่มด่ำกับความฝันประจำฤดูกาลที่ทุกคนรอคอย ตามพยากรณ์อากาศของกรมอุตุนิยมวิทยา (TMD) อุณหภูมิในช่วงเช้ามืดตลอดหลายวันข้างหน้าจะลดต่ำลงแตะระดับเย็นฉ่ำที่ 14 ถึง 16 องศาเซลเซียส สายหมอกยามเช้าลอยอ้อยอิ่งคลอเคลียไปตามหุบเขา ขณะที่บนยอดดอยอย่างดอยอินทนนท์ ลมหนาวเย็นยะเยือกคอยต้อนรับนักท่องเที่ยวที่ตื่นมาชมพระอาทิตย์ขึ้น สำหรับชาวเชียงใหม่ นี่คือสัญญาณเปิดฤดูกาลอย่างเป็นทางการในการหยิบหมวกไหมพรม ผ้าพันคอ และเสื้อแจ็กเก็ตบุนวมออกมาสวมใส่อย่างภาคภูมิใจ ซึ่งเป็นภาพที่ทำให้นักท่องเที่ยวผู้คุ้นเคยกับหิมะจากฮัมบูร์กหรือซูริกอดอมยิ้มด้วยความเอ็นดูไม่ได้ แม้แต่น้องหมาเจ้าถิ่นตามตรอกซอกซอยในเขตเมืองเก่าบางตัวยังได้สวมเสื้อไหมพรมสีสันสดใสอวดโฉมกับเขาด้วย</p>
+<p>หลังจากกระแสความคึกคักจากค่ำคืนชมฝนดาวตกเจมินิดส์ท่ามกลางทิวทัศน์อันงดงามของอำเภอเชียงดาว ตอนนี้จุดชมวิว โรงคั่วกาแฟ และถนนคนเดินในเขตเมืองเก่าก็เนืองแน่นไปด้วยนักท่องเที่ยวฤดูหนาวที่เดินเล่นกันอย่างผ่อนคลาย ช่วงกลางวันอุณหภูมิขยับขึ้นมาอยู่ที่ 28–29 องศาแบบแห้งสบาย สามารถเดินชมวัดวาอารามในเมืองเก่าได้โดยไม่เหนียวตัวจนหายใจไม่ออก เจ้าของร้านกาแฟสเปเชียลตี้แถวถนนนิมมานเหมินท์เล่าว่าช่วงนี้เมนูกาแฟดริปร้อนขายดิบขายดีแซงหน้ากาแฟเย็นแก้วจัมโบ้ที่ปกติขายเป็นลิตรไปเรียบร้อยแล้ว กุหลาบแห่งเวียงพิงค์จะยังคงได้เพลิดเพลินกับอากาศบริสุทธิ์โปร่งใสเช่นนี้ไปอีกหลายสัปดาห์ ใครอยู่เชียงใหม่ยามนี้จึงไม่ควรพลาดที่จะตื่นเช้ามาสูดอากาศสดชื่นให้เต็มปอด</p></div>
+            </article>
+          </div>
+          
+        </section>
+
+        <section id="isaan" class="rubric">
+          <div class="rubric-head">
+            <div>
+              <h2>ISAAN · ภาคอีสาน</h2>
+              <p class="rubric-sub">ภาคตะวันออกเฉียงเหนือ: โบราณคดี พืชสวนโลก จราจร และสังคม</p>
+            </div>
+            <span class="meta-mono">หน้า 9</span>
+          </div>
+          <div class="rubric-weather">
+            <div><strong>พยากรณ์อากาศ 3 วัน · ภาคอีสาน (โคราช / อุดรธานี / ขอนแก่น)</strong><p>อากาศเย็น แห้ง และมีลมพัดสดชื่นพร้อมหมอกบางยามเช้า อากาศที่แห้งในอีสานตอนบนทำให้ต้องเฝ้าระวังค่าฝุ่นละอองในบางพื้นที่</p></div>
+            <div class="wday-grid">
+          <div class="wday">
+            <strong>พ. 16 ธ.ค.</strong>
+            <div>31° / 19°C</div>
+            <div>เช้าเย็นสบาย แดดสดใส (☂ 5%)</div>
+          </div>
+          <div class="wday">
+            <strong>พฤ. 17 ธ.ค.</strong>
+            <div>31° / 18°C</div>
+            <div>อากาศแห้ง ลมพัดเบาๆ (☂ 5%)</div>
+          </div>
+          <div class="wday">
+            <strong>ศ. 18 ธ.ค.</strong>
+            <div>32° / 18°C</div>
+            <div>ฟ้าโปร่ง เย็นสบายกำลังดี (☂ 5%)</div>
+          </div></div>
+          </div>
+          <div class="broadsheet-grid broadsheet-top">
+            
+            <article class="article span-2">
+              <div class="article-meta"><span class="kicker">การค้นพบทางโบราณคดีที่โคราช</span> · นครราชสีมา (โคราช) · ผู้สื่อข่าวประจำภาคอีสาน</div>
+              <h3>ขุดพบสมบัติขอมอายุกว่า 900 ปี: นักโบราณคดีเผยโฉมประติมากรรมศิลปะบาปวน ณ กู่ปราสาทหินทราย</h3>
+              <p class="subhead">กรมศิลปากรเปิดหลุมขุดค้นในอำเภอเมืองนครราชสีมาให้ประชาชนและผู้สนใจเข้าชมใกล้ชิดจนถึงสิ้นเดือนธันวาคม</p>
+              
+            <figure class="photo-slot" data-slot-id="photo_isaan_expo">
+              <div class="photo-live">
+                <img src="img/photo_isaan_expo.jpg" alt="โบราณวัตถุหินทรายอายุหลายศตวรรษที่โคราช: หลุมขุดค้นกู่ปราสาทหินทรายดึงดูดผู้หลงใหลประวัติศาสตร์อย่างคึกคัก" />
+              </div>
+              <div class="photo-placeholder" style="display:none">
+                <div class="ph-frame">
+                  <strong>พื้นที่ใส่ภาพข่าว · Nano Banana 3</strong>
+                  <p>โบราณวัตถุหินทรายอายุหลายศตวรรษที่โคราช: หลุมขุดค้นกู่ปราสาทหินทรายดึงดูดผู้หลงใหลประวัติศาสตร์อย่างคึกคัก</p>
+                  <p class="ph-path">Zieldatei: <code>img/photo_isaan_expo.jpg</code></p>
+                </div>
+                <div class="prompt-box">
+                  <div class="prompt-label">พรอมต์ภาษาอังกฤษสำหรับ Nano Banana 3:</div>
+                  <code>Editorial photojournalism photograph of Thai archaeologists from the Fine Arts Department carefully excavating an ancient weathered 11th-century Khmer sandstone sculpture and stone pedestal at a rural heritage excavation trench in Nakhon Ratchasima (Korat), Northeast Thailand, shaded canopy overhead, clear December sunlight, authentic archaeological reportage.</code>
+                </div>
+              </div>
+              <figcaption><em>โบราณวัตถุหินทรายอายุหลายศตวรรษที่โคราช: หลุมขุดค้นกู่ปราสาทหินทรายดึงดูดผู้หลงใหลประวัติศาสตร์อย่างคึกคัก</em> · <span class="ai-tag">ภาพประกอบสร้างด้วย AI</span></figcaption>
+            </figure>
+              <blockquote class="pullquote">“ริ้วจีบผ้านุ่งอันประณีตของประติมากรรมสตรีหินทรายบ่งชี้ชัดเจนถึงความรุ่งเรืองแห่งอารยธรรมขอมในพุทธศตวรรษที่ 16”</blockquote>
+              <div class="article-body two-col-text"><p><strong class="dateline">นครราชสีมา (โคราช) —</strong> ใจกลางดินแดนประวัติศาสตร์แห่งภาคอีสาน นักโบราณคดีเพิ่งเปิดหน้าต่างบานใหญ่พาย้อนเวลาสู่คริสต์ศตวรรษที่ 11 ส่งท้ายปีอย่างน่าตื่นตาตื่นใจ ตามรายงานของ Bangkok Post และ Khaosod English สำนักศิลปากรที่ 10 นครราชสีมา ได้ประกาศการค้นพบครั้งสำคัญ ณ โบราณสถานกู่ปราสาทหินทราย (บุทาม) ในเขตอำเภอเมืองนครราชสีมา จากการขุดค้นทางโบราณคดีอย่างต่อเนื่องในเดือนธันวาคม ผู้เชี่ยวชาญได้พบฐานประติมากรรมหินทรายที่ชำรุดสำหรับประดิษฐานรูปเคารพ ควบคู่กับประติมากรรมรูปสตรีสลักจากหินทรายที่มีลวดลายวิจิตรบรรจงเป็นพิเศษ ลักษณะริ้วจีบเครื่องแต่งกายอันเป็นเอกลักษณ์ทำให้ผู้เชี่ยวชาญชี้ชัดว่าเป็นศิลปะแบบบาปวนแห่งอาณาจักรขอมโบราณ นับเป็นหลักฐานล้ำค่าที่บันทึกเรื่องราวประวัติศาสตร์วัฒนธรรมอันยาวนานกว่า 900 ปีของภาคตะวันออกเฉียงเหนือไทย</p>
+<p>นอกเหนือจากประติมากรรมอันน่าทึ่งแล้ว การขุดแต่งอย่างระมัดระวังยังเผยให้เห็นเศษภาชนะเครื่องปั้นดินเผาเคลือบโบราณอันประณีต ซึ่งสันนิษฐานว่าผลิตจากเตาเผาโบราณในจังหวัดบุรีรัมย์ที่อยู่ใกล้เคียง สะท้อนถึงเครือข่ายการค้าขายระดับภูมิภาคที่กว้างไกลในอดีต แทนที่จะรีบนำโบราณวัตถุเข้าเก็บเงียบไว้หลังประตูคลังพิพิธภัณฑ์ หน่วยงานท้องถิ่นกลับตัดสินใจอย่างน่ารักและเข้าถึงประชาชน ด้วยการเปิดพื้นที่หลุมขุดค้นให้สาธารณชนเข้าเยี่ยมชมได้จนถึงสิ้นเดือนธันวาคม เพื่อให้ชาวบ้าน คณะนักเรียน และนักเดินทางได้ชมการทำงานของนักโบราณคดีอย่างใกล้ชิด สำหรับจังหวัดนครราชสีมา การค้นพบนี้ไม่เพียงเป็นโชคลาภทางวิชาการ แต่ยังเป็นเครื่องพิสูจน์อันมีเสน่ห์ว่าใต้ผืนนาแห่งแดนอีสานยังคงซ่อนบทประวัติศาสตร์อันน่าทึ่งของเอเชียตะวันออกเฉียงใต้รอการเปิดเผยอยู่อีกมากมาย</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">มหกรรมพืชสวนโลกอุดรธานี</span> · อุดรธานี · กองบรรณาธิการเศรษฐกิจและภูมิภาค</div>
+              <h3>พืชสวนโลก 2026 อุดรธานี: อัดฉีดงบเสริมร่มเงา รถชัตเทิล และยกระดับมาตรฐาน AIPH</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">อุดรธานี —</strong> มหกรรมพืชสวนโลกนานาชาติ 2026 ณ พื้นที่ชุ่มน้ำหนองแด จังหวัดอุดรธานี กำลังเดินหน้าอยู่กลางทางของระยะเวลาจัดงาน 134 วันจนถึงเดือนมีนาคม 2027 และเพิ่งได้รับแรงหนุนสำคัญเพื่อเร่งเครื่องรับฤดูหนาว ตามรายงานของ The Nation และ ASEAN NOW กระทรวงเกษตรและสหกรณ์พร้อมหน่วยงานในพื้นที่ได้ตอบสนองต่อกระแสการเข้าชมอันคึกคักด้วยการปรับปรุงจุดบกพร่องและจัดสรรงบประมาณเพิ่มเติม ในช่วงสัปดาห์แรกๆ หลังเปิดงาน ผู้เข้าชมบางส่วนได้สะท้อนปัญหาเรื่องแสงแดดร้อนแรงยามเที่ยง เส้นทางเดินที่ยังขาดร่มเงา และจุดคอขวดในการบริหารจัดการฝูงชน น่ายินดีที่คณะผู้จัดงานไม่ได้กวาดคำติชมเหล่านี้ซุกไว้ใต้พรมดอกไม้ แต่รีบแปลงข้อเสนอแนะเป็นจุดพักผ่อนในร่ม ป้ายบอกทางที่ชัดเจนขึ้น และรถชัตเทิลบัสที่เพิ่มความถี่ในการรับส่ง พร้อมติดตั้งจุดบริการน้ำดื่มเพิ่มเติมตลอดแนวสวนอันกว้างใหญ่</p>
+<p>งบประมาณส่วนเพิ่มนี้ยังมุ่งรับประกันว่าศาลาจัดแสดงพันธุ์ไม้ทุกหลังจะสามารถรักษามาตรฐานระดับสากลอันเข้มงวดของสมาคมพืชสวนระหว่างประเทศ (AIPH) ได้อย่างสมบูรณ์แบบตลอดทั้งฤดูกาล โดยเฉพาะในสัปดาห์ที่อากาศเย็นสบายของเดือนธันวาคม ซึ่งมีลมตะวันออกเฉียงเหนือพัดโชยเหนือผืนน้ำที่อุณหภูมิยามเช้าราว 20 องศา สวนกล้วยไม้และภูมิทัศน์ทางน้ำอันงดงามจึงยิ่งเปล่งประกายเสน่ห์ออกมาอย่างเต็มที่ โรงแรม ร้านอาหาร และคาเฟ่ในตัวเมืองอุดรธานีต่างสัมผัสได้ถึงเม็ดเงินสะพัดจากงานระดับโลกนี้กันถ้วนหน้า ถึงอย่างนั้นใครที่อยากเดินชมงานพืชสวนโลกอย่างเพลิดเพลินที่สุดก็ควรคว้าหมวกกันแดดแล้วมารอตั้งแต่ประตูเปิดช่วงสาย จะได้เดินชมสวนอย่างสบายใจก่อนผู้คนจะแน่นขนัดในช่วงเที่ยง</p></div>
+            </article>
+          </div>
+          
+          <div class="broadsheet-grid broadsheet-bottom">
+            
+            <article class="article">
+              <div class="article-meta"><span class="kicker">ความปลอดภัยก่อนเทศกาลปีใหม่</span> · ขอนแก่น · กองบรรณาธิการจราจรภาคอีสาน</div>
+              <h3>หลังโศกนาฏกรรมรถทัวร์ชนด่านที่ขอนแก่น: ขนส่งฯ คุมเข้มตรวจเบรกตลอดถนนมิตรภาพ</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ขอนแก่น —</strong> หนึ่งวันหลังเกิดอุบัติเหตุรถโดยสารประจำทางสายยาวชนด่านตรวจบนถนนมิตรภาพในอำเภอบ้านแฮด ความเศร้าสลดและความตื่นตระหนกยังคงปกคลุมวงการตำรวจและผู้เดินทางทั่วภาคตะวันออกเฉียงเหนือ ตามรายงานของ The Thaiger และ Bangkok Post หลังเหตุการณ์เมื่อวันอังคาร ซึ่งรถทัวร์มุ่งหน้ากรุงเทพฯ เกิดระบบเบรกขัดข้องพุ่งชนจุดตรวจจนทำให้ ร.ต.ต.เชษฐา เข็มขันธ์ เจ้าหน้าที่ตำรวจจราจรเสียชีวิตในหน้าที่ หน่วยงานด้านคมนาคมจึงสั่งยกระดับมาตรการตรวจสอบอย่างเข้มงวดทันที แม้ผู้โดยสารราว 30 คนบนรถจะรอดชีวิตมาได้โดยไม่ได้รับบาดเจ็บราวกับปาฏิหาริย์ แต่โศกนาฏกรรมครั้งนี้ได้ฉายไฟสปอตไลต์ไปยังสภาพความพร้อมทางเทคนิคของกองทัพรถทัวร์สายยาวก่อนที่คลื่นการเดินทางเทศกาลปีใหม่จะมาถึงพอดิบพอดี</p>
+<p>ตามสถานีขนส่งผู้โดยสารขนาดใหญ่ทั้งในขอนแก่น โคราช และอุดรธานี กรมการขนส่งทางบกได้ประกาศเพิ่มความเข้มงวดในการตรวจสภาพระบบเบรก ดอกยาง ระบบจีพีเอสจำกัดความเร็ว รวมถึงชั่วโมงการพักผ่อนของพนักงานขับรถ โดยเฉพาะระหว่างวันคริสต์มาสถึงวันที่ 2 มกราคม ปริมาณจราจรบนถนนมิตรภาพมักพุ่งสูงขึ้นหลายเท่าตัวเมื่อชาวอีสานหลายแสนคนจากกรุงเทพฯ เดินทางกลับภูมิลำเนาเพื่อฉลองกับครอบครัว ในวันหยุดราชการวันนี้ เพื่อนร่วมงานและประชาชนต่างร่วมรำลึกถึงนายตำรวจผู้ล่วงลับขณะปฏิบัติหน้าที่ด้วยความอาลัย ทุกฝ่ายต่างเห็นพ้องต้องกันว่า ไม่มีตารางเวลาเดินรถฉบับใดในโลกที่จะสำคัญไปกว่าระบบเบรกที่ทำงานได้เต็มประสิทธิภาพอีกแล้ว</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">สุขภาพและคุณภาพอากาศ</span> · ขอนแก่น / อุดรธานี · กองบรรณาธิการสิ่งแวดล้อมตะวันออกเฉียงเหนือ</div>
+              <h3>ลมหนาวแห้งพ่วงฝุ่นพิษ: กระทรวงสาธารณสุขเตือนอีสานตอนบนเฝ้าระวังค่า PM2.5 พุ่ง</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">ขอนแก่น / อุดรธานี —</strong> อากาศเย็นสบายและแห้งแล้งกลางเดือนธันวาคมในภาคอีสานแม้จะเป็นช่วงเวลาสวรรค์สำหรับการปั่นจักรยานยามเช้าและนั่งล้อมวงกินไก่ย่างยามเย็น แต่ก็พ่วงผลข้างเคียงที่ไม่น่าอภิรมย์ตามมาด้วย ตามรายงานของ Khaosod English กระทรวงสาธารณสุขได้ออกประกาศแจ้งเตือนทั่วประเทศ โดยระบุชื่อจังหวัดในภาคอีสานตอนบนอย่างขอนแก่นและอุดรธานีไว้อย่างชัดเจน ภาวะอุณหภูมิผกผันประกอบกับการที่ไม่มีฝนตกทำให้ฝุ่นละอองขนาดเล็ก PM2.5 ลอยสะสมอยู่ใกล้พื้นดินจนส่งผลให้คุณภาพอากาศขุ่นมัวลงเป็นช่วงๆ</p>
+<p>กลุ่มเปราะบางอย่างผู้สูงอายุ เด็กเล็ก รวมถึงผู้ป่วยโรคหอบหืดและโรคหัวใจและหลอดเลือด ได้รับคำแนะนำอย่างเร่งด่วนให้ติดตามค่าฝุ่นรายชั่วโมงผ่านแอปพลิเคชันทางการ Air4Thai และลดกิจกรรมกลางแจ้งที่ใช้แรงมากในช่วงที่ค่าฝุ่นสูงขึ้น ขณะเดียวกัน ผู้ว่าราชการจังหวัดทั่วภาคอีสานได้ย้ำเตือนภาคเกษตรกรรมถึงข้อห้ามอันเด็ดขาดเรื่องการลักลอบเผาอ้อยและตอซังข้าว ซึ่งเป็นตัวการเติมเชื้อไฟให้มลพิษทางอากาศพุ่งสูงขึ้นทุกฤดูหนาว ยังนับเป็นก้าวเล็กๆ ที่สำคัญเมื่อหลายชุมชนเริ่มหันมาใช้เครื่องจักรช่วยเก็บเกี่ยวและสนับสนุนมาตรการรับซื้อใบอ้อยสดแทนการเผา แต่ตราบใดที่ปัญหายังไม่หมดไปอย่างสิ้นเชิง การเปิดเช็กดัชนีคุณภาพอากาศยามเช้าของชาวอีสานก็คงสำคัญไม่แพ้การเช็กอุณหภูมิเลยทีเดียว</p></div>
+            </article>
+
+            <article class="article">
+              <div class="article-meta"><span class="kicker">สังคมและคำเตือนภัย</span> · อุดรธานี / บุรีรัมย์ · กองบรรณาธิการสังคม</div>
+              <h3>ซุ้มถวายอาลัย ณ ทุ่งศรีเมือง — และคำเตือนสุดสะเทือนใจหลังเหยื่อลวงไปทำงานที่บุรีรัมย์</h3>
+              
+              
+              
+              <div class="article-body"><p><strong class="dateline">อุดรธานี / บุรีรัมย์ —</strong> บริเวณสวนสาธารณะทุ่งศรีเมืองใจกลางจังหวัดอุดรธานีในวันพุธนี้ปกคลุมไปด้วยความสงบเปี่ยมความเคารพ เมื่อพสกนิกรจำนวนมากทยอยเดินทางไปยังซุ้มถวายอาลัยที่จัดเตรียมไว้อย่างงดงาม เนื่องในวันหยุดราชการกรณีพิเศษ ทุกคนต่างสวมใส่ชุดดำสุภาพมาร่วมวางดอกไม้จันทน์เพื่อรำลึกในพระมหากรุณาธิคุณของสมเด็จพระบรมราชชนนีพันปีหลวง เช่นเดียวกับในจังหวัดนครราชสีมา ขอนแก่น บุรีรัมย์ และอุบลราชธานี ที่ครอบครัว นักเรียน และผู้นำชุมชนต่างพร้อมใจกันร่วมพิธีอันสมเกียรติ สะท้อนถึงสายใยความผูกพันอันแน่นแฟ้นของพี่น้องชาวอีสาน วันสำคัญนี้ยังเปิดโอกาสให้ผู้คนในหลายพื้นที่ได้พักจากความเหนื่อยล้าทางเศรษฐกิจชั่วครู่และหันกลับมามองคุณค่าของการดูแลซึ่งกันและกัน</p>
+<p>ทว่าความสามัคคีและการช่วยกันสอดส่องดูแลยังคงจำเป็นอย่างยิ่ง ดังที่ปรากฏในรายงานข่าวสุดสะเทือนใจของ Bangkok Post จากจังหวัดบุรีรัมย์ ชายวัย 54 ปีจากพื้นที่ชนบทของภาคอีสานถูกคนรู้จักหลอกลวงด้วยคำมั่นสัญญาจอมปลอมว่าจะพาไปทำงานฟาร์มเกษตรในประเทศออสเตรเลีย แต่กลับถูกส่งตัวไปยังประเทศรัสเซียแทน จากความฝันที่จะได้ทำงานเกษตรกรรมหาเลี้ยงครอบครัว เขาต้องจบชีวิตลงอย่างน่าสลดในฐานะทหารรับจ้างในสงครามยูเครน กระทรวงการต่างประเทศและผู้นำชุมชนท้องถิ่นจึงออกประกาศเตือนภัยอย่างแข็งกร้าวอีกครั้งให้ระวังนายหน้าจัดหางานต่างประเทศเถื่อนที่ชอบโพสต์ล่อใจหัวหน้าครอบครัวด้วยค่าจ้างสวยหรูบนโซเชียลมีเดีย ใครที่ได้รับข้อเสนองานในต่างแดนควรนำไปตรวจสอบฟรีกับสำนักงานจัดหางานของรัฐทุกครั้งก่อนจะยอมจองตั๋วเครื่องบินแม้แต่ใบเดียว</p></div>
+            </article>
+          </div>
+          
+        </section></main>
+
+    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:START -->
+<div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-5" data-issue-number="5" data-lang="th" role="region" aria-label="ฉบับย้อนหลัง">
+      <div class="archive-return-info">
+        <span class="archive-return-badge" data-archive-return-badge="true">ฉบับย้อนหลัง</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">ฉบับที่ 5 · วันพุธที่ 16 ธันวาคม 2569</span>
+      </div>
+      <div class="archive-return-actions">
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-11/thailand-aktuell-th.html">← กลับสู่ฉบับปัจจุบัน (ฉบับที่ 11)</a>
+        <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=th">ทุกฉบับ</a>
+      </div>
+    </div>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
+<footer id="impressum">
+      <div class="impressum-head">
+        <h2>ข้อมูลทางกฎหมายและกองบรรณาธิการ (Impressum)</h2>
+        <a href="#top" class="back-to-top no-print">↑ กลับขึ้นด้านบน</a>
+      </div>
+      <div class="ai-notice">Die Beiträge auf dieser Seite werden mithilfe künstlicher Intelligenz erstellt und vor der Veröffentlichung redaktionell geprüft. (เนื้อหาบนเว็บไซต์นี้จัดทำโดยใช้ปัญญาประดิษฐ์และผ่านการตรวจสอบจากกองบรรณาธิการก่อนเผยแพร่)</div>
+      <div class="impressum-grid">
+        <div class="impressum-col">
+          <h3>บรรณาธิการบริหารและผู้จัดพิมพ์</h3>
+          <p class="impressum-intro">ข้อมูลตามกฎหมาย § 5 DDG และผู้รับผิดชอบเนื้อหาตาม § 18 Abs. 2 MStV:</p>
+          <p class="impressum-chief">บรรณาธิการบริหาร: Stephan Schmidt</p>
+          <address class="impressum-address">
+            Stephan Schmidt<br>
+            Liebigstraße 29<br>
+            30163 Hannover<br>
+            Deutschland
+          </address>
+          <p><span class="impressum-contact-label">ติดต่อ:</span><a href="mailto:stephan@trindo.de" class="impressum-mail">stephan@trindo.de</a></p>
+        </div>
+        <div class="impressum-col">
+          <h3>ข้อจำกัดความรับผิดชอบและแหล่งข่าว</h3>
+          <p>ข่าวทั้งหมดค้นคว้าและเรียบเรียงใหม่จากแหล่งข่าวสาธารณะในประเทศไทยและต่างประเทศ พร้อมตรวจสอบโดยกองบรรณาธิการก่อนเผยแพร่ ข้อมูลตลาดหุ้น อัตราแลกเปลี่ยน และพยากรณ์อากาศเป็นข้อมูลอ้างอิงเท่านั้น</p>
+        </div>
+        <div class="impressum-col">
+          <h3>ลิขสิทธิ์และการระบุภาพ AI</h3>
+          <p>บทความและรูปแบบหน้าหนังสือพิมพ์ได้รับความคุ้มครองตามกฎหมายลิขสิทธิ์ ภาพประกอบที่สร้างด้วย AI ทุกภาพมีการระบุกำกับไว้ใต้ภาพอย่างสุภาพและชัดเจน</p>
+        </div>
+      </div>
+      <div class="impressum-links">
+        <span class="meta-mono">ฉบับที่ 5 · หน้า HTML ที่เชื่อมโยงกัน: de.html · th.html · en.html · ru.html · zh.html · fr.html · es.html</span>
+        <div class="footer-lang-list no-print">
+          <a href="thailand-aktuell-de.html" class="footer-lang-link"><img src="img/flag-de.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>DE</span></a>
+          <a href="thailand-aktuell-th.html" class="footer-lang-link is-active" aria-current="page"><img src="img/flag-th.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>TH</span></a>
+          <a href="thailand-aktuell-en.html" class="footer-lang-link"><img src="img/flag-en.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>EN</span></a>
+          <a href="thailand-aktuell-ru.html" class="footer-lang-link"><img src="img/flag-ru.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>RU</span></a>
+          <a href="thailand-aktuell-zh.html" class="footer-lang-link"><img src="img/flag-zh.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>ZH</span></a>
+          <a href="thailand-aktuell-fr.html" class="footer-lang-link"><img src="img/flag-fr.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>FR</span></a>
+          <a href="thailand-aktuell-es.html" class="footer-lang-link"><img src="img/flag-es.svg" alt="" class="footer-flag-img" width="14" height="10" /><span>ES</span></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ZENTRALE MEDIEN-DATEI (einmal in shared-media.js oder in der deutschen Ausgabe gepflegt -> gilt für alle 7 HTML-Dateien) -->
+  <script src="shared-media.js"></script>
+  <script>
+    (function () {
+      var EMBEDDED_MEDIA = {"photo_nat_cremation":"img/photo_nat_cremation.jpg","photo_nat_tourism_fee":"img/photo_nat_tourism_fee.jpg","photo_bkk_rattanakosin":"img/photo_bkk_rattanakosin.jpg","photo_bkk_ferry":"img/photo_bkk_ferry.jpg","photo_pty_tomorrowland":"img/photo_pty_tomorrowland.jpg","photo_samui_pier":"img/photo_samui_pier.jpg","photo_chang_bay":"img/photo_chang_bay.jpg","photo_phuket_traffic":"img/photo_phuket_traffic.jpg","photo_cm_doitung":"img/photo_cm_doitung.jpg","photo_isaan_expo":"img/photo_isaan_expo.jpg"};
+      var EMBEDDED_VIDEO = "https://youtu.be/jmewEXp4_8A?is=TW-O-fxQNA6Wnd7S";
+      var STORAGE_KEY = 'thailand_aktuell_issue5_media_v1';
+      var VIDEO_KEY = 'thailand_aktuell_issue5_video_v1';
+      var fileConfig = (window.THAILAND_AKTUELL_MEDIA && window.THAILAND_AKTUELL_MEDIA.images) || {};
+      var fileVideo = (window.THAILAND_AKTUELL_MEDIA && window.THAILAND_AKTUELL_MEDIA.videoUrl) || '';
+
+      function isSafeImg(src) {
+        if (!src || typeof src !== 'string') return false;
+        var s = src.trim();
+        if (!s || s.indexOf('..') !== -1) return false;
+        return /^(\/|img\/|\.\/img\/|https?:\/\/|data:image\/)/i.test(s);
+      }
+
+      function readSaved() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+      }
+
+      function renderSlots() {
+        var merged = Object.assign({}, fileConfig, EMBEDDED_MEDIA, readSaved());
+        document.querySelectorAll('[data-slot-id]').forEach(function (fig) {
+          var id = fig.getAttribute('data-slot-id');
+          var rawUrl = merged[id];
+          var url = isSafeImg(rawUrl) ? rawUrl.trim() : '';
+          var live = fig.querySelector('.photo-live');
+          var ph = fig.querySelector('.photo-placeholder');
+          var img = live && live.querySelector('img');
+          if (url) {
+            if (img) img.src = url;
+            if (live) live.style.display = 'block';
+            if (ph) ph.style.display = 'none';
+          } else {
+            if (live) live.style.display = 'none';
+            if (ph) ph.style.display = 'block';
+          }
+        });
+      }
+
+      function renderVideo() {
+        var savedVideo = '';
+        try { savedVideo = localStorage.getItem(VIDEO_KEY) || ''; } catch (e) {}
+        var raw = (savedVideo || EMBEDDED_VIDEO || fileVideo || '').trim();
+        var section = document.querySelector('[data-video-slot]');
+        if (!section || !raw || !/^https?:\/\//i.test(raw)) return;
+        var live = section.querySelector('.video-live');
+        var ph = section.querySelector('.video-placeholder');
+        if (!live || !ph) return;
+        var yt = raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]+)/);
+        live.textContent = '';
+        if (yt) {
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt[1]);
+          iframe.allowFullscreen = true;
+          iframe.title = 'Thailand Aktuell Video';
+          live.appendChild(iframe);
+        } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)) {
+          var vid = document.createElement('video');
+          vid.src = raw;
+          vid.controls = true;
+          live.appendChild(vid);
+        } else {
+          return;
+        }
+        live.style.display = 'block';
+        ph.style.display = 'none';
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY || e.key === VIDEO_KEY || e.key === null) {
+          renderSlots();
+          renderVideo();
+        }
+      });
+
+      renderSlots();
+      renderVideo();
+    })();
+  </script>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:START -->
+<script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
+</body>
+</html>
