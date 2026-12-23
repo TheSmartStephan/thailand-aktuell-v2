@@ -28,6 +28,17 @@ import {
 import { READER_UI_LABELS, buildArticleShareLinks, estimateReadingMinutes } from './readerTools';
 import { READING_PREFS_LABELS, READING_PREFS_STORAGE_KEY } from './readingExperience';
 import { SPEECH_LANG_TAGS, SPEECH_UI_LABELS, buildArticleSpeechText } from './speechReader';
+import {
+  buildConsentAdSlotHtml,
+  buildDailyQuizHtml,
+  buildPwaHeadTags,
+  buildPwaModalAndOfflineBannerHtml,
+  buildPwaTopBarButtonHtml,
+  buildStaticExtrasCss,
+  buildStaticExtrasRuntimeScript,
+  buildSubscribeRssBoxHtml,
+  buildThailandServiceBoxHtml,
+} from './staticEditorialExtras';
 
 export interface ArticlePageUiLabels {
   articlePageLinkLabel: string;
@@ -186,6 +197,8 @@ export interface StandaloneArticlePageOptions {
   siteBaseUrl?: string;
   /** Relative path to self-hosted local fonts stylesheet (zero third-party requests). */
   fontsHref?: string;
+  /** Relative path prefix for PWA manifest, icons, RSS feeds and service worker (default '../../'). */
+  pwaAssetPrefix?: string;
 }
 
 export interface GeneratedArticlePageFile {
@@ -228,6 +241,7 @@ export function buildStandaloneArticleHtml(
   const datePublished = options.datePublished ?? CURRENT_ISSUE_ISO_DATE;
   const siteBaseUrl = (options.siteBaseUrl ?? SITE_BASE_URL).replace(/\/+$/, '');
   const fontsHref = options.fontsHref ?? '../../fonts/fonts.css';
+  const pwaAssetPrefix = options.pwaAssetPrefix ?? '../../';
 
   const seo = getArticleSeo(article, rubric.title, lang);
   const readingMinutes = estimateReadingMinutes(article, lang);
@@ -238,7 +252,8 @@ export function buildStandaloneArticleHtml(
   const editionTopHref = `../thailand-aktuell-${lang}.html`;
   const rubricHref = `../thailand-aktuell-${lang}.html#${rubric.id}`;
   const privacyHref = `../thailand-aktuell-${lang}.html#datenschutz`;
-  const rssFeedHref = `../../feed-${lang}.xml`;
+  const rssFeedHref = `${pwaAssetPrefix}feed-${lang}.xml`;
+  const swPath = `${pwaAssetPrefix}sw.js`;
 
   // Own uploaded photo (only rendered visually if actually uploaded for THIS article)
   const effectiveSlotId = getEffectivePhotoSlotId(article);
@@ -449,6 +464,7 @@ ${hreflangTags}
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(edition.metaTitle)} (RSS)" href="${escapeHtml(rssFeedHref)}" />
   <script type="application/ld+json">${serializeJsonLd(jsonLdPayload)}</script>
   <link rel="stylesheet" href="${escapeHtml(fontsHref)}" />
+  ${buildPwaHeadTags(pwaAssetPrefix)}
   <script>
     (function(){try{var raw=localStorage.getItem(${JSON.stringify(READING_PREFS_STORAGE_KEY)});if(!raw)return;var p=JSON.parse(raw);if(p&&(p.theme==='paper'||p.theme==='sepia'||p.theme==='dark')){document.documentElement.setAttribute('data-reading-theme',p.theme);}if(p&&(p.fontSize==='sm'||p.fontSize==='md'||p.fontSize==='lg'||p.fontSize==='xl')){document.documentElement.setAttribute('data-reading-size',p.fontSize);}}catch(e){}})();
   </script>
@@ -556,6 +572,7 @@ ${hreflangTags}
       body { background:#fff !important; color:#000 !important; }
       .page-shell { max-width:none; padding:0; }
     }
+    ${buildStaticExtrasCss()}
   </style>
 </head>
 <body>
@@ -573,6 +590,7 @@ ${hreflangTags}
           <button type="button" class="prefs-btn" data-theme-choice="dark">${escapeHtml(readingPrefsLabels.themeLabels.dark)}</button>
         </div>
         <a class="back-edition-btn" href="${escapeHtml(backToEditionHref)}">← ${escapeHtml(pageLabels.backToEditionLabel(issueNumber))}</a>
+        ${buildPwaTopBarButtonHtml(lang)}
         <button type="button" class="print-btn" onclick="window.print()">${escapeHtml(ui.printPdfButton)}</button>
       </div>
     </div>
@@ -689,6 +707,11 @@ ${hreflangTags}
         <div class="wday-grid">${weatherDaysHtml}
         </div>
       </aside>
+
+      ${buildConsentAdSlotHtml(lang, 'articleMid')}
+      ${buildThailandServiceBoxHtml(lang, true)}
+      ${buildDailyQuizHtml(lang, edition, { issueSlug, articleLinkBase: editionTopHref, compact: true })}
+      ${buildSubscribeRssBoxHtml(lang, pwaAssetPrefix, true)}
     </main>
 
     <footer class="article-footer" id="impressum">
@@ -860,6 +883,7 @@ ${hreflangTags}
       function saveConsent(extMedia, analyticsAds){
         var payload = { version: CONSENT_VER, necessary: true, externalMedia: Boolean(extMedia), analyticsAds: Boolean(analyticsAds), updatedAt: new Date().toISOString() };
         try { localStorage.setItem(CONSENT_KEY, JSON.stringify(payload)); } catch(e){}
+        try { window.dispatchEvent(new CustomEvent('thailand-aktuell:consent', { detail: payload })); } catch(e){}
         if (banner) banner.hidden = true;
       }
       var existingConsent = loadConsent();
@@ -884,6 +908,8 @@ ${hreflangTags}
       });
     })();
   </script>
+  ${buildPwaModalAndOfflineBannerHtml(lang)}
+  ${buildStaticExtrasRuntimeScript(lang, { issueSlug, swPath })}
 </body>
 </html>
 `;

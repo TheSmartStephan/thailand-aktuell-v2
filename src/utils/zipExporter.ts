@@ -30,6 +30,8 @@ export interface StaticZipAssets {
   localVideo?: { filename: string; bytes: Uint8Array } | null;
   /** Optional self-hosted font files (fonts.css + *.woff2) bundled under /fonts/ */
   fonts?: Record<string, Uint8Array>;
+  /** Optional PWA files (manifest.webmanifest, sw.js, icon.svg, PNG icons) bundled at ZIP root */
+  pwaFiles?: Record<string, Uint8Array>;
 }
 
 function decodeBase64ToBytes(base64: string): Uint8Array {
@@ -147,6 +149,14 @@ export function buildWebPackageZip(
     }
   }
 
+  if (staticAssets.pwaFiles) {
+    for (const [filename, bytes] of Object.entries(staticAssets.pwaFiles)) {
+      if (bytes.byteLength > 0) {
+        zip.file(filename, bytes);
+      }
+    }
+  }
+
   const normalizedZipVideoUrl = sharedVideoUrl
     ? sharedVideoUrl.trim().replace(/^\/img\//i, 'img/').replace(/^\.\/img\//i, 'img/')
     : '';
@@ -161,6 +171,7 @@ export function buildWebPackageZip(
       archivedIssues,
       linkContext: 'archive-issue',
       fontsHref: 'fonts/fonts.css',
+      pwaAssetPrefix: '',
     });
     zip.file(`thailand-aktuell-${lang.code}.html`, html);
     zip.file(`feed-${lang.code}.xml`, buildRssFeedXml(edition, { issueSlug: CURRENT_ISSUE_SLUG }));
@@ -169,6 +180,7 @@ export function buildWebPackageZip(
       const articlePages = buildAllStandaloneArticlePagesForEdition(edition, htmlPaths, {
         issueSlug: CURRENT_ISSUE_SLUG,
         fontsHref: '../fonts/fonts.css',
+        pwaAssetPrefix: '../',
       });
       for (const page of articlePages) {
         articlesFolder.file(page.filename, page.html);
@@ -283,8 +295,29 @@ async function fetchStaticAssetsFromOrigin(
       .catch(() => {})
   );
 
+  const pwaFiles: Record<string, Uint8Array> = {};
+  const pwaNames = [
+    'manifest.webmanifest',
+    'sw.js',
+    'icon.svg',
+    'apple-touch-icon.png',
+    'pwa-192x192.png',
+    'pwa-512x512.png',
+    'pwa-maskable-512x512.png',
+  ];
+  for (const name of pwaNames) {
+    tasks.push(
+      fetch(`/${name}`)
+        .then((res) => (res.ok ? res.arrayBuffer() : null))
+        .then((buf) => {
+          if (buf) pwaFiles[name] = new Uint8Array(buf);
+        })
+        .catch(() => {})
+    );
+  }
+
   await Promise.all(tasks);
-  return { cartoonBytes, flags, readmeText, diskPhotos, localVideo, fonts };
+  return { cartoonBytes, flags, readmeText, diskPhotos, localVideo, fonts, pwaFiles };
 }
 
 export async function downloadWebPackageZip(

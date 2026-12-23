@@ -26,6 +26,11 @@ import { FrontPageWeatherStrip } from './components/WeatherWidgets';
 import { MarketsWidget } from './components/MarketsWidget';
 import { EditorialCartoon } from './components/EditorialCartoon';
 import { RubricSection } from './components/RubricSection';
+import { ThailandServiceBox } from './components/ThailandServiceBox';
+import { DailyQuizWidget } from './components/DailyQuizWidget';
+import { ConsentAdSlot } from './components/ConsentAdSlot';
+import { SubscribeRssBox } from './components/SubscribeRssBox';
+import { OfflineStatusBanner } from './components/PwaInstallControl';
 import { PublishedIssuesArchive } from './components/PublishedIssuesArchive';
 import { PrivacySection } from './components/PrivacySection';
 import { ImpressumFooter } from './components/ImpressumFooter';
@@ -92,7 +97,9 @@ export default function App() {
   const [zipBusy, setZipBusy] = useState<boolean>(false);
   const [archivedIssues, setArchivedIssues] = useState<PublishedIssueEntry[]>(PUBLISHED_ISSUES_FALLBACK);
   const [isLiveReadOnly, setIsLiveReadOnly] = useState<boolean>(false);
+  const [previewLiveMode, setPreviewLiveMode] = useState<boolean>(false);
   const [mediaHydrated, setMediaHydrated] = useState<boolean>(false);
+  const effectiveLiveReadOnly = isLiveReadOnly || previewLiveMode;
   const [consent, setConsent] = useState<ConsentPreferences | null>(() => loadConsent());
   const [consentModalOpen, setConsentModalOpen] = useState<boolean>(false);
   const [editionSearchQuery, setEditionSearchQuery] = useState<string>('');
@@ -681,7 +688,11 @@ export default function App() {
           rubrics={edition.rubrics}
           zipBusy={zipBusy}
           uploadedPhotoCount={Object.keys(sharedImages).length}
+          totalPhotoSlots={totalArticlesCount}
+          hasVideo={Boolean(sharedVideoUrl)}
           isLiveReadOnly={isLiveReadOnly}
+          previewLiveMode={previewLiveMode}
+          onTogglePreviewLiveMode={() => setPreviewLiveMode((prev) => !prev)}
           mapOpen={mapDrawerOpen}
           onToggleMap={() => {
             setBriefingDrawerOpen(false);
@@ -786,38 +797,70 @@ export default function App() {
             </div>
           ) : (
             edition.rubrics.map((rubric, idx) => (
-              <RubricSection
-                key={rubric.id}
-                rubric={rubric}
-                activeLang={activeLang}
-                ui={ui}
-                sharedImages={sharedImages}
-                sharedVideoUrl={sharedVideoUrl}
-                searchQuery={editionSearchQuery}
-                bookmarkedIds={bookmarkedIdSet}
-                bookmarksOnly={bookmarksOnly}
-                onToggleBookmark={handleToggleBookmark}
-                readArticleIds={readArticleIdSet}
-                onOpenFocusArticle={handleOpenFocusArticle}
-                onToggleReadArticle={handleToggleReadArticle}
-                speechState={speechState}
-                onToggleArticleSpeech={handleToggleArticleSpeech}
-                onStopArticleSpeech={handleStopArticleSpeech}
-                isLiveReadOnly={isLiveReadOnly}
-                mediaHydrated={mediaHydrated}
-                allowExternalMedia={hasExternalMediaConsent(consent)}
-                onAllowExternalMedia={handleAllowExternalMedia}
-                onOpenCookieSettings={() => setConsentModalOpen(true)}
-                onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
-                onRemovePhoto={handleRemovePhoto}
-                onSaveVideo={handleSaveVideo}
-                onUploadLocalVideo={handleUploadLocalVideo}
-                marketsBanner={idx === 0 ? <MarketsWidget ui={ui} activeLang={activeLang} /> : undefined}
-                cartoonFeature={idx === 0 ? <EditorialCartoon ui={ui} /> : undefined}
-              />
+              <div key={rubric.id}>
+                <RubricSection
+                  rubric={rubric}
+                  activeLang={activeLang}
+                  ui={ui}
+                  sharedImages={sharedImages}
+                  sharedVideoUrl={sharedVideoUrl}
+                  searchQuery={editionSearchQuery}
+                  bookmarkedIds={bookmarkedIdSet}
+                  bookmarksOnly={bookmarksOnly}
+                  onToggleBookmark={handleToggleBookmark}
+                  readArticleIds={readArticleIdSet}
+                  onOpenFocusArticle={handleOpenFocusArticle}
+                  onToggleReadArticle={handleToggleReadArticle}
+                  speechState={speechState}
+                  onToggleArticleSpeech={handleToggleArticleSpeech}
+                  onStopArticleSpeech={handleStopArticleSpeech}
+                  isLiveReadOnly={effectiveLiveReadOnly}
+                  mediaHydrated={mediaHydrated}
+                  allowExternalMedia={hasExternalMediaConsent(consent)}
+                  onAllowExternalMedia={handleAllowExternalMedia}
+                  onOpenCookieSettings={() => setConsentModalOpen(true)}
+                  onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
+                  onRemovePhoto={handleRemovePhoto}
+                  onSaveVideo={handleSaveVideo}
+                  onUploadLocalVideo={handleUploadLocalVideo}
+                  marketsBanner={idx === 0 ? <MarketsWidget ui={ui} activeLang={activeLang} /> : undefined}
+                  cartoonFeature={idx === 0 ? <EditorialCartoon ui={ui} /> : undefined}
+                />
+                {idx === 3 && !editionSearchQuery.trim() && !bookmarksOnly && (
+                  <ConsentAdSlot
+                    activeLang={activeLang}
+                    placement="editionMid"
+                    consent={consent}
+                    isLiveReadOnly={effectiveLiveReadOnly}
+                    onOpenCookieSettings={() => setConsentModalOpen(true)}
+                  />
+                )}
+              </div>
             ))
           )}
         </main>
+
+        {/* Thailand Practical Service Box: Holidays, Visas & Emergency Numbers */}
+        <ThailandServiceBox activeLang={activeLang} />
+
+        {/* Interactive Daily Edition Quiz */}
+        <DailyQuizWidget
+          activeLang={activeLang}
+          edition={edition}
+          onJumpToAnchor={handleJumpFromMap}
+        />
+
+        {/* Privacy-Friendly RSS & Editorial Subscription Box */}
+        <SubscribeRssBox activeLang={activeLang} />
+
+        {/* Consent-Gated AdSense Slot before Archive */}
+        <ConsentAdSlot
+          activeLang={activeLang}
+          placement="editionBottom"
+          consent={consent}
+          isLiveReadOnly={effectiveLiveReadOnly}
+          onOpenCookieSettings={() => setConsentModalOpen(true)}
+        />
 
         {/* Published Issues Archive across all 7 language editions */}
         <PublishedIssuesArchive activeLang={activeLang} issues={archivedIssues} />
@@ -876,6 +919,9 @@ export default function App() {
         onToggleArticleSpeech={handleToggleArticleSpeech}
         onJumpToAnchor={handleJumpFromMap}
       />
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineStatusBanner activeLang={activeLang} />
 
       {/* Shared Photo Upload / URL Modal */}
       <PhotoInsertModal

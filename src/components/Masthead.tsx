@@ -1,9 +1,11 @@
-import { Download, FolderArchive, MapPin, Printer } from 'lucide-react';
+import { Download, Eye, FolderArchive, MapPin, PenLine, Printer } from 'lucide-react';
 import { ARCHIVE_LABELS } from '../data/archiveCatalog';
+import { LIVE_PREVIEW_LABELS } from '../data/editorialExtras';
 import { PRIVACY_COPY } from '../data/privacyConsent';
 import { LANGUAGES, type EditionUI, type LangCode, type RubricSectionData } from '../data/types';
 import { THAILAND_MAP_UI_LABELS } from '../utils/thailandMap';
 import { FlagIcon } from './FlagIcon';
+import { PwaInstallButton } from './PwaInstallControl';
 
 interface MastheadProps {
   activeLang: LangCode;
@@ -11,7 +13,11 @@ interface MastheadProps {
   rubrics: RubricSectionData[];
   zipBusy?: boolean;
   uploadedPhotoCount?: number;
+  totalPhotoSlots?: number;
+  hasVideo?: boolean;
   isLiveReadOnly?: boolean;
+  previewLiveMode?: boolean;
+  onTogglePreviewLiveMode?: () => void;
   mapOpen?: boolean;
   onToggleMap?: () => void;
   onPrintPdf: () => void;
@@ -25,7 +31,11 @@ export function Masthead({
   rubrics,
   zipBusy = false,
   uploadedPhotoCount = 0,
+  totalPhotoSlots = 40,
+  hasVideo = false,
   isLiveReadOnly = false,
+  previewLiveMode = false,
+  onTogglePreviewLiveMode,
   mapOpen = false,
   onToggleMap,
   onPrintPdf,
@@ -33,10 +43,13 @@ export function Masthead({
   onExportWebZip,
 }: MastheadProps) {
   const mapLabels = THAILAND_MAP_UI_LABELS[activeLang];
+  const previewLabels = LIVE_PREVIEW_LABELS[activeLang];
+  const showEditorialTools = !isLiveReadOnly && !previewLiveMode;
+
   return (
     <header id="top" className="mb-6">
-      {/* Top Bar: Language Flag Selector + Print / Standalone HTML Export Controls */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-4 py-2.5 border-b border-[#CBC4B6]">
+      {/* Top Bar: Language Flag Selector + Editorial Live Preview + Print / Standalone HTML Export Controls */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#CBC4B6]">
         {/* Flag Selector — active language subtly highlighted; easy to customize in src/data/editions/index.ts & HTML data-edition-lang */}
         <nav aria-label={ui.languageBarLabel} className="flex flex-wrap items-center gap-1.5">
           <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#6E665B] mr-1.5 hidden sm:inline">
@@ -64,14 +77,39 @@ export function Masthead({
           })}
         </nav>
 
-        {/* Editorial Utility Actions: Print PDF & Standalone HTML Downloads */}
-        <div className="flex items-center gap-2 shrink-0">
-          {!isLiveReadOnly && (
+        {/* Editorial Utility Actions, Live Preview Toggle, PWA Install & Print PDF */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {!isLiveReadOnly && onTogglePreviewLiveMode && (
+            <button
+              type="button"
+              onClick={onTogglePreviewLiveMode}
+              aria-pressed={previewLiveMode}
+              data-testid="live-preview-toggle"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                previewLiveMode
+                  ? 'border-[#185A37] bg-[#185A37] text-[#F8F5EE] hover:bg-[#12452A]'
+                  : 'border-[#161412] bg-[#F8F5EE] text-[#161412] hover:bg-[#EFECE3]'
+              }`}
+            >
+              {previewLiveMode ? (
+                <>
+                  <PenLine className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{previewLabels.toggleToEditorLabel}</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+                  <span>{previewLabels.toggleToLiveLabel}</span>
+                </>
+              )}
+            </button>
+          )}
+          {showEditorialTools && (
             <>
               <button
                 type="button"
                 onClick={onExportCurrentHtml}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium text-[#161412] border border-[#9A9184] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-medium text-[#161412] border border-[#9A9184] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 {ui.exportHtmlButton}
@@ -81,7 +119,7 @@ export function Masthead({
                 onClick={onExportWebZip}
                 disabled={zipBusy}
                 title="Alle 7 HTML-Seiten + shared-media.js + /img-Ordner mit allen eingefügten Fotos als ZIP herunterladen"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold text-[#161412] border border-[#161412] bg-[#EFECE3] hover:bg-white disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold text-[#161412] border border-[#161412] bg-[#EFECE3] hover:bg-white disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FolderArchive className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
                 {zipBusy
@@ -90,16 +128,47 @@ export function Masthead({
               </button>
             </>
           )}
+          <PwaInstallButton activeLang={activeLang} />
           <button
             type="button"
             onClick={onPrintPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-sans font-semibold text-[#F8F5EE] bg-[#8B1E24] hover:bg-[#6E161B] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-sans font-semibold text-[#F8F5EE] bg-[#8B1E24] hover:bg-[#6E161B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" aria-hidden="true" />
             {ui.printPdfButton}
           </button>
         </div>
       </div>
+
+      {/* Live Preview Verification Strip (only shown while editor tests live output) */}
+      {!isLiveReadOnly && previewLiveMode && onTogglePreviewLiveMode && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="live-preview-banner"
+          className="no-print mt-3 px-4 py-2.5 border-2 border-[#185A37] bg-[#E7F3EC] text-[#123E26] flex flex-wrap lg:flex-nowrap items-center justify-between gap-3"
+        >
+          <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-[#185A37] text-[#F8F5EE] shrink-0">
+              {previewLabels.bannerBadge}
+            </span>
+            <span className="font-medium">{previewLabels.bannerText}</span>
+            <span className="font-mono text-[11px] font-semibold whitespace-nowrap">
+              {uploadedPhotoCount}/{totalPhotoSlots} {previewLabels.photosLabel} ·{' '}
+              {hasVideo ? previewLabels.videoActiveLabel : previewLabels.videoEmptyLabel}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onTogglePreviewLiveMode}
+            data-testid="live-preview-exit"
+            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#161412] text-[#F8F5EE] hover:bg-[#8B1E24] font-sans text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <PenLine className="w-3 h-3" aria-hidden="true" />
+            <span>{previewLabels.backToEditorButton}</span>
+          </button>
+        </div>
+      )}
 
       {/* Classic Broadsheet Masthead */}
       <div className="pt-6 pb-4 text-center border-b-[3px] border-[#161412]">

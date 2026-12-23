@@ -38,6 +38,24 @@ import {
 } from '../data/sharedMedia';
 import { LANGUAGES, type RubricId } from '../data/types';
 import {
+  ADSENSE_CONFIG,
+  ADSENSE_UI_COPY,
+  DAILY_QUIZ_DATA,
+  LIVE_PREVIEW_LABELS,
+  PWA_UI_LABELS,
+  SUBSCRIBE_RSS_COPY,
+  THAILAND_SERVICE_BOX,
+} from '../data/editorialExtras';
+import {
+  buildRssFeedPublicUrl,
+  buildSubscribeMailtoUrl,
+  gradeQuizAnswers,
+  isValidAdSensePublisherId,
+  loadQuizAnswers,
+  saveQuizAnswers,
+  shouldLoadAdSense,
+} from './editorialExtrasLogic';
+import {
   ARTICLE_PAGES_DIR,
   buildArticleMetaDescription,
   buildArticleMetaTitle,
@@ -2234,4 +2252,138 @@ test('28. Zero third-party connections on initial load: fonts are self-hosted lo
     assert.doesNotMatch(html, /<img\b[^>]+src=["']https?:\/\//i, `${rel}: External <img src> found`);
   }
 });
+
+test('29. PWA offline assets, Thailand Service Box, Daily Quiz, Subscribe/RSS Box, and strict GDPR AdSense gating work 1:1 across all 7 languages, static editions, and article pages', () => {
+  const rootDir = path.resolve(import.meta.dirname, '../..');
+
+  // 1. All 7 languages have complete Service Box, Daily Quiz, Subscribe/RSS, PWA, Live Preview, and AdSense UI copy
+  const issueArticleIds = new Set(EDITIONS.de.rubrics.flatMap((r) => r.articles.map((a) => a.id)));
+  for (const lang of LANGUAGES) {
+    const code = lang.code;
+    const svc = THAILAND_SERVICE_BOX[code];
+    assert.ok(svc.heading.length > 0 && svc.holidays.length >= 2 && svc.visa.length >= 2 && svc.emergency.length >= 3, `${code}: incomplete Thailand Service Box`);
+    assert.match(svc.visa[0].label, /30/, `${code}: visa exemption must reflect current 30-day rule (since 15 Sept 2026)`);
+    assert.doesNotMatch(svc.visa[0].label, /60/, `${code}: visa exemption label must not advertise revoked 60-day stay`);
+    for (const num of svc.emergency) {
+      assert.ok(num.tel && /^\+?\d+$/.test(num.tel), `${code}: invalid tel ${num.tel}`);
+    }
+
+    const quiz = DAILY_QUIZ_DATA[code];
+    assert.equal(quiz.questions.length, 5, `${code}: expected 5 Daily Quiz questions`);
+    for (const q of quiz.questions) {
+      assert.equal(q.options.length, 3, `${code}/${q.id}: expected 3 quiz options`);
+      assert.ok(q.correctIndex >= 0 && q.correctIndex < 3, `${code}/${q.id}: invalid correctIndex`);
+      assert.ok(issueArticleIds.has(q.articleId), `${code}/${q.id}: articleId ${q.articleId} not found in Issue 11`);
+      assert.ok(q.explanation.length > 10, `${code}/${q.id}: missing explanation`);
+    }
+
+    const sub = SUBSCRIBE_RSS_COPY[code];
+    assert.ok(sub.heading.length > 0 && sub.rssButtonLabel.length > 0 && sub.copyRssLabel.length > 0, `${code}: incomplete Subscribe/RSS copy`);
+    assert.equal(buildRssFeedPublicUrl(code), `https://trindo.de/feed-${code}.xml`);
+    assert.match(buildSubscribeMailtoUrl(code), /^mailto:stephan@trindo\.de\?subject=/);
+
+    assert.ok(PWA_UI_LABELS[code].installButton.length > 0 && PWA_UI_LABELS[code].offlineBanner.length > 0, `${code}: incomplete PWA copy`);
+    assert.ok(LIVE_PREVIEW_LABELS[code].toggleToLiveLabel.length > 0 && LIVE_PREVIEW_LABELS[code].toggleToEditorLabel.length > 0, `${code}: incomplete Live Preview copy`);
+    assert.ok(ADSENSE_UI_COPY[code].adBadge.length > 0 && ADSENSE_UI_COPY[code].consentBlockedText.length > 0, `${code}: incomplete AdSense copy`);
+  }
+
+  // 2. Strict GDPR/TDDDG AdSense gating logic
+  assert.equal(isValidAdSensePublisherId(''), false);
+  assert.equal(isValidAdSensePublisherId('ca-pub-12345'), false);
+  assert.equal(isValidAdSensePublisherId('ca-pub-1234567890123456'), true);
+  const validCfg = {
+    publisherId: 'ca-pub-1234567890123456',
+    slots: { editionMid: '1234567890', editionBottom: '2345678901', articleMid: '3456789012' },
+  };
+  assert.equal(shouldLoadAdSense(null, 'editionMid', validCfg), false, 'Must NEVER load AdSense without consent');
+  assert.equal(shouldLoadAdSense(createConsentChoice('custom', { externalMedia: true, analyticsAds: false }), 'editionMid', validCfg), false, 'Must NEVER load AdSense when analyticsAds is false');
+  assert.equal(shouldLoadAdSense(createConsentChoice('all'), 'editionMid', ADSENSE_CONFIG), false, 'Default empty publisherId must NOT trigger AdSense script');
+  assert.equal(shouldLoadAdSense(createConsentChoice('all'), 'editionMid', validCfg), true, 'Valid config + explicit analyticsAds consent should allow AdSense');
+
+  // 3. Quiz grading & storage persistence
+  const deQuestions = DAILY_QUIZ_DATA.de.questions;
+  const mockStoreData: Record<string, string> = {};
+  const mockStorage = {
+    getItem: (k: string) => mockStoreData[k] ?? null,
+    setItem: (k: string, v: string) => {
+      mockStoreData[k] = v;
+    },
+    removeItem: (k: string) => {
+      delete mockStoreData[k];
+    },
+  };
+  const sampleAnswers = {
+    [deQuestions[0].id]: deQuestions[0].correctIndex,
+    [deQuestions[1].id]: (deQuestions[1].correctIndex + 1) % 3,
+  };
+  saveQuizAnswers('ausgabe-11', sampleAnswers, mockStorage);
+  const loaded = loadQuizAnswers('ausgabe-11', mockStorage);
+  assert.deepEqual(loaded, sampleAnswers);
+  const graded = gradeQuizAnswers(deQuestions, loaded);
+  assert.equal(graded.total, 5);
+  assert.equal(graded.answered, 2);
+  assert.equal(graded.correct, 1);
+  assert.equal(graded.completed, false);
+
+  // 4. PWA files exist in both public/ and ausgaben/ with valid PNG headers, manifest schema, and SW syntax
+  const pngFiles = ['apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'];
+  for (const dir of [path.join(rootDir, 'public'), path.join(rootDir, 'ausgaben')]) {
+    const manifestPath = path.join(dir, 'manifest.webmanifest');
+    assert.ok(fs.existsSync(manifestPath), `Missing ${manifestPath}`);
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    assert.ok(typeof manifest.id === 'string' && manifest.id.length > 0, 'manifest.id required');
+    assert.ok(typeof manifest.short_name === 'string' && manifest.short_name.length <= 12, 'manifest.short_name should be <= 12 chars');
+    assert.equal(manifest.display, 'standalone');
+    assert.ok(Array.isArray(manifest.icons) && manifest.icons.some((i: { sizes: string; purpose?: string }) => i.sizes === '192x192'));
+    assert.ok(manifest.icons.some((i: { sizes: string; purpose?: string }) => i.sizes === '512x512' && i.purpose === 'any'));
+    assert.ok(manifest.icons.some((i: { sizes: string; purpose?: string }) => i.sizes === '512x512' && i.purpose === 'maskable'));
+
+    const swPath = path.join(dir, 'sw.js');
+    assert.ok(fs.existsSync(swPath), `Missing ${swPath}`);
+    const swCode = fs.readFileSync(swPath, 'utf8');
+    assert.doesNotThrow(() => new vm.Script(swCode), `${swPath}: syntax error`);
+    assert.ok(fs.existsSync(path.join(dir, 'icon.svg')), `Missing ${path.join(dir, 'icon.svg')}`);
+
+    for (const png of pngFiles) {
+      const p = path.join(dir, png);
+      assert.ok(fs.existsSync(p), `Missing ${p}`);
+      const bytes = fs.readFileSync(p);
+      assert.ok(bytes.length > 200, `${p}: PNG unexpectedly tiny`);
+      assert.equal(bytes[0], 0x89, `${p}: invalid PNG header`);
+      assert.equal(bytes[1], 0x50, `${p}: invalid PNG header`);
+      assert.equal(bytes[2], 0x4e, `${p}: invalid PNG header`);
+      assert.equal(bytes[3], 0x47, `${p}: invalid PNG header`);
+    }
+  }
+
+  // 5. All 7 static editions and sample standalone article pages render all new sections cleanly with zero third-party script tags
+  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-11', ARTICLE_PAGES_DIR);
+  const sampleArticleFiles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.html')).slice(0, 7);
+  const targets = [
+    ...LANGUAGES.map((l) => ({
+      label: `edition-${l.code}`,
+      html: fs.readFileSync(path.join(rootDir, `ausgaben/ausgabe-11/thailand-aktuell-${l.code}.html`), 'utf8'),
+      expectedManifest: 'href="../manifest.webmanifest"',
+    })),
+    ...sampleArticleFiles.map((f) => ({
+      label: `article-${f}`,
+      html: fs.readFileSync(path.join(articleDir, f), 'utf8'),
+      expectedManifest: 'href="../../manifest.webmanifest"',
+    })),
+  ];
+
+  for (const t of targets) {
+    assert.ok(t.html.includes(t.expectedManifest), `${t.label}: missing PWA manifest link`);
+    assert.match(t.html, /data-testid="pwa-install-button"/, `${t.label}: missing PWA install button`);
+    assert.match(t.html, /data-testid="thailand-service-box"/, `${t.label}: missing Thailand Service Box`);
+    assert.match(t.html, /data-testid="daily-quiz-section"/, `${t.label}: missing Daily Quiz section`);
+    assert.match(t.html, /data-testid="subscribe-rss-box"/, `${t.label}: missing Subscribe/RSS box`);
+    assert.match(t.html, /data-ta-ad-slot="/, `${t.label}: missing GDPR AdSense slot container`);
+    assert.doesNotMatch(t.html, /<script\b[^>]+pagead2\.googlesyndication\.com/i, `${t.label}: AdSense script tag must NOT be statically embedded`);
+    for (const m of t.html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => new vm.Script(m[1]), `${t.label}: inline script syntax error`);
+    }
+  }
+});
+
 

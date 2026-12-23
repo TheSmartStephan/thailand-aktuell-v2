@@ -75,6 +75,17 @@ import {
   buildThailandMapRegions,
   resolveMapRegion,
 } from './thailandMap';
+import {
+  buildConsentAdSlotHtml,
+  buildDailyQuizHtml,
+  buildPwaHeadTags,
+  buildPwaModalAndOfflineBannerHtml,
+  buildPwaTopBarButtonHtml,
+  buildStaticExtrasCss,
+  buildStaticExtrasRuntimeScript,
+  buildSubscribeRssBoxHtml,
+  buildThailandServiceBoxHtml,
+} from './staticEditorialExtras';
 
 function escapeHtml(str: string): string {
   return str
@@ -149,6 +160,8 @@ export interface StandaloneHtmlOptions {
   stripUnfilledPlaceholders?: boolean;
   /** Relative path to self-hosted local fonts stylesheet (zero third-party requests). */
   fontsHref?: string;
+  /** Relative path prefix for PWA manifest, icons and service worker (e.g. '../' or ''). */
+  pwaAssetPrefix?: string;
 }
 
 export function buildStandaloneEditionHtml(
@@ -178,10 +191,17 @@ export function buildStandaloneEditionHtml(
   const fontsHref =
     options.fontsHref ??
     (archiveLinkContext === 'archive-issue' ? '../fonts/fonts.css' : 'ausgaben/fonts/fonts.css');
-  const rssFeedHref =
-    archiveLinkContext === 'archive-issue'
-      ? `../feed-${edition.lang}.xml`
-      : `feed-${edition.lang}.xml`;
+  const pwaAssetPrefix =
+    options.pwaAssetPrefix ??
+    (archiveLinkContext === 'archive-issue' ? '../' : '');
+  const feedPrefix =
+    options.pwaAssetPrefix !== undefined
+      ? options.pwaAssetPrefix
+      : archiveLinkContext === 'archive-issue'
+        ? '../'
+        : '';
+  const rssFeedHref = `${feedPrefix}feed-${edition.lang}.xml`;
+  const swPath = `${pwaAssetPrefix}sw.js`;
   const totalArticlesCount = edition.rubrics.reduce((sum, r) => sum + r.articles.length, 0);
   const archivedIssues =
     options.archivedIssues && options.archivedIssues.length > 0
@@ -546,7 +566,7 @@ export function buildStandaloneEditionHtml(
             ${bottomArticlesHtml}
           </div>
           ${mediaSatireRowHtml}
-        </section>`;
+        </section>${rIdx === 3 ? `\n        ${buildConsentAdSlotHtml(edition.lang, 'editionMid')}` : ''}`;
     })
     .join('\n');
 
@@ -1122,6 +1142,7 @@ ${hreflangLinksHtml}
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(edition.metaTitle)} (RSS)" href="${escapeHtml(rssFeedHref)}" />
   <script type="application/ld+json">${serializedJsonLd}</script>
   <link rel="stylesheet" href="${escapeHtml(fontsHref)}" />
+  ${buildPwaHeadTags(pwaAssetPrefix)}
   <script>
     (function(){try{var raw=localStorage.getItem(${JSON.stringify(READING_PREFS_STORAGE_KEY)});if(!raw)return;var p=JSON.parse(raw);if(p&& (p.theme==='paper'||p.theme==='sepia'||p.theme==='dark')){document.documentElement.setAttribute('data-reading-theme',p.theme);}if(p&&(p.fontSize==='sm'||p.fontSize==='md'||p.fontSize==='lg'||p.fontSize==='xl')){document.documentElement.setAttribute('data-reading-size',p.fontSize);}}catch(e){}})();
   </script>
@@ -1702,6 +1723,7 @@ ${hreflangLinksHtml}
       .rubric { page-break-before:auto; }
       article, figure, aside { break-inside:avoid; }
     }
+    ${buildStaticExtrasCss()}
   </style>
 </head>
 <body id="top" data-active-lang="${edition.lang}">
@@ -1713,6 +1735,7 @@ ${hreflangLinksHtml}
       </div>
       <div class="bar-actions">
         <span class="meta-mono">${escapeHtml(ui.dateLine)}</span>
+        ${buildPwaTopBarButtonHtml(edition.lang)}
         <button type="button" class="print-btn no-print" onclick="window.print()">${escapeHtml(ui.printPdfButton)}</button>
       </div>
     </nav>
@@ -1933,6 +1956,11 @@ ${
       </div>
       ${rubricsHtml}
     </main>
+
+    ${buildThailandServiceBoxHtml(edition.lang, false)}
+    ${buildDailyQuizHtml(edition.lang, edition, { issueSlug: currentIssueSlug })}
+    ${buildSubscribeRssBoxHtml(edition.lang, feedPrefix, false)}
+    ${buildConsentAdSlotHtml(edition.lang, 'editionBottom')}
 
     ${archiveSectionHtml}
 
@@ -4471,6 +4499,8 @@ ${consentBannerAndModalHtml}
   <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->`
       : ''
   }
+  ${buildPwaModalAndOfflineBannerHtml(edition.lang)}
+  ${buildStaticExtrasRuntimeScript(edition.lang, { issueSlug: currentIssueSlug, swPath })}
 </body>
 </html>`;
 }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="THAILAND AKTUELL">
+  <rect width="512" height="512" fill="#161412" />
+  <rect x="24" y="24" width="464" height="464" fill="#F8F5EE" stroke="#8B1E24" stroke-width="10" />
+  <rect x="48" y="56" width="416" height="14" fill="#161412" />
+  <rect x="48" y="80" width="416" height="5" fill="#8B1E24" />
+  <text x="256" y="308" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="214" letter-spacing="-8" fill="#161412">TA</text>
+  <rect x="48" y="358" width="416" height="6" fill="#8B1E24" />
+  <text x="256" y="416" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="38" letter-spacing="10" fill="#161412">THAILAND AKTUELL</text>
+  <rect x="48" y="442" width="416" height="10" fill="#161412" />
+</svg>

@@ -1466,6 +1466,23 @@ export function syncCurrentIssueArchive(
     }
   }
 
+  // Sync PWA manifest, offline service worker and local icons into ausgaben/ (GitHub Pages root)
+  const pwaAssetNames = [
+    'manifest.webmanifest',
+    'sw.js',
+    'icon.svg',
+    'apple-touch-icon.png',
+    'pwa-192x192.png',
+    'pwa-512x512.png',
+    'pwa-maskable-512x512.png',
+  ];
+  for (const assetName of pwaAssetNames) {
+    const srcAsset = path.join(rootDir, 'public', assetName);
+    if (fs.existsSync(srcAsset)) {
+      fs.copyFileSync(srcAsset, path.join(archiveRoot, assetName));
+    }
+  }
+
   // Write shared-media.js inside ausgaben/ausgabe-N/
   fs.writeFileSync(
     path.join(issueDir, 'shared-media.js'),
