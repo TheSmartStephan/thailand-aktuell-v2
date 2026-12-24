@@ -1,12 +1,14 @@
 /* THAILAND AKTUELL — Offline-First Broadsheet Service Worker (100% local, zero third-party requests) */
-const CACHE_VERSION = 'thailand-aktuell-pwa-v1';
+const CACHE_VERSION = 'thailand-aktuell-pwa-v3';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
+  '/favicon.png',
   '/icon.svg',
   '/apple-touch-icon.png',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
+  '/img/logo-emblem.png',
   '/fonts/fonts.css',
 ];
 

@@ -16,7 +16,7 @@ function main() {
   const cartoonTarget = path.join(imgDir, 'cartoon.jpg');
   const cartoonSource = path.join(
     ROOT_DIR,
-    'src/assets/images/thai_free_motorway_cartoon_1798013510269.jpg'
+    'src/assets/images/thai_winter_frost_cartoon_1798106227039.jpg'
   );
   if (fs.existsSync(cartoonSource)) {
     fs.copyFileSync(cartoonSource, cartoonTarget);

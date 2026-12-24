@@ -414,6 +414,111 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 12,
+    slug: 'ausgabe-12',
+    isoDate: '2026-12-24',
+    dateLine: 'Donnerstag, 24. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 12 · Donnerstag, 24. Dezember 2026',
+    leadHeadline: '46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 12',
+        dateLine: 'Donnerstag, 24. Dezember 2026',
+        leadHeadline: '46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest',
+        rubricHeadlines: {
+          ueberregional: [
+            '46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest',
+            'Gegenwind für Washingtons Zölle: Thailand fordert bis 5. Januar Ausnahmen für sieben Produktgruppen',
+            '66.800 Euro ungemeldet im Gepäck: Zoll am Flughafen Suvarnabhumi beschlagnahmt 2,51 Millionen Baht Bargeld',
+            'Zwei Jahre Haft nach Paragraf 112 und Beweise zur Senatswahl: Juristischer Paukenschlag vor den Feiertagen',
+            'Kälteschub ab 27. Dezember und „Amazing Thailand Countdown“ in Ayutthaya: Königreich rüstet für Silvester',
+          ],
+          bangkok: [
+            'Feinstaub-Glocke zu Heiligabend: PM2.5 überschreitet Grenzwerte in 23 Bangkoker Bezirken',
+            'Nach 17 Jahren auf der Flucht: Einwanderungspolizei fasst 65-jährigen Südkoreaner auf Bangkoker Baustelle',
+            'Lichtkunst statt Baustellenlärm: Historisches Mahakan-Fort lädt zu drei kostenlosen Weihnachts-Abenden',
+            'Paris Hilton im Chud Thai am Wat Arun: Viral-Hit beschert Bangkoks Tempeln zusätzlichen Festtags-Glanz',
+            'Springflut am Chao Phraya und Notausgang-Debatte im Flugzeug: Was Bangkoks Reisende jetzt wissen müssen',
+          ],
+          pattaya: [
+            'Sechster Tag der Suche vor Koh Sak: Ermittler befragen Tauchguide nach Verschwinden von 31-jähriger Inderin',
+            'Tödlicher Motorradunfall auf der Jomtien Second Road: 64-jähriger Niederländer kommt ums Leben',
+            'Sneaker-Boom durch US-Marines: Warum Pattayas Schuhläden über Weihnachten Sonderschichten fahren',
+            'Razzia gegen Online-Glücksspiel und schärfere Parkregeln: Pattaya zieht die Ordnungsschraube an',
+            'Weihnachts-Hilfe von Rotary und Gala-Countdowns am Golf: Pattaya zwischen Besinnlichkeit und Hochsaison',
+          ],
+          'koh-samui': [
+            '95.000 Baht pro Nacht trotz Abrissverfügung: Ombudsmann zwingt Behörden auf Koh Samui zum Handeln',
+            'Weihnachtsabend in Fisherman’s Village und Lamai: Nachtmärkte und Resorts im vollen Festtags-Takt',
+            'Wellenwarnung im Golf trifft Festtags-Fähren: TMD mahnt Kleinboote zwischen Samui, Phangan und Festland zur Vorsicht',
+            'Nach der 500-Meter-Schwimmflucht vor Koh Phangan: Justiz und Vermieter ziehen Bilanz zum Rollerdiebstahl',
+            'Druck auf Surat Thani vor dem Jahreswechsel: Warum illegaler Hangbau Samuis Ruf bedroht',
+          ],
+          'koh-chang': [
+            '„Koh Kood bleibt thailändisch“: Premier Anutin schließt schnelle Grenzöffnung in Trat aus',
+            'Laufen statt Glühwein: „Koh Chang Bikini Run“ lockt an Heiligabend an den Kai Bae Beach',
+            '100 Milliarden Baht Handelsverlust an der Ostgrenze: Trats Betriebe fordern Klarheit',
+            'Volle Fähren nach Koh Chang, Koh Kood und Koh Mak: Über 90 Prozent Belegung zum Fest',
+            'Küstenerosion und rote Flaggen im Blick: Inselschutz zwischen Traumstrand und Nordostwind',
+          ],
+          phuket: [
+            'Touristenpolizei sucht vermisste Amerikanerin am Kata Beach – dringender Zeugenaufruf auf Phuket',
+            'Schwarzes Abwasser am Bang Tao Beach: Gemeinde Cherng Talay erklärt Ursache nach Starkregen',
+            'Ex-Gouverneur Chotnarin schlägt juristisch zurück: Verleumdungsklage gegen Abgeordneten und Facebook-Seiten',
+            'Tödlicher Stromschlag in Kamala, Unfall am Patong Hill – und 60.000 Baht für „Phuket Eye“',
+            'Spendenaufruf für schwer verletzten Schotten und „Christmas Beach Fest“ in Laguna',
+          ],
+          'chiang-mai': [
+            'Minus ein Grad am Boden: Zweiter Raureif der Saison verzaubert den Gipfel des Doi Inthanon',
+            'Anhörungen zu Kok, Sai und Ruak: Nordthailand will Giftflüsse zu Kontrollzonen erklären',
+            'Mais für Fleisch, Rauch für die Stadt: Studie beleuchtet verborgene Lieferketten hinter Chiang Mais Smog',
+            'Kurioser Stammgast im Nudellokal: Ausländer isst wiederholt Reste fremder Tische in Chiang Mai',
+            'Kabel unter die Erde in Nimman und neues Königliches Denkmal in Chiang Rai: Der Norden rüstet für Neujahr',
+          ],
+          isaan: [
+            '196 Kilometer freie Fahrt ab 25. Dezember: Motorway M6 nach Korat öffnet rund um die Uhr und mautfrei',
+            'Trauer in Korat: Angeschossener Verkehrspolizist Pol. Lt. Wutthi erliegt seinen Verletzungen',
+            'Verzweifelter Appell einer Mutter: Suche nach Mörder der 20-jährigen Studentin „Nong Ice“ in Korat',
+            'Bis zu sieben Grad kälter ab 27. Dezember: Isaan vor dem stärksten Kälte-Einbruch der Weihnachtswoche',
+            'The Mall Korat bleibt offen und Gartenbau-Expo in Udon Thani rüstet nach: Rückenwind für den Nordosten',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 12',
+        dateLine: 'วันพฤหัสบดีที่ 24 ธันวาคม 2569',
+        leadHeadline: 'อายัด 46 ล้านบาท: ดีเอสไอ-สอบสวนกลาง บุกรวบ “กัน จอมพลัง” ย่านปิ่นเกล้า แจ้งข้อหาฉ้อโกงประชาชนและฟอกเงิน',
+      },
+      en: {
+        issueLabel: 'Issue No. 12',
+        dateLine: 'Thursday, 24 December 2026',
+        leadHeadline: '46 Million Baht Frozen: DSI and CIB Arrest Star Influencer “Gun Jompalang” in Bangkok',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 12',
+        dateLine: 'Четверг, 24 декабря 2026 г.',
+        leadHeadline: 'Заморожены 46 млн бат: DSI и CIB задержали в Бангкоке популярного блогера «Ган Джомпаланга»',
+      },
+      zh: {
+        issueLabel: '第 12 期',
+        dateLine: '2026年12月24日 星期四',
+        leadHeadline: '4,600 万泰铢遭冻结：泰国 DSI 与中央调查局在曼谷逮捕知名网红“Gun Jompalang”',
+      },
+      fr: {
+        issueLabel: 'Édition n° 12',
+        dateLine: 'Jeudi 24 décembre 2026',
+        leadHeadline: '46 millions de bahts gelés : le DSI et le CIB arrêtent l’influenceur vedette « Gun Jompalang » à Bangkok',
+      },
+      es: {
+        issueLabel: 'Edición n.º 12',
+        dateLine: 'Jueves, 24 de diciembre de 2026',
+        leadHeadline: '46 millones de baht congelados: el DSI y el CIB detienen al célebre influencer «Gun Jompalang» en Bangkok',
+      },
+    },
+  },
+  {
     issueNumber: 11,
     slug: 'ausgabe-11',
     isoDate: '2026-12-23',

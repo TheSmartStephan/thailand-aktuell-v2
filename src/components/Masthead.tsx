@@ -178,9 +178,20 @@ export function Masthead({
           <span>{ui.dateLine}</span>
         </div>
 
-        <h1 className="font-display font-black tracking-[0.04em] text-[#161412] leading-none text-[clamp(2.35rem,5.5vw,4.5rem)]">
-          {ui.mastheadTitle}
-        </h1>
+        <div className="inline-flex items-center justify-center gap-2.5 sm:gap-4 md:gap-5 max-w-full">
+          <img
+            src="/img/logo-emblem.png"
+            alt=""
+            width={60}
+            height={60}
+            referrerPolicy="no-referrer"
+            data-testid="masthead-logo-emblem"
+            className="w-9 h-9 sm:w-13 sm:h-13 md:w-[58px] md:h-[58px] rounded-[9px] sm:rounded-[10px] shrink-0 shadow-[0_2px_6px_rgba(22,20,18,0.16)] ring-1 ring-[#161412]/15 select-none"
+          />
+          <h1 className="font-display font-black tracking-[0.03em] sm:tracking-[0.04em] text-[#161412] leading-none whitespace-nowrap text-[clamp(1.38rem,5.2vw,4.4rem)]">
+            {ui.mastheadTitle}
+          </h1>
+        </div>
 
         <p className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-[#8B1E24] mt-2.5 uppercase">
           {ui.mastheadSubtitle}

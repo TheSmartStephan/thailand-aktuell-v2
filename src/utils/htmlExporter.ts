@@ -1189,8 +1189,11 @@ ${hreflangLinksHtml}
     .archive-return-secondary:hover { background:var(--ink); color:var(--paper); }
     .masthead { text-align:center; padding:20px 0 14px; border-bottom:3px solid var(--ink); }
     .masthead-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; }
-    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4.3rem); margin:8px 0 4px; letter-spacing:.04em; line-height:1; }
-    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+    .masthead-title-row { display:inline-flex; align-items:center; justify-content:center; gap:16px; max-width:100%; margin:8px 0 4px; }
+    .masthead-emblem { width:58px; height:58px; border-radius:10px; flex-shrink:0; box-shadow:0 2px 6px rgba(22,20,18,.16); border:1px solid rgba(22,20,18,.14); }
+    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.38rem,5.1vw,4.3rem); margin:0; letter-spacing:.04em; line-height:1; white-space:nowrap; }
+    @media (max-width:600px) { .masthead-title-row { gap:10px; } .masthead-emblem { width:38px; height:38px; border-radius:8px; } .masthead h1 { letter-spacing:.025em; } }
+    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-top:6px; }
     .rubric-nav { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; padding:10px 4px; border-bottom:1px solid var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
     .rubric-nav a { text-decoration:none; color:var(--ink); }
     .rubric-nav a:hover { color:var(--accent); text-decoration:underline; }
@@ -1763,7 +1766,10 @@ ${
         <span>${escapeHtml(ui.editorInChiefLine)}</span>
         <span>${escapeHtml(ui.dateLine)}</span>
       </div>
-      <h1>${escapeHtml(ui.mastheadTitle)}</h1>
+      <div class="masthead-title-row">
+        <img src="img/logo-emblem.png" alt="" class="masthead-emblem" width="58" height="58" data-testid="masthead-logo-emblem" />
+        <h1>${escapeHtml(ui.mastheadTitle)}</h1>
+      </div>
       <div class="masthead-sub">${escapeHtml(ui.mastheadSubtitle)}</div>
     </header>
 
@@ -4499,7 +4505,7 @@ ${consentBannerAndModalHtml}
   <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->`
       : ''
   }
-  ${buildPwaModalAndOfflineBannerHtml(edition.lang)}
+  ${buildPwaModalAndOfflineBannerHtml(edition.lang, 'img/logo-emblem.png')}
   ${buildStaticExtrasRuntimeScript(edition.lang, { issueSlug: currentIssueSlug, swPath })}
 </body>
 </html>`;

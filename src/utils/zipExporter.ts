@@ -22,6 +22,7 @@ export interface ZipMediaMapping {
 
 export interface StaticZipAssets {
   cartoonBytes?: Uint8Array | null;
+  logoEmblemBytes?: Uint8Array | null;
   flags: Partial<Record<LangCode, string>>;
   readmeText?: string;
   /** Real image files already persisted in /img/ on disk (filename -> bytes) */
@@ -111,6 +112,9 @@ export function buildWebPackageZip(
   if (imgFolder) {
     if (staticAssets.cartoonBytes && staticAssets.cartoonBytes.byteLength > 0) {
       imgFolder.file('cartoon.jpg', staticAssets.cartoonBytes);
+    }
+    if (staticAssets.logoEmblemBytes && staticAssets.logoEmblemBytes.byteLength > 0) {
+      imgFolder.file('logo-emblem.png', staticAssets.logoEmblemBytes);
     }
     for (const lang of LANGUAGES) {
       const svg = staticAssets.flags[lang.code];
@@ -206,6 +210,7 @@ async function fetchStaticAssetsFromOrigin(
   const flags: Partial<Record<LangCode, string>> = {};
   const diskPhotos: Record<string, Uint8Array> = {};
   let cartoonBytes: Uint8Array | null = null;
+  let logoEmblemBytes: Uint8Array | null = null;
   let readmeText: string | undefined;
   let localVideo: { filename: string; bytes: Uint8Array } | null = null;
 
@@ -215,7 +220,7 @@ async function fetchStaticAssetsFromOrigin(
     const trimmed = rawVal.trim();
     if (/^\/?img\/[a-zA-Z0-9._-]+$/i.test(trimmed)) {
       const filename = trimmed.replace(/^\/?img\//i, '');
-      if (filename && filename !== 'cartoon.jpg') {
+      if (filename && filename !== 'cartoon.jpg' && filename !== 'logo-emblem.png') {
         photoPathsToFetch.add(filename);
       }
     }
@@ -233,6 +238,12 @@ async function fetchStaticAssetsFromOrigin(
       .then((res) => (res.ok ? res.arrayBuffer() : null))
       .then((buf) => {
         if (buf) cartoonBytes = new Uint8Array(buf);
+      })
+      .catch(() => {}),
+    fetch('/img/logo-emblem.png')
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((buf) => {
+        if (buf) logoEmblemBytes = new Uint8Array(buf);
       })
       .catch(() => {}),
     fetch('/img/README.txt')
@@ -299,6 +310,7 @@ async function fetchStaticAssetsFromOrigin(
   const pwaNames = [
     'manifest.webmanifest',
     'sw.js',
+    'favicon.png',
     'icon.svg',
     'apple-touch-icon.png',
     'pwa-192x192.png',
@@ -317,7 +329,7 @@ async function fetchStaticAssetsFromOrigin(
   }
 
   await Promise.all(tasks);
-  return { cartoonBytes, flags, readmeText, diskPhotos, localVideo, fonts, pwaFiles };
+  return { cartoonBytes, logoEmblemBytes, flags, readmeText, diskPhotos, localVideo, fonts, pwaFiles };
 }
 
 export async function downloadWebPackageZip(

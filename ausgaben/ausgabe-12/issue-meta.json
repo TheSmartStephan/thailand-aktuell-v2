@@ -1,0 +1,461 @@
+{
+  "issueNumber": 12,
+  "slug": "ausgabe-12",
+  "isoDate": "2026-12-24",
+  "dateLine": "Donnerstag, 24. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 12 · Donnerstag, 24. Dezember 2026",
+  "leadHeadline": "46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest",
+  "photoCount": 33,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 12",
+      "dateLine": "Donnerstag, 24. Dezember 2026",
+      "leadHeadline": "46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "46 Millionen Baht eingefroren: DSI und CIB nehmen Star-Influencer „Gun Jompalang“ in Bangkok fest",
+          "Gegenwind für Washingtons Zölle: Thailand fordert bis 5. Januar Ausnahmen für sieben Produktgruppen",
+          "66.800 Euro ungemeldet im Gepäck: Zoll am Flughafen Suvarnabhumi beschlagnahmt 2,51 Millionen Baht Bargeld",
+          "Zwei Jahre Haft nach Paragraf 112 und Beweise zur Senatswahl: Juristischer Paukenschlag vor den Feiertagen",
+          "Kälteschub ab 27. Dezember und „Amazing Thailand Countdown“ in Ayutthaya: Königreich rüstet für Silvester"
+        ],
+        "bangkok": [
+          "Feinstaub-Glocke zu Heiligabend: PM2.5 überschreitet Grenzwerte in 23 Bangkoker Bezirken",
+          "Nach 17 Jahren auf der Flucht: Einwanderungspolizei fasst 65-jährigen Südkoreaner auf Bangkoker Baustelle",
+          "Lichtkunst statt Baustellenlärm: Historisches Mahakan-Fort lädt zu drei kostenlosen Weihnachts-Abenden",
+          "Paris Hilton im Chud Thai am Wat Arun: Viral-Hit beschert Bangkoks Tempeln zusätzlichen Festtags-Glanz",
+          "Springflut am Chao Phraya und Notausgang-Debatte im Flugzeug: Was Bangkoks Reisende jetzt wissen müssen"
+        ],
+        "pattaya": [
+          "Sechster Tag der Suche vor Koh Sak: Ermittler befragen Tauchguide nach Verschwinden von 31-jähriger Inderin",
+          "Tödlicher Motorradunfall auf der Jomtien Second Road: 64-jähriger Niederländer kommt ums Leben",
+          "Sneaker-Boom durch US-Marines: Warum Pattayas Schuhläden über Weihnachten Sonderschichten fahren",
+          "Razzia gegen Online-Glücksspiel und schärfere Parkregeln: Pattaya zieht die Ordnungsschraube an",
+          "Weihnachts-Hilfe von Rotary und Gala-Countdowns am Golf: Pattaya zwischen Besinnlichkeit und Hochsaison"
+        ],
+        "koh-samui": [
+          "95.000 Baht pro Nacht trotz Abrissverfügung: Ombudsmann zwingt Behörden auf Koh Samui zum Handeln",
+          "Weihnachtsabend in Fisherman’s Village und Lamai: Nachtmärkte und Resorts im vollen Festtags-Takt",
+          "Wellenwarnung im Golf trifft Festtags-Fähren: TMD mahnt Kleinboote zwischen Samui, Phangan und Festland zur Vorsicht",
+          "Nach der 500-Meter-Schwimmflucht vor Koh Phangan: Justiz und Vermieter ziehen Bilanz zum Rollerdiebstahl",
+          "Druck auf Surat Thani vor dem Jahreswechsel: Warum illegaler Hangbau Samuis Ruf bedroht"
+        ],
+        "koh-chang": [
+          "„Koh Kood bleibt thailändisch“: Premier Anutin schließt schnelle Grenzöffnung in Trat aus",
+          "Laufen statt Glühwein: „Koh Chang Bikini Run“ lockt an Heiligabend an den Kai Bae Beach",
+          "100 Milliarden Baht Handelsverlust an der Ostgrenze: Trats Betriebe fordern Klarheit",
+          "Volle Fähren nach Koh Chang, Koh Kood und Koh Mak: Über 90 Prozent Belegung zum Fest",
+          "Küstenerosion und rote Flaggen im Blick: Inselschutz zwischen Traumstrand und Nordostwind"
+        ],
+        "phuket": [
+          "Touristenpolizei sucht vermisste Amerikanerin am Kata Beach – dringender Zeugenaufruf auf Phuket",
+          "Schwarzes Abwasser am Bang Tao Beach: Gemeinde Cherng Talay erklärt Ursache nach Starkregen",
+          "Ex-Gouverneur Chotnarin schlägt juristisch zurück: Verleumdungsklage gegen Abgeordneten und Facebook-Seiten",
+          "Tödlicher Stromschlag in Kamala, Unfall am Patong Hill – und 60.000 Baht für „Phuket Eye“",
+          "Spendenaufruf für schwer verletzten Schotten und „Christmas Beach Fest“ in Laguna"
+        ],
+        "chiang-mai": [
+          "Minus ein Grad am Boden: Zweiter Raureif der Saison verzaubert den Gipfel des Doi Inthanon",
+          "Anhörungen zu Kok, Sai und Ruak: Nordthailand will Giftflüsse zu Kontrollzonen erklären",
+          "Mais für Fleisch, Rauch für die Stadt: Studie beleuchtet verborgene Lieferketten hinter Chiang Mais Smog",
+          "Kurioser Stammgast im Nudellokal: Ausländer isst wiederholt Reste fremder Tische in Chiang Mai",
+          "Kabel unter die Erde in Nimman und neues Königliches Denkmal in Chiang Rai: Der Norden rüstet für Neujahr"
+        ],
+        "isaan": [
+          "196 Kilometer freie Fahrt ab 25. Dezember: Motorway M6 nach Korat öffnet rund um die Uhr und mautfrei",
+          "Trauer in Korat: Angeschossener Verkehrspolizist Pol. Lt. Wutthi erliegt seinen Verletzungen",
+          "Verzweifelter Appell einer Mutter: Suche nach Mörder der 20-jährigen Studentin „Nong Ice“ in Korat",
+          "Bis zu sieben Grad kälter ab 27. Dezember: Isaan vor dem stärksten Kälte-Einbruch der Weihnachtswoche",
+          "The Mall Korat bleibt offen und Gartenbau-Expo in Udon Thani rüstet nach: Rückenwind für den Nordosten"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 12",
+      "dateLine": "วันพฤหัสบดีที่ 24 ธันวาคม 2569",
+      "leadHeadline": "อายัดเงิน 46 ล้านบาท: ดีเอสไอ-ตำรวจสอบสวนกลางบุกรวบ “กัน จอมพลัง” ย่านปิ่นเกล้า",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "อายัดเงิน 46 ล้านบาท: ดีเอสไอ-ตำรวจสอบสวนกลางบุกรวบ “กัน จอมพลัง” ย่านปิ่นเกล้า",
+          "ไทยสู้กำแพงภาษีสหรัฐฯ ขีดเส้น 5 ม.ค. ยื่นขอเว้นภาษี 7 กลุ่มสินค้า ขณะ ธปท. คงดอกเบี้ย 1.00%",
+          "ยึดเงินสด 66,800 ยูโรคาสนามบินสุวรรณภูมิ หลังผู้โดยสารจากมุมไบเดินเข้าช่องเขียวไม่สำแดง",
+          "ศาลอาญาจำคุก 3 นักกิจกรรมคนละ 2 ปีคดี ม.112 ขณะศาลฎีการับหลักฐานปมทุจริตเลือก สว.",
+          "ลมหนาวจ่อลด 7 องศาเริ่ม 27 ธ.ค. พร้อม ททท. จัดใหญ่ “Amazing Thailand Countdown” ที่อยุธยา"
+        ],
+        "bangkok": [
+          "ฝุ่นพิษรับคริสต์มาสอีฟ: ค่า PM2.5 ในกรุงเทพฯ พุ่งเกินมาตรฐานพรวดเดียว 23 เขต",
+          "ปิดฉากหนีคดี 17 ปี: ตม. รวบชายเกาหลีใต้วัย 65 ปีคาไซต์ก่อสร้างบางขุนเทียน",
+          "แสงสีกลางกรุงเก่า: ป้อมมหากาฬจัดงาน “ศิลปะจับใจ” ชมไลท์อาร์ตคริสต์มาสฟรี 3 คืนรวด",
+          "“ปารีส ฮิลตัน” สวมชุดไทยถ่ายภาพวัดอรุณฯ ไวรัลสนั่นโลก ช่วยหนุนกระแสวันชุดไทยแห่งชาติ",
+          "เตือนน้ำทะเลหนุนเจ้าพระยาถึงต้นมกราคม พร้อมแจงชัดกติกาที่นั่งทางออกฉุกเฉินบนเครื่องบิน"
+        ],
+        "pattaya": [
+          "เข้าสู่วันที่ 6 ค้นหานักท่องเที่ยวหญิงอินเดียหายตัวขณะดำน้ำเกาะสาก ตำรวจสอบเข้มไกด์นำดำน้ำ",
+          "สลดถนนจอมเทียนสายสอง: ชายชาวดัตช์วัย 64 ปีประสบอุบัติเหตุจักรยานยนต์เสียชีวิตก่อนคริสต์มาส",
+          "นาวิกโยธินสหรัฐฯ ปลุกตลาดรองเท้าผ้าใบพัทยา ร้านสปอร์ตแวร์ขายดีจนหลายไซส์เกลี้ยงสต็อก",
+          "พัทยาคุมเข้มสองด้าน: บุกทลายรังพนันออนไลน์ชาวต่างชาติ พร้อมกวดขันจอดรถและหาบเร่รับไฮซีซัน",
+          "จากกล่องของขวัญโรตารีถึงดินเนอร์หรูริมผา: พัทยาผสานน้ำใจแบ่งปันและสีสันไฮซีซัน"
+        ],
+        "koh-samui": [
+          "ปล่อยเช่าคืนละ 95,000 บาททั้งที่โดนสั่งรื้อ: ผู้ตรวจการแผ่นดินขีดเส้นตายจี้ปมวิลล่าหรูเถื่อนเกาะสมุย",
+          "ค่ำคืนคริสต์มาสอีฟฟิชเชอร์แมนวิลเลจและละไมคึกคัก ไฟฟ้าน้ำประปาเสถียรพร้อมรับนักท่องเที่ยวแน่นเกาะ",
+          "เตือนคลื่นอ่าวไทยสูง 2–3 เมตรช่วงคริสต์มาส: เรือเฟอร์รี่ใหญ่ยังเดินเรือปกติแต่เรือเล็กงดออกฝั่ง",
+          "บทเรียนหลังหนุ่มญี่ปุ่นว่ายน้ำหนีตำรวจ 500 เมตรที่เกาะพะงัน: ร้านเช่ารถตื่นตัวคุมเข้มพาสปอร์ตและจีพีเอส",
+          "แรงกดดันถาโถมสุราษฎร์ธานีก่อนปีใหม่: กฎหมายคุมสิ่งก่อสร้างบนไหล่เขาคือชี้ชะตาอนาคตสมุย"
+        ],
+        "koh-chang": [
+          "“เกาะกูดเป็นของไทยแน่นอน” นายกฯ อนุทินลงพื้นที่ตราดดับข่าวลือเปิดด่านชายแดนกัมพูชาเร่งด่วน",
+          "วิ่งริมทะเลรับคริสต์มาสอีฟ: “Koh Chang Bikini Run” คึกคักหาดไก่แบ้ นักท่องเที่ยวร่วมแจมหลายร้อยชีวิต",
+          "พิษปิดด่านชายแดนตะวันออกสูญการค้าเกือบแสนล้านบาท ผู้ประกอบการตราดวอนรัฐเร่งสร้างความชัดเจน",
+          "เรือเฟอร์รี่เกาะช้าง-เกาะกูดแน่นขนัด ยอดจองที่พักพุ่งเกิน 90% รับวันหยุดคริสต์มาส",
+          "จับตาการกัดเซาะชายฝั่งและธงแดงทะเลตราด ทางการเร่งแผนจัดการชายหาดยั่งยืนรับลมมรสุม"
+        ],
+        "phuket": [
+          "ตำรวจท่องเที่ยวภูเก็ตเร่งตามหาสาวอเมริกันวัย 27 ปีหายตัวปริศนาย่านหาดกะตะ วอนพลเมืองดีแจ้งเบาะแส",
+          "น้ำเสียสีดำไหลลงหาดบางเทา: อบต.เชิงทะเลแจงเกิดจากฝนตกหนักล้นระบบระบายน้ำ ท่ามกลางเสียงจี้ขยายท่อ",
+          "อดีตผู้ว่าฯ ภูเก็ต “โชตินรินทร์” ฟ้องกลับ สส. และเพจดัง หลังถูกย้ายด่วนเข้ากรุง",
+          "สลดไฟดูดแรงงานที่กมลา รถล้มเขาป่าตอง และทูตจีนมอบ 6 หมื่นบาทหนุนกล้อง “Phuket Eye”",
+          "ระดมทุน 6 หมื่นปอนด์ช่วยหนุ่มสกอตแลนด์โคม่าบนภูเก็ต คู่สีสัน “Christmas Beach Fest” หาดลากูน่า"
+        ],
+        "chiang-mai": [
+          "ยอดหญ้าติดลบ 1 องศา! “เหมยขาบ” ระลอกสองของฤดูอวดโฉมขาวโพลนบนดอยอินทนนท์รับคริสต์มาสอีฟ",
+          "เชียงใหม่เปิดรับฟังความเห็นประกาศลุ่มน้ำกก-สาย-รวกเป็นเขตควบคุมมลพิษ รับมือสารพิษข้ามพรมแดน",
+          "ข้าวโพดเลี้ยงสัตว์แลกควันพิษ: รายงานสืบสวนชี้ห่วงโซ่เนื้อสัตว์คือแรงขับเคลื่อนเบื้องหลังปัญหาเผาป่าภาคเหนือ",
+          "ลูกค้าสุดแปลกกลางเมืองเชียงใหม่: ชายต่างชาติเดินกินเศษก๋วยเตี๋ยวเหลือตามโต๊ะหลายสาขาจนร้านต้องขอคำแนะนำ",
+          "นำสายไฟลงดินย่านนิมมานฯ พร้อมเปิดศาลาเฉลิมพระเกียรติใหม่ที่เชียงราย: ภาคเหนือพร้อมเต็มสูบรับปีใหม่"
+        ],
+        "isaan": [
+          "วิ่งฟรี 196 กม. ตลอด 24 ชม.! เปิดมอเตอร์เวย์ M6 บางปะอิน–โคราช เต็มสายเริ่ม 25 ธันวาคมนี้",
+          "ชาวโคราชอาลัย “ร.ต.ท.วุฒิ” ตำรวจจราจรเหยื่อกระสุนด่านตรวจแอลกอฮอล์เสียชีวิตแล้วหลังสู้ 6 วัน",
+          "แม่ “น้องไอซ์” นักศึกษาสาวโคราชวัย 20 ปีร่ำไห้วอนสังคมช่วยแจ้งเบาะแส ล่าฆาตกรโหดหลังผ่านมา 1 สัปดาห์",
+          "อีสานเตรียมรับลมหนาวแรงสุดรอบสัปดาห์คริสต์มาส อุณหภูมิวูบ 3–7 องศาเริ่ม 27 ธ.ค. นี้",
+          "เดอะมอลล์ โคราชยันเปิดต่อไม่ปิดตัว ด้านมหกรรมพืชสวนโลกอุดรธานีปรับโฉมรับคลื่นนักท่องเที่ยวปีใหม่"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 12",
+      "dateLine": "Thursday, 24 December 2026",
+      "leadHeadline": "46 Million Baht Frozen: DSI and CIB Arrest Star Influencer “Gun Jompalang” in Bangkok",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "46 Million Baht Frozen: DSI and CIB Arrest Star Influencer “Gun Jompalang” in Bangkok",
+          "Pushback Against US Tariffs: Thailand Seeks Exemptions for Seven Product Groups by 5 January",
+          "€66,800 Undeclared in Luggage: Suvarnabhumi Customs Seize 2.51 Million Baht in Cash",
+          "Two-Year Article 112 Sentences and Senate-Rigging Evidence: Judicial Double Punch Before the Holidays",
+          "Cold Surge From 27 December and “Amazing Thailand Countdown” in Ayutthaya: Kingdom Gears Up for New Year"
+        ],
+        "bangkok": [
+          "Christmas Eve Smog Blanket: PM2.5 Exceeds Safe Limits Across 23 Bangkok Districts",
+          "Caught After 17 Years on the Run: Immigration Nab 65-Year-Old South Korean at Bangkok Construction Site",
+          "Light Art Instead of Mall Crowds: Historic Mahakan Fort Hosts Three Free Festive Nights",
+          "Paris Hilton in Chud Thai at Wat Arun: Viral Photos Give Bangkok’s Temples Extra Festive Glow",
+          "Chao Phraya High-Tide Alert and Airline Exit-Row Rules: Practical Briefings for Bangkok Travellers"
+        ],
+        "pattaya": [
+          "Sixth Day of Search off Koh Sak: Police Question Dive Guide After 31-Year-Old Indian Tourist Vanishes",
+          "Fatal Motorbike Crash on Jomtien Second Road Claims Life of 64-Year-Old Dutch Tourist",
+          "US Marines Trigger Sneaker Boom: Why Pattaya’s Shoe Shops Are Working Overtime This Christmas",
+          "Online Gambling Raids and Stricter Parking Rules: Pattaya Tightens Civic Order for Peak Week",
+          "Rotary Holiday Charity Meets Oceanfront Countdown Galas: Pattaya’s Two Festive Faces"
+        ],
+        "koh-samui": [
+          "95,000 Baht a Night Despite Demolition Orders: Ombudsman Forces Action on Illegal Koh Samui Villas",
+          "Christmas Eve at Fisherman’s Village and Lamai: Night Markets and Resorts Hit Peak Stride",
+          "Gulf Wave Warning Meets Holiday Ferries: TMD Advises Small Boats Around Samui and Phangan to Stay Ashore",
+          "After the 500-Metre Sea Swim Escape on Koh Phangan: Rental Shops Tighten Scooter Security",
+          "Year-End Pressure on Surat Thani: Why Illegal Hillside Construction Threatens Samui’s Future"
+        ],
+        "koh-chang": [
+          "“Koh Kood Belongs to Thailand”: PM Anutin Rules Out Early Border Checkpoint Reopening in Trat",
+          "Running Instead of Mulled Wine: “Koh Chang Bikini Run” Energises Kai Bae Beach on Christmas Eve",
+          "100 Billion Baht in Lost Border Trade: Trat Businesses Press Bangkok for Clarity",
+          "Packed Ferries to Koh Chang, Koh Kood and Koh Mak: Over 90% Occupancy for the Holidays",
+          "Coastal Erosion and Red Flags in Focus: Protecting Trat’s Shorelines Amid Winter Winds"
+        ],
+        "phuket": [
+          "Tourist Police Search for Missing American Woman Near Kata Beach—Urgent Public Appeal on Phuket",
+          "Black Runoff at Bang Tao Beach: Cherng Talay Chief Blames Downpours for Overwhelmed Drains",
+          "Transferred Phuket Governor Chotnarin Strikes Back With Defamation Lawsuits Against Critics",
+          "Fatal Electrocution in Kamala, Patong Hill Crash—and 60,000 Baht Boost for “Phuket Eye” Cameras",
+          "Emergency Appeal for Critically Injured Scottish Tourist Meets Laguna’s “Christmas Beach Fest”"
+        ],
+        "chiang-mai": [
+          "Minus One Degree on the Grass: Season’s Second Frost Blankets Doi Inthanon Summit",
+          "Public Hearings on Kok, Sai and Ruak Rivers: North Moves to Declare Pollution Control Zones",
+          "Feed Corn for Meat, Smoke for the City: Report Traces Hidden Supply Chains Behind Chiang Mai’s Haze",
+          "Unusual Regular at Chiang Mai Noodle Shop: Foreigner Repeatedly Eats Leftovers Off Uncleared Tables",
+          "Underground Cables in Nimman and New Royal Pavilion in Chiang Rai: North Polishes Up for 2027"
+        ],
+        "isaan": [
+          "196 Kilometres Free From 25 December: Entire M6 Motorway to Korat Opens 24/7 Toll-Free",
+          "Grief in Korat: Traffic Officer Pol. Lt. Wutthi Dies Six Days After Checkpoint Shooting",
+          "Mother’s Heartfelt Plea: Police Search Continues for Killer of 20-Year-Old Student “Nong Ice”",
+          "Up to 7°C Colder From 27 December: Isaan Braces for Sharpest Drop of the Holiday Week",
+          "The Mall Korat Stays Open and Udon Thani Expo Upgrades: Fresh Momentum Across Isaan"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 12",
+      "dateLine": "Четверг, 24 декабря 2026 г.",
+      "leadHeadline": "Заморожены 46 млн бат: DSI и CIB арестовали в Бангкоке звёздного блогера «Гана Джомпаланга»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Заморожены 46 млн бат: DSI и CIB арестовали в Бангкоке звёздного блогера «Гана Джомпаланга»",
+          "Ответ на тарифы США: Таиланд до 5 января запросит исключения по семи группам товаров",
+          "66 800 евро в чемодане без декларации: таможня Суварнабхуми изъяла 2,51 млн бат наличными",
+          "Два года тюрьмы по статье 112 и досье по выборам в Сенат: громкий судебный день перед праздниками",
+          "Похолодание с 27 декабря и «Amazing Thailand Countdown» в Аюттхае: страна готова к Новому году"
+        ],
+        "bangkok": [
+          "Смог к Сочельнику: уровень PM2.5 превысил безопасные нормы сразу в 23 районах Бангкока",
+          "Спустя 17 лет в бегах: иммиграционная полиция задержала 65-летнего южнокорейца на стройке в Бангкоке",
+          "Световое искусство вместо суеты моллов: исторический форт Махакан приглашает на три бесплатных рождественских вечера",
+          "Пэрис Хилтон в наряде Чуд Тай у храма Ват Арун: вирусные фото добавили блеска храмам Бангкока",
+          "Приливы на Чао Прайя и спор о местах у аварийного выхода в самолётах: памятка для путешественников Бангкока"
+        ],
+        "pattaya": [
+          "Шестой день поисков у острова Ко Сак: полиция допрашивает дайв-гида после исчезновения 31-летней туристки из Индии",
+          "Смертельное ДТП на Джомтьен Секонд Роуд: погиб 64-летний гражданин Нидерландов",
+          "Бум на кроссовки от морпехов США: почему обувные магазины Паттайи работают в усиленном режиме",
+          "Облавы на онлайн-казино и жёсткие правила парковки: Паттайя наводит порядок к Новому году",
+          "Благотворительность Rotary и распроданные гала-ужины у залива: два лица рождественской Паттайи"
+        ],
+        "koh-samui": [
+          "95 000 бат за ночь вопреки ордеру на снос: омбудсмен заставил власти Самуи действовать",
+          "Сочельник в Фишерманс-Виллидж и на Ламае: ночные рынки и курорты Самуи работают на полную мощность",
+          "Предупреждение о волнах в Сиамском заливе: TMD советует малым лодкам у Самуи и Пангана остаться в порту",
+          "После 500-метрового заплыва беглеца на Пангане: прокаты скутеров усиливают проверку паспортов и GPS-контроль",
+          "Давление на Сураттхани к Новому году: почему хаотичная застройка холмов угрожает будущему Самуи"
+        ],
+        "koh-chang": [
+          "«Ко Куд остаётся тайским»: премьер Анутин исключил поспешное открытие границы в Трате",
+          "Пробежка вместо глинтвейна: «Koh Chang Bikini Run» собрал в Сочельник сотни участников на пляже Кай Бэ",
+          "Потери торговли в 100 млрд бат на восточной границе: бизнес Трата просит ясности",
+          "Аншлаг на паромах к Ко Чангу, Ко Куду и Ко Маку: загрузка отелей превысила 90 %",
+          "Эрозия берегов и красные флаги: как Трат защищает райские пляжи от прихотей муссона"
+        ],
+        "phuket": [
+          "Туристическая полиция Пхукета ищет пропавшую американку на пляже Ката — срочное обращение к свидетелям",
+          "Чёрные стоки на пляже Банг Тао: муниципалитет Чернг Талай объяснил инцидент перегрузкой ливнёвки",
+          "Экс-губернатор Чотнарин наносит юридический ответ: иски о клевете против депутата и страниц в Facebook",
+          "Смертельный удар током в Камале, авария на Патонг-Хилл и 60 000 бат на проект «Phuket Eye»",
+          "Сбор 60 000 фунтов для шотландца в коме и «Christmas Beach Fest» в Лагуне"
+        ],
+        "chiang-mai": [
+          "Минус один на траве: второй иней сезона украсил вершину Дой Интанон в Сочельник",
+          "Слушания по рекам Кок, Сай и Руак: Север хочет объявить отравленные водоёмы зонами контроля загрязнения",
+          "Кукуруза для мяса, дым для города: исследование раскрыло скрытые цепочки поставок за смогом Чиангмая",
+          "Странный завсегдатай лапшичных: иностранец в Чиангмае раз за разом доедает остатки с чужих столов",
+          "Кабели под землю на Ниммане и новый Королевский павильон в Чианграе: Север обновляется к Новому году"
+        ],
+        "isaan": [
+          "196 километров свободной дороги с 25 декабря: автомагистраль M6 до Кората открывается круглосуточно и бесплатно",
+          "Скорбь в Корате: раненный на дежурстве инспектор дорожной полиции лейтенант Вуттхи скончался в больнице",
+          "Отчаянный призыв матери: в Корате ищут убийцу 20-летней студентки «Нонг Айс»",
+          "До семи градусов холоднее с 27 декабря: Исан готовится к главному похолоданию рождественской недели",
+          "The Mall Korat остаётся открытым, а садовая Экспо в Удонтхани обновила логистику: попутный ветер для Исана"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 12 期",
+      "dateLine": "2026年12月24日 星期四",
+      "leadHeadline": "4,600 万泰铢账户遭冻结：DSI 联合中央调查局在曼谷抓捕明星网红“Gun Jompalang”",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "4,600 万泰铢账户遭冻结：DSI 联合中央调查局在曼谷抓捕明星网红“Gun Jompalang”",
+          "硬刚华盛顿关税压力：泰国拟于 1 月 5 日前为七大类商品申请豁免，央行按兵不动守住 1.00% 利率",
+          "行李藏 66,800 欧元未申报：素万那普机场海关查扣 251 万泰铢现钞",
+          "三名活动人士依 112 条获刑两年，最高法院受理参议院选举舞弊证据材料",
+          "12 月 27 日强冷空气再降温 7 度，泰国旅游局力推大城古城“Amazing Thailand 跨年盛典”"
+        ],
+        "bangkok": [
+          "平安夜遭遇雾霾罩顶：曼谷 23 个区 PM2.5 集体超标，巴吞旺与农肯拉响橙色警报",
+          "隐姓埋名潜逃 17 年落网：泰国移民警察在曼谷建筑工地擒获 65 岁韩国籍诈骗通缉犯",
+          "用古堡光影告别商场人海：曼谷马哈甘古堡 12 月 25 至 27 日连办三晚免费圣诞光影节",
+          "帕丽斯·希尔顿携子女身着泰服打卡郑王庙刷屏全网，为“国家泰服日”送上最佳全球助攻",
+          "湄南河大潮预警延至明年一月初，泰航与亚航明晰航班紧急出口座位安全新解"
+        ],
+        "pattaya": [
+          "萨克岛外海搜救进入第六天：31 岁印度女游客潜水失踪，警方深查独归潜导",
+          "中天二路发生惨烈摩托碰撞：64 岁荷兰籍男子节前不幸身亡",
+          "美军水兵点燃芭堤雅球鞋抢购潮：海滩路运动鞋店圣诞前夜加班补货",
+          "扫荡跨国网赌窝点并严治违停占道：芭堤雅旺季双线拧紧“秩序螺丝”",
+          "扶轮社暖心送礼与海崖酒店圣诞晚宴售罄：芭堤雅展现温情与繁华双面魅力"
+        ],
+        "koh-samui": [
+          "领了拆除令竟照收每晚 9.5 万铢房费：国家监察专员限期责令苏梅岛严打违建豪宅",
+          "渔人村与拉迈夜市张灯结彩：苏梅岛供电平稳，海滨度假村满员共庆热带平安夜",
+          "泰国湾 2 至 3 米大浪警报持续：气象局呼吁苏梅与帕岸小型游船暂停出海",
+          "日本男子“海泳 500 米逃警”余波：帕岸与苏梅摩托租赁业掀起护照核验与 GPS 升级潮",
+          "岁末高压直指素叻他尼：严控山坡无序开发与码头安全决定海湾旺季成色"
+        ],
+        "koh-chang": [
+          "“阁骨岛永远属于泰国”：总理阿努廷亲赴达叻巡视，明确排除短期仓促重开泰柬口岸",
+          "不喝热红酒改跑热沙滩：“2026 象岛比基尼跑”平安夜燃爆卡贝海滩",
+          "东部口岸封闭造成近千亿泰铢年贸易损失，达叻商界期盼政策明朗与纾困支持",
+          "象岛、阁骨岛与玛岛圣诞入住率飙破九成，兰奥与兰索渡轮码头加开班次疏运自驾潮",
+          "直面海岸侵蚀与海滩红旗警示：达叻府探索兼顾美景与抗浪的可持续护岸之道"
+        ],
+        "phuket": [
+          "普吉旅游警察紧急搜寻卡塔海滩失联美国女游客，全岛征集目击线索",
+          "邦涛海滩惊现黑色污水入海：成塔莱镇政府归因暴雨溢流，基建滞后引发热议",
+          "遭急调曼谷的前普吉府尹强硬反击：起诉地方议员及多个脸书专页诽谤",
+          "卡马拉触电悲剧、芭东山摩托事故与中使馆捐赠 6 万铢助力“普吉之眼”监控网",
+          "亲友筹款 6 万英镑救治普吉昏迷苏格兰游客，拉古娜“海滩圣诞节”点亮西海岸"
+        ],
+        "chiang-mai": [
+          "草面跌破零下 1 度！茵他侬山平安夜迎来今冬第二场“白霜”，数千游客摸黑登顶追霜",
+          "清迈启动郭河、赛河与洛河公听会：泰北拟正式划定污染控制区应对跨境重金属隐患",
+          "饲料玉米换肉食，漫天烟霾留古城：环保调查揭开清迈烧荒季背后的商业供应链",
+          "清迈连锁面馆惊现“蹭残羹”洋面孔：外籍男子屡次专挑别桌剩面吃，店家求助部门妥善处置",
+          "宁曼路电缆入地露蓝天，清莱新王室纪念亭揭幕：泰北双城焕新迎接新年客潮"
+        ],
+        "isaan": [
+          "12 月 25 日起 196 公里全线免费通车！M6 邦巴因—呵叻高速 24 小时开放破解友谊路大拥堵",
+          "呵叻痛悼殉职交警：酒驾临检中枪的伍提中尉抢救六日后不幸离世",
+          "悲痛母亲含泪呼吁：呵叻 20 岁女学生“Nong Ice”遇害满一周，警方加紧摸排寻凶",
+          "12 月 27 日起直降 3 至 7 度：依善迎圣诞周最强冷空气，高海拔清晨恐重回个位数",
+          "呵叻 The Mall 打破停业传闻照常迎客，乌隆世界园博会优化接驳喜迎跨年热潮"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 12",
+      "dateLine": "Jeudi 24 décembre 2026",
+      "leadHeadline": "46 millions de bahts gelés : le DSI et le CIB arrêtent l’influenceur vedette « Gun Jompalang » à Bangkok",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "46 millions de bahts gelés : le DSI et le CIB arrêtent l’influenceur vedette « Gun Jompalang » à Bangkok",
+          "Face aux droits de douane américains : la Thaïlande demande d’ici le 5 janvier des exemptions pour sept filières",
+          "66 800 euros non déclarés en valise : la douane de Suvarnabhumi saisit 2,51 millions de bahts en espèces",
+          "Deux ans de prison sous l’article 112 et dossier sur l’élection sénatoriale : journée judiciaire électrique avant Noël",
+          "Chute des températures dès le 27 décembre et « Amazing Thailand Countdown » à Ayutthaya : le royaume prépare 2027"
+        ],
+        "bangkok": [
+          "Cloche de smog pour le réveillon : les particules PM2.5 dépassent les seuils dans 23 districts de Bangkok",
+          "Après 17 ans de cavale : la police de l’immigration arrête un Sud-Coréen de 65 ans sur un chantier de Bangkok",
+          "Art lumineux plutôt que foule des malls : le fort historique Mahakan offre trois soirées gratuites de Noël",
+          "Paris Hilton en Chud Thai au Wat Arun : un succès viral qui illumine les temples de Bangkok pour les fêtes",
+          "Grandes marées sur le Chao Phraya et débat sur les issues de secours en avion : le guide pratique des voyageurs"
+        ],
+        "pattaya": [
+          "Sixième jour de recherches près de Koh Sak : la police interroge le guide après la disparition d’une plongeuse indienne de 31 ans",
+          "Accident mortel de moto sur Jomtien Second Road : un Néerlandais de 64 ans perd la vie avant Noël",
+          "Ruée sur les baskets grâce aux Marines américains : les boutiques de chaussures de Pattaya tournent à plein régime",
+          "Raids contre les jeux en ligne illégaux et stationnement strict : Pattaya serre la vis pour la haute saison",
+          "Cadeaux solidaires du Rotary et galas complets face au golfe : Pattaya entre générosité et haute saison"
+        ],
+        "koh-samui": [
+          "95 000 bahts la nuit malgré un ordre de démolition : le Médiateur somme les autorités de Koh Samui d’agir",
+          "Réveillon animé à Fisherman’s Village et Lamai : marchés nocturnes et resorts tournent à plein régime",
+          "Alerte houle dans le golfe : le TMD appelle les petits bateaux à la prudence entre Samui, Phangan et le continent",
+          "Après la fuite à la nage de 500 mètres à Koh Phangan : les loueurs de scooters renforcent contrats et traceurs GPS",
+          "Pression sur Surat Thani avant 2027 : pourquoi le béton illégal en colline menace l’avenir de Samui"
+        ],
+        "koh-chang": [
+          "« Koh Kood reste thaïlandaise » : le Premier ministre Anutin écarte toute réouverture hâtive de la frontière à Trat",
+          "Foulées sur le sable plutôt que vin chaud : le « Koh Chang Bikini Run » anime Kai Bae Beach pour le réveillon",
+          "100 milliards de bahts de pertes commerciales à la frontière Est : les entreprises de Trat demandent de la visibilité",
+          "Ferries complets vers Koh Chang, Koh Kood et Koh Mak : plus de 90 % d’occupation hôtelière pour Noël",
+          "Érosion côtière et drapeaux rouges : Trat veille sur l’équilibre fragile entre plages de rêve et vents d’hiver"
+        ],
+        "phuket": [
+          "La police touristique recherche une Américaine disparue à Kata Beach — appel à témoins urgent à Phuket",
+          "Eaux usées noires sur Bang Tao Beach : la commune de Cherng Talay invoque les pluies diluviennes",
+          "L’ex-gouverneur Chotnarin contre-attaque en justice : plaintes en diffamation contre un député et des pages Facebook",
+          "Électrocution mortelle à Kamala, sortie de route à Patong Hill et don de 60 000 bahts pour « Phuket Eye »",
+          "Cagnotte de 60 000 livres pour un Écossais dans le coma et « Christmas Beach Fest » à Laguna"
+        ],
+        "chiang-mai": [
+          "Moins un degré au sol : le deuxième givre de la saison enchante le sommet du Doi Inthanon pour le réveillon",
+          "Consultations pour les rivières Kok, Sai et Ruak : le Nord veut classer les cours d’eau pollués en zones de contrôle",
+          "Du maïs pour la viande, de la fumée pour la ville : une enquête éclaire les chaînes cachées derrière le smog de Chiang Mai",
+          "Client insolite dans les bars à nouilles : un étranger mange à répétition les restes d’autres tables à Chiang Mai",
+          "Câbles enterrés à Nimman et nouveau pavillon royal à Chiang Rai : le Nord se met sur son trente-et-un pour 2027"
+        ],
+        "isaan": [
+          "196 kilomètres gratuits dès le 25 décembre : l’autoroute M6 vers Korat ouvre 24h/24 et sans péage",
+          "Émotion à Korat : le policier de la route grièvement blessé par balle, le lieutenant Wutthi, succombe à ses blessures",
+          "L’appel déchirant d’une mère : traque du meurtrier de l’étudiante de 20 ans « Nong Ice » à Korat",
+          "Jusqu’à sept degrés de moins dès le 27 décembre : l’Isaan face au plus fort coup de froid de la semaine",
+          "The Mall Korat reste ouvert et l’Expo horticole d’Udon Thani se modernise : vent favorable pour le Nord-Est"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 12",
+      "dateLine": "Jueves, 24 de diciembre de 2026",
+      "leadHeadline": "46 millones de bahts congelados: DSI y CIB detienen en Bangkok al famoso influencer «Gun Jompalang»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "46 millones de bahts congelados: DSI y CIB detienen en Bangkok al famoso influencer «Gun Jompalang»",
+          "Respuesta a los aranceles de EE. UU.: Tailandia pedirá antes del 5 de enero exenciones para siete grupos de productos",
+          "66.800 euros sin declarar en la maleta: la aduana de Suvarnabhumi incauta 2,51 millones de bahts en efectivo",
+          "Dos años de cárcel por el artículo 112 y pruebas sobre el Senado: intensa jornada judicial antes de Navidad",
+          "Descenso térmico desde el 27 de diciembre y «Amazing Thailand Countdown» en Ayutthaya: el reino despide 2026"
+        ],
+        "bangkok": [
+          "Campana de smog en Nochebuena: las partículas PM2.5 superan el límite seguro en 23 distritos de Bangkok",
+          "Tras 17 años prófugo: la policía de inmigración captura a un surcoreano de 65 años en una obra de Bangkok",
+          "Arte lumínico frente al bullicio comercial: el histórico Fuerte Mahakan ofrece tres noches gratuitas de Navidad",
+          "Paris Hilton vestida de Chud Thai en Wat Arun: su éxito viral añade brillo navideño a los templos de Bangkok",
+          "Mareas vivas en el Chao Phraya y normas de salidas de emergencia en vuelos: guía práctica para viajeros en Bangkok"
+        ],
+        "pattaya": [
+          "Sexto día de búsqueda frente a Koh Sak: la policía interroga al guía tras desaparecer una buceadora india de 31 años",
+          "Accidente mortal de moto en Jomtien Second Road: fallece un ciudadano neerlandés de 64 años",
+          "Fiebre de zapatillas deportivas gracias a los marines de EE. UU.: las zapaterías de Pattaya hacen horas extra",
+          "Redadas contra apuestas en línea y mano dura con el aparcamiento: Pattaya aprieta las tuercas del orden",
+          "Solidaridad navideña del Rotary y cenas de gala agotadas frente al golfo: las dos caras de Pattaya"
+        ],
+        "koh-samui": [
+          "95.000 bahts por noche pese a la orden de demolición: el Defensor del Pueblo obliga a actuar en Koh Samui",
+          "Nochebuena vibrante en Fisherman’s Village y Lamai: mercados nocturnos y resorts en pleno apogeo festivo",
+          "Aviso por oleaje en el golfo: el TMD pide prudencia a embarcaciones pequeñas entre Samui, Phangan y la costa",
+          "Tras la huida a nado de 500 metros en Koh Phangan: los alquileres de motos refuerzan contratos y rastreadores GPS",
+          "Presión sobre Surat Thani antes de 2027: por qué la construcción ilegal en laderas amenaza el futuro de Samui"
+        ],
+        "koh-chang": [
+          "«Koh Kood sigue siendo tailandesa»: el primer ministro Anutin descarta reabrir deprisa la frontera en Trat",
+          "Zapatillas sobre la arena en lugar de vino caliente: el «Koh Chang Bikini Run» anima Kai Bae Beach en Nochebuena",
+          "100.000 millones de bahts en pérdidas comerciales en la frontera este: los empresarios de Trat piden claridad",
+          "Ferris al completo hacia Koh Chang, Koh Kood y Koh Mak: más del 90 % de ocupación hotelera en Navidad",
+          "Erosión costera y banderas rojas: Trat refuerza la protección de sus playas frente a los vientos invernales"
+        ],
+        "phuket": [
+          "La policía turística busca a una estadounidense desaparecida en Kata Beach — llamamiento urgente en Phuket",
+          "Aguas residuales oscuras en Bang Tao Beach: Cherng Talay atribuye el vertido a la saturación por lluvias intensas",
+          "El exgobernador Chotnarin contraataca en los tribunales: querellas por difamación contra un diputado y páginas de Facebook",
+          "Electrocución mortal en Kamala, accidente en Patong Hill y 60.000 bahts para la red «Phuket Eye»",
+          "Colecta de 60.000 libras para un escocés en coma y «Christmas Beach Fest» en Laguna"
+        ],
+        "chiang-mai": [
+          "Menos un grado a ras de suelo: la segunda escarcha del invierno viste de blanco la cima del Doi Inthanon",
+          "Consultas sobre los ríos Kok, Sai y Ruak: el norte busca declarar zonas de control ante la contaminación fluvial",
+          "Maíz para carne, humo para la ciudad: un estudio destapa las cadenas ocultas tras el smog de Chiang Mai",
+          "Insólito visitante en restaurantes de fideos: un extranjero come repetidamente las sobras de otras mesas en Chiang Mai",
+          "Cables bajo tierra en Nimman y nuevo pabellón real en Chiang Rai: el norte se renueva para Año Nuevo"
+        ],
+        "isaan": [
+          "196 kilómetros sin peaje desde el 25 de diciembre: la autopista M6 hacia Korat abre las 24 horas",
+          "Duelo en Korat: fallece en el hospital el policía de tráfico tiroteado, teniente Wutthi",
+          "Desesperado llamamiento de una madre: buscan al asesino de la estudiante de 20 años «Nong Ice» en Korat",
+          "Hasta siete grados menos desde el 27 de diciembre: Isaan afronta el mayor desplome térmico de la semana",
+          "The Mall Korat sigue abierto y la Expo Hortícola de Udon Thani mejora su logística: viento a favor para el noreste"
+        ]
+      }
+    }
+  }
+}

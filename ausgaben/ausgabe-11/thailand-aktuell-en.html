@@ -37,6 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="TH Aktuell" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
   <script>
     (function(){try{var raw=localStorage.getItem("thailand_aktuell_reading_prefs_v1");if(!raw)return;var p=JSON.parse(raw);if(p&& (p.theme==='paper'||p.theme==='sepia'||p.theme==='dark')){document.documentElement.setAttribute('data-reading-theme',p.theme);}if(p&&(p.fontSize==='sm'||p.fontSize==='md'||p.fontSize==='lg'||p.fontSize==='xl')){document.documentElement.setAttribute('data-reading-size',p.fontSize);}}catch(e){}})();
@@ -84,8 +85,11 @@
     .archive-return-secondary:hover { background:var(--ink); color:var(--paper); }
     .masthead { text-align:center; padding:20px 0 14px; border-bottom:3px solid var(--ink); }
     .masthead-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; }
-    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.4rem,5vw,4.3rem); margin:8px 0 4px; letter-spacing:.04em; line-height:1; }
-    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+    .masthead-title-row { display:inline-flex; align-items:center; justify-content:center; gap:16px; max-width:100%; margin:8px 0 4px; }
+    .masthead-emblem { width:58px; height:58px; border-radius:10px; flex-shrink:0; box-shadow:0 2px 6px rgba(22,20,18,.16); border:1px solid rgba(22,20,18,.14); }
+    .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.38rem,5.1vw,4.3rem); margin:0; letter-spacing:.04em; line-height:1; white-space:nowrap; }
+    @media (max-width:600px) { .masthead-title-row { gap:10px; } .masthead-emblem { width:38px; height:38px; border-radius:8px; } .masthead h1 { letter-spacing:.025em; } }
+    .masthead-sub { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-top:6px; }
     .rubric-nav { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; padding:10px 4px; border-bottom:1px solid var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
     .rubric-nav a { text-decoration:none; color:var(--ink); }
     .rubric-nav a:hover { color:var(--accent); text-decoration:underline; }
@@ -608,15 +612,46 @@
       article, figure, aside { break-inside:avoid; }
     }
     
-    /* PWA Install Button, Modal & Offline Indicator */
+    /* PWA Install Button, Illustrated 4-Platform Wizard Modal & Offline Indicator */
     .ta-pwa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #9a9184; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .ta-pwa-btn:hover { background: #ffffff; border-color: #161412; }
     .ta-pwa-btn[hidden] { display: none !important; }
-    .ta-pwa-modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.58); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .ta-pwa-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .ta-pwa-modal[hidden] { display: none !important; }
-    .ta-pwa-dialog { width: 100%; max-width: 440px; background: #f8f5ee; color: #161412; border: 2px solid #161412; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-    .ta-pwa-dialog h2 { margin: 4px 0 0; font-family: var(--font-display); font-size: 20px; }
-    .ta-pwa-dialog p { font-family: var(--font-serif); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
+    .ta-pwa-dialog { width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #f8f5ee; color: #161412; border: 2px solid #161412; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); }
+    .ta-pwa-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid #161412; }
+    .ta-pwa-head-left { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+    .ta-pwa-emblem { width: 52px; height: 52px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(22,20,18,0.16); border: 1px solid rgba(22,20,18,0.14); }
+    .ta-pwa-dialog h2 { margin: 2px 0 0; font-family: var(--font-display); font-size: 23px; line-height: 1.15; }
+    .ta-pwa-sub { font-family: var(--font-serif); font-size: 13.5px; line-height: 1.5; color: #464038; margin: 5px 0 0; }
+    .ta-pwa-close-x { background: transparent; border: 1px solid transparent; color: #524b42; font-size: 22px; line-height: 1; padding: 4px 8px; cursor: pointer; flex-shrink: 0; }
+    .ta-pwa-close-x:hover { color: #161412; background: #efece3; }
+    .ta-pwa-direct { margin-top: 14px; padding: 12px 14px; border: 1px solid #185a37; background: #e7f3ec; color: #123e26; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .ta-pwa-direct[hidden] { display: none !important; }
+    .ta-pwa-direct-title { font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
+    .ta-pwa-direct-desc { font-family: var(--font-serif); font-size: 13px; margin: 3px 0 0; }
+    .ta-pwa-direct-cta { padding: 9px 15px; background: #185a37; color: #f8f5ee; border: none; font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; white-space: nowrap; }
+    .ta-pwa-direct-cta:hover { background: #12452a; }
+    .ta-pwa-tabs { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #161412; background: #efece3; }
+    .ta-pwa-tab { min-height: 44px; padding: 8px 10px; border: none; border-right: 1px solid #cbc4b6; background: transparent; color: #26221e; font-family: var(--font-sans); font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .ta-pwa-tab:last-child { border-right: none; }
+    .ta-pwa-tab:hover { background: #ffffff; }
+    .ta-pwa-tab.is-active { background: #161412; color: #f8f5ee; }
+    .ta-pwa-detected { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #8b1e24; }
+    .ta-pwa-tab.is-active .ta-pwa-detected { color: #e8c76a; }
+    .ta-pwa-detected[hidden] { display: none !important; }
+    .ta-pwa-panel { margin-top: 14px; }
+    .ta-pwa-panel[hidden] { display: none !important; }
+    .ta-pwa-browser-hint { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: #524b42; margin: 0 0 10px; }
+    .ta-pwa-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .ta-pwa-step { border: 1px solid #cbc4b6; background: #ffffff; display: flex; flex-direction: column; overflow: hidden; }
+    .ta-pwa-stage { padding: 8px; background: rgba(239,236,227,0.75); border-bottom: 1px solid #d6d0c4; }
+    .ta-pwa-step-body { padding: 12px 14px; flex: 1; }
+    .ta-pwa-step-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #8b1e24; margin: 0; }
+    .ta-pwa-step-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: #161412; margin: 4px 0 0; line-height: 1.25; }
+    .ta-pwa-step-desc { font-family: var(--font-serif); font-size: 13px; color: #3a352e; margin: 6px 0 0; line-height: 1.5; }
+    .ta-pwa-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #d6d0c4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .ta-pwa-note { font-family: var(--font-sans); font-size: 12px; color: #524b42; margin: 0; max-width: 660px; line-height: 1.5; }
     .ta-pwa-offline { position: fixed; bottom: 16px; left: 16px; z-index: 85; border: 1px solid #161412; background: #8b1e24; color: #f8f5ee; padding: 8px 14px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.28); }
     .ta-pwa-offline[hidden] { display: none !important; }
 
@@ -698,7 +733,11 @@
     html[data-reading-theme="sepia"] .ta-service-compact,
     html[data-reading-theme="sepia"] .ta-ad-slot { background: #ecdfc9; border-color: #3a2d20; }
     html[data-reading-theme="sepia"] .ta-quiz-card,
-    html[data-reading-theme="sepia"] .ta-pwa-dialog { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-pwa-dialog,
+    html[data-reading-theme="sepia"] .ta-pwa-step { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-pwa-tabs,
+    html[data-reading-theme="sepia"] .ta-pwa-stage { background: #e6d6bc; border-color: #3a2d20; }
+    html[data-reading-theme="sepia"] .ta-pwa-tab.is-active { background: #2b2118; color: #f6ecd9; }
     html[data-reading-theme="dark"] .ta-service-box,
     html[data-reading-theme="dark"] .ta-quiz-box,
     html[data-reading-theme="dark"] .ta-sub-box,
@@ -706,44 +745,80 @@
     html[data-reading-theme="dark"] .ta-ad-slot { background: #1e1c19; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-quiz-card,
     html[data-reading-theme="dark"] .ta-pwa-dialog,
+    html[data-reading-theme="dark"] .ta-pwa-step,
     html[data-reading-theme="dark"] .ta-quiz-score,
     html[data-reading-theme="dark"] .ta-pwa-btn,
     html[data-reading-theme="dark"] .ta-quiz-reset,
     html[data-reading-theme="dark"] .ta-sub-secondary { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-pwa-tabs,
+    html[data-reading-theme="dark"] .ta-pwa-stage { background: #1b1916; border-color: #4b453c; }
+    html[data-reading-theme="dark"] .ta-pwa-tab { color: #ece6db; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-pwa-tab:hover { background: #2c2823; }
+    html[data-reading-theme="dark"] .ta-pwa-tab.is-active { background: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-box-title,
     html[data-reading-theme="dark"] .ta-service-col h3,
     html[data-reading-theme="dark"] .ta-service-label,
     html[data-reading-theme="dark"] .ta-quiz-q,
     html[data-reading-theme="dark"] .ta-quiz-fb strong,
+    html[data-reading-theme="dark"] .ta-pwa-step-title,
     html[data-reading-theme="dark"] .ta-service-compact summary { color: #f4efe6; }
     html[data-reading-theme="dark"] .ta-box-sub,
     html[data-reading-theme="dark"] .ta-service-detail,
     html[data-reading-theme="dark"] .ta-quiz-fb,
     html[data-reading-theme="dark"] .ta-ad-note,
     html[data-reading-theme="dark"] .ta-ad-btn,
+    html[data-reading-theme="dark"] .ta-pwa-sub,
+    html[data-reading-theme="dark"] .ta-pwa-step-desc,
+    html[data-reading-theme="dark"] .ta-pwa-browser-hint,
+    html[data-reading-theme="dark"] .ta-pwa-note,
     html[data-reading-theme="dark"] .ta-sub-feeds { color: #c7bfb2; }
     html[data-reading-theme="dark"] .ta-quiz-opt { background: #1d1b18; border-color: #4b453c; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-quiz-opt.is-correct { background: #173624; border-color: #3da36c; color: #dcf5e6; }
     html[data-reading-theme="dark"] .ta-quiz-opt.is-wrong { background: #3c181b; border-color: #c94a52; color: #fce4e6; }
     html[data-reading-theme="dark"] .ta-service-tel,
     html[data-reading-theme="dark"] .ta-kicker,
+    html[data-reading-theme="dark"] .ta-pwa-step-num,
     html[data-reading-theme="dark"] .ta-quiz-jump { color: #e26d74; }
     html[data-reading-theme="dark"] .ta-service-col,
     html[data-reading-theme="dark"] .ta-service-head,
     html[data-reading-theme="dark"] .ta-quiz-head,
+    html[data-reading-theme="dark"] .ta-pwa-head,
+    html[data-reading-theme="dark"] .ta-pwa-footer,
     html[data-reading-theme="dark"] .ta-service-list li,
     html[data-reading-theme="dark"] .ta-sub-feeds { border-color: #3f3a33; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps { grid-template-columns: 1fr; }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
       .ta-service-col:first-child { border-top: none; padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .ta-pwa-dialog { padding: 16px; }
+      .ta-pwa-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ta-pwa-tab { border-bottom: 1px solid #cbc4b6; }
+      .ta-pwa-detected { display: none !important; }
     }
     @media print {
       .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box { display: none !important; }
     }
   
   </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:START -->
+<style data-archive-return-style="true">
+    .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:#EFECE3; border:1px solid #CBC4B6; border-left:4px solid #8B1E24; font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:#161412; }
+    .archive-return-bar[hidden] { display:none !important; }
+    .archive-return-bar.is-footer-return { margin:28px 0 0; }
+    .archive-return-info { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-badge { display:inline-block; padding:2px 7px; background:#8B1E24; color:#F8F5EE; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .archive-return-meta { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:#524B42; }
+    .archive-return-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-primary { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#8B1E24; color:#F8F5EE; text-decoration:none; font-weight:700; font-size:12px; border:1px solid #8B1E24; transition:background .15s; }
+    .archive-return-primary:hover { background:#6E161B; color:#F8F5EE; }
+    .archive-return-secondary { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; background:#F8F5EE; color:#161412; text-decoration:none; font-weight:600; font-size:12px; border:1px solid #161412; transition:background .15s,color .15s; }
+    .archive-return-secondary:hover { background:#161412; color:#F8F5EE; }
+    @media print { .archive-return-bar { display:none !important; } }
+  </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:END -->
 </head>
 <body id="top" data-active-lang="en">
   <div class="page">
@@ -766,17 +841,17 @@
     </nav>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:START -->
-    <div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-11" data-issue-number="11" data-lang="en" role="region" aria-label="Archived Issue" hidden>
+<div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-11" data-issue-number="11" data-lang="en" role="region" aria-label="Archived Issue">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Archived Issue</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Issue No. 11 · Volume 1 · Wednesday, 23 December 2026 · Bangkok / Hanover</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Issue No. 11 · Wednesday, 23 December 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-11/thailand-aktuell-en.html">← Back to Current Issue (No. 11)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-12/thailand-aktuell-en.html">← Back to Current Issue (No. 12)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=en">All Issues</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
 
     <header class="masthead">
       <div class="masthead-meta">
@@ -784,7 +859,10 @@
         <span>Editor-in-Chief: Stephan Schmidt</span>
         <span>Wednesday, 23 December 2026 · Bangkok / Hanover</span>
       </div>
-      <h1>THAILAND AKTUELL</h1>
+      <div class="masthead-title-row">
+        <img src="img/logo-emblem.png" alt="" class="masthead-emblem" width="58" height="58" data-testid="masthead-logo-emblem" />
+        <h1>THAILAND AKTUELL</h1>
+      </div>
       <div class="masthead-sub">INDEPENDENT DIGITAL DAILY NEWSPAPER FOR THE KINGDOM</div>
     </header>
 
@@ -2807,6 +2885,7 @@
       <div class="ta-sub-actions">
         <a class="ta-sub-primary" href="../feed-en.xml">Open RSS Feed</a>
         <button type="button" class="ta-sub-secondary" id="ta-copy-rss-btn" data-testid="copy-rss-url-button" data-rss-url="https://trindo.de/feed-en.xml" data-label-default="Copy RSS URL" data-label-copied="RSS URL Copied">Copy RSS URL</button>
+        <button type="button" class="ta-sub-secondary" data-open-pwa-wizard="true" data-testid="subscribe-open-pwa-guide">Save as App (Guide)</button>
         <a class="ta-sub-mail" href="mailto:stephan@trindo.de?subject=THAILAND%20AKTUELL%20%E2%80%94%20Daily%20Edition%20Alert%20%28English%29&amp;body=Hello%20editorial%20desk%2C%20please%20notify%20me%20when%20new%20English%20editions%20of%20THAILAND%20AKTUELL%20are%20published.">Request Email Alerts</a>
       </div>
     </div>
@@ -3094,17 +3173,17 @@
     </section>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:START -->
-    <div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-11" data-issue-number="11" data-lang="en" role="region" aria-label="Archived Issue" hidden>
+<div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-11" data-issue-number="11" data-lang="en" role="region" aria-label="Archived Issue">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Archived Issue</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Issue No. 11 · Volume 1 · Wednesday, 23 December 2026 · Bangkok / Hanover</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Issue No. 11 · Wednesday, 23 December 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-11/thailand-aktuell-en.html">← Back to Current Issue (No. 11)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-12/thailand-aktuell-en.html">← Back to Current Issue (No. 12)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=en">All Issues</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
 
     <footer id="impressum">
       <div class="impressum-head">
@@ -5673,20 +5752,307 @@
     })();
   </script>
   <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:START -->
-  <script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
-  <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
+<script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
   
-  <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" hidden>
+  <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" data-testid="pwa-install-modal" hidden>
     <div class="ta-pwa-dialog">
-      <p class="ta-kicker">PWA · Offline</p>
-      <h2 id="ta-pwa-modal-title">Install THAILAND AKTUELL as an App</h2>
-      <div id="ta-pwa-ios-steps" hidden>
-        <p>1. Tap the Share button in Safari’s toolbar.</p>
-        <p>2. Tap “Add to Home Screen” to launch full-screen and read cached editions offline.</p>
+      <div class="ta-pwa-head">
+        <div class="ta-pwa-head-left">
+          <img src="img/logo-emblem.png" alt="" class="ta-pwa-emblem" width="52" height="52" data-testid="pwa-wizard-emblem" />
+          <div>
+            <p class="ta-kicker">PWA Installation Guide · Offline App</p>
+            <h2 id="ta-pwa-modal-title">Save THAILAND AKTUELL as an App</h2>
+            <p class="ta-pwa-sub">Choose your device: in three quick steps, our golden-elephant emblem appears on your Home Screen, desktop, or Dock — free and without an app store.</p>
+          </div>
+        </div>
+        <button type="button" id="ta-pwa-modal-close-x" class="ta-pwa-close-x" aria-label="Close" data-testid="pwa-wizard-close">×</button>
       </div>
-      <p id="ta-pwa-desktop-hint">Use the install icon in your browser’s address bar to add THAILAND AKTUELL as an offline app.</p>
-      <p style="font-family:var(--font-sans);font-size:12px;color:#524b42;border-top:1px solid #d6d0c4;padding-top:10px;margin-top:14px;">Visited editions and articles stay available offline via the local service worker.</p>
-      <div style="margin-top:16px;text-align:right;">
+      <div id="ta-pwa-direct-banner" class="ta-pwa-direct" data-testid="pwa-direct-install-banner" hidden>
+        <div>
+          <p class="ta-pwa-direct-title">1-Click Install Available</p>
+          <p class="ta-pwa-direct-desc">Your browser supports instant installation — click below or browse the visual guide for all devices.</p>
+        </div>
+        <button type="button" id="ta-pwa-direct-cta" class="ta-pwa-direct-cta" data-testid="pwa-direct-install-cta">Install Now</button>
+      </div>
+      <div class="ta-pwa-tabs" role="tablist" aria-label="Choose device for installation instructions"><button type="button" role="tab" id="ta-pwa-tab-ios" class="ta-pwa-tab is-active" aria-selected="true" aria-controls="ta-pwa-panel-ios" data-pwa-tab="ios" data-testid="pwa-tab-ios"><span>iPhone / iPad</span><span class="ta-pwa-detected" data-pwa-detected="ios" hidden>· Your device</span></button><button type="button" role="tab" id="ta-pwa-tab-android" class="ta-pwa-tab" aria-selected="false" aria-controls="ta-pwa-panel-android" data-pwa-tab="android" data-testid="pwa-tab-android"><span>Android</span><span class="ta-pwa-detected" data-pwa-detected="android" hidden>· Your device</span></button><button type="button" role="tab" id="ta-pwa-tab-windows" class="ta-pwa-tab" aria-selected="false" aria-controls="ta-pwa-panel-windows" data-pwa-tab="windows" data-testid="pwa-tab-windows"><span>Windows</span><span class="ta-pwa-detected" data-pwa-detected="windows" hidden>· Your device</span></button><button type="button" role="tab" id="ta-pwa-tab-mac" class="ta-pwa-tab" aria-selected="false" aria-controls="ta-pwa-panel-mac" data-pwa-tab="mac" data-testid="pwa-tab-mac"><span>Mac</span><span class="ta-pwa-detected" data-pwa-detected="mac" hidden>· Your device</span></button></div>
+      <div role="tabpanel" id="ta-pwa-panel-ios" aria-labelledby="ta-pwa-tab-ios" class="ta-pwa-panel" data-pwa-panel="ios" data-testid="pwa-panel-ios">
+      <p class="ta-pwa-browser-hint">Recommended: Safari (iOS / iPadOS)</p>
+      <ol class="ta-pwa-steps"><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <rect x="66" y="10" width="148" height="136" rx="18" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+        <rect x="116" y="16" width="48" height="5" rx="2.5" fill="#161412"/>
+        <rect x="76" y="28" width="128" height="18" rx="4" fill="#EFECE3" stroke="#CBC4B6"/>
+        <text x="140" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#524B42">trindo.de</text>
+        <rect x="82" y="54" width="116" height="8" fill="#161412" opacity="0.85"/>
+        <rect x="82" y="66" width="84" height="4" fill="#8B1E24" opacity="0.7"/>
+        <rect x="82" y="76" width="54" height="24" fill="#E6DFD1" stroke="#CBC4B6"/>
+        <rect x="142" y="76" width="56" height="5" fill="#ADA596"/>
+        <rect x="142" y="85" width="48" height="4" fill="#CBC4B6"/>
+        <rect x="142" y="93" width="52" height="4" fill="#CBC4B6"/>
+        <line x1="74" y1="109" x2="206" y2="109" stroke="#CBC4B6" stroke-width="1"/>
+        <rect x="74" y="110" width="132" height="28" rx="0" fill="#EFECE3"/>
+        <path d="M90 124 L85 124 M88 120 L84 124 L88 128" stroke="#7A7267" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M108 120 L112 124 L108 128" stroke="#7A7267" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="184" y="119" width="11" height="10" rx="1.5" fill="none" stroke="#7A7267" stroke-width="1.4"/>
+        <circle cx="140" cy="124" r="14" fill="#8B1E24" opacity="0.14"/>
+        <circle cx="140" cy="124" r="11" fill="#8B1E24"/>
+        <rect x="135" y="122" width="10" height="8" rx="1.5" fill="none" stroke="#F8F5EE" stroke-width="1.5"/>
+        <path d="M140 125 L140 116 M137 119 L140 116 L143 119" stroke="#F8F5EE" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="178" y="88" width="84" height="20" rx="3" fill="#8B1E24"/>
+        <text x="220" y="101" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Share</text>
+        <path d="M178 100 L154 117" stroke="#8B1E24" stroke-width="1.8" fill="none"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">01 / 03</p>
+            <h3 class="ta-pwa-step-title">Tap “Share” in Safari</h3>
+            <p class="ta-pwa-step-desc">Open trindo.de in Safari and tap the Share icon (square with an upward arrow) in the bottom toolbar (top-right on iPad).</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <defs><clipPath id="ta-pwa-clip-ios-1"><rect x="76" y="20" width="22" height="22" rx="5"/></clipPath></defs>
+        <rect x="52" y="10" width="176" height="136" rx="12" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+        <rect x="66" y="18" width="148" height="28" rx="5" fill="#EFECE3" stroke="#D6D0C4"/>
+        <image href="img/logo-emblem.png" x="76" y="20" width="22" height="22" clip-path="url(#ta-pwa-clip-ios-1)"/>
+        <text x="104" y="30" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700" fill="#161412">THAILAND AKTUELL</text>
+        <text x="104" y="40" font-family="ui-monospace,monospace" font-size="7.5" fill="#6E665B">trindo.de</text>
+        <rect x="66" y="54" width="148" height="20" rx="4" fill="#EFECE3"/>
+        <rect x="76" y="62" width="76" height="4" rx="2" fill="#ADA596"/>
+        <rect x="64" y="80" width="152" height="30" rx="5" fill="#8B1E24"/>
+        <rect x="73" y="87" width="16" height="16" rx="3.5" fill="none" stroke="#F8F5EE" stroke-width="1.6"/>
+        <path d="M81 91 V99 M77 95 H85" stroke="#F8F5EE" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="96" y="98.5" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#F8F5EE">Add to Home Screen</text>
+        <rect x="66" y="116" width="148" height="20" rx="4" fill="#EFECE3"/>
+        <rect x="76" y="124" width="90" height="4" rx="2" fill="#ADA596"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">02 / 03</p>
+            <h3 class="ta-pwa-step-title">Choose “Add to Home Screen”</h3>
+            <p class="ta-pwa-step-desc">Scroll slightly down the Share sheet and tap “Add to Home Screen” (+).</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+      <defs><clipPath id="ta-pwa-clip-ios-2"><rect x="94" y="46" width="38" height="38" rx="9"/></clipPath></defs>
+      <rect x="66" y="10" width="148" height="136" rx="18" fill="#1E2530" stroke="#161412" stroke-width="2"/>
+      <rect x="116" y="16" width="48" height="5" rx="2.5" fill="#0B0E14"/>
+      <rect x="146" y="24" width="58" height="16" rx="3" fill="#8B1E24"/>
+      <text x="175" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700" fill="#F8F5EE">Add</text>
+      <rect x="92" y="44" width="42" height="42" rx="10" fill="none" stroke="#E8C76A" stroke-width="2"/>
+      <image href="img/logo-emblem.png" x="94" y="46" width="38" height="38" clip-path="url(#ta-pwa-clip-ios-2)"/>
+      <text x="113" y="95" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" font-weight="700" fill="#FAF8F3">TH Aktuell</text>
+      <rect x="150" y="46" width="38" height="38" rx="9" fill="#323B4B"/>
+      <rect x="94" y="106" width="38" height="24" rx="7" fill="#323B4B"/>
+      <rect x="150" y="106" width="38" height="24" rx="7" fill="#323B4B"/>
+    </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">03 / 03</p>
+            <h3 class="ta-pwa-step-title">Confirm with “Add”</h3>
+            <p class="ta-pwa-step-desc">Tap “Add” in the top-right corner. The THAILAND AKTUELL emblem now sits right on your Home Screen.</p>
+          </div>
+        </li></ol>
+    </div><div role="tabpanel" id="ta-pwa-panel-android" aria-labelledby="ta-pwa-tab-android" class="ta-pwa-panel" data-pwa-panel="android" data-testid="pwa-panel-android" hidden>
+      <p class="ta-pwa-browser-hint">Recommended: Google Chrome or Edge</p>
+      <ol class="ta-pwa-steps"><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <rect x="56" y="10" width="168" height="136" rx="16" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+        <rect x="64" y="20" width="152" height="28" rx="5" fill="#EFECE3" stroke="#CBC4B6"/>
+        <rect x="72" y="26" width="106" height="16" rx="8" fill="#FAF8F3" stroke="#CBC4B6"/>
+        <text x="125" y="37" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#524B42">https://trindo.de</text>
+        <circle cx="198" cy="34" r="12" fill="#8B1E24"/>
+        <circle cx="198" cy="29.5" r="1.6" fill="#F8F5EE"/>
+        <circle cx="198" cy="34" r="1.6" fill="#F8F5EE"/>
+        <circle cx="198" cy="38.5" r="1.6" fill="#F8F5EE"/>
+        <rect x="72" y="60" width="136" height="10" fill="#161412" opacity="0.85"/>
+        <rect x="72" y="75" width="90" height="4" fill="#8B1E24" opacity="0.7"/>
+        <rect x="72" y="88" width="136" height="44" fill="#EFECE3" stroke="#D6D0C4"/>
+        <rect x="148" y="56" width="76" height="20" rx="3" fill="#8B1E24"/>
+        <text x="186" y="69" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Menu ⋮</text>
+        <path d="M198 56 L198 46" stroke="#8B1E24" stroke-width="1.8"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">01 / 03</p>
+            <h3 class="ta-pwa-step-title">Open the browser menu (⋮)</h3>
+            <p class="ta-pwa-step-desc">Open trindo.de in Chrome and tap the three-dot menu (⋮) in the top-right corner next to the address bar.</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <rect x="56" y="10" width="168" height="136" rx="16" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+        <rect x="64" y="20" width="152" height="22" rx="4" fill="#EFECE3"/>
+        <rect x="96" y="24" width="116" height="108" rx="6" fill="#FFFFFF" stroke="#161412" stroke-width="1.5"/>
+        <rect x="106" y="34" width="66" height="5" rx="2" fill="#CBC4B6"/>
+        <rect x="106" y="48" width="80" height="5" rx="2" fill="#CBC4B6"/>
+        <rect x="101" y="62" width="106" height="28" rx="4" fill="#8B1E24"/>
+        <path d="M111 71 V80 M108 77 L111 80 L114 77 M107 82 H115" stroke="#F8F5EE" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="122" y="79" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Install app</text>
+        <rect x="106" y="99" width="72" height="5" rx="2" fill="#CBC4B6"/>
+        <rect x="106" y="113" width="58" height="5" rx="2" fill="#CBC4B6"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">02 / 03</p>
+            <h3 class="ta-pwa-step-title">Tap “Install app”</h3>
+            <p class="ta-pwa-step-desc">Select “Install app” (or “Add to Home screen”) from the menu list.</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+      <defs><clipPath id="ta-pwa-clip-android-2"><rect x="62" y="54" width="38" height="38" rx="9"/></clipPath></defs>
+      <rect x="40" y="24" width="200" height="108" rx="10" fill="#FFFFFF" stroke="#161412" stroke-width="2"/>
+      <text x="62" y="44" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#6E665B" letter-spacing="0.8">PWA · ANDROID</text>
+      <image href="img/logo-emblem.png" x="62" y="54" width="38" height="38" clip-path="url(#ta-pwa-clip-android-2)"/>
+      <text x="110" y="68" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#161412">THAILAND AKTUELL</text>
+      <text x="110" y="82" font-family="ui-monospace,monospace" font-size="8.5" fill="#524B42">trindo.de</text>
+      <rect x="148" y="98" width="78" height="24" rx="4" fill="#8B1E24"/>
+      <text x="187" y="113.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Install</text>
+      <rect x="106" y="98" width="36" height="24" rx="4" fill="#EFECE3" stroke="#CBC4B6"/>
+      <line x1="115" y1="110" x2="133" y2="110" stroke="#7A7267" stroke-width="2" stroke-linecap="round"/>
+    </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">03 / 03</p>
+            <h3 class="ta-pwa-step-title">Confirm installation</h3>
+            <p class="ta-pwa-step-desc">Tap “Install” in the prompt. THAILAND AKTUELL now launches full-screen like a native newspaper app.</p>
+          </div>
+        </li></ol>
+    </div><div role="tabpanel" id="ta-pwa-panel-windows" aria-labelledby="ta-pwa-tab-windows" class="ta-pwa-panel" data-pwa-panel="windows" data-testid="pwa-panel-windows" hidden>
+      <p class="ta-pwa-browser-hint">Recommended: Google Chrome or Microsoft Edge</p>
+      <ol class="ta-pwa-steps"><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <rect x="18" y="16" width="244" height="124" rx="6" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+        <rect x="19" y="17" width="242" height="22" rx="4" fill="#EFECE3"/>
+        <rect x="26" y="22" width="70" height="14" rx="3" fill="#FAF8F3" stroke="#CBC4B6"/>
+        <text x="61" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" font-weight="700" fill="#161412">THAILAND AKTUELL</text>
+        <rect x="26" y="44" width="228" height="24" rx="12" fill="#FFFFFF" stroke="#CBC4B6"/>
+        <text x="42" y="59" font-family="ui-monospace,monospace" font-size="9" fill="#524B42">https://trindo.de</text>
+        <circle cx="222" cy="56" r="11" fill="#8B1E24"/>
+        <rect x="216" y="51" width="12" height="8" rx="1" fill="none" stroke="#F8F5EE" stroke-width="1.4"/>
+        <path d="M222 53 V58 M220 56 L222 58 L224 56 M219 61 H225" stroke="#F8F5EE" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <rect x="30" y="82" width="110" height="10" fill="#161412" opacity="0.85"/>
+        <rect x="30" y="98" width="90" height="5" fill="#ADA596"/>
+        <rect x="30" y="108" width="104" height="5" fill="#CBC4B6"/>
+        <rect x="160" y="82" width="88" height="22" rx="3" fill="#8B1E24"/>
+        <text x="204" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Install icon</text>
+        <path d="M214 82 L221 68" stroke="#8B1E24" stroke-width="1.8"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">01 / 03</p>
+            <h3 class="ta-pwa-step-title">Click the Install icon in the address bar</h3>
+            <p class="ta-pwa-step-desc">Click the small screen/app install icon on the right side of the Chrome or Edge address bar (or open menu ⋮ → “Cast, save, and share”).</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+        <defs><clipPath id="ta-pwa-clip-windows-1"><rect x="60" y="50" width="38" height="38" rx="8"/></clipPath></defs>
+        <rect x="18" y="14" width="244" height="128" rx="6" fill="#EFECE3" stroke="#161412" stroke-width="1.6"/>
+        <rect x="44" y="34" width="192" height="94" rx="6" fill="#FFFFFF" stroke="#161412" stroke-width="2"/>
+        <image href="img/logo-emblem.png" x="60" y="50" width="38" height="38" clip-path="url(#ta-pwa-clip-windows-1)"/>
+        <text x="108" y="64" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#161412">THAILAND AKTUELL</text>
+        <text x="108" y="78" font-family="ui-monospace,monospace" font-size="8.5" fill="#524B42">trindo.de</text>
+        <rect x="142" y="95" width="80" height="22" rx="3" fill="#8B1E24"/>
+        <text x="182" y="109" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Install app</text>
+        <rect x="98" y="95" width="38" height="22" rx="3" fill="#EFECE3" stroke="#CBC4B6"/>
+      </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">02 / 03</p>
+            <h3 class="ta-pwa-step-title">Confirm “Install” in the dialog</h3>
+            <p class="ta-pwa-step-desc">A compact dialog displays our golden emblem. Click “Install” to save the web app.</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+      <defs><clipPath id="ta-pwa-clip-windows-2"><rect x="128" y="114" width="24" height="24" rx="5"/></clipPath></defs>
+      <rect x="18" y="12" width="244" height="132" rx="6" fill="#212A38" stroke="#161412" stroke-width="2"/>
+      <rect x="36" y="22" width="208" height="78" rx="4" fill="#FAF8F3" stroke="#161412" stroke-width="1.4"/>
+      <rect x="37" y="23" width="206" height="16" fill="#161412"/>
+      <text x="48" y="34" font-family="Georgia,serif" font-size="8.5" font-weight="700" fill="#F8F5EE">THAILAND AKTUELL</text>
+      <rect x="48" y="48" width="96" height="7" fill="#161412" opacity="0.8"/>
+      <rect x="48" y="60" width="180" height="4" fill="#CBC4B6"/>
+      <rect x="48" y="69" width="150" height="4" fill="#CBC4B6"/>
+      <rect x="48" y="78" width="166" height="4" fill="#CBC4B6"/>
+      <rect x="19" y="110" width="242" height="33" fill="#151922"/>
+      <rect x="92" y="117" width="18" height="18" rx="3" fill="#3B4960"/>
+      <rect x="125" y="111" width="30" height="30" rx="6" fill="none" stroke="#E8C76A" stroke-width="2"/>
+      <image href="img/logo-emblem.png" x="128" y="114" width="24" height="24" clip-path="url(#ta-pwa-clip-windows-2)"/>
+      <rect x="168" y="117" width="18" height="18" rx="3" fill="#3B4960"/>
+      <rect x="168" y="88" width="76" height="18" rx="3" fill="#8B1E24"/>
+      <text x="206" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700" fill="#F8F5EE">Taskbar</text>
+    </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">03 / 03</p>
+            <h3 class="ta-pwa-step-title">Pin to Start Menu or Taskbar</h3>
+            <p class="ta-pwa-step-desc">THAILAND AKTUELL opens in its own standalone window and can be pinned straight to your Windows Taskbar or Desktop.</p>
+          </div>
+        </li></ol>
+    </div><div role="tabpanel" id="ta-pwa-panel-mac" aria-labelledby="ta-pwa-tab-mac" class="ta-pwa-panel" data-pwa-panel="mac" data-testid="pwa-panel-mac" hidden>
+      <p class="ta-pwa-browser-hint">Recommended: Safari (macOS Sonoma+) or Chrome</p>
+      <ol class="ta-pwa-steps"><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+      <rect x="18" y="14" width="244" height="128" rx="8" fill="#FAF8F3" stroke="#161412" stroke-width="2"/>
+      <rect x="19" y="15" width="242" height="26" rx="6" fill="#EFECE3"/>
+      <circle cx="33" cy="28" r="3.5" fill="#D9534F"/>
+      <circle cx="44" cy="28" r="3.5" fill="#E6B84C"/>
+      <circle cx="55" cy="28" r="3.5" fill="#4BA35A"/>
+      <rect x="78" y="20" width="120" height="16" rx="4" fill="#FFFFFF" stroke="#CBC4B6"/>
+      <text x="138" y="31" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#524B42">trindo.de</text>
+      <circle cx="222" cy="28" r="11" fill="#8B1E24"/>
+      <rect x="217" y="26" width="10" height="7" rx="1.2" fill="none" stroke="#F8F5EE" stroke-width="1.4"/>
+      <path d="M222 29 V21 M219.5 23.5 L222 21 L224.5 23.5" stroke="#F8F5EE" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="32" y="56" width="112" height="10" fill="#161412" opacity="0.85"/>
+      <rect x="32" y="72" width="84" height="4" fill="#8B1E24" opacity="0.7"/>
+      <rect x="32" y="84" width="120" height="42" fill="#EFECE3" stroke="#D6D0C4"/>
+      <rect x="158" y="58" width="92" height="22" rx="3" fill="#8B1E24"/>
+      <text x="204" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#F8F5EE">File / Share</text>
+      <path d="M214 58 L221 40" stroke="#8B1E24" stroke-width="1.8"/>
+    </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">01 / 03</p>
+            <h3 class="ta-pwa-step-title">Click “Share” or open “File” menu</h3>
+            <p class="ta-pwa-step-desc">In Safari, click the Share button in the top-right toolbar (or open the “File” menu). In Chrome, click the install icon inside the address bar.</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+      <rect x="18" y="14" width="244" height="128" rx="8" fill="#EFECE3" stroke="#161412" stroke-width="1.8"/>
+      <rect x="19" y="15" width="242" height="20" fill="#FAF8F3"/>
+      <circle cx="31" cy="25" r="3" fill="#D9534F"/>
+      <circle cx="41" cy="25" r="3" fill="#E6B84C"/>
+      <circle cx="51" cy="25" r="3" fill="#4BA35A"/>
+      <rect x="58" y="34" width="164" height="96" rx="6" fill="#FFFFFF" stroke="#161412" stroke-width="1.6"/>
+      <rect x="70" y="45" width="82" height="5" rx="2" fill="#CBC4B6"/>
+      <rect x="70" y="58" width="98" height="5" rx="2" fill="#CBC4B6"/>
+      <rect x="65" y="71" width="150" height="28" rx="4" fill="#8B1E24"/>
+      <rect x="74" y="78" width="14" height="14" rx="3" fill="none" stroke="#F8F5EE" stroke-width="1.5"/>
+      <line x1="77" y1="89" x2="85" y2="89" stroke="#F8F5EE" stroke-width="1.8"/>
+      <text x="95" y="88.5" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#F8F5EE">Add to Dock</text>
+      <rect x="70" y="109" width="76" height="5" rx="2" fill="#CBC4B6"/>
+    </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">02 / 03</p>
+            <h3 class="ta-pwa-step-title">Select “Add to Dock”</h3>
+            <p class="ta-pwa-step-desc">Choose “Add to Dock…” (in Chrome: “Install THAILAND AKTUELL”) and verify the title and icon.</p>
+          </div>
+        </li><li class="ta-pwa-step">
+          <div class="ta-pwa-stage"><svg viewBox="0 0 280 156" width="280" height="156" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ta-pwa-svg" style="display:block;width:100%;height:auto;"><rect x="0.5" y="0.5" width="279" height="155" fill="#F4F0E6" stroke="#CBC4B6" stroke-width="1"/>
+    <defs><clipPath id="ta-pwa-clip-mac-2"><rect x="124" y="104" width="32" height="32" rx="7"/></clipPath></defs>
+    <rect x="18" y="12" width="244" height="132" rx="8" fill="#1D2636" stroke="#161412" stroke-width="2"/>
+    <rect x="44" y="22" width="192" height="62" rx="5" fill="#FAF8F3" stroke="#161412" stroke-width="1.4"/>
+    <text x="140" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#161412">THAILAND AKTUELL</text>
+    <rect x="64" y="52" width="152" height="4" fill="#CBC4B6"/>
+    <rect x="78" y="62" width="124" height="4" fill="#CBC4B6"/>
+    <rect x="48" y="98" width="184" height="42" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+    <rect x="60" y="107" width="24" height="24" rx="6" fill="#3B4960"/>
+    <rect x="92" y="107" width="24" height="24" rx="6" fill="#4C5A73"/>
+    <rect x="121" y="101" width="38" height="38" rx="9" fill="none" stroke="#E8C76A" stroke-width="2"/>
+    <image href="img/logo-emblem.png" x="124" y="104" width="32" height="32" clip-path="url(#ta-pwa-clip-mac-2)"/>
+    <circle cx="140" cy="138" r="2" fill="#FAF8F3"/>
+    <rect x="164" y="107" width="24" height="24" rx="6" fill="#4C5A73"/>
+    <rect x="196" y="107" width="24" height="24" rx="6" fill="#3B4960"/>
+    <rect x="95" y="75" width="90" height="17" rx="3" fill="#8B1E24"/>
+    <text x="140" y="86.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700" fill="#F8F5EE">In macOS Dock</text>
+  </svg></div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">03 / 03</p>
+            <h3 class="ta-pwa-step-title">Click “Add” to keep it in your Dock</h3>
+            <p class="ta-pwa-step-desc">Click “Add”. THAILAND AKTUELL now lives right inside your macOS Dock alongside your everyday apps.</p>
+          </div>
+        </li></ol>
+    </div>
+      <div class="ta-pwa-footer">
+        <p class="ta-pwa-note">Zero trackers, zero app-store lock-in: once opened, the current issue stays readable offline on flights or without mobile signal.</p>
         <button type="button" id="ta-pwa-modal-close" class="ta-sub-primary" style="border:none;cursor:pointer;">Close</button>
       </div>
     </div>
@@ -5702,45 +6068,98 @@
         });
       }
 
-      // 2. PWA Install Prompt & Offline Indicator
+      // 2. Illustrated 4-Platform PWA Install Assistant & Offline Indicator
       var pwaBtn = document.getElementById('ta-pwa-install-btn');
       var pwaModal = document.getElementById('ta-pwa-modal');
       var pwaClose = document.getElementById('ta-pwa-modal-close');
-      var pwaIosSteps = document.getElementById('ta-pwa-ios-steps');
-      var pwaDesktopHint = document.getElementById('ta-pwa-desktop-hint');
+      var pwaCloseX = document.getElementById('ta-pwa-modal-close-x');
+      var pwaDirectBanner = document.getElementById('ta-pwa-direct-banner');
+      var pwaDirectCta = document.getElementById('ta-pwa-direct-cta');
       var offlineBanner = document.getElementById('ta-offline-banner');
       var deferredPrompt = null;
       var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-      var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+      function detectClientPlatform() {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var plat = (navigator.platform || '').toLowerCase();
+        if (/iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+        if (/android/.test(ua)) return 'android';
+        if (/macintosh|mac os x|macintel|macarm/.test(ua) || /mac/.test(plat)) return 'mac';
+        return 'windows';
+      }
+      var detectedPlatform = detectClientPlatform();
+
+      function selectPwaTab(platform) {
+        if (!pwaModal) return;
+        pwaModal.querySelectorAll('[data-pwa-tab]').forEach(function (tab) {
+          var active = tab.getAttribute('data-pwa-tab') === platform;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        pwaModal.querySelectorAll('[data-pwa-panel]').forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-pwa-panel') !== platform;
+        });
+      }
+
+      function openPwaWizard() {
+        if (!pwaModal) return;
+        selectPwaTab(detectedPlatform);
+        if (pwaDirectBanner) pwaDirectBanner.hidden = !deferredPrompt;
+        pwaModal.hidden = false;
+      }
+
+      if (pwaModal) {
+        pwaModal.querySelectorAll('[data-pwa-detected]').forEach(function (badge) {
+          badge.hidden = badge.getAttribute('data-pwa-detected') !== detectedPlatform;
+        });
+        pwaModal.querySelectorAll('[data-pwa-tab]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var target = tab.getAttribute('data-pwa-tab');
+            if (target) selectPwaTab(target);
+          });
+        });
+        selectPwaTab(detectedPlatform);
+      }
 
       if (pwaBtn) {
         if (isStandalone) {
           pwaBtn.hidden = true;
-        } else if (isIOS) {
+        } else if (detectedPlatform === 'ios') {
           pwaBtn.textContent = "Install on iOS";
         }
-        pwaBtn.addEventListener('click', function () {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function (choice) {
-              if (choice && choice.outcome === 'accepted') {
-                pwaBtn.hidden = true;
-              }
-              deferredPrompt = null;
-            }).catch(function () {});
-            return;
-          }
-          if (pwaModal) {
-            if (pwaIosSteps) pwaIosSteps.hidden = !isIOS;
-            if (pwaDesktopHint) pwaDesktopHint.hidden = isIOS;
-            pwaModal.hidden = false;
-          }
+        pwaBtn.addEventListener('click', openPwaWizard);
+      }
+      document.querySelectorAll('[data-open-pwa-wizard="true"]').forEach(function (trigger) {
+        trigger.addEventListener('click', openPwaWizard);
+      });
+
+      if (pwaDirectCta) {
+        pwaDirectCta.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              if (pwaBtn) pwaBtn.hidden = true;
+              if (pwaModal) pwaModal.hidden = true;
+            }
+            deferredPrompt = null;
+            if (pwaDirectBanner) pwaDirectBanner.hidden = true;
+          }).catch(function () {});
         });
       }
-      if (pwaClose && pwaModal) {
-        pwaClose.addEventListener('click', function () { pwaModal.hidden = true; });
-        pwaModal.addEventListener('click', function (e) { if (e.target === pwaModal) pwaModal.hidden = true; });
+
+      function closePwaModal() {
+        if (pwaModal) pwaModal.hidden = true;
       }
+      if (pwaClose) pwaClose.addEventListener('click', closePwaModal);
+      if (pwaCloseX) pwaCloseX.addEventListener('click', closePwaModal);
+      if (pwaModal) {
+        pwaModal.addEventListener('click', function (e) { if (e.target === pwaModal) closePwaModal(); });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && pwaModal && !pwaModal.hidden) closePwaModal();
+      });
+
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
@@ -5748,10 +6167,13 @@
           pwaBtn.textContent = "Install App";
           pwaBtn.hidden = false;
         }
+        if (pwaDirectBanner) pwaDirectBanner.hidden = false;
       });
       window.addEventListener('appinstalled', function () {
         deferredPrompt = null;
         if (pwaBtn) pwaBtn.hidden = true;
+        if (pwaDirectBanner) pwaDirectBanner.hidden = true;
+        closePwaModal();
       });
 
       function syncOnlineState() {

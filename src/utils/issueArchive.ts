@@ -1470,6 +1470,7 @@ export function syncCurrentIssueArchive(
   const pwaAssetNames = [
     'manifest.webmanifest',
     'sw.js',
+    'favicon.png',
     'icon.svg',
     'apple-touch-icon.png',
     'pwa-192x192.png',

@@ -8,6 +8,7 @@ import {
   type AdSlotPlacement,
 } from '../data/editorialExtras';
 import { CONSENT_STORAGE_KEY } from '../data/privacyConsent';
+import { PWA_INSTALL_WIZARD_DATA, PWA_PLATFORMS } from '../data/pwaInstallGuide';
 import { LANGUAGES, type LangCode, type NewspaperEdition } from '../data/types';
 import { getArticleSeo } from './articleSeo';
 import {
@@ -15,6 +16,7 @@ import {
   buildRssFeedPublicUrl,
   buildSubscribeMailtoUrl,
 } from './editorialExtrasLogic';
+import { renderPwaStepIllustrationSvg } from './pwaGuideVisuals';
 
 function esc(str: string): string {
   return str
@@ -34,21 +36,53 @@ export function buildPwaHeadTags(assetPrefix: string): string {
     `<meta name="apple-mobile-web-app-title" content="TH Aktuell" />`,
     `<link rel="manifest" href="${esc(assetPrefix)}manifest.webmanifest" />`,
     `<link rel="apple-touch-icon" href="${esc(assetPrefix)}apple-touch-icon.png" />`,
+    `<link rel="icon" type="image/png" sizes="64x64" href="${esc(assetPrefix)}favicon.png" />`,
     `<link rel="icon" type="image/svg+xml" href="${esc(assetPrefix)}icon.svg" />`,
   ].join('\n  ');
 }
 
 export function buildStaticExtrasCss(): string {
   return `
-    /* PWA Install Button, Modal & Offline Indicator */
+    /* PWA Install Button, Illustrated 4-Platform Wizard Modal & Offline Indicator */
     .ta-pwa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #9a9184; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .ta-pwa-btn:hover { background: #ffffff; border-color: #161412; }
     .ta-pwa-btn[hidden] { display: none !important; }
-    .ta-pwa-modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.58); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .ta-pwa-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .ta-pwa-modal[hidden] { display: none !important; }
-    .ta-pwa-dialog { width: 100%; max-width: 440px; background: #f8f5ee; color: #161412; border: 2px solid #161412; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-    .ta-pwa-dialog h2 { margin: 4px 0 0; font-family: var(--font-display); font-size: 20px; }
-    .ta-pwa-dialog p { font-family: var(--font-serif); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
+    .ta-pwa-dialog { width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #f8f5ee; color: #161412; border: 2px solid #161412; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.38); }
+    .ta-pwa-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 2px solid #161412; }
+    .ta-pwa-head-left { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+    .ta-pwa-emblem { width: 52px; height: 52px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(22,20,18,0.16); border: 1px solid rgba(22,20,18,0.14); }
+    .ta-pwa-dialog h2 { margin: 2px 0 0; font-family: var(--font-display); font-size: 23px; line-height: 1.15; }
+    .ta-pwa-sub { font-family: var(--font-serif); font-size: 13.5px; line-height: 1.5; color: #464038; margin: 5px 0 0; }
+    .ta-pwa-close-x { background: transparent; border: 1px solid transparent; color: #524b42; font-size: 22px; line-height: 1; padding: 4px 8px; cursor: pointer; flex-shrink: 0; }
+    .ta-pwa-close-x:hover { color: #161412; background: #efece3; }
+    .ta-pwa-direct { margin-top: 14px; padding: 12px 14px; border: 1px solid #185a37; background: #e7f3ec; color: #123e26; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .ta-pwa-direct[hidden] { display: none !important; }
+    .ta-pwa-direct-title { font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
+    .ta-pwa-direct-desc { font-family: var(--font-serif); font-size: 13px; margin: 3px 0 0; }
+    .ta-pwa-direct-cta { padding: 9px 15px; background: #185a37; color: #f8f5ee; border: none; font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; white-space: nowrap; }
+    .ta-pwa-direct-cta:hover { background: #12452a; }
+    .ta-pwa-tabs { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #161412; background: #efece3; }
+    .ta-pwa-tab { min-height: 44px; padding: 8px 10px; border: none; border-right: 1px solid #cbc4b6; background: transparent; color: #26221e; font-family: var(--font-sans); font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .ta-pwa-tab:last-child { border-right: none; }
+    .ta-pwa-tab:hover { background: #ffffff; }
+    .ta-pwa-tab.is-active { background: #161412; color: #f8f5ee; }
+    .ta-pwa-detected { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #8b1e24; }
+    .ta-pwa-tab.is-active .ta-pwa-detected { color: #e8c76a; }
+    .ta-pwa-detected[hidden] { display: none !important; }
+    .ta-pwa-panel { margin-top: 14px; }
+    .ta-pwa-panel[hidden] { display: none !important; }
+    .ta-pwa-browser-hint { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: #524b42; margin: 0 0 10px; }
+    .ta-pwa-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .ta-pwa-step { border: 1px solid #cbc4b6; background: #ffffff; display: flex; flex-direction: column; overflow: hidden; }
+    .ta-pwa-stage { padding: 8px; background: rgba(239,236,227,0.75); border-bottom: 1px solid #d6d0c4; }
+    .ta-pwa-step-body { padding: 12px 14px; flex: 1; }
+    .ta-pwa-step-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #8b1e24; margin: 0; }
+    .ta-pwa-step-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: #161412; margin: 4px 0 0; line-height: 1.25; }
+    .ta-pwa-step-desc { font-family: var(--font-serif); font-size: 13px; color: #3a352e; margin: 6px 0 0; line-height: 1.5; }
+    .ta-pwa-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #d6d0c4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .ta-pwa-note { font-family: var(--font-sans); font-size: 12px; color: #524b42; margin: 0; max-width: 660px; line-height: 1.5; }
     .ta-pwa-offline { position: fixed; bottom: 16px; left: 16px; z-index: 85; border: 1px solid #161412; background: #8b1e24; color: #f8f5ee; padding: 8px 14px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.28); }
     .ta-pwa-offline[hidden] { display: none !important; }
 
@@ -130,7 +164,11 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="sepia"] .ta-service-compact,
     html[data-reading-theme="sepia"] .ta-ad-slot { background: #ecdfc9; border-color: #3a2d20; }
     html[data-reading-theme="sepia"] .ta-quiz-card,
-    html[data-reading-theme="sepia"] .ta-pwa-dialog { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-pwa-dialog,
+    html[data-reading-theme="sepia"] .ta-pwa-step { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-pwa-tabs,
+    html[data-reading-theme="sepia"] .ta-pwa-stage { background: #e6d6bc; border-color: #3a2d20; }
+    html[data-reading-theme="sepia"] .ta-pwa-tab.is-active { background: #2b2118; color: #f6ecd9; }
     html[data-reading-theme="dark"] .ta-service-box,
     html[data-reading-theme="dark"] .ta-quiz-box,
     html[data-reading-theme="dark"] .ta-sub-box,
@@ -138,38 +176,58 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-ad-slot { background: #1e1c19; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-quiz-card,
     html[data-reading-theme="dark"] .ta-pwa-dialog,
+    html[data-reading-theme="dark"] .ta-pwa-step,
     html[data-reading-theme="dark"] .ta-quiz-score,
     html[data-reading-theme="dark"] .ta-pwa-btn,
     html[data-reading-theme="dark"] .ta-quiz-reset,
     html[data-reading-theme="dark"] .ta-sub-secondary { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-pwa-tabs,
+    html[data-reading-theme="dark"] .ta-pwa-stage { background: #1b1916; border-color: #4b453c; }
+    html[data-reading-theme="dark"] .ta-pwa-tab { color: #ece6db; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-pwa-tab:hover { background: #2c2823; }
+    html[data-reading-theme="dark"] .ta-pwa-tab.is-active { background: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-box-title,
     html[data-reading-theme="dark"] .ta-service-col h3,
     html[data-reading-theme="dark"] .ta-service-label,
     html[data-reading-theme="dark"] .ta-quiz-q,
     html[data-reading-theme="dark"] .ta-quiz-fb strong,
+    html[data-reading-theme="dark"] .ta-pwa-step-title,
     html[data-reading-theme="dark"] .ta-service-compact summary { color: #f4efe6; }
     html[data-reading-theme="dark"] .ta-box-sub,
     html[data-reading-theme="dark"] .ta-service-detail,
     html[data-reading-theme="dark"] .ta-quiz-fb,
     html[data-reading-theme="dark"] .ta-ad-note,
     html[data-reading-theme="dark"] .ta-ad-btn,
+    html[data-reading-theme="dark"] .ta-pwa-sub,
+    html[data-reading-theme="dark"] .ta-pwa-step-desc,
+    html[data-reading-theme="dark"] .ta-pwa-browser-hint,
+    html[data-reading-theme="dark"] .ta-pwa-note,
     html[data-reading-theme="dark"] .ta-sub-feeds { color: #c7bfb2; }
     html[data-reading-theme="dark"] .ta-quiz-opt { background: #1d1b18; border-color: #4b453c; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-quiz-opt.is-correct { background: #173624; border-color: #3da36c; color: #dcf5e6; }
     html[data-reading-theme="dark"] .ta-quiz-opt.is-wrong { background: #3c181b; border-color: #c94a52; color: #fce4e6; }
     html[data-reading-theme="dark"] .ta-service-tel,
     html[data-reading-theme="dark"] .ta-kicker,
+    html[data-reading-theme="dark"] .ta-pwa-step-num,
     html[data-reading-theme="dark"] .ta-quiz-jump { color: #e26d74; }
     html[data-reading-theme="dark"] .ta-service-col,
     html[data-reading-theme="dark"] .ta-service-head,
     html[data-reading-theme="dark"] .ta-quiz-head,
+    html[data-reading-theme="dark"] .ta-pwa-head,
+    html[data-reading-theme="dark"] .ta-pwa-footer,
     html[data-reading-theme="dark"] .ta-service-list li,
     html[data-reading-theme="dark"] .ta-sub-feeds { border-color: #3f3a33; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps { grid-template-columns: 1fr; }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
       .ta-service-col:first-child { border-top: none; padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .ta-pwa-dialog { padding: 16px; }
+      .ta-pwa-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ta-pwa-tab { border-bottom: 1px solid #cbc4b6; }
+      .ta-pwa-detected { display: none !important; }
     }
     @media print {
       .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box { display: none !important; }
@@ -182,21 +240,67 @@ export function buildPwaTopBarButtonHtml(lang: LangCode): string {
   return `<button type="button" id="ta-pwa-install-btn" data-testid="pwa-install-button" class="ta-pwa-btn no-print" title="${esc(labels.offlineReadyNote)}">${esc(labels.offlineAppButton)}</button>`;
 }
 
-export function buildPwaModalAndOfflineBannerHtml(lang: LangCode): string {
+export function buildPwaModalAndOfflineBannerHtml(
+  lang: LangCode,
+  logoHref: string = 'img/logo-emblem.png'
+): string {
   const labels = PWA_UI_LABELS[lang];
+  const wizard = PWA_INSTALL_WIZARD_DATA[lang];
+
+  const tabsHtml = PWA_PLATFORMS.map((platform, idx) => {
+    const pData = wizard.platforms[platform];
+    const isDefault = idx === 0;
+    return `<button type="button" role="tab" id="ta-pwa-tab-${platform}" class="ta-pwa-tab${isDefault ? ' is-active' : ''}" aria-selected="${isDefault ? 'true' : 'false'}" aria-controls="ta-pwa-panel-${platform}" data-pwa-tab="${platform}" data-testid="pwa-tab-${platform}"><span>${esc(pData.tabLabel)}</span><span class="ta-pwa-detected" data-pwa-detected="${platform}" hidden>· ${esc(wizard.detectedSuffix)}</span></button>`;
+  }).join('');
+
+  const panelsHtml = PWA_PLATFORMS.map((platform, idx) => {
+    const pData = wizard.platforms[platform];
+    const isDefault = idx === 0;
+    const stepsHtml = pData.steps
+      .map((step, stepIdx) => {
+        const svg = renderPwaStepIllustrationSvg(platform, stepIdx as 0 | 1 | 2, logoHref, step.callout);
+        return `<li class="ta-pwa-step">
+          <div class="ta-pwa-stage">${svg}</div>
+          <div class="ta-pwa-step-body">
+            <p class="ta-pwa-step-num">0${stepIdx + 1} / 03</p>
+            <h3 class="ta-pwa-step-title">${esc(step.title)}</h3>
+            <p class="ta-pwa-step-desc">${esc(step.description)}</p>
+          </div>
+        </li>`;
+      })
+      .join('');
+    return `<div role="tabpanel" id="ta-pwa-panel-${platform}" aria-labelledby="ta-pwa-tab-${platform}" class="ta-pwa-panel" data-pwa-panel="${platform}" data-testid="pwa-panel-${platform}"${isDefault ? '' : ' hidden'}>
+      <p class="ta-pwa-browser-hint">${esc(pData.browserHint)}</p>
+      <ol class="ta-pwa-steps">${stepsHtml}</ol>
+    </div>`;
+  }).join('');
+
   return `
-  <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" hidden>
+  <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" data-testid="pwa-install-modal" hidden>
     <div class="ta-pwa-dialog">
-      <p class="ta-kicker">PWA · Offline</p>
-      <h2 id="ta-pwa-modal-title">${esc(labels.iosModalTitle)}</h2>
-      <div id="ta-pwa-ios-steps" hidden>
-        <p>${esc(labels.iosStep1)}</p>
-        <p>${esc(labels.iosStep2)}</p>
+      <div class="ta-pwa-head">
+        <div class="ta-pwa-head-left">
+          <img src="${esc(logoHref)}" alt="" class="ta-pwa-emblem" width="52" height="52" data-testid="pwa-wizard-emblem" />
+          <div>
+            <p class="ta-kicker">${esc(wizard.kicker)}</p>
+            <h2 id="ta-pwa-modal-title">${esc(wizard.modalTitle)}</h2>
+            <p class="ta-pwa-sub">${esc(wizard.modalSubtitle)}</p>
+          </div>
+        </div>
+        <button type="button" id="ta-pwa-modal-close-x" class="ta-pwa-close-x" aria-label="${esc(wizard.closeLabel)}" data-testid="pwa-wizard-close">×</button>
       </div>
-      <p id="ta-pwa-desktop-hint">${esc(labels.desktopHint)}</p>
-      <p style="font-family:var(--font-sans);font-size:12px;color:#524b42;border-top:1px solid #d6d0c4;padding-top:10px;margin-top:14px;">${esc(labels.offlineReadyNote)}</p>
-      <div style="margin-top:16px;text-align:right;">
-        <button type="button" id="ta-pwa-modal-close" class="ta-sub-primary" style="border:none;cursor:pointer;">${esc(labels.closeLabel)}</button>
+      <div id="ta-pwa-direct-banner" class="ta-pwa-direct" data-testid="pwa-direct-install-banner" hidden>
+        <div>
+          <p class="ta-pwa-direct-title">${esc(wizard.directInstallTitle)}</p>
+          <p class="ta-pwa-direct-desc">${esc(wizard.directInstallDesc)}</p>
+        </div>
+        <button type="button" id="ta-pwa-direct-cta" class="ta-pwa-direct-cta" data-testid="pwa-direct-install-cta">${esc(wizard.directInstallCta)}</button>
+      </div>
+      <div class="ta-pwa-tabs" role="tablist" aria-label="${esc(wizard.tabsAriaLabel)}">${tabsHtml}</div>
+      ${panelsHtml}
+      <div class="ta-pwa-footer">
+        <p class="ta-pwa-note">${esc(wizard.offlineNote)}</p>
+        <button type="button" id="ta-pwa-modal-close" class="ta-sub-primary" style="border:none;cursor:pointer;">${esc(wizard.closeLabel)}</button>
       </div>
     </div>
   </div>
@@ -345,6 +449,7 @@ export function buildSubscribeRssBoxHtml(
   compact: boolean = false
 ): string {
   const copy = SUBSCRIBE_RSS_COPY[lang];
+  const wizardCopy = PWA_INSTALL_WIZARD_DATA[lang];
   const currentFeedHref = `${feedPrefix}feed-${lang}.xml`;
   const publicFeedUrl = buildRssFeedPublicUrl(lang);
   const mailtoHref = buildSubscribeMailtoUrl(lang);
@@ -364,6 +469,7 @@ export function buildSubscribeRssBoxHtml(
       <div class="ta-sub-actions">
         <a class="ta-sub-primary" href="${esc(currentFeedHref)}">${esc(copy.rssButtonLabel)}</a>
         <button type="button" class="ta-sub-secondary" id="ta-copy-rss-btn" data-testid="copy-rss-url-button" data-rss-url="${esc(publicFeedUrl)}" data-label-default="${esc(copy.copyRssLabel)}" data-label-copied="${esc(copy.copiedRssLabel)}">${esc(copy.copyRssLabel)}</button>
+        <button type="button" class="ta-sub-secondary" data-open-pwa-wizard="true" data-testid="subscribe-open-pwa-guide">${esc(wizardCopy.subscribeBoxButtonLabel)}</button>
         <a class="ta-sub-mail" href="${esc(mailtoHref)}">${esc(copy.emailButtonLabel)}</a>
       </div>
     </div>
@@ -395,45 +501,98 @@ export function buildStaticExtrasRuntimeScript(
         });
       }
 
-      // 2. PWA Install Prompt & Offline Indicator
+      // 2. Illustrated 4-Platform PWA Install Assistant & Offline Indicator
       var pwaBtn = document.getElementById('ta-pwa-install-btn');
       var pwaModal = document.getElementById('ta-pwa-modal');
       var pwaClose = document.getElementById('ta-pwa-modal-close');
-      var pwaIosSteps = document.getElementById('ta-pwa-ios-steps');
-      var pwaDesktopHint = document.getElementById('ta-pwa-desktop-hint');
+      var pwaCloseX = document.getElementById('ta-pwa-modal-close-x');
+      var pwaDirectBanner = document.getElementById('ta-pwa-direct-banner');
+      var pwaDirectCta = document.getElementById('ta-pwa-direct-cta');
       var offlineBanner = document.getElementById('ta-offline-banner');
       var deferredPrompt = null;
       var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-      var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+      function detectClientPlatform() {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var plat = (navigator.platform || '').toLowerCase();
+        if (/iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+        if (/android/.test(ua)) return 'android';
+        if (/macintosh|mac os x|macintel|macarm/.test(ua) || /mac/.test(plat)) return 'mac';
+        return 'windows';
+      }
+      var detectedPlatform = detectClientPlatform();
+
+      function selectPwaTab(platform) {
+        if (!pwaModal) return;
+        pwaModal.querySelectorAll('[data-pwa-tab]').forEach(function (tab) {
+          var active = tab.getAttribute('data-pwa-tab') === platform;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        pwaModal.querySelectorAll('[data-pwa-panel]').forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-pwa-panel') !== platform;
+        });
+      }
+
+      function openPwaWizard() {
+        if (!pwaModal) return;
+        selectPwaTab(detectedPlatform);
+        if (pwaDirectBanner) pwaDirectBanner.hidden = !deferredPrompt;
+        pwaModal.hidden = false;
+      }
+
+      if (pwaModal) {
+        pwaModal.querySelectorAll('[data-pwa-detected]').forEach(function (badge) {
+          badge.hidden = badge.getAttribute('data-pwa-detected') !== detectedPlatform;
+        });
+        pwaModal.querySelectorAll('[data-pwa-tab]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var target = tab.getAttribute('data-pwa-tab');
+            if (target) selectPwaTab(target);
+          });
+        });
+        selectPwaTab(detectedPlatform);
+      }
 
       if (pwaBtn) {
         if (isStandalone) {
           pwaBtn.hidden = true;
-        } else if (isIOS) {
+        } else if (detectedPlatform === 'ios') {
           pwaBtn.textContent = ${JSON.stringify(pwa.iosButton)};
         }
-        pwaBtn.addEventListener('click', function () {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function (choice) {
-              if (choice && choice.outcome === 'accepted') {
-                pwaBtn.hidden = true;
-              }
-              deferredPrompt = null;
-            }).catch(function () {});
-            return;
-          }
-          if (pwaModal) {
-            if (pwaIosSteps) pwaIosSteps.hidden = !isIOS;
-            if (pwaDesktopHint) pwaDesktopHint.hidden = isIOS;
-            pwaModal.hidden = false;
-          }
+        pwaBtn.addEventListener('click', openPwaWizard);
+      }
+      document.querySelectorAll('[data-open-pwa-wizard="true"]').forEach(function (trigger) {
+        trigger.addEventListener('click', openPwaWizard);
+      });
+
+      if (pwaDirectCta) {
+        pwaDirectCta.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              if (pwaBtn) pwaBtn.hidden = true;
+              if (pwaModal) pwaModal.hidden = true;
+            }
+            deferredPrompt = null;
+            if (pwaDirectBanner) pwaDirectBanner.hidden = true;
+          }).catch(function () {});
         });
       }
-      if (pwaClose && pwaModal) {
-        pwaClose.addEventListener('click', function () { pwaModal.hidden = true; });
-        pwaModal.addEventListener('click', function (e) { if (e.target === pwaModal) pwaModal.hidden = true; });
+
+      function closePwaModal() {
+        if (pwaModal) pwaModal.hidden = true;
       }
+      if (pwaClose) pwaClose.addEventListener('click', closePwaModal);
+      if (pwaCloseX) pwaCloseX.addEventListener('click', closePwaModal);
+      if (pwaModal) {
+        pwaModal.addEventListener('click', function (e) { if (e.target === pwaModal) closePwaModal(); });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && pwaModal && !pwaModal.hidden) closePwaModal();
+      });
+
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
@@ -441,10 +600,13 @@ export function buildStaticExtrasRuntimeScript(
           pwaBtn.textContent = ${JSON.stringify(pwa.installButton)};
           pwaBtn.hidden = false;
         }
+        if (pwaDirectBanner) pwaDirectBanner.hidden = false;
       });
       window.addEventListener('appinstalled', function () {
         deferredPrompt = null;
         if (pwaBtn) pwaBtn.hidden = true;
+        if (pwaDirectBanner) pwaDirectBanner.hidden = true;
+        closePwaModal();
       });
 
       function syncOnlineState() {

@@ -490,7 +490,8 @@ ${hreflangTags}
     .print-btn { padding:5px 10px; background:var(--ink); color:var(--paper); border:1px solid var(--ink); font-size:12px; font-weight:600; cursor:pointer; font-family:system-ui,-apple-system,sans-serif; }
     .page-shell { max-width:960px; margin:0 auto; padding:22px 18px 52px; }
     .mini-masthead { text-align:center; padding-bottom:14px; border-bottom:3px double var(--ink); margin-bottom:16px; }
-    .mini-masthead-title { display:inline-block; font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.9rem,4.5vw,2.9rem); font-weight:900; letter-spacing:.04em; line-height:1.05; color:var(--ink); text-decoration:none; }
+    .mini-masthead-title { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.65rem,4.3vw,2.8rem); font-weight:900; letter-spacing:.04em; line-height:1.05; color:var(--ink); text-decoration:none; }
+    .mini-masthead-emblem { width:36px; height:36px; border-radius:8px; flex-shrink:0; box-shadow:0 1px 4px rgba(22,20,18,.15); border:1px solid rgba(22,20,18,.14); }
     .mini-masthead-title:hover { color:var(--accent); }
     .mini-masthead-meta { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-top:8px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
     .breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 18px; font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:var(--muted); }
@@ -598,7 +599,7 @@ ${hreflangTags}
 
   <div class="page-shell">
     <header class="mini-masthead">
-      <a class="mini-masthead-title" href="${escapeHtml(editionTopHref)}">${escapeHtml(ui.mastheadTitle)}</a>
+      <a class="mini-masthead-title" href="${escapeHtml(editionTopHref)}"><img src="../img/logo-emblem.png" alt="" class="mini-masthead-emblem" width="36" height="36" data-testid="masthead-logo-emblem" /><span>${escapeHtml(ui.mastheadTitle)}</span></a>
       <div class="mini-masthead-meta">
         <span>${escapeHtml(ui.issueLine)}</span>
         <span>${escapeHtml(ui.dateLine)}</span>
@@ -908,7 +909,7 @@ ${hreflangTags}
       });
     })();
   </script>
-  ${buildPwaModalAndOfflineBannerHtml(lang)}
+  ${buildPwaModalAndOfflineBannerHtml(lang, '../img/logo-emblem.png')}
   ${buildStaticExtrasRuntimeScript(lang, { issueSlug, swPath })}
 </body>
 </html>

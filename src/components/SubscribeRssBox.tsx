@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Copy, Mail, Rss } from 'lucide-react';
+import { Check, Copy, Mail, Rss, Smartphone } from 'lucide-react';
 import { SUBSCRIBE_RSS_COPY } from '../data/editorialExtras';
+import { PWA_INSTALL_WIZARD_DATA, PWA_OPEN_WIZARD_EVENT } from '../data/pwaInstallGuide';
 import { LANGUAGES, type LangCode } from '../data/types';
 import { buildRssFeedPublicUrl, buildSubscribeMailtoUrl } from '../utils/editorialExtrasLogic';
 
@@ -10,6 +11,7 @@ interface SubscribeRssBoxProps {
 
 export function SubscribeRssBox({ activeLang }: SubscribeRssBoxProps) {
   const copy = SUBSCRIBE_RSS_COPY[activeLang];
+  const wizardCopy = PWA_INSTALL_WIZARD_DATA[activeLang];
   const [copied, setCopied] = useState(false);
 
   const currentRssPublicUrl = buildRssFeedPublicUrl(activeLang);
@@ -71,6 +73,16 @@ export function SubscribeRssBox({ activeLang }: SubscribeRssBoxProps) {
                 <span>{copy.copyRssLabel}</span>
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent(PWA_OPEN_WIZARD_EVENT))}
+            data-testid="subscribe-open-pwa-guide"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#161412] bg-[#F8F5EE] hover:bg-[#EFECE3] text-[#161412] font-sans text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <Smartphone className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+            <span>{wizardCopy.subscribeBoxButtonLabel}</span>
           </button>
 
           <a
