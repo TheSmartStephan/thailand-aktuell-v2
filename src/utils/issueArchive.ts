@@ -1434,6 +1434,16 @@ export function syncCurrentIssueArchive(
 
   // Mirror current root /img/ assets into ausgaben/ausgabe-N/img/ (only touching this issue's folder)
   const rootImgDir = path.resolve(rootDir, 'img');
+  const activeMediaFiles = new Set<string>();
+  for (const val of Object.values(staticImages)) {
+    if (typeof val === 'string' && /^img\/[a-zA-Z0-9._-]+$/i.test(val)) {
+      activeMediaFiles.add(val.slice(4));
+    }
+  }
+  if (typeof videoUrl === 'string' && /^img\/[a-zA-Z0-9._-]+$/i.test(videoUrl)) {
+    activeMediaFiles.add(videoUrl.slice(4));
+  }
+
   const copiedFiles = new Set<string>();
   if (fs.existsSync(rootImgDir)) {
     for (const entry of fs.readdirSync(rootImgDir, { withFileTypes: true })) {
@@ -1443,15 +1453,29 @@ export function syncCurrentIssueArchive(
       fs.copyFileSync(src, dest);
       copiedFiles.add(entry.name);
     }
-    // Remove stale photo_* or video_* files inside THIS issue's img folder if removed in root /img/
-    for (const existing of fs.readdirSync(issueImgDir, { withFileTypes: true })) {
-      if (
-        existing.isFile() &&
-        (existing.name.startsWith('photo_') || existing.name.startsWith('video_')) &&
-        !copiedFiles.has(existing.name)
-      ) {
-        fs.unlinkSync(path.join(issueImgDir, existing.name));
-      }
+  }
+
+  // Self-heal: if an active media file exists in ausgaben/ausgabe-N/img/ but was missing in root /img/,
+  // preserve it and restore it back into root /img/ instead of deleting it (protects CI builds).
+  for (const filename of activeMediaFiles) {
+    if (copiedFiles.has(filename)) continue;
+    const archiveFile = path.join(issueImgDir, filename);
+    if (fs.existsSync(archiveFile)) {
+      fs.mkdirSync(rootImgDir, { recursive: true });
+      fs.copyFileSync(archiveFile, path.join(rootImgDir, filename));
+      copiedFiles.add(filename);
+    }
+  }
+
+  // Only remove stale photo_* or video_* files inside THIS issue's img folder that are no longer active
+  for (const existing of fs.readdirSync(issueImgDir, { withFileTypes: true })) {
+    if (
+      existing.isFile() &&
+      (existing.name.startsWith('photo_') || existing.name.startsWith('video_')) &&
+      !copiedFiles.has(existing.name) &&
+      !activeMediaFiles.has(existing.name)
+    ) {
+      fs.unlinkSync(path.join(issueImgDir, existing.name));
     }
   }
 

@@ -2497,5 +2497,52 @@ test('THAILAND AKTUELL logo emblem & illustrated 4-platform PWA installation ass
   }
 });
 
+test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photos from ausgaben/ausgabe-12/img when root /img is missing them on CI, while explicit deletion removes both', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thailand-aktuell-ci-recovery-'));
+  const validJpegDataUrl =
+    'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
+
+  try {
+    // 1. Save two photos into root /img/ and mirror into ausgaben/ausgabe-12/img/
+    syncMediaToDisk(tmpDir, {
+      images: {
+        photo_nat_cremation: validJpegDataUrl,
+        photo_bkk_3: validJpegDataUrl,
+      },
+    });
+    assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-12/img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-12/img/photo_bkk_3.jpg')));
+
+    // 2. Simulate GitHub Actions checkout where root /img/photo_*.jpg was omitted while ausgaben/ausgabe-12/img/ has them
+    fs.unlinkSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg'));
+    fs.unlinkSync(path.join(tmpDir, 'img/photo_bkk_3.jpg'));
+
+    // 3. Re-running readDiskMediaState + syncCurrentIssueArchive MUST recover both photos instead of deleting them!
+    const recovered = readDiskMediaState(tmpDir);
+    assert.equal(recovered.staticImages.photo_nat_cremation, 'img/photo_nat_cremation.jpg');
+    assert.equal(recovered.staticImages.photo_bkk_3, 'img/photo_bkk_3.jpg');
+    assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_bkk_3.jpg')));
+
+    syncCurrentIssueArchive(tmpDir, recovered.staticImages, recovered.videoUrl);
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-12/img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-12/img/photo_bkk_3.jpg')));
+    const deHtml = fs.readFileSync(path.join(tmpDir, 'ausgaben/ausgabe-12/thailand-aktuell-de.html'), 'utf8');
+    assert.match(deHtml, /src="img\/photo_nat_cremation\.jpg"/);
+    assert.match(deHtml, /src="img\/photo_bkk_3\.jpg"/);
+
+    // 4. Explicit deletion via editor MUST remove from BOTH /img/ and ausgaben/ausgabe-12/img/ and not resurrect
+    syncMediaToDisk(tmpDir, { images: { photo_bkk_3: null } });
+    assert.equal(fs.existsSync(path.join(tmpDir, 'img/photo_bkk_3.jpg')), false);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-12/img/photo_bkk_3.jpg')), false);
+    const afterDelete = readDiskMediaState(tmpDir);
+    assert.equal(afterDelete.staticImages.photo_bkk_3, undefined);
+    assert.equal(afterDelete.staticImages.photo_nat_cremation, 'img/photo_nat_cremation.jpg');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 
 

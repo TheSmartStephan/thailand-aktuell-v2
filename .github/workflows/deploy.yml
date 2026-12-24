@@ -44,7 +44,9 @@ jobs:
         run: npm run lint
 
       - name: Generate static editions, article pages, archive and SEO feeds
-        run: npm run generate:static
+        run: |
+          npm run generate:static
+          node -e 'const fs=require("fs"); const latest=JSON.parse(fs.readFileSync("ausgaben/latest.json","utf8")); const meta=JSON.parse(fs.readFileSync(`ausgaben/${latest.slug}/issue-meta.json`,"utf8")); const imgCount=fs.readdirSync(`ausgaben/${latest.slug}/img`).filter(f=>f.startsWith("photo_")).length; console.log(`[CI Media Check] ${latest.slug}: issue-meta.photoCount=${meta.photoCount}, img/photo_*=${imgCount}`);'
 
       - name: Run unit tests
         run: npx tsx --test src/utils/newspaper.test.ts

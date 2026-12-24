@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EDITIONS } from '../data/editions/index';
 import {
+  CURRENT_ISSUE_SLUG,
+  ISSUES_ARCHIVE_DIR,
   LOCAL_VIDEO_BASENAME,
   NANO_BANANA_PROMPTS,
   isLocalImgVideoPath,
@@ -140,29 +142,50 @@ function toStaticMediaPath(rawPath: string): string {
   return trimmed;
 }
 
-function removeExistingVideoFiles(imgDir: string): void {
-  if (!fs.existsSync(imgDir)) return;
-  for (const ext of ALLOWED_VIDEO_EXTS) {
-    const filePath = assertConfinedPath(imgDir, path.join(imgDir, `${LOCAL_VIDEO_BASENAME}.${ext}`));
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
+function getCurrentIssueImgDir(rootDir: string): string {
+  return path.resolve(rootDir, ISSUES_ARCHIVE_DIR, CURRENT_ISSUE_SLUG, 'img');
+}
+
+function removeExistingVideoFiles(imgDir: string, archiveImgDir?: string): void {
+  const dirs = archiveImgDir ? [imgDir, archiveImgDir] : [imgDir];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const ext of ALLOWED_VIDEO_EXTS) {
+      const filePath = assertConfinedPath(dir, path.join(dir, `${LOCAL_VIDEO_BASENAME}.${ext}`));
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
     }
   }
 }
 
 /**
- * Reads the persisted media mapping from `/img/` and `shared-media.js`.
+ * Reads the persisted media mapping from `/img/`, `shared-media.js`, and (as self-healing fallback
+ * when root `/img/` is missing files on CI) `ausgaben/<CURRENT_ISSUE_SLUG>/img/`.
  */
 export function readDiskMediaState(rootDir: string): DiskMediaState {
   const imgDir = path.resolve(rootDir, 'img');
+  const archiveImgDir = getCurrentIssueImgDir(rootDir);
   const sharedMediaPath = path.resolve(rootDir, 'shared-media.js');
+  const archiveSharedMediaPath = path.resolve(rootDir, ISSUES_ARCHIVE_DIR, CURRENT_ISSUE_SLUG, 'shared-media.js');
   const staticImages: Partial<Record<MediaSlotId, string>> = {};
   let videoUrl = '';
 
-  // 1. Parse configured paths and videoUrl from shared-media.js if present
-  if (fs.existsSync(sharedMediaPath)) {
-    const content = fs.readFileSync(sharedMediaPath, 'utf8');
+  const restoreFromArchiveIfMissing = (filename: string): boolean => {
+    const archiveCandidate = assertConfinedPath(archiveImgDir, path.join(archiveImgDir, filename));
+    if (!fs.existsSync(archiveCandidate)) return false;
+    fs.mkdirSync(imgDir, { recursive: true });
+    const rootDest = assertConfinedPath(imgDir, path.join(imgDir, filename));
+    fs.copyFileSync(archiveCandidate, rootDest);
+    return true;
+  };
+
+  // 1. Parse configured paths and videoUrl from shared-media.js (falling back to current issue shared-media.js)
+  for (const cfgPath of [sharedMediaPath, archiveSharedMediaPath]) {
+    if (!fs.existsSync(cfgPath)) continue;
+    const content = fs.readFileSync(cfgPath, 'utf8');
     for (const slotId of VALID_SLOT_IDS) {
+      if (staticImages[slotId as MediaSlotId]) continue;
       const slotRegex = new RegExp(`\\b${slotId}\\s*:\\s*"([^"]*)"`);
       const match = content.match(slotRegex);
       if (match && match[1].trim()) {
@@ -172,31 +195,46 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
         }
       }
     }
-    const videoMatch = content.match(/\bvideoUrl\s*:\s*"([^"]*)"/);
-    if (videoMatch && videoMatch[1].trim()) {
-      const candidate = upgradeToHttpsUrl(videoMatch[1]);
-      const normalized = normalizeEmbedVideoUrl(candidate);
-      if (normalized) {
-        videoUrl = isLocalImgVideoPath(candidate) ? toStaticMediaPath(candidate) : candidate;
+    if (!videoUrl) {
+      const videoMatch = content.match(/\bvideoUrl\s*:\s*"([^"]*)"/);
+      if (videoMatch && videoMatch[1].trim()) {
+        const candidate = upgradeToHttpsUrl(videoMatch[1]);
+        const normalized = normalizeEmbedVideoUrl(candidate);
+        if (normalized) {
+          videoUrl = isLocalImgVideoPath(candidate) ? toStaticMediaPath(candidate) : candidate;
+        }
       }
     }
   }
 
-  // 2. Also detect any real files placed directly inside /img/<slotId>.<ext> and /img/video_ueberregional.<ext>
-  if (fs.existsSync(imgDir)) {
+  // 2. Verify local img/* references against /img/ (recovering from ausgaben/<current>/img/ if present)
+  //    and detect any real files placed in /img/ or ausgaben/<current>/img/.
+  const hasRootImg = fs.existsSync(imgDir);
+  const hasArchiveImg = fs.existsSync(archiveImgDir);
+
+  if (hasRootImg || hasArchiveImg) {
     for (const slotId of VALID_SLOT_IDS) {
       const existing = staticImages[slotId as MediaSlotId];
       if (existing && existing.startsWith('img/')) {
+        const filename = existing.slice(4);
         const resolved = path.resolve(rootDir, existing);
         if (resolved.startsWith(imgDir + path.sep) && !fs.existsSync(resolved)) {
-          delete staticImages[slotId as MediaSlotId];
+          const restored = hasArchiveImg && restoreFromArchiveIfMissing(filename);
+          if (!restored) {
+            delete staticImages[slotId as MediaSlotId];
+          }
         }
       }
       if (!staticImages[slotId as MediaSlotId]) {
         for (const ext of ALLOWED_IMAGE_EXTS) {
-          const candidatePath = assertConfinedPath(imgDir, path.join(imgDir, `${slotId}.${ext}`));
-          if (fs.existsSync(candidatePath)) {
-            staticImages[slotId as MediaSlotId] = `img/${slotId}.${ext}`;
+          const filename = `${slotId}.${ext}`;
+          const rootCandidate = assertConfinedPath(imgDir, path.join(imgDir, filename));
+          if (fs.existsSync(rootCandidate)) {
+            staticImages[slotId as MediaSlotId] = `img/${filename}`;
+            break;
+          }
+          if (hasArchiveImg && restoreFromArchiveIfMissing(filename)) {
+            staticImages[slotId as MediaSlotId] = `img/${filename}`;
             break;
           }
         }
@@ -204,16 +242,25 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
     }
 
     if (videoUrl && videoUrl.startsWith('img/')) {
+      const filename = videoUrl.slice(4);
       const resolved = path.resolve(rootDir, videoUrl);
       if (resolved.startsWith(imgDir + path.sep) && !fs.existsSync(resolved)) {
-        videoUrl = '';
+        const restored = hasArchiveImg && restoreFromArchiveIfMissing(filename);
+        if (!restored) {
+          videoUrl = '';
+        }
       }
     }
     if (!videoUrl) {
       for (const ext of ALLOWED_VIDEO_EXTS) {
-        const candidatePath = assertConfinedPath(imgDir, path.join(imgDir, `${LOCAL_VIDEO_BASENAME}.${ext}`));
-        if (fs.existsSync(candidatePath)) {
-          videoUrl = `img/${LOCAL_VIDEO_BASENAME}.${ext}`;
+        const filename = `${LOCAL_VIDEO_BASENAME}.${ext}`;
+        const rootCandidate = assertConfinedPath(imgDir, path.join(imgDir, filename));
+        if (fs.existsSync(rootCandidate)) {
+          videoUrl = `img/${filename}`;
+          break;
+        }
+        if (hasArchiveImg && restoreFromArchiveIfMissing(filename)) {
+          videoUrl = `img/${filename}`;
           break;
         }
       }
@@ -232,12 +279,15 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
   return { staticImages, clientImages, videoUrl, clientVideoUrl };
 }
 
-function removeExistingSlotFiles(imgDir: string, slotId: MediaSlotId): void {
-  if (!fs.existsSync(imgDir)) return;
-  for (const ext of ALLOWED_IMAGE_EXTS) {
-    const filePath = assertConfinedPath(imgDir, path.join(imgDir, `${slotId}.${ext}`));
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
+function removeExistingSlotFiles(imgDir: string, slotId: MediaSlotId, archiveImgDir?: string): void {
+  const dirs = archiveImgDir ? [imgDir, archiveImgDir] : [imgDir];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const ext of ALLOWED_IMAGE_EXTS) {
+      const filePath = assertConfinedPath(dir, path.join(dir, `${slotId}.${ext}`));
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
     }
   }
 }
@@ -307,10 +357,11 @@ export function saveLocalVideoToDisk(
   }
 
   const imgDir = path.resolve(rootDir, 'img');
+  const archiveImgDir = getCurrentIssueImgDir(rootDir);
   fs.mkdirSync(imgDir, { recursive: true });
 
   const current = readDiskMediaState(rootDir);
-  removeExistingVideoFiles(imgDir);
+  removeExistingVideoFiles(imgDir, archiveImgDir);
 
   const filename = `${LOCAL_VIDEO_BASENAME}.${ext}`;
   const destPath = assertConfinedPath(imgDir, path.join(imgDir, filename));
@@ -326,6 +377,7 @@ export function saveLocalVideoToDisk(
  */
 export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSyncResult {
   const imgDir = path.resolve(rootDir, 'img');
+  const archiveImgDir = getCurrentIssueImgDir(rootDir);
   fs.mkdirSync(imgDir, { recursive: true });
 
   const current = readDiskMediaState(rootDir);
@@ -342,7 +394,7 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
       const slotId = rawSlotId as MediaSlotId;
 
       if (rawValue === null || (typeof rawValue === 'string' && rawValue.trim() === '')) {
-        removeExistingSlotFiles(imgDir, slotId);
+        removeExistingSlotFiles(imgDir, slotId, archiveImgDir);
         delete nextStaticImages[slotId];
         removedSlots.push(slotId);
         continue;
@@ -369,7 +421,7 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
           throw new Error(`Bilddaten für Slot ${slotId} entsprechen keiner gültigen Bilddatei.`);
         }
 
-        removeExistingSlotFiles(imgDir, slotId);
+        removeExistingSlotFiles(imgDir, slotId, archiveImgDir);
         const filename = `${slotId}.${decoded.ext}`;
         const destPath = assertConfinedPath(imgDir, path.join(imgDir, filename));
         fs.writeFileSync(destPath, decoded.bytes);
@@ -389,7 +441,7 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
 
   if (patch.videoUrl !== undefined) {
     if (patch.videoUrl === null || patch.videoUrl.trim() === '') {
-      removeExistingVideoFiles(imgDir);
+      removeExistingVideoFiles(imgDir, archiveImgDir);
       nextVideoUrl = '';
     } else if (typeof patch.videoUrl === 'string') {
       const trimmedVideo = upgradeToHttpsUrl(patch.videoUrl);
@@ -400,7 +452,7 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
       if (isLocalImgVideoPath(trimmedVideo)) {
         nextVideoUrl = toStaticMediaPath(trimmedVideo);
       } else {
-        removeExistingVideoFiles(imgDir);
+        removeExistingVideoFiles(imgDir, archiveImgDir);
         nextVideoUrl = trimmedVideo;
       }
     } else {

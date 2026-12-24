@@ -22,8 +22,23 @@ function main() {
     fs.copyFileSync(cartoonSource, cartoonTarget);
   }
 
-  // Preserve any existing uploaded photos in /img/ and videoUrl in shared-media.js
+  // Preserve any existing uploaded photos in /img/ (or recover from current ausgaben/ausgabe-N/img/) and videoUrl
   const existingMedia = readDiskMediaState(ROOT_DIR);
+
+  // Re-write active local photo/video files in root /img/ so workspace sync & GitHub push always
+  // pick up binary files originally uploaded via the running dev server outside an agent turn.
+  const localMediaPaths = [
+    ...Object.values(existingMedia.staticImages),
+    existingMedia.videoUrl,
+  ].filter((p): p is string => typeof p === 'string' && /^img\/[a-zA-Z0-9._-]+$/i.test(p));
+
+  for (const relPath of localMediaPaths) {
+    const absPath = path.join(ROOT_DIR, relPath);
+    if (fs.existsSync(absPath)) {
+      const bytes = fs.readFileSync(absPath);
+      fs.writeFileSync(absPath, bytes);
+    }
+  }
 
   // Write central shared-media.js linked by all 7 static HTML editions
   const sharedMediaPath = path.join(ROOT_DIR, 'shared-media.js');
