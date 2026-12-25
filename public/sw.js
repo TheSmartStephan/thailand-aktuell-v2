@@ -1,5 +1,5 @@
 /* THAILAND AKTUELL — Offline-First Broadsheet Service Worker (100% local, zero third-party requests) */
-const CACHE_VERSION = 'thailand-aktuell-pwa-v3';
+const CACHE_VERSION = 'thailand-aktuell-pwa-v4';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -63,12 +63,18 @@ self.addEventListener('fetch', (event) => {
     request.mode === 'navigate' ||
     (request.headers.get('accept') || '').includes('text/html') ||
     url.pathname.endsWith('.html');
+  const isFreshMediaManifest =
+    url.pathname.endsWith('/shared-media.js') ||
+    url.pathname === '/shared-media.js' ||
+    url.pathname.endsWith('/archive-nav.js') ||
+    url.pathname.endsWith('/issue-meta.json');
 
-  // HTML editions & article pages: Network-first so fresh daily issues load immediately,
-  // falling back cleanly to cached copy when offline.
-  if (isHtmlNavigation) {
+  // HTML editions, article pages & shared-media.js: Network-first with ETag revalidation
+  // (`cache: 'no-cache'`) so newly pushed photos & daily issues appear immediately
+  // without waiting for GitHub Pages' 10-minute HTTP max-age, falling back cleanly offline.
+  if (isHtmlNavigation || isFreshMediaManifest) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok && response.type === 'basic') {
             const copy = response.clone();
@@ -79,7 +85,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches.match(request).then((cached) => {
             if (cached) return cached;
-            return caches.match('/');
+            return isHtmlNavigation ? caches.match('/') : Response.error();
           })
         )
     );
