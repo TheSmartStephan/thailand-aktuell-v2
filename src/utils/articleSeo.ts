@@ -16,7 +16,7 @@ import {
   type NewspaperEdition,
 } from '../data/types';
 
-export const CURRENT_ISSUE_ISO_DATE = '2026-12-24';
+export const CURRENT_ISSUE_ISO_DATE = '2026-12-25';
 export const ARTICLE_PAGES_DIR = 'artikel';
 
 export const OG_LOCALES: Record<LangCode, string> = {

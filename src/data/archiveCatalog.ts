@@ -414,6 +414,111 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 13,
+    slug: 'ausgabe-13',
+    isoDate: '2026-12-25',
+    dateLine: 'Freitag, 25. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 13 · Freitag, 25. Dezember 2026',
+    leadHeadline: '14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 13',
+        dateLine: 'Freitag, 25. Dezember 2026',
+        leadHeadline: '14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand',
+        rubricHeadlines: {
+          ueberregional: [
+            '14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand',
+            'Sieben-Punkte-Sicherheitsplan für Silvester: Behörden prüfen landesweit Clubs, Hotels und Fluchtwege',
+            'Kältewelle aus China und bis zu vier Meter Wellen: TMD warnt vor frostigem Jahreswechsel und rauem Golf',
+            'Über 23.000 Einreisen am Grenzübergang Sadao – und Feuerquallen-Warnung vor Satun',
+            'Klare Ansage nach Livestream-Festnahmen: Non-B-Visum reicht für bezahlte Influencer-Arbeit nicht aus',
+          ],
+          bangkok: [
+            'Dicker Smog am ersten Weihnachtstag: PM2.5-Alarm in über 23 Bangkoker Bezirken – Pathum Wan bei 49,1',
+            '2.000 Teddybären auf dem Gepäckband: Suvarnabhumi empfängt Weihnachtsreisende – 4,45 Millionen Passagiere erwartet',
+            'MRT fährt an Silvester bis zwei Uhr morgens: Blaue, violette, gelbe und rosa Linien verlängern Betrieb',
+            'Haftstrafen nach verheerendem Schulbusbrand von 2024: Fünf Angeklagte wegen gefälschter Sicherheitstests verurteilt',
+            'Kühler Nordostwind bringt endlich Hoffnung: Bangkok rüstet sich für Countdown-Bühnen und kühlere Nächte',
+          ],
+          pattaya: [
+            'Tödliche Schüsse am Weihnachtsmorgen in Nong Prue: Finne vor Wohnsiedlung erschossen – Schwager stellt sich',
+            'Volle Walking Street und glitzernde Beach Road: Pattaya feiert lebhaften Heiligabend unter verstärktem Polizeischutz',
+            '50 neue Servicepunkte am Fähranleger: Pattaya eröffnet modernes Toilettengebäude am Pier Laem Bali Hai',
+            'Razzia gegen Online-Glücksspiel in Pattaya: Chinesische und indonesische Tatverdächtige festgenommen',
+            'Weihnachtskäufe durch US-Marines und 250.000 Baht von Rotary: Festtags-Schub für Pattayas Handel und Sozialprojekte',
+          ],
+          'koh-samui': [
+            'Full-Moon-Razzia auf Koh Phangan: Illegales Hostel mit 100 Gästen, 223 Joints und 20-Kilo-Lachgasflasche ausgehoben',
+            'Ombudsmann-Frist läuft am 25. Dezember ab: Druck auf Surat Thani bei Abriss illegaler Hangvillen auf Koh Samui',
+            'Zwei bis vier Meter Wellen im Golf: Fährbetreiber zwischen Samui, Phangan und Koh Tao fahren unter Monsun-Vorsicht',
+            'Festtags-Glanz unter Palmen: Beach Clubs und Resorts auf Koh Samui feiern ausgelassenen Weihnachtsabend',
+            'Spitzenwerte bei Agoda-Buchungen: Koh Samui und Koh Phangan starten nahezu ausgebucht in die Silvesterwoche',
+          ],
+          'koh-chang': [
+            'Premier Anutin an der Grenze in Trat: Schwere Folgen für Handel bei Ban Hat Lek – keine schnelle Öffnung in Sicht',
+            'Küstenerosion bei Ban Hat Lek im Fokus: Behörden prüfen Folgen umstrittener Wellenbrecher an der Ostgrenze',
+            'Inselboom trotz Flaute auf dem Festland: Koh Chang, Koh Kood und Koh Mak erleben strahlende Weihnachtswoche',
+            'Hochbetrieb an den Fähranlegern in Trat: Zusätzliche Abfertigungen gegen Staus zwischen Weihnachten und Neujahr',
+            '31 Grad und frische Ostbrise: Wie Trats Inseln zwischen Rekordandrang und Nachhaltigkeit balancieren',
+          ],
+          phuket: [
+            'Schlosskette im Halteverbot gekappt: Britische Touristen nach viralem Video auf Phang Nga Road in Phuket festgenommen',
+            'Interpol-Zugriff auf Phuket: Einwanderungspolizei fasst 21-jährigen Deutschen wegen Polizisten-Trickbetrugs',
+            'Zwei Russen am Chalong Pier festgenommen: Unerlaubte Arbeit als Bootstour-Guides zieht Ermittlungen nach sich',
+            'Zweite Müllverbrennungsanlage auf Phuket zu rund 90 Prozent fertig – und Suchaufruf am Kata Beach läuft weiter',
+            'Schlag gegen Menschenhandelsnetzwerk an der Andamanenküste – während Phuket sonnigen Luxus-Boom feiert',
+          ],
+          'chiang-mai': [
+            'Kältewelle rollt auf Nordthailand zu: TMD erwartet bis zu acht Grad tiefere Werte und möglichen Gipfelfrost',
+            'Wärmelampen für Nashorn „Power“: Chiang Mai Zoo schützt Neuzugang „Rot Thang“ vor erstem Nordthailand-Winter',
+            'Zwei Millionen Baht Spende in Chiang Rai: Unternehmen rüsten das Krankenhaus Mae Chan für Notfall- und Reha-Medizin aus',
+            'Bürgeranhörungen in Chiang Rai: Umweltministerium prüft Kontrollzonen für Kok-, Sai- und Ruak-Fluss',
+            'Träges Grenzgeschäft in Mae Sai, Hilfsbereitschaft in Chiang Mai und Lichterglanz für die Festtage',
+          ],
+          isaan: [
+            'Bis zu acht Grad Temperatursturz: Kältefront trifft alle 20 Provinzen des Isaan mit voller Wucht',
+            'Mautfreie M6-Autobahn als Heimreise-Magnet: Nordosten rüstet sich für die große Neujahrswelle',
+            'Nach Vermittler-Festnahme in Buriram: Familie eines Opfers warnt in Bangkok vor falscher Australien-Jobfalle',
+            'Wirbel um 40.000-Baht-Festivalstand in Korat: Stromkasten mitten in der Verkaufsbude sorgt für Spott',
+            'Proteste gegen Müllkippe in Khon Kaen – und Ehrendoktorwürde der KKU für ehemaligen Vize-Premier aus Laos',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 13',
+        dateLine: 'วันศุกร์ที่ 25 ธันวาคม 2569',
+        leadHeadline: 'ขาดดุลการค้าพุ่งทุบสถิติ 1.48 หมื่นล้านดอลลาร์: บูม AI และดาต้าเซ็นเตอร์ดันยอดนำเข้าเดือนพฤศจิกายนทะยานสูง',
+      },
+      en: {
+        issueLabel: 'Issue No. 13',
+        dateLine: 'Friday, 25 December 2026',
+        leadHeadline: 'Record $14.8 Billion Trade Deficit: AI and Data-Center Surge Drives November Imports to All-Time High',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 13',
+        dateLine: 'Пятница, 25 декабря 2026 г.',
+        leadHeadline: 'Рекордный дефицит $14,8 млрд: бум ИИ и дата-центров резко разогнал ноябрьский импорт Таиланда',
+      },
+      zh: {
+        issueLabel: '第 13 期',
+        dateLine: '2026年12月25日 星期五',
+        leadHeadline: '148 亿美元创纪录贸易逆差：AI 与数据中心热潮推高泰国 11 月进口',
+      },
+      fr: {
+        issueLabel: 'Édition n° 13',
+        dateLine: 'Vendredi 25 décembre 2026',
+        leadHeadline: 'Déficit commercial record de 14,8 milliards de dollars : le boom de l’IA dope les importations de novembre',
+      },
+      es: {
+        issueLabel: 'Edición n.º 13',
+        dateLine: 'Viernes, 25 de diciembre de 2026',
+        leadHeadline: 'Déficit comercial récord de 14.800 millones de dólares: el auge de la IA y los centros de datos dispara las importaciones',
+      },
+    },
+  },
+  {
     issueNumber: 12,
     slug: 'ausgabe-12',
     isoDate: '2026-12-24',

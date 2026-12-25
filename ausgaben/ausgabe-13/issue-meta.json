@@ -1,0 +1,461 @@
+{
+  "issueNumber": 13,
+  "slug": "ausgabe-13",
+  "isoDate": "2026-12-25",
+  "dateLine": "Freitag, 25. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 13 · Freitag, 25. Dezember 2026",
+  "leadHeadline": "14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand",
+  "photoCount": 28,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 13",
+      "dateLine": "Freitag, 25. Dezember 2026",
+      "leadHeadline": "14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand",
+          "Sieben-Punkte-Sicherheitsplan für Silvester: Behörden prüfen landesweit Clubs, Hotels und Fluchtwege",
+          "Kältewelle aus China und bis zu vier Meter Wellen: TMD warnt vor frostigem Jahreswechsel und rauem Golf",
+          "Über 23.000 Einreisen am Grenzübergang Sadao – und Feuerquallen-Warnung vor Satun",
+          "Klare Ansage nach Livestream-Festnahmen: Non-B-Visum reicht für bezahlte Influencer-Arbeit nicht aus"
+        ],
+        "bangkok": [
+          "Dicker Smog am ersten Weihnachtstag: PM2.5-Alarm in über 23 Bangkoker Bezirken – Pathum Wan bei 49,1",
+          "2.000 Teddybären auf dem Gepäckband: Suvarnabhumi empfängt Weihnachtsreisende – 4,45 Millionen Passagiere erwartet",
+          "MRT fährt an Silvester bis zwei Uhr morgens: Blaue, violette, gelbe und rosa Linien verlängern Betrieb",
+          "Haftstrafen nach verheerendem Schulbusbrand von 2024: Fünf Angeklagte wegen gefälschter Sicherheitstests verurteilt",
+          "Kühler Nordostwind bringt endlich Hoffnung: Bangkok rüstet sich für Countdown-Bühnen und kühlere Nächte"
+        ],
+        "pattaya": [
+          "Tödliche Schüsse am Weihnachtsmorgen in Nong Prue: Finne vor Wohnsiedlung erschossen – Schwager stellt sich",
+          "Volle Walking Street und glitzernde Beach Road: Pattaya feiert lebhaften Heiligabend unter verstärktem Polizeischutz",
+          "50 neue Servicepunkte am Fähranleger: Pattaya eröffnet modernes Toilettengebäude am Pier Laem Bali Hai",
+          "Razzia gegen Online-Glücksspiel in Pattaya: Chinesische und indonesische Tatverdächtige festgenommen",
+          "Weihnachtskäufe durch US-Marines und 250.000 Baht von Rotary: Festtags-Schub für Pattayas Handel und Sozialprojekte"
+        ],
+        "koh-samui": [
+          "Full-Moon-Razzia auf Koh Phangan: Illegales Hostel mit 100 Gästen, 223 Joints und 20-Kilo-Lachgasflasche ausgehoben",
+          "Ombudsmann-Frist läuft am 25. Dezember ab: Druck auf Surat Thani bei Abriss illegaler Hangvillen auf Koh Samui",
+          "Zwei bis vier Meter Wellen im Golf: Fährbetreiber zwischen Samui, Phangan und Koh Tao fahren unter Monsun-Vorsicht",
+          "Festtags-Glanz unter Palmen: Beach Clubs und Resorts auf Koh Samui feiern ausgelassenen Weihnachtsabend",
+          "Spitzenwerte bei Agoda-Buchungen: Koh Samui und Koh Phangan starten nahezu ausgebucht in die Silvesterwoche"
+        ],
+        "koh-chang": [
+          "Premier Anutin an der Grenze in Trat: Schwere Folgen für Handel bei Ban Hat Lek – keine schnelle Öffnung in Sicht",
+          "Küstenerosion bei Ban Hat Lek im Fokus: Behörden prüfen Folgen umstrittener Wellenbrecher an der Ostgrenze",
+          "Inselboom trotz Flaute auf dem Festland: Koh Chang, Koh Kood und Koh Mak erleben strahlende Weihnachtswoche",
+          "Hochbetrieb an den Fähranlegern in Trat: Zusätzliche Abfertigungen gegen Staus zwischen Weihnachten und Neujahr",
+          "31 Grad und frische Ostbrise: Wie Trats Inseln zwischen Rekordandrang und Nachhaltigkeit balancieren"
+        ],
+        "phuket": [
+          "Schlosskette im Halteverbot gekappt: Britische Touristen nach viralem Video auf Phang Nga Road in Phuket festgenommen",
+          "Interpol-Zugriff auf Phuket: Einwanderungspolizei fasst 21-jährigen Deutschen wegen Polizisten-Trickbetrugs",
+          "Zwei Russen am Chalong Pier festgenommen: Unerlaubte Arbeit als Bootstour-Guides zieht Ermittlungen nach sich",
+          "Zweite Müllverbrennungsanlage auf Phuket zu rund 90 Prozent fertig – und Suchaufruf am Kata Beach läuft weiter",
+          "Schlag gegen Menschenhandelsnetzwerk an der Andamanenküste – während Phuket sonnigen Luxus-Boom feiert"
+        ],
+        "chiang-mai": [
+          "Kältewelle rollt auf Nordthailand zu: TMD erwartet bis zu acht Grad tiefere Werte und möglichen Gipfelfrost",
+          "Wärmelampen für Nashorn „Power“: Chiang Mai Zoo schützt Neuzugang „Rot Thang“ vor erstem Nordthailand-Winter",
+          "Zwei Millionen Baht Spende in Chiang Rai: Unternehmen rüsten das Krankenhaus Mae Chan für Notfall- und Reha-Medizin aus",
+          "Bürgeranhörungen in Chiang Rai: Umweltministerium prüft Kontrollzonen für Kok-, Sai- und Ruak-Fluss",
+          "Träges Grenzgeschäft in Mae Sai, Hilfsbereitschaft in Chiang Mai und Lichterglanz für die Festtage"
+        ],
+        "isaan": [
+          "Bis zu acht Grad Temperatursturz: Kältefront trifft alle 20 Provinzen des Isaan mit voller Wucht",
+          "Mautfreie M6-Autobahn als Heimreise-Magnet: Nordosten rüstet sich für die große Neujahrswelle",
+          "Nach Vermittler-Festnahme in Buriram: Familie eines Opfers warnt in Bangkok vor falscher Australien-Jobfalle",
+          "Wirbel um 40.000-Baht-Festivalstand in Korat: Stromkasten mitten in der Verkaufsbude sorgt für Spott",
+          "Proteste gegen Müllkippe in Khon Kaen – und Ehrendoktorwürde der KKU für ehemaligen Vize-Premier aus Laos"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 13",
+      "dateLine": "วันศุกร์ที่ 25 ธันวาคม 2569",
+      "leadHeadline": "ขาดดุลการค้าพุ่งทุบสถิติ 1.48 หมื่นล้านดอลลาร์: บูม AI และดาต้าเซ็นเตอร์ดันยอดนำเข้าเดือนพฤศจิกายนทะยานสูง",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ขาดดุลการค้าพุ่งทุบสถิติ 1.48 หมื่นล้านดอลลาร์: บูม AI และดาต้าเซ็นเตอร์ดันยอดนำเข้าเดือนพฤศจิกายนทะยานสูง",
+          "มาตรการคุมเข้ม 7 ข้อรับเคาท์ดาวน์ปีใหม่: ตรวจผับ โรงแรม รูฟท็อป และทางหนีไฟทั่วประเทศ",
+          "ลมหนาวจีนปะทะมรสุมอ่าวไทย: กรมอุตุฯ เตือนอุณหภูมิลดสูงสุด 8 องศาฯ คลื่นสูง 2–4 เมตร",
+          "นักท่องเที่ยวทะลักด่านสะเดากว่า 23,000 คนใน 2 วัน – สตูลเตือนแมงกะพรุนไฟรอบเกาะบุโหลน",
+          "ย้ำชัดหลังจับไลฟ์สดรัชดาฯ: ถือวีซ่า Non-B อย่างเดียวไม่พอหากรับงานอินฟลูเอนเซอร์มีค่าจ้าง"
+        ],
+        "bangkok": [
+          "ฝุ่น PM2.5 ปกคลุมวันคริสต์มาส: กว่า 23 เขตกรุงเทพฯ เกินเกณฑ์ – ปทุมวันพุ่ง 49.1 µg/m³",
+          "แจกตุ๊กตาหมี 2,000 ตัวบนสายพานกระเป๋า: สุวรรณภูมิต้อนรับนักท่องเที่ยวรับคลื่น 4.45 ล้านคนช่วงปีใหม่",
+          "MRT ขยายเวลาเดินรถถึงตี 2 คืนเคาท์ดาวน์ปีใหม่ ทั้งสายสีน้ำเงิน สีม่วง สีเหลือง และสีชมพู",
+          "ศาลสั่งจำคุก 5 จำเลยคดีรถบัสทัศนศึกษาไฟไหม้ปี 2567 คร่า 23 ศพ ชี้ปลอมผลตรวจความปลอดภัย",
+          "ลุ้นลมหนาวพัดไล่ฝุ่น กรุงเทพฯ เดินหน้าจัดเวทีเคาท์ดาวน์รับอากาศเย็นปลายสัปดาห์"
+        ],
+        "pattaya": [
+          "สลดเช้าวันคริสต์มาสหนองปรือ: หนุ่มฟินแลนด์ถูกยิงเสียชีวิตหน้าหมู่บ้าน – พี่เขยไทยเข้ามอบตัว",
+          "วอล์กกิ้งสตรีทและเลียบหาดแน่นขนัด: พัทยาฉลองคริสต์มาสอีฟคึกคักภายใต้การดูแลเข้มของตำรวจ",
+          "เปิดแล้วอาคารห้องน้ำใหม่ท่าเรือแหลมบาลีฮาย 50 จุดบริการ รองรับนักท่องเที่ยวไปเกาะล้าน",
+          "ตำรวจบุกทลายแก๊งพนันออนไลน์ในพัทยา รวบผู้ต้องหาชาวจีน–อินโดนีเซีย พร้อมจัดระเบียบแผงค้า",
+          "ลูกเรือสหรัฐฯ หนุนยอดค้าปลีกพัทยาคึกคัก – โรตารีอีสเทิร์นซีบอร์ดมอบเงินช่วยเหลือ 2.5 แสนบาท"
+        ],
+        "koh-samui": [
+          "บุกโฮสเทลเถื่อนบ้านใต้ เกาะพะงัน คืนฟูลมูน: พบแขก 100 คนไม่แจ้งเข้าพัก ยึดกัญชามวน 223 มวน และแก๊สหัวเราะ 20 กก.",
+          "เส้นตาย 25 ธ.ค. กดดันผู้ว่าฯ สุราษฎร์ฯ เดินหน้ารื้อวิลล่าหรูผิดกฎหมายบนเขาเกาะสมุย",
+          "มรสุมทำอ่าวไทยคลื่นสูง 2–4 เมตร เรือข้ามฟากสมุย–พะงัน–เต่าเดินเรือด้วยความระมัดระวัง",
+          "บีชคลับและรีสอร์ตเกาะสมุยคึกคักจัดดินเนอร์คริสต์มาสริมทะเลท่ามกลางลมเย็น",
+          "ข้อมูล Agoda ยืนยันสมุย–พะงันติดท็อปยอดจองปีใหม่เต็มเกือบทุกทำเล"
+        ],
+        "koh-chang": [
+          "นายกฯ อนุทินลงพื้นที่ชายแดนตราด: รับฟังผลกระทบหนักบ้านหาดเล็ก ย้ำยังไม่เปิดด่านเร็วๆ นี้",
+          "เร่งตรวจปัญหาชายฝั่งบ้านหาดเล็กกัดเซาะ หลังประเด็นเขื่อนกันคลื่นฝั่งเพื่อนบ้าน",
+          "เกาะช้าง–เกาะกูด–เกาะหมากบูมสวนกระแสค้าชายแดนซบเซา นักท่องเที่ยวยุโรปและไทยแห่ฉลองคริสต์มาส",
+          "ท่าเรือตราดคึกคักรับเทศกาลส่งท้ายปี เพิ่มรอบจัดการจราจรเชื่อมแผ่นดินใหญ่สู่เกาะช้าง",
+          "แดดสวย 31 องศาฯ กับลมตะวันออกเย็นสบาย หมู่เกาะตราดชูท่องเที่ยวเชิงอนุรักษ์คู่ยอดคนเที่ยว"
+        ],
+        "phuket": [
+          "รวบนักท่องเที่ยวอังกฤษตัดโซ่ล็อกรถจักรยานยนต์บนถนนพังงา ภูเก็ต หลังคลิปไวรัลว่อนเน็ต",
+          "ตม.ภูเก็ต รวบหนุ่มเยอรมันวัย 21 ปี หมายจับอินเตอร์โพล คดีแอบอ้างตำรวจฉ้อโกง–ลักทรัพย์",
+          "รวบ 2 ชายรัสเซียที่ท่าเรืออ่าวฉลอง ลักลอบทำงานไกด์นำเที่ยวทางทะเลโดยไม่มีใบอนุญาต",
+          "เตาเผาขยะแห่งที่ 2 ภูเก็ตคืบหน้าเกือบ 90% – ยังเดินหน้าตามหาหญิงอเมริกันหายตัวหาดกะตะ",
+          "ปราบเครือข่ายค้ามนุษย์อันดามันคืบหน้า ขณะภูเก็ตฉลองคริสต์มาสแดดสวยยอดจองพุ่ง"
+        ],
+        "chiang-mai": [
+          "เชียงใหม่–เชียงรายรับลมหนาวระลอกใหม่: กรมอุตุฯ เตือนลดสูงสุด 8 องศาฯ ยอดดอยลุ้นเหมยขาบ",
+          "ติดโคมไฟอบอุ่นรับหนาวให้แรดขาว “พาวเวอร์” (รถถัง) สัมผัสหน้าหนาวแรกที่สวนสัตว์เชียงใหม่",
+          "ภาคธุรกิจเชียงรายร่วมบริจาค 2 ล้านบาทให้โรงพยาบาลแม่จัน เสริมเครื่องมือฉุกเฉินและกายภาพบำบัด",
+          "เชียงรายเปิดรับฟังความเห็นเขตควบคุมมลพิษแม่น้ำกก สาย และรวก หวั่นสารโลหะหนัก",
+          "ค้าชายแดนแม่สายซบเซา เรื่องอบอุ่นในร้านก๋วยเตี๋ยวเชียงใหม่ และแสงไฟเทศกาลหน้าหนาว"
+        ],
+        "isaan": [
+          "หนาวสุดขั้วรับปีใหม่: มวลอากาศเย็นถล่ม 20 จังหวัดอีสาน อุณหภูมิลดฮวบ 4–8 องศาฯ",
+          "มอเตอร์เวย์ M6 วิ่งฟรีดึงกระแสกลับบ้านปีใหม่ ภาคอีสานคุมเข้มด่านปลอดภัยตลอดสาย",
+          "ครอบครัวเหยื่อคดีชักชวนไปรบในรัสเซียจากบุรีรัมย์ ออกเตือนคนหางานกลางกรุง หลังรวบนายหน้า “เตี้ย”",
+          "ฮือฮาบูธงาน Korat Countdown 2027 ราคา 4 หมื่นกว่าบาท มีตู้ไฟตั้งกลางบูธ – ตามคดี “น้องไอซ์” ต่อ",
+          "ชาวชนบทขอนแก่นรวมตัวขวางรถขยะต่างถิ่น – ม.ขอนแก่นมอบปริญญาดุษฎีบัณฑิตกิตติมศักดิ์อดีตรองนายกฯ ลาว"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 13",
+      "dateLine": "Friday, 25 December 2026",
+      "leadHeadline": "Record $14.8 Billion Trade Deficit: AI and Data-Center Surge Drives November Imports to All-Time High",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Record $14.8 Billion Trade Deficit: AI and Data-Center Surge Drives November Imports to All-Time High",
+          "Seven-Point Countdown Crackdown: Authorities Launch Nationwide Checks on Clubs, Hotels and Fire Exits",
+          "Chinese Cold Snap & 4-Meter Waves: TMD Warns of Chilly New Year and Rough Gulf of Thailand",
+          "Over 23,000 Cross via Sadao in Two Days — and Fire Jellyfish Alert Issued Off Satun",
+          "Work Permit Warning After Livestream Arrests: Non-B Visa Alone Does Not Cover Paid Influencer Gigs"
+        ],
+        "bangkok": [
+          "Christmas Day Smog Crisis: PM2.5 Tops Safety Limits in 23+ Bangkok Districts as Pathum Wan Hits 49.1",
+          "2,000 Teddy Bears on Baggage Belts: Suvarnabhumi Welcomes Flyers Ahead of 4.45 Million Passenger Surge",
+          "MRT Extends Service Until 02:00 AM on New Year’s Eve Across Blue, Purple, Yellow and Pink Lines",
+          "Prison Sentences Handed Down in 2024 School Bus Fire Case That Killed 23 People",
+          "Incoming Northeast Breeze Brings Hope as Bangkok Readies Countdown Stages and Cooler Nights"
+        ],
+        "pattaya": [
+          "Fatal Christmas Morning Shooting in Nong Prue: Finnish Man Killed Outside Estate — Brother-in-Law Surrenders",
+          "Packed Walking Street and Sparkling Beach Road: Pattaya Enjoys Lively Christmas Eve Under Heavy Police Presence",
+          "50 New Service Points at Bali Hai Pier: Pattaya Opens Modern Public Restroom Pavilion",
+          "Online Gambling Raids Arrest Chinese and Indonesian Suspects as City Reviews Vending Rules",
+          "US Sailors Boost Holiday Retail as Rotary Club of the Eastern Seaboard Delivers 250,000 Baht in Aid"
+        ],
+        "koh-samui": [
+          "Full Moon Raid on Koh Phangan: Unlicensed Ban Tai Hostel Held 100 Guests, 223 Joints and 20 kg Gas Cylinder",
+          "Ombudsman December 25 Deadline Pushes Surat Thani to Act on Illegal Koh Samui Hillside Villas",
+          "Rough 2–4 Meter Gulf Waves Prompt Monsoon Caution on Samui, Phangan and Koh Tao Ferries",
+          "Festive Glow Under Swaying Palms: Koh Samui Beach Clubs and Resorts Pack Christmas Eve Dinners",
+          "Agoda Data Confirms Peak New Year Occupancy for Koh Samui and Koh Phangan"
+        ],
+        "koh-chang": [
+          "PM Anutin Visits Trat Border: Heavy Toll at Ban Hat Lek, No Immediate Checkpoint Reopening",
+          "Coastal Erosion Near Ban Hat Lek Under Review Amid Cambodian Breakwater Controversy",
+          "Island Boom Defies Mainland Slump: Koh Chang, Koh Kood and Koh Mak Shine for Christmas",
+          "Busy Ferry Piers Prepare for Year-End Peak Linking Trat Mainland to Eastern Islands",
+          "Sunny, Breezy 31°C Christmas Balances Peak Crowds With Island Eco-Care"
+        ],
+        "phuket": [
+          "British Tourists Arrested for Cutting Motorcycle Lock Chain on Phuket’s Phang Nga Road",
+          "21-Year-Old German Interpol Fugitive Arrested by Phuket Immigration",
+          "Two Russian Men Arrested at Chalong Bay Pier for Working Illegally as Boat Tour Guides",
+          "Phuket’s Second Waste Incinerator Nears 90% Completion as Kata Beach Search Appeal Continues",
+          "Andaman Human-Trafficking Crackdown Advances While Phuket Enjoys Sunny Luxury Boom"
+        ],
+        "chiang-mai": [
+          "Chiang Mai and Chiang Rai Brace for Cold Snap as TMD Warns of 4–8°C Drop and Summit Frost",
+          "Heat Lamps for “Power”: Chiang Mai Zoo Prepares White Rhino “Rot Thang” for First Northern Winter",
+          "Chiang Rai Businesses Donate 2 Million Baht to Mae Chan Hospital",
+          "Public Hearings in Chiang Rai Explore Pollution Control Zones for Kok, Sai and Ruak Rivers",
+          "Sluggish Mae Sai Trade, Kindhearted Noodle Shop Moment and Chiang Mai Winter Lights"
+        ],
+        "isaan": [
+          "4–8°C Plunge Incoming: Cold Snap Hits All 20 Isaan Provinces Hardest",
+          "Toll-Free M6 Motorway Powers Massive New Year Homebound Rush to Isaan",
+          "Buriram Illegal Recruitment Fallout: Victim’s Family Speaks Out on False Australia Farm-Job Lure",
+          "Korat Countdown 2027 Booth Uproar: Electrical Box Inside 40,000+ Baht Stall Sparks Mockery",
+          "Khon Kaen Landfill Protests Block Trucks as KKU Awards Honorary Doctorate to Former Lao Deputy PM"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 13",
+      "dateLine": "Пятница, 25 декабря 2026 г.",
+      "leadHeadline": "Рекордный дефицит $14,8 млрд: бум ИИ и дата-центров резко разогнал ноябрьский импорт Таиланда",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Рекордный дефицит $14,8 млрд: бум ИИ и дата-центров резко разогнал ноябрьский импорт Таиланда",
+          "Семь пунктов проверки к Новому году: власти инспектируют клубы, отели и эвакуационные выходы по всей стране",
+          "Холодный фронт из Китая и волны до 4 метров: TMD предупреждает о морозном Новом годе и шторме в заливе",
+          "Более 23 000 человек пересекли КПП Садао за два дня — у Сатуна предупредили об огненных медузах",
+          "После задержаний стримеров в Бангкоке власти напомнили: визы Non-B недостаточно для платной работы блогером"
+        ],
+        "bangkok": [
+          "Рождественский смог: уровень PM2.5 превысил норму более чем в 23 районах Бангкока, в Патхумване — 49,1",
+          "2 000 плюшевых мишек на багажных лентах: Суварнабхуми готовится принять 4,45 млн пассажиров",
+          "Метро MRT продлит работу до 02:00 в новогоднюю ночь на синей, фиолетовой, жёлтой и розовой линиях",
+          "Тюремные сроки по делу о пожаре в школьном автобусе 2024 года, унёсшем 23 жизни",
+          "Северо-восточный бриз принесёт прохладу: Бангкок готовит сцены к Новому году и ночам около 19 °C"
+        ],
+        "pattaya": [
+          "Смертельная стрельба рождественским утром в Нонг Прю: погиб гражданин Финляндии, шурин сдался полиции",
+          "Многолюдная Уокинг-стрит и сияющая Бич-роуд: Паттайя отметила сочельник под усиленным контролем полиции",
+          "50 новых точек обслуживания: на пирсе Лаэм Бали Хай открыли современный общественный туалет",
+          "Рейды против онлайн-гемблинга в Паттайе: задержаны подозреваемые из Китая и Индонезии",
+          "Американские моряки поддержали торговлю Паттайи, а Rotary передал 250 000 бат на помощь городу"
+        ],
+        "koh-samui": [
+          "Облава на Ко Пангане: в нелегальном хостеле нашли 100 гостей, 223 джойнта и баллон с закисью азота на 20 кг",
+          "Дедлайн омбудсмена 25 декабря: давление на власти Сураттхани по сносу нелегальных вилл на Самуи",
+          "Волны 2–4 метра в заливе: паромы между Самуи, Панганом и Ко Тао работают с осторожностью",
+          "Огни под пальмами: пляжные клубы и резорты Самуи с размахом отметили рождественский вечер",
+          "Agoda фиксирует почти полную загрузку Самуи и Пангана на Новый год"
+        ],
+        "koh-chang": [
+          "Премьер Анутин посетил границу в Трате: тяжёлые потери в Бан Хат Лек, быстрого открытия КПП не будет",
+          "Инспекция эрозии берега у Бан Хат Лек на фоне споров вокруг камбоджийского волнореза",
+          "Островной бум вопреки спаду на материке: Ко Чанг, Ко Куд и Ко Мак сияют в рождественскую неделю",
+          "Оживлённые паромные пирсы Трата готовятся к новогоднему пику",
+          "31 °C и восточный бриз: острова Трата держат баланс между наплывом гостей и заботой о рифах"
+        ],
+        "phuket": [
+          "Британских туристов арестовали за перерезанную цепь блокиратора на улице Пхангнга в Пхукет-тауне",
+          "Иммиграция Пхукета задержала 21-летнего немца в розыске Интерпола за мошенничество под видом полиции",
+          "На пирсе Чалонг задержаны двое россиян за нелегальную работу гидами на лодках",
+          "Второй мусоросжигательный завод Пхукета готов почти на 90 %, а поиски на пляже Ката продолжаются",
+          "Прогресс в борьбе с торговлей людьми на Андамане на фоне солнечного люкс-бума Пхукета"
+        ],
+        "chiang-mai": [
+          "Чиангмай и Чианграй готовятся к похолоданию на 4–8 °C и возможному инею на вершинах",
+          "Лампы обогрева для носорога «Пауэра»: зоопарк Чиангмая бережёт новичка в первую северную зиму",
+          "Предприниматели Чианграя пожертвовали 2 млн бат больнице Мае Чан",
+          "Общественные слушания в Чианграе: зоны контроля загрязнения для рек Кок, Сай и Руак",
+          "Вялая торговля в Мае Сае, добрый жест в лапшичной Чиангмая и огни зимнего фестиваля"
+        ],
+        "isaan": [
+          "Обвал на 4–8 °C: холодный фронт ударит по всем 20 провинциям Исана",
+          "Бесплатная трасса M6 стала главным магнитом новогоднего потока домой в Исан",
+          "Дело о вербовке в Бурираме: семья жертвы предупредила о ловушке с «работой на ферме в Австралии»",
+          "Скандал с палаткой за 40 000+ бат на Korat Countdown 2027: электрощиток прямо посреди стенда",
+          "Протест у свалки в Кхонкэне и почётная степень KKU для бывшего вице-премьера Лаоса"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 13 期",
+      "dateLine": "2026年12月25日 星期五",
+      "leadHeadline": "148 亿美元创纪录贸易逆差：AI 与数据中心热潮推高泰国 11 月进口",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "148 亿美元创纪录贸易逆差：AI 与数据中心热潮推高泰国 11 月进口",
+          "跨年七项安全铁规上线：全国严查夜店、酒店、高空酒吧与消防通道",
+          "中国强冷空气来袭与 4 米巨浪预警：气象厅提示元旦降温及泰国湾停航风险",
+          "昔道口岸两日入境逾 2.3 万人，沙敦海滩发布有毒火水母预警",
+          "曼谷直播抓捕后再敲警钟：仅持 Non-B 签证不得无证从事商业网红工作"
+        ],
+        "bangkok": [
+          "圣诞雾霾拉响警报：曼谷 23 区以上 PM2.5 超标，巴吞旺升至 49.1 µg/m³",
+          "行李转盘派发 2,000 只泰迪熊：素万那普迎战 445 万人次跨年客流",
+          "MRT 跨年夜延时运营至凌晨 2 点：蓝、紫、黄、粉四线齐发力",
+          "2024 年校车大火 23 死案宣判：五名被告因伪造安检记录获刑",
+          "东北凉风带来希望：曼谷筹备跨年舞台迎接 19 °C 凉爽夜晚"
+        ],
+        "pattaya": [
+          "芭堤雅农普鲁圣诞清晨发生枪击命案：芬兰男子遇害，泰籍大舅子自首",
+          "步行街与海滩路人潮涌动：芭堤雅在严密警力守护下欢度平安夜",
+          "巴厘海码头启用全新公共洗手间大楼：50 个服务位服务格兰岛游客",
+          "芭堤雅突查网络赌博窝点：抓获中籍与印尼籍嫌疑人并整顿摊贩秩序",
+          "美军水兵带动芭堤雅节日消费，扶轮社捐赠 25 万泰铢回馈社区"
+        ],
+        "koh-samui": [
+          "帕岸岛满月派对突袭：无证青旅藏匿百名外客，查获 223 支大麻卷与 20 公斤笑气罐",
+          "监察专员 12 月 25 日最后期限到来：素叻他尼承压处理苏梅违建山坡别墅",
+          "泰国湾浪高 2–4 米：苏梅—帕岸—涛岛渡轮谨慎运行",
+          "椰影灯火映平安夜：苏梅沙滩俱乐部与度假村举办热闹圣诞晚宴",
+          "Agoda 数据显示苏梅与帕岸跨年入住率接近满房"
+        ],
+        "koh-chang": [
+          "总理阿努廷赴达叻考察班哈勒口岸：坦言重创边贸但短期暂不重开",
+          "班哈勒海岸侵蚀受关注：技术团队排查邻国争议防波堤影响",
+          "无惧陆地冷清：象岛、阁骨岛与玛岛圣诞周持续火爆",
+          "达叻轮渡码头迎来年末客流高峰，加密班次疏导自驾车潮",
+          "31 °C 东风送爽：达叻群岛在旺季人潮与生态守护间求平衡"
+        ],
+        "phuket": [
+          "禁停区剪断摩托锁链：英国游客在普吉攀牙路被捕",
+          "普吉移民局抓获 21 岁德国通缉犯，涉冒充警察诈骗盗窃",
+          "两名俄籍男子在查龙码头被捕，涉无证非法担任船游导游",
+          "普吉第二座垃圾焚烧厂完工近九成，卡塔海滩寻人仍在进行",
+          "安达曼打击人口贩运取得进展，普吉稳享阳光奢华旺季"
+        ],
+        "chiang-mai": [
+          "清迈与清莱迎冷空气冲击：气象厅预测骤降 4–8 °C 山顶恐见霜",
+          "暖灯护航白犀牛“Power”：清迈动物园助新成员度过首个泰北冬天",
+          "清莱商界向美占医院捐赠 200 万泰铢购置急救与康复设备",
+          "清莱举办听证会探讨为郭河、赛河与洛克河设立污染控制区",
+          "美赛边贸趋缓、清迈面馆暖心善举刷屏与冬季灯会预热"
+        ],
+        "isaan": [
+          "骤降 4–8 °C：冷空气正面横扫依善全部 20 个府",
+          "全线免费 M6 高速公路成依善新年返乡大动脉",
+          "武里南非法招募后续：受害者家属在曼谷发声揭露“澳洲农场高薪”骗局",
+          "呵叻跨年 4 万铢摊位正中竟藏电箱引全网群嘲，“Nong Ice”案继续侦办",
+          "孔敬村民拦外地垃圾车抗议异味，孔敬大学授予老挝前副总理荣誉博士"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 13",
+      "dateLine": "Vendredi 25 décembre 2026",
+      "leadHeadline": "Déficit commercial record de 14,8 milliards de dollars : le boom de l’IA dope les importations de novembre",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Déficit commercial record de 14,8 milliards de dollars : le boom de l’IA dope les importations de novembre",
+          "Plan de sécurité en sept points : contrôles nationaux des clubs, hôtels et issues de secours",
+          "Vague de froid chinoise et vagues de 4 mètres : alerte du TMD pour la fin d’année",
+          "Plus de 23 000 entrées via Sadao en deux jours — alerte aux méduses de feu à Satun",
+          "Alerte après les arrestations de streamers : le visa Non-B ne suffit pas pour les influenceurs rémunérés"
+        ],
+        "bangkok": [
+          "Smog de Noël : le PM2.5 dépasse le seuil dans plus de 23 districts de Bangkok (49,1 à Pathum Wan)",
+          "2 000 ours en peluche sur les tapis à bagages : Suvarnabhumi attend 4,45 millions de passagers",
+          "Le MRT prolongé jusqu’à 2h00 du matin au Nouvel An sur les lignes Bleue, Violette, Jaune et Rose",
+          "Peines de prison dans l’affaire de l’incendie du bus scolaire de 2024 (23 morts)",
+          "Le vent du nord-est apporte de l’espoir alors que Bangkok prépare le compte à rebours"
+        ],
+        "pattaya": [
+          "Fusillade mortelle le matin de Noël à Nong Prue : un Finlandais tué, son beau-frère se rend",
+          "Walking Street et Beach Road bondées : un réveillon animé sous haute surveillance policière",
+          "50 nouveaux postes à la jetée Bali Hai : Pattaya inaugure un bloc sanitaire moderne",
+          "Raids contre les jeux en ligne illégaux : interpellations chinoises et indonésiennes",
+          "Les marins américains stimulent le commerce ; le Rotary distribue 250 000 bahts d’aide"
+        ],
+        "koh-samui": [
+          "Raid de la Full Moon à Koh Phangan : une auberge illégale avec 100 clients, 223 joints et une bonbonne de 20 kg saisie",
+          "Échéance du médiateur le 25 décembre : pression sur Surat Thani pour les villas illégales de Koh Samui",
+          "Vagues de 2 à 4 mètres dans le Golfe : prudence sur les ferries de Samui, Phangan et Tao",
+          "Féerie sous les palmiers : les beach clubs de Koh Samui affichent complet pour Noël",
+          "Agoda confirme une occupation record à Koh Samui et Koh Phangan pour le Nouvel An"
+        ],
+        "koh-chang": [
+          "Le Premier ministre Anutin à la frontière de Trat : pas de réouverture rapide à Ban Hat Lek",
+          "Inspection de l’érosion côtière près de Ban Hat Lek liée à une digue contestée",
+          "Boom insulaire à Koh Chang, Koh Kood et Koh Mak malgré la morosité continentale",
+          "Forte affluence aux jetées de Trat pour le pic de fin d’année",
+          "31 °C et brise fraîche : les îles concilient affluence et préservation"
+        ],
+        "phuket": [
+          "Des touristes britanniques arrêtés après avoir coupé la chaîne d’un scooter à Phuket",
+          "Arrestation à Phuket d’un Allemand de 21 ans recherché par Interpol pour escroquerie",
+          "Deux Russes arrêtés à la jetée de Chalong pour activité illégale de guide bateau",
+          "Le deuxième incinérateur de Phuket achevé à près de 90 %, appel toujours actif à Kata Beach",
+          "Progrès contre un réseau de traite en Andaman alors que Phuket savoure un pic touristique"
+        ],
+        "chiang-mai": [
+          "Chiang Mai et Chiang Rai se préparent à une chute de 4 à 8 °C et au givre sur les sommets",
+          "Lampes chauffantes pour le rhinocéros « Power » au zoo de Chiang Mai",
+          "Les entreprises de Chiang Rai donnent 2 millions de bahts à l’hôpital de Mae Chan",
+          "Audiences publiques à Chiang Rai sur les zones de contrôle des rivières Kok, Sai et Ruak",
+          "Commerce calme à Mae Sai, élan de bonté dans une échoppe de nouilles et lumières d’hiver"
+        ],
+        "isaan": [
+          "Plongeon de 4 à 8 °C : les 20 provinces de l’Isaan frappées de plein fouet par le front froid",
+          "L’autoroute M6 gratuite absorbe le grand exode de fin d’année vers l’Isaan",
+          "Affaire de Buriram : la famille d’une victime alerte sur le piège du faux emploi agricole en Australie",
+          "Polémique autour d’un stand à 40 000 bahts au Korat Countdown 2027 équipé d’un tableau électrique central",
+          "Blocage d’une décharge à Khon Kaen et doctorat honoris causa de la KKU à un ex-vice-Premier ministre laotien"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 13",
+      "dateLine": "Viernes, 25 de diciembre de 2026",
+      "leadHeadline": "Déficit comercial récord de 14.800 millones de dólares: el auge de la IA y los centros de datos dispara las importaciones",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Déficit comercial récord de 14.800 millones de dólares: el auge de la IA y los centros de datos dispara las importaciones",
+          "Plan de seguridad de siete puntos: inspecciones nacionales en clubes, hoteles y salidas de emergencia",
+          "Ola de frío china y olas de hasta 4 metros: alerta del TMD para el cambio de año",
+          "Más de 23.000 cruces por Sadao en dos días y alerta por medusas de fuego en Satun",
+          "Aviso tras detenciones de streamers: el visado Non-B no basta para trabajos remunerados como influencer"
+        ],
+        "bangkok": [
+          "Smog de Navidad: el PM2.5 supera el límite en más de 23 distritos de Bangkok (49,1 en Pathum Wan)",
+          "2.000 ositos de peluche en las cintas de equipaje: Suvarnabhumi espera 4,45 millones de pasajeros",
+          "El MRT amplía servicio hasta las 02:00 en Nochevieja en las líneas Azul, Morada, Amarilla y Rosa",
+          "Condenas de cárcel por el incendio del autobús escolar de 2024 que dejó 23 fallecidos",
+          "La brisa del noreste trae alivio mientras Bangkok alista sus escenarios de Fin de Año"
+        ],
+        "pattaya": [
+          "Tiroteo mortal en Navidad en Nong Prue: muere un finlandés y su cuñado se entrega",
+          "Walking Street y Beach Road llenas en Nochebuena bajo intensa vigilancia policial",
+          "50 nuevos puestos en el muelle Bali Hai: Pattaya estrena edificio de aseos públicos",
+          "Redadas contra apuestas online arrestan a ciudadanos chinos e indonesios",
+          "Marineros de EE. UU. impulsan el comercio y el Rotary dona 250.000 baht a la comunidad"
+        ],
+        "koh-samui": [
+          "Redada en la Full Moon de Koh Phangan: hostal ilegal con 100 huéspedes, 223 porros y cilindro de 20 kg",
+          "Vence el plazo del Defensor del Pueblo el 25 de diciembre para demoler villas ilegales en Samui",
+          "Olas de 2–4 metros obligan a extremar precaución en ferris entre Samui, Phangan y Tao",
+          "Cenas y celebraciones navideñas bajo palmeras llenan los beach clubs de Koh Samui",
+          "Agoda confirma ocupación casi total en Samui y Phangan para Fin de Año"
+        ],
+        "koh-chang": [
+          "El primer ministro Anutin visita Trat: descarta reabrir pronto el paso de Ban Hat Lek",
+          "Inspección de la erosión costera en Ban Hat Lek por un espigón fronterizo",
+          "Auge navideño en Koh Chang, Koh Kood y Koh Mak frente al parón continental",
+          "Alta actividad en los muelles de Trat por la demanda de Fin de Año",
+          "31 °C y brisa fresca equilibran la afluencia con el cuidado de los arrecifes"
+        ],
+        "phuket": [
+          "Turistas británicos detenidos por cortar una cadena de bloqueo en Phang Nga Road",
+          "Detenido en Phuket un alemán de 21 años buscado por Interpol por estafa",
+          "Dos rusos arrestados en el muelle de Chalong por trabajar ilegalmente como guías marítimos",
+          "La segunda incineradora de Phuket roza el 90 % y sigue la búsqueda en Kata Beach",
+          "Golpe contra red de trata en Andamán mientras Phuket celebra un auge de lujo"
+        ],
+        "chiang-mai": [
+          "Chiang Mai y Chiang Rai aguardan una caída de 4–8 °C y posible escarcha en las cumbres",
+          "Lámparas de calor para el rinoceronte «Power» en su primer invierno en Chiang Mai",
+          "Empresas de Chiang Rai donan 2 millones de baht al hospital Mae Chan",
+          "Audiencias en Chiang Rai sobre zonas de control para los ríos Kok, Sai y Ruak",
+          "Comercio lento en Mae Sai, gesto solidario en una tienda de fideos y luces de invierno"
+        ],
+        "isaan": [
+          "Desplome de 4–8 °C: el frente frío golpea con fuerza a las 20 provincias de Isaan",
+          "La autopista M6 sin peaje impulsa el gran regreso navideño a Isaan",
+          "Caso de reclutamiento en Buriram: familia de una víctima alerta sobre el engaño de trabajo agrícola en Australia",
+          "Revuelo por un puesto de 40.000+ baht en Korat Countdown 2027 con un cuadro eléctrico en el centro",
+          "Protestas en un vertedero de Khon Kaen y doctorado honoris causa de la KKU a un exviceprimer ministro de Laos"
+        ]
+      }
+    }
+  }
+}
