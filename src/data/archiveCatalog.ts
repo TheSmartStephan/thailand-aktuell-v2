@@ -414,13 +414,118 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 14,
+    slug: 'ausgabe-14',
+    isoDate: '2026-12-26',
+    dateLine: 'Samstag, 26. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 14 · Samstag, 26. Dezember 2026',
+    leadHeadline: 'Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 14',
+        dateLine: 'Samstag, 26. Dezember 2026',
+        leadHeadline: 'Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier',
+        rubricHeadlines: {
+          ueberregional: [
+            'Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier',
+            'Mehrwertsteuer bleibt 2027 bei sieben Prozent: Finanzministerium nutzt starke Jahresend-Einnahmen als Puffer',
+            '„Politik vor Militär“ im tiefen Süden: Anutin stellt bei ISOC-Sitzung neuen Sicherheitskurs für Grenzprovinzen vor',
+            'Harte Strafen vor Silvester: Polizei zieht Raser-Autos ein – Lkw-Verbot ab zehn Rädern auf Hauptrouten',
+            'Nach Rettung von über 250 Migranten vor Krabi: Regierung verteidigt Tier-2-Status und OECD-Kurs bis 2028',
+          ],
+          bangkok: [
+            'Durchatmen in der Hauptstadt: Nordostwind senkt PM2.5-Schnitt auf 32,2 – nur drei Bezirke noch im orangenen Bereich',
+            '1.400 Meter Klebreis-Feuerwerk am Chao Phraya: ICONSIAM testet 240 KI-Kameras und 510 Sicherheitskräfte',
+            'Kältefront fegt über Bangkok: Morgenwerte sinken auf 19 bis 22 Grad – Hauptstädter packen endlich Pullover aus',
+            'Nachtverkehr bis zwei Uhr morgens: BTS Skytrain und MRT verlängern Betrieb für die große Silvesternacht',
+            'Massenabfahrt ab Bang Pa-in: Polizei steuert Neujahrs-Verkehrswelle – 196 Kilometer M6 rund um die Uhr mautfrei',
+          ],
+          pattaya: [
+            '4.000 US-Seeleute sorgen für Umsatz-Sprung: Pattayas Handel und Sporthändler melden Rekord-Weihnachtsgeschäft',
+            'Entlastung im Hochsaison-Stau: Stadtverwaltung öffnet Bahnstraße Khao Talo wieder für den Verkehr',
+            'Ermittlungen nach Weihnachtstat in Nong Prue: Polizei wertet Aussage des Schwagers nach Schüssen auf Finnen aus',
+            'Silvester-Kontrollen zwischen Beach Road und Walking Street: Stadt prüft Brandschutz, Fluchtwege und Preislisten',
+            'Pralles Festtags-Wetter an der Ostküste: 30 Grad und frische Brise treiben Gäste an die Strände von Jomtien bis Naklua',
+          ],
+          'koh-samui': [
+            'Wellen bis vier Meter im Golf: Meteorologen warnen kleine Boote rund um Koh Samui bis zum 29. Dezember',
+            'Teuerste Woche des Jahres gestartet: Luxusresorts auf Koh Samui verlangen über 14.000 Baht für Silvester-Galadinner',
+            'Nach der Full Moon Party an Heiligabend: Fähren zwischen Koh Phangan und Koh Samui unter erhöhter Monsun-Aufsicht',
+            'Ang-Thong-Meeresnationalpark im Hochbetrieb: Seit Wiedereröffnung am 16. Dezember ziehen Inseltouren wieder kräftig an',
+            'Schöne Bescherung unter Kokospalmen: Warum Samui zwischen Sonnenlücken und rauer See trotzdem fast ausgebucht ist',
+          ],
+          'koh-chang': [
+            'Grenzdebatte in Trat: Betriebe an der Ostküste ringen um Perspektive – Anutin hält an Sicherheitskurs fest',
+            'Brücken-Projekt nach Koh Chang erneut im Gespräch: Feste Verbindung zwischen Festland und Insel spaltet Anwohner',
+            'Über 90 Prozent Belegung auf den Ostinseln: Autofahrer weichen wegen hoher Flugpreise auf Koh Chang und Koh Kood aus',
+            'Klare Tage und 30 Grad am Kai Bae Beach: Perfekte Bedingungen für Kajak, Schnorcheln und Neujahrs-Urlauber',
+            'Nachhaltig durch die Hochsaison: Parkwächter und Fährbetriebe auf Koh Chang verschärfen Müll- und Korallenschutz',
+          ],
+          phuket: [
+            '628.000 Passagiere in zehn Tagen: Flughafen Phuket verstärkt Sicherheitskontrollen mit neuen Röntgenscannern und Spürhunden',
+            'Elektro-Stadtbusse vor dem Testbetrieb: Patong bereitet umweltfreundliche Nahverkehrs-Probe vor dem offiziellen Start vor',
+            'Nach Brand bei Rollerverleih Ohm Racing: Sicherheitsdebatte in Patong flammt vor Silvester wieder auf',
+            'Ermittlungswelle reicht von Krabi bis Phuket: Behörden sichern über 240 gerettete Migranten aus Dschungelcamps',
+            'Andamanen-Traum statt Monsun-Frust: Während der Golf tobt, glänzt Phuket mit ruhiger See und 32 Grad',
+          ],
+          'chiang-mai': [
+            'Nur noch zwei Grad auf dem Doi Inthanon: Chinesische Kältefront bringt eisige Gipfelnächte und klaren Talhimmel',
+            'Platz 15 der coolsten Straßen der Welt: Time Out adelt Chiang Mais historische Chang Moi Road',
+            'Festival-Finale zwischen Blumenmeer und Design: Sanpakoi Christmas Street und Charming Flower Festival locken Massen',
+            'Sternegucken in den Bergen von Chiang Dao: „Beyond the Stars“-Retreat setzt auf Ruhe, Wellness und klaren Winterhimmel',
+            'Chiang Rai zwischen Tempelglanz und Smog-Vorsorge: Weißer Tempel im Hochbetrieb, Mekong-Gespräche gegen Rauch',
+          ],
+          isaan: [
+            'Minus vier bis acht Grad im Nordosten: Kältewelle trifft alle 20 Isaan-Provinzen mit kräftigem Nordostwind',
+            'Mautfreie M6 als Lebensader nach Korat: Nach Öffnung am 25. Dezember rollt der erste große Heimreise-Strom gen Nordosten',
+            'Ein Jahr nach dem Waffenstillstand an der Grenze: Isaan-Gemeinden blicken zwischen Stabilität und Handels-Sorgen ins neue Jahr',
+            'Kletter-Geheimtipp Khon Kaen: Nam Phong Nationalpark punktet im internationalen Outdoor-Tourismus',
+            'Winter-Markt, Gesundheits-Tipps und klare Nächte: Wie sich Korat und Khon Kaen auf den frostigen Jahreswechsel einstellen',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 14',
+        dateLine: 'วันเสาร์ที่ 26 ธันวาคม 2569',
+        leadHeadline: 'ด่านชายแดนกัมพูชายังปิดต่อ: นายกฯ อนุทินชี้ยังไม่เปิดเร็วๆ นี้ พร้อมเข้มสกัดลักลอบขนน้ำมัน',
+      },
+      en: {
+        issueLabel: 'Issue No. 14',
+        dateLine: 'Saturday, 26 December 2026',
+        leadHeadline: 'Thai-Cambodian Border Checkpoints Stay Closed: PM Anutin Halts Quick Reopening as Fuel Smuggling Crackdown Tightens',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 14',
+        dateLine: 'Суббота, 26 декабря 2026 г.',
+        leadHeadline: 'Граница с Камбоджей остаётся закрытой: премьер Анутин исключил скорое открытие и усилил борьбу с контрабандой топлива',
+      },
+      zh: {
+        issueLabel: '第 14 期',
+        dateLine: '2026年12月26日 星期六',
+        leadHeadline: '泰柬边境口岸继续关闭：总理阿努廷暂缓重开并严查走私燃油',
+      },
+      fr: {
+        issueLabel: 'Édition n° 14',
+        dateLine: 'Samedi 26 décembre 2026',
+        leadHeadline: 'Frontière avec le Cambodge toujours fermée : Anutin écarte une réouverture rapide et cible la contrebande de carburant',
+      },
+      es: {
+        issueLabel: 'Edición n.º 14',
+        dateLine: 'Sábado, 26 de diciembre de 2026',
+        leadHeadline: 'La frontera con Camboya sigue cerrada: Anutin frena la reapertura rápida y estrecha el cerco al contrabando de combustible',
+      },
+    },
+  },
+  {
     issueNumber: 13,
     slug: 'ausgabe-13',
     isoDate: '2026-12-25',
     dateLine: 'Freitag, 25. Dezember 2026',
     title: 'THAILAND AKTUELL — Ausgabe Nr. 13 · Freitag, 25. Dezember 2026',
     leadHeadline: '14,8 Milliarden Dollar Rekorddefizit: KI- und Rechenzentrums-Boom treibt Thailands November-Importe auf Höchststand',
-    photoCount: 0,
+    photoCount: 28,
     languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
     localized: {
       de: {

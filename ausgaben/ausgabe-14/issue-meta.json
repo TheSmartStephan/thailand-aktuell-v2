@@ -1,0 +1,461 @@
+{
+  "issueNumber": 14,
+  "slug": "ausgabe-14",
+  "isoDate": "2026-12-26",
+  "dateLine": "Samstag, 26. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 14 · Samstag, 26. Dezember 2026",
+  "leadHeadline": "Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier",
+  "photoCount": 28,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 14",
+      "dateLine": "Samstag, 26. Dezember 2026",
+      "leadHeadline": "Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Grenze zu Kambodscha bleibt vorerst dicht: Premier Anutin stoppt schnelle Wiedereröffnung – Treibstoffschmuggel im Visier",
+          "Mehrwertsteuer bleibt 2027 bei sieben Prozent: Finanzministerium nutzt starke Jahresend-Einnahmen als Puffer",
+          "„Politik vor Militär“ im tiefen Süden: Anutin stellt bei ISOC-Sitzung neuen Sicherheitskurs für Grenzprovinzen vor",
+          "Harte Strafen vor Silvester: Polizei zieht Raser-Autos ein – Lkw-Verbot ab zehn Rädern auf Hauptrouten",
+          "Nach Rettung von über 250 Migranten vor Krabi: Regierung verteidigt Tier-2-Status und OECD-Kurs bis 2028"
+        ],
+        "bangkok": [
+          "Durchatmen in der Hauptstadt: Nordostwind senkt PM2.5-Schnitt auf 32,2 – nur drei Bezirke noch im orangenen Bereich",
+          "1.400 Meter Klebreis-Feuerwerk am Chao Phraya: ICONSIAM testet 240 KI-Kameras und 510 Sicherheitskräfte",
+          "Kältefront fegt über Bangkok: Morgenwerte sinken auf 19 bis 22 Grad – Hauptstädter packen endlich Pullover aus",
+          "Nachtverkehr bis zwei Uhr morgens: BTS Skytrain und MRT verlängern Betrieb für die große Silvesternacht",
+          "Massenabfahrt ab Bang Pa-in: Polizei steuert Neujahrs-Verkehrswelle – 196 Kilometer M6 rund um die Uhr mautfrei"
+        ],
+        "pattaya": [
+          "4.000 US-Seeleute sorgen für Umsatz-Sprung: Pattayas Handel und Sporthändler melden Rekord-Weihnachtsgeschäft",
+          "Entlastung im Hochsaison-Stau: Stadtverwaltung öffnet Bahnstraße Khao Talo wieder für den Verkehr",
+          "Ermittlungen nach Weihnachtstat in Nong Prue: Polizei wertet Aussage des Schwagers nach Schüssen auf Finnen aus",
+          "Silvester-Kontrollen zwischen Beach Road und Walking Street: Stadt prüft Brandschutz, Fluchtwege und Preislisten",
+          "Pralles Festtags-Wetter an der Ostküste: 30 Grad und frische Brise treiben Gäste an die Strände von Jomtien bis Naklua"
+        ],
+        "koh-samui": [
+          "Wellen bis vier Meter im Golf: Meteorologen warnen kleine Boote rund um Koh Samui bis zum 29. Dezember",
+          "Teuerste Woche des Jahres gestartet: Luxusresorts auf Koh Samui verlangen über 14.000 Baht für Silvester-Galadinner",
+          "Nach der Full Moon Party an Heiligabend: Fähren zwischen Koh Phangan und Koh Samui unter erhöhter Monsun-Aufsicht",
+          "Ang-Thong-Meeresnationalpark im Hochbetrieb: Seit Wiedereröffnung am 16. Dezember ziehen Inseltouren wieder kräftig an",
+          "Schöne Bescherung unter Kokospalmen: Warum Samui zwischen Sonnenlücken und rauer See trotzdem fast ausgebucht ist"
+        ],
+        "koh-chang": [
+          "Grenzdebatte in Trat: Betriebe an der Ostküste ringen um Perspektive – Anutin hält an Sicherheitskurs fest",
+          "Brücken-Projekt nach Koh Chang erneut im Gespräch: Feste Verbindung zwischen Festland und Insel spaltet Anwohner",
+          "Über 90 Prozent Belegung auf den Ostinseln: Autofahrer weichen wegen hoher Flugpreise auf Koh Chang und Koh Kood aus",
+          "Klare Tage und 30 Grad am Kai Bae Beach: Perfekte Bedingungen für Kajak, Schnorcheln und Neujahrs-Urlauber",
+          "Nachhaltig durch die Hochsaison: Parkwächter und Fährbetriebe auf Koh Chang verschärfen Müll- und Korallenschutz"
+        ],
+        "phuket": [
+          "628.000 Passagiere in zehn Tagen: Flughafen Phuket verstärkt Sicherheitskontrollen mit neuen Röntgenscannern und Spürhunden",
+          "Elektro-Stadtbusse vor dem Testbetrieb: Patong bereitet umweltfreundliche Nahverkehrs-Probe vor dem offiziellen Start vor",
+          "Nach Brand bei Rollerverleih Ohm Racing: Sicherheitsdebatte in Patong flammt vor Silvester wieder auf",
+          "Ermittlungswelle reicht von Krabi bis Phuket: Behörden sichern über 240 gerettete Migranten aus Dschungelcamps",
+          "Andamanen-Traum statt Monsun-Frust: Während der Golf tobt, glänzt Phuket mit ruhiger See und 32 Grad"
+        ],
+        "chiang-mai": [
+          "Nur noch zwei Grad auf dem Doi Inthanon: Chinesische Kältefront bringt eisige Gipfelnächte und klaren Talhimmel",
+          "Platz 15 der coolsten Straßen der Welt: Time Out adelt Chiang Mais historische Chang Moi Road",
+          "Festival-Finale zwischen Blumenmeer und Design: Sanpakoi Christmas Street und Charming Flower Festival locken Massen",
+          "Sternegucken in den Bergen von Chiang Dao: „Beyond the Stars“-Retreat setzt auf Ruhe, Wellness und klaren Winterhimmel",
+          "Chiang Rai zwischen Tempelglanz und Smog-Vorsorge: Weißer Tempel im Hochbetrieb, Mekong-Gespräche gegen Rauch"
+        ],
+        "isaan": [
+          "Minus vier bis acht Grad im Nordosten: Kältewelle trifft alle 20 Isaan-Provinzen mit kräftigem Nordostwind",
+          "Mautfreie M6 als Lebensader nach Korat: Nach Öffnung am 25. Dezember rollt der erste große Heimreise-Strom gen Nordosten",
+          "Ein Jahr nach dem Waffenstillstand an der Grenze: Isaan-Gemeinden blicken zwischen Stabilität und Handels-Sorgen ins neue Jahr",
+          "Kletter-Geheimtipp Khon Kaen: Nam Phong Nationalpark punktet im internationalen Outdoor-Tourismus",
+          "Winter-Markt, Gesundheits-Tipps und klare Nächte: Wie sich Korat und Khon Kaen auf den frostigen Jahreswechsel einstellen"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 14",
+      "dateLine": "วันเสาร์ที่ 26 ธันวาคม 2569",
+      "leadHeadline": "ด่านไทย–กัมพูชายังปิดคุมเข้ม: อนุทินยืนยันความมั่นคงต้องมาก่อน ท่ามกลางเสียงสะท้อนผู้ค้าชายแดน",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "ด่านไทย–กัมพูชายังปิดคุมเข้ม: อนุทินยืนยันความมั่นคงต้องมาก่อน ท่ามกลางเสียงสะท้อนผู้ค้าชายแดน",
+          "คงอัตรา VAT 7% ตลอดปี 2027: รัฐบาลมอบข่าวดีส่งท้ายปีพยุงกำลังซื้อครัวเรือนและเอสเอ็มอี",
+          "“การเมืองนำการทหาร”: กอ.รมน. ย้ำแนวทางพูดคุยภาคใต้ ขณะภาคประชาสังคมเรียกร้องผลลัพธ์จริง",
+          "คุมเข้มรับปีใหม่: จับซิ่ง–เมาแล้วขับยึดรถทันที พร้อมห้ามรถบรรทุกสิบล้อวิ่งช่วงพีค",
+          "ช่วยกว่า 250 ผู้อพยพในกระบี่: ไทยเร่งรักษาอันดับ Tier 2 และเดินหน้าสู่เป้าหมาย OECD ปี 2028"
+        ],
+        "bangkok": [
+          "ลมหนาวช่วยชีวิต! ค่า PM2.5 กรุงเทพฯ ลดเหลือเฉลี่ย 32.2 µg/m³ เหลือพื้นที่สีส้มแค่ 3 เขต",
+          "ICONSIAM พร้อมจัดพลุข้าวเหนียวรักษ์โลกยาว 1,400 เมตร เสริมกล้อง AI 240 ตัวและการ์ด 510 นาย",
+          "เสื้อกันหนาว หมวกไหมพรม และรองเท้าแตะ: กรุงเทพฯ คึกคักรับลมเย็นยามค่ำ 19 °C",
+          "BTS และ MRT ขยายเวลาเดินรถคืนเคาต์ดาวน์ถึงตี 2 แก้ปัญหารถติดและเรียกรถยาก",
+          "คาดรถออกต่างจังหวัดพีคสุด 30 ธันวาคม มอเตอร์เวย์ M6 ฟรี 196 กม. เป็นไพ่เด็ดช่วยระบายรถ"
+        ],
+        "pattaya": [
+          "ลูกเรือสหรัฐฯ 4,000 นายแวะพัก: ห้างค้าปลีกและร้านชุดกีฬาพัทยารับทรัพย์ปลายปีคึกคัก",
+          "ถนนเลียบทางรถไฟเขาตาโลเปิดให้วิ่งแล้ว: ชาวพัทยาตะวันออกเฮพ้นวิบากรถติดหลายเดือน",
+          "คืบหน้าเหตุยิงชายฟินแลนด์วัย 34 ปีที่หนองปรือ: ผู้ต้องสงสัยเข้ามอบตัวรับปมขัดแย้งในครอบครัว",
+          "ตรวจเข้ม 7 จุดจากบีชโรดถึงวอล์กกิ้งสตรีท: คุมระบบหนีไฟและฟันราคาเกินจริงรับเคาต์ดาวน์",
+          "อากาศเป็นใจ 30 °C แดดจ้าลมดี: หาดจอมเทียนถึงนาเกลือแน่นขนัดช่วงวันหยุดปลายปี"
+        ],
+        "koh-samui": [
+          "คลื่นสูง 2–4 เมตรในอ่าวไทย: กรมอุตุฯ เตือนเรือเล็กรอบเกาะสมุยงดออกจากฝั่งถึง 29 ธ.ค.",
+          "เปิดฉากสัปดาห์แพงสุดแห่งปี: รีสอร์ตหรูสมุยตั้งราคากาล่าดินเนอร์ปีใหม่ทะลุ 14,000 บาท++",
+          "หลังจบฟูลมูนปาร์ตี้คริสต์มาส: คุมเข้มเรือข้ามฟากพะงัน–สมุยท่ามกลางคลื่นลมแรง",
+          "อุทยานฯ หมู่เกาะอ่างทองคึกคัก: หลังเปิดรอบใหม่ 16 ธ.ค. ทัวร์เที่ยวเกาะกลับมาขายดี",
+          "แม้ลมแรงแต่ห้องพักเกือบเต็ม: เสน่ห์อะไรที่ทำให้สมุยยังครองใจนักท่องเที่ยวเดือนธันวาคม"
+        ],
+        "koh-chang": [
+          "โจทย์ใหญ่ชายแดนตราด: ธุรกิจบนฝั่งรอทางออก ขณะนายกฯ อนุทินยืนยันยึดหลักความมั่นคง",
+          "สะพานข้ามเกาะช้างกลับมาเป็นประเด็นร้อน: ความสะดวกกับการอนุรักษ์แบ่งความเห็นชาวเกาะ",
+          "หนีตั๋วเครื่องบินแพงมาขับรถเที่ยว: ยอดเข้าพักเกาะช้างและเกาะกูดทะลุ 90% รับปีใหม่",
+          "ฟ้าใส 30 °C ที่หาดไก่แบ้: น้ำนิ่งใสสุดฟินเหมาะทั้งพายคายัคและดำน้ำตื้น",
+          "ไฮซีซั่นแต่ไม่ละเลยธรรมชาติ: เกาะช้างเข้มตรวจขยะพลาสติกและปกป้องแนวปะการัง"
+        ],
+        "phuket": [
+          "10 วันรับ 628,000 ผู้โดยสาร: สนามบินภูเก็ตเสริมเครื่องสแกน X-ray ใหม่และสุนัข K9 รับคลื่นไฮซีซั่น",
+          "เตรียมทดลองวิ่งรถบัสไฟฟ้าในป่าตอง: ทางเลือกใหม่เงียบ สะอาด และราคาเป็นมิตร",
+          "ไฟไหม้เล็กที่ร้านเช่ารถ Ohm Racing: ป่าตองจุดประเด็นตรวจระบบไฟและทางหนีไฟก่อนปีใหม่",
+          "ขยายผลจากกระบี่ถึงภูเก็ต: ทางการคุ้มครองผู้อพยพกว่า 240 คนเร่งสาวถึงตัวการขบวนการค้ามนุษย์",
+          "ฝั่งอันดามันฟ้าใสชนะขาด: ภูเก็ต 32 °C ทะเลเรียบสงบ ดันทริปสิมิลัน–พีพีคึกคัก"
+        ],
+        "chiang-mai": [
+          "ดอยอินทนนท์แตะ 2 °C! ลมหนาวจีนหอบเหมยขาบและฟ้าใสมาฝากเมืองเหนือเต็มรูปแบบ",
+          "อันดับ 15 ถนนที่เจ๋งที่สุดในโลก! Time Out ยกย่องถนนช้างม่อยของเชียงใหม่",
+          "ทะเลดอกไม้และแสงไฟ: Sanpakoi Christmas Street กับ Charming Flower Festival คึกคักสุดขีด",
+          "นอนดูดาวกลางหุบเขาเชียงดาว: แคมป์ “Beyond the Stars” ตอบโจทย์สายพักใจปลายปี",
+          "วัดร่องขุ่นคึกคักเต็มพิกัด พร้อมเดินหน้าความร่วมมือลุ่มน้ำโขงรับมือหมอกควันหน้าแล้ง"
+        ],
+        "isaan": [
+          "ลดฮวบ 4–8 °C ทั่วอีสาน! คลื่นความเย็นจีนปกคลุมครบ 20 จังหวัด เช้านี้ต่ำแตะ 11 °C",
+          "M6 ฟรีคือเส้นเลือดใหญ่สู่โคราช: หลังเปิด 25 ธ.ค. คลื่นรถกลับอีสานเริ่มไหลลื่น",
+          "ครบรอบ 1 ปีหยุดยิงชายแดน: ชุมชนอีสานก้าวสู่ปีใหม่ท่ามกลางความสงบและความหวังด้านการค้า",
+          "ขอนแก่นติดเรดาร์สายแอดเวนเจอร์: อุทยานแห่งชาติน้ำพองแจ้งเกิดแหล่งปีนผาระดับสากล",
+          "ตลาดนัดลมหนาว แจกผ้าห่ม และฟ้าเปิดเต็มไปด้วยดาว: โคราช–ขอนแก่นพร้อมรับเทศกาล"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 14",
+      "dateLine": "Saturday, 26 December 2026",
+      "leadHeadline": "Thai-Cambodian Border Checkpoints Stay Closed: PM Anutin Halts Quick Reopening as Fuel Smuggling Crackdown Tightens",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Thai-Cambodian Border Checkpoints Stay Closed: PM Anutin Halts Quick Reopening as Fuel Smuggling Crackdown Tightens",
+          "VAT Locked at Seven Percent Through 2027: Finance Ministry Uses Strong Year-End Revenues as Buffer",
+          "“Politics Leads Military” in the Deep South: Anutin Unveils New ISOC Framework for Restive Border Provinces",
+          "Tough Penalties Before New Year: Courts Confiscate Reckless Drivers’ Cars as Heavy-Truck Bans Take Effect",
+          "After Krabi Migrant Rescue, Government Defends Tier 2 Status and 2028 OECD Ambitions"
+        ],
+        "bangkok": [
+          "Bangkok Catches Its Breath: Northeast Wind Drops PM2.5 Average to 32.2 — Only Three Districts Stay Orange",
+          "1,400-Meter Sticky-Rice Fireworks on the Chao Phraya: ICONSIAM Deploys 240 AI Cameras and 510 Guards",
+          "Cold Snap Sweeps Bangkok: Morning Lows Dip to 19–22°C as Locals Happily Break Out Winter Sweaters",
+          "Late-Night Rides Until 2 a.m.: BTS Skytrain and Bangkok MRT Extend Hours for New Year’s Eve Crowds",
+          "Outbound Peak Looms Dec 30: Police Guide Holiday Exodus Along Toll-Free 196-km M6 Motorway"
+        ],
+        "pattaya": [
+          "4,000 US Sailors Spark Holiday Spending Surge: Pattaya Shops and Sportswear Retailers Celebrate Boom",
+          "Relief for Peak-Season Congestion: City Reopens Khao Talo Railway Road to Ease East Pattaya Gridlock",
+          "Investigation Continues After Christmas Shooting in Nong Prue: Suspect Brother-in-Law Remains in Custody",
+          "Countdown Inspections Hit Beach Road and Walking Street: City Checks Fire Exits, Capacities and Fair Pricing",
+          "Peak Holiday Skies Over Pattaya: Crisp 30°C Sunshine Draws Crowds From Naklua to Jomtien Beach"
+        ],
+        "koh-samui": [
+          "Waves Up to Four Meters in the Gulf: Forecasters Warn Small Boats Around Koh Samui Until December 29",
+          "Priciest Week of the Year Arrives: Luxury Koh Samui Resorts Price New Year Gala Dinners Above 14,000 Baht",
+          "After Christmas Eve Full Moon Party: Ferries Between Koh Phangan and Koh Samui Operate Under Tight Watch",
+          "Ang Thong National Marine Park Back in Swing: Tours Rebound After December 16 Seasonal Reopening",
+          "Festive Spirit Under Swaying Palms: Why Koh Samui Stays Nearly Booked Out Despite Breezy Gulf Swells"
+        ],
+        "koh-chang": [
+          "Border Debate in Trat: Mainland Businesses Seek Relief as PM Anutin Keeps Security Course Firm",
+          "Fixed-Link Bridge to Koh Chang Back on Agenda: Proposed Mainland Connection Divides Residents",
+          "Over 90% Occupancy Across Trat Islands: High Domestic Airfares Push Road-Trippers to Koh Chang and Koh Kood",
+          "Sunny 30°C Days at Kai Bae Beach: Ideal Kayaking, Snorkeling and Clear Horizon Weather",
+          "Keeping Peak Season Sustainable: Rangers and Operators Tighten Waste and Coral Protections"
+        ],
+        "phuket": [
+          "628,000 Passengers in Ten Days: Phuket Airport Adds New X-Ray Scanners and K9 Units for Holiday Rush",
+          "Electric City Buses Readied for Patong Trial Run Ahead of Official Public Launch",
+          "Patong Rental Shop Fire Renews Pre-New-Year Focus on Electrical Safety in Tight Side Streets",
+          "Andaman Trafficking Probe Widens After Authorities Shelter Over 240 Rescued Migrants in Neighboring Krabi",
+          "Andaman Perfection vs. Gulf Swells: Phuket Shines With Mirror-Calm Water and 32°C Holiday Skies"
+        ],
+        "chiang-mai": [
+          "Down to 2°C on Doi Inthanon: Chinese Cold Surge Brings Crisp Frost and Sparkling Northern Skies",
+          "15th Coolest Street in the World: Time Out Crowns Chiang Mai’s Historic Chang Moi Road",
+          "December Festival Finale: Sanpakoi Christmas Street and Charming Flower Festival Draw Big Holiday Crowds",
+          "Stargazing Beneath Limestone Cliffs: Chiang Dao’s “Beyond the Stars” Retreat Draws Quiet-Season Seekers",
+          "Chiang Rai Balances Peak Temple Tourism With Mekong Talks on Transboundary Air Pollution"
+        ],
+        "isaan": [
+          "Plunge of Four to Eight Degrees: Cold Wave Sweeps All 20 Isaan Provinces With Gusty Northeast Winds",
+          "Toll-Free M6 Becomes Isaan’s Holiday Lifeline: Homebound Traffic Streams Smoothly Toward Korat",
+          "One Year After Frontier Ceasefire: Isaan Border Communities Balance Stability Against Quiet Trade",
+          "Khon Kaen Climbs Onto Global Outdoor Map Thanks to Nam Phong National Park Bouldering",
+          "Steaming Night Markets and Blanket Drives: How Korat and Khon Kaen Welcome a Brisk New Year"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 14",
+      "dateLine": "Суббота, 26 декабря 2026 г.",
+      "leadHeadline": "Сухопутная граница с Камбоджей остаётся закрытой: Анутин держит курс на безопасность",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Сухопутная граница с Камбоджей остаётся закрытой: Анутин держит курс на безопасность",
+          "НДС заморожен на уровне 7 % до конца 2027 года: передышка для семей и малого бизнеса",
+          "«Политика впереди армии»: ISOC меняет акценты на юге на фоне призывов правозащитников",
+          "Новогодний контроль на трассах: конфискация машин у лихачей и запрет для десятиколёсных фур",
+          "Спасение более 250 мигрантов в Краби: Бангкок борется за рейтинг Tier 2 и путь в ОЭСР к 2028 году"
+        ],
+        "bangkok": [
+          "Спасительный ветер: средний PM2.5 в Бангкоке упал до 32,2 мкг/м³, оранжевых районов осталось три",
+          "ICONSIAM готовит 1 400-метровый фейерверк из клейкого риса под охраной 240 AI-камер",
+          "Пуховик, шапка и шлёпанцы: Бангкок ликует от прохладных ночей до 19 °C",
+          "BTS и MRT будут работать в новогоднюю ночь до 02:00: спокойная дорога домой без наценок",
+          "Пик выезда из Бангкока ожидается 30 декабря: бесплатная трасса M6 спасёт от многочасовых пробок"
+        ],
+        "pattaya": [
+          "4 000 американских моряков разогрели торговлю в Паттайе: бум в магазинах спорттоваров и ТЦ",
+          "Дорога вдоль железной дороги в Кхао Тало снова открыта: конец долгим объездам",
+          "Рождественская стрельба в Нонг Пру: подозреваемый сдался полиции и назвал мотивом семейный конфликт",
+          "Семь пунктов контроля от Бич-роуд до Уокинг-стрит: город проверяет пожарную безопасность и прайсы",
+          "Идеальные +30 °C и свежий бриз: от Джомтьена до Наклуа курорт сияет под солнцем"
+        ],
+        "koh-samui": [
+          "Волны до четырёх метров в заливе: метеорологи предупреждают малые суда вокруг Самуи до 29 декабря",
+          "Стартовала самая дорогая неделя года: люксовые резорты Самуи просят свыше 14 000 батов за новогодний ужин",
+          "После рождественской Full Moon Party: паромы между Панганом и Самуи под особым присмотром",
+          "Морской парк Анг Тхонг снова в центре внимания: после открытия 16 декабря экскурсии набирают обороты",
+          "Солнце сквозь облака и почти нет свободных мест: почему Самуи всё равно выигрывает декабрь"
+        ],
+        "koh-chang": [
+          "Спор о границе в Трате: бизнес материка ждёт ясности, Анутин стоит на своём курсе безопасности",
+          "Мост на Ко Чанг снова на повестке: постоянная связь с материком расколола островитян",
+          "Загрузка свыше 90 %: из-за дорогих авиабилетов автопутешественники выбирают Ко Чанг и Ко Куд",
+          "Чистое небо и +30 °C на Кай Бэ: идеальные дни для каякинга и снорклинга",
+          "Зелёный высокий сезон: на Ко Чанге усиливают контроль за пластиком и защитой кораллов"
+        ],
+        "phuket": [
+          "628 000 пассажиров за десять дней: аэропорт Пхукета усиливает досмотр новыми сканерами и собаками",
+          "Электробусы готовятся к тесту: Патонг запускает тихий и доступный городской транспорт",
+          "Пожар в прокате Ohm Racing: в Патонге вновь вспыхнули споры о проводке и нормах перед Новым годом",
+          "Следствие тянется от Краби до Пхукета: более 240 спасённых мигрантов раскрыли сеть вымогателей",
+          "Андаманская мечта против муссона: спокойное море и +32 °C превращают Пхукет в магнит сезона"
+        ],
+        "chiang-mai": [
+          "Всего +2 °C на Дой Интханон: китайский холодный фронт принёс иней и хрустальное небо",
+          "15-е место среди самых крутых улиц мира: Time Out отметил историческую Чанг Мой Роуд",
+          "Море цветов и дизайна: Sanpakoi Christmas Street и Charming Flower Festival собрали тысячи гостей",
+          "Звёзды над горами Чианг Дао: ретрит «Beyond the Stars» делает ставку на тишину и ясное небо",
+          "Белый храм на пике сезона и подготовка к сухому сезону: переговоры Меконга против дыма"
+        ],
+        "isaan": [
+          "Минус четыре — восемь градусов на северо-востоке: похолодание охватило все 20 провинций Исана",
+          "Бесплатная трасса M6 стала артерией жизни на Корат: первый большой поток двинулся домой",
+          "Год после перемирия: общины Исана встречают Новый год между покоем и тревогой за торговлю",
+          "Тайный хит Кхонкэна: национальный парк Нам Пхонг покоряет любителей скалолазания",
+          "Зимние рынки, раздача одеял и звёздное небо: Корат и Кхонкэн готовы к прохладным праздникам"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第 14 期",
+      "dateLine": "2026年12月26日 星期六",
+      "leadHeadline": "泰柬陆路口岸继续关闭：阿努廷坚持安全优先，边境商户盼望早日明确复通路径",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "泰柬陆路口岸继续关闭：阿努廷坚持安全优先，边境商户盼望早日明确复通路径",
+          "增值税 2027 年继续冻结在 7%：政府向家庭消费与中小企业递出年末定心丸",
+          "“政治引领军事”：南部安全指挥部调整策略，民间团体呼吁更多对话空间",
+          "严查跨年酒驾与飙车：危险驾驶车辆将直接暂扣，十轮以上重卡限时禁行",
+          "甲米解救逾 250 名滞留移民：泰国回应人口贩运压力，力守 Tier 2 并冲刺 2028 年入 OECD"
+        ],
+        "bangkok": [
+          "冷风立功！曼谷 PM2.5 均值降至 32.2 µg/m³，仅剩三个郊区仍挂橙色预警",
+          "ICONSIAM 1,400 米环保糯米烟花就绪：240 台 AI 摄像头与 510 名安保严阵以待",
+          "曼谷迎来难得 19 °C 清凉夜：羽绒服、毛线帽与人字拖同框成年度风景",
+          "BTS 与 MRT 跨年延时运营至凌晨两点：告别午夜打车难题，轻松往返主要倒数地标",
+          "出城车流预计 12 月 30 日达峰：196 公里免费 M6 高速成缓解拥堵王牌"
+        ],
+        "pattaya": [
+          "4,000 名美军官兵停靠补给：芭堤雅零售与运动服饰商圈迎来意外年末红利",
+          "Khao Talo 铁路沿线主干道恢复通车：东芭堤雅居民终于告别数月绕行噩梦",
+          "农普鲁圣诞命案后续：34 岁芬兰籍男子遇害案嫌疑人自首并供认系家庭纠纷",
+          "海滩路至步行街启动七点安全检查：严查消防逃生通道与节庆虚高价单",
+          "30 °C 晴暖干爽完美周末：中天至那歌海滩客流爆满，完胜南方狂风大浪"
+        ],
+        "koh-samui": [
+          "泰国湾掀起 2 至 4 米大浪：气象部门警示小船停航至 12 月 29 日",
+          "全年最贵黄金周启幕：苏梅奢华度假村跨年晚宴报价突破 14,000 铢++",
+          "圣诞平安夜满月派对落幕：苏梅至帕岸岛返程渡轮进入严密安全监控",
+          "安通群岛国家公园重开后人气回升：12 月 16 日起迎来首批旺季跳岛客",
+          "尽管海风阵阵仍接近满房：为什么苏梅岛依然牢牢稳坐欧洲游客冬日白月光？"
+        ],
+        "koh-chang": [
+          "达叻府边境困境：大陆商户盼望通关生机，阿努廷重申安全底线不动摇",
+          "象岛跨海大桥方案再起波澜：便利交通还是破坏世外桃源？岛民意见两极分化",
+          "高机票逼火自驾游：象岛与阁骨岛年末入住率冲破九成大关",
+          "凯贝海滩 30 °C 晴朗透彻：皮划艇与浮潜爱好者迎来年度最美水面",
+          "旺季越火越严管：象岛与国家公园升级限塑、护礁与防乱抛锚巡查"
+        ],
+        "phuket": [
+          "十天迎客 62.8 万人次：普吉国际机场启用三台新 X 光安检机与搜爆犬迎战高峰",
+          "芭东电动城市公交即将试运行：安静零排放，力求缓解度假区打车贵与拥堵",
+          "Ohm Racing 车行再传小型火情：芭东老街电路隐患与防火检查再度升温",
+          "人口贩运调查从甲米一路延伸至普吉：逾 240 名获救移民揭露丛林勒索黑链",
+          "安达曼梦境完胜季风烦恼：普吉 32 °C 碧海平静如镜，斯米兰皮皮岛正当红"
+        ],
+        "chiang-mai": [
+          "茵他侬山顶骤降至仅 2 °C！中国强冷锋带来泰北霜冻清晨与湛蓝河谷",
+          "全球最酷街道第 15 名！Time Out 盛赞清迈百年老街长莫路",
+          "鲜花与设计双双绽放：山帕科圣诞街与花卉节点燃清迈年末文艺季",
+          "清道山下仰望银河：“Beyond the Stars” 观星疗愈营走红清迈北部",
+          "清莱迎来白庙蓝庙旺季巅峰，同时紧盯湄公河跨境烟霾预防合作"
+        ],
+        "isaan": [
+          "骤降 4 至 8 °C！中国寒潮横扫依善全部 20 府，凌晨体感低至 11 °C",
+          "免费 M6 高速化作返乡生命线：自 25 日全天候通车后直抵呵叻缓解拥堵",
+          "边境停火迎一周年节点：依善社区在安全稳定与贸易期盼间展望新年",
+          "孔敬攀岩秘境走红：南风国家公园凭砂岩巨石跻身国际户外旅行清单",
+          "热腾腾夜市、暖被慈善与璀璨星空：呵叻与孔敬迎接清爽岁末"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 14",
+      "dateLine": "Samedi 26 décembre 2026",
+      "leadHeadline": "Frontière avec le Cambodge toujours fermée : Anutin écarte une réouverture rapide et cible la contrebande de carburant",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Frontière avec le Cambodge toujours fermée : Anutin écarte une réouverture rapide et cible la contrebande de carburant",
+          "TVA gelée à 7 % pour 2027 : le ministère des Finances s’appuie sur de solides recettes de fin d’année",
+          "« Le politique guide le militaire » dans le Sud profond : Anutin dévoile le nouveau cap de l’ISOC",
+          "Tolérance zéro avant le réveillon : les véhicules des chauffards confisqués et les poids lourds bannis",
+          "Sauvetage de 250 migrants à Krabi : Bangkok défend son rang Tier 2 et son cap OCDE 2028"
+        ],
+        "bangkok": [
+          "Bangkok respire enfin : le vent du nord-est fait chuter les PM2.5 à 32,2 — seuls trois districts restent orange",
+          "1 400 mètres de feux d’artifice au riz gluant : ICONSIAM teste 240 caméras IA et 510 agents sur le Chao Phraya",
+          "Coup de froid sur Bangkok : les minimales descendent à 19–22 °C et les pulls sortent fièrement des placards",
+          "Trains jusqu’à 2 h du matin : le BTS Skytrain et le MRT prolongent leur service pour le réveillon",
+          "Pic de départs attendu le 30 décembre : la police canalise le flux via les 196 km gratuits de la M6"
+        ],
+        "pattaya": [
+          "4 000 marins américains dopent le commerce : record de ventes de fin d’année dans les boutiques de Pattaya",
+          "Soulagement face aux bouchons : la mairie rouvre la route ferroviaire de Khao Talo dans l’est de Pattaya",
+          "Drame de Noël à Nong Prue : la police poursuit l’enquête après la mort par balle d’un Finlandais",
+          "Contrôles du Nouvel An entre Beach Road et Walking Street : sorties de secours, jauges et prix passés au crible",
+          "Ciel radieux sur la côte est : 30 °C et brise marine attirent les foules de Naklua à Jomtien"
+        ],
+        "koh-samui": [
+          "Vagues jusqu’à quatre mètres dans le golfe : alerte pour les petits bateaux autour de Koh Samui jusqu’au 29 décembre",
+          "Semaine la plus chère de l’année : les resorts de luxe à Koh Samui dépassent 14 000 bahts le dîner du réveillon",
+          "Après la Full Moon Party du réveillon de Noël : retour sous haute surveillance entre Koh Phangan et Koh Samui",
+          "Le parc marin d’Ang Thong retrouve son rythme depuis sa réouverture du 16 décembre",
+          "Malgré la houle du golfe, Koh Samui reste presque complète pour le passage à 2027"
+        ],
+        "koh-chang": [
+          "Débat frontalier à Trat : les entreprises du continent attendent un cap tandis qu’Anutin maintient la fermeté",
+          "Le projet de pont vers Koh Chang refait débat entre fluidité économique et préservation insulaire",
+          "Plus de 90 % d’occupation dans l’archipel : les billets d’avion chers poussent les automobilistes vers Trat",
+          "Journées claires à 30 °C sur Kai Bae Beach : conditions rêvées pour kayak et snorkeling",
+          "Haute saison durable : gardes et opérateurs renforcent la lutte contre le plastique et les ancres sur les coraux"
+        ],
+        "phuket": [
+          "628 000 passagers en dix jours : l’aéroport de Phuket déploie nouveaux scanners et chiens K9",
+          "Bus urbains électriques prêts pour des essais à Patong avant leur mise en service officielle",
+          "Un nouvel incendie chez un loueur de scooters relance le débat sécurité à Patong avant le réveillon",
+          "Le réseau de traite découvert à Krabi élargit les recherches vers Phuket : plus de 240 migrants mis à l’abri",
+          "Contraste gagnant : mer d’Andaman limpide et 32 °C à Phuket pendant que le golfe affronte la houle"
+        ],
+        "chiang-mai": [
+          "Jusqu’à 2 °C au Doi Inthanon : la vague froide chinoise apporte givre matinal et ciel cristallin",
+          "15e rue la plus cool du monde : Time Out distingue l’historique Chang Moi Road à Chiang Mai",
+          "Final festif entre fleurs et design : Sanpakoi Christmas Street et Flower Festival attirent les foules",
+          "Observer les étoiles à Chiang Dao : « Beyond the Stars » séduit les voyageurs en quête de silence",
+          "Chiang Rai entre affluence aux temples et réunions du Mékong contre la pollution de saison sèche"
+        ],
+        "isaan": [
+          "Chute de 4 à 8 °C dans les 20 provinces de l’Isaan : pull-overs et soupes brûlantes sur les marchés matinaux",
+          "L’autoroute M6 gratuite devient l’artère vitale des retours vers Korat pour le Nouvel An",
+          "Un an après le cessez-le-feu : les communes frontalières de l’Isaan entre calme sécuritaire et commerce réduit",
+          "Khon Kaen séduit la scène internationale de l’escalade grâce au parc national de Nam Phong",
+          "Marchés nocturnes fumants et collectes de couvertures : Korat et Khon Kaen préparent un réveillon vif"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 14",
+      "dateLine": "Sábado, 26 de diciembre de 2026",
+      "leadHeadline": "La frontera con Camboya sigue cerrada: Anutin frena la reapertura rápida y estrecha el cerco al contrabando de combustible",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "La frontera con Camboya sigue cerrada: Anutin frena la reapertura rápida y estrecha el cerco al contrabando de combustible",
+          "El IVA seguirá congelado en el 7 % en 2027 gracias a la sólida recaudación de cierre de año",
+          "«La política lidera al ejército» en el sur profundo: Anutin presenta nueva estrategia en el ISOC",
+          "Mano dura antes de Nochevieja: confiscan coches a temerarios y prohíben camiones pesados en rutas clave",
+          "Tras el rescate de 250 migrantes en Krabi, Bangkok defiende su nivel Tier 2 y el plan OCDE 2028"
+        ],
+        "bangkok": [
+          "Bangkok respira aliviada: el viento del noreste baja el PM2.5 a 32,2 y deja solo tres distritos en naranja",
+          "1.400 metros de fuegos de arroz glutinoso: ICONSIAM ensaya con 240 cámaras IA y 510 guardias",
+          "El frío llega a Bangkok: mínimas de 19–22 °C y jerséis de invierno por las aceras",
+          "Metro y Skytrain hasta las 2 de la madrugada para facilitar el regreso en Nochevieja",
+          "Pico de tráfico previsto el 30 de diciembre: la autopista M6 de 196 km abre gratis las 24 horas"
+        ],
+        "pattaya": [
+          "4.000 marineros de EE. UU. disparan las ventas navideñas en Pattaya y sus tiendas deportivas",
+          "Alivio contra los atascos: reabren la carretera ferroviaria de Khao Talo en el este de Pattaya",
+          "Investigación abierta tras el tiroteo navideño en Nong Prue contra un ciudadano finlandés",
+          "Inspecciones de Año Nuevo entre Beach Road y Walking Street: salidas, aforos y precios claros",
+          "Sol de postal en la costa este: 30 °C y brisa fresca animan las playas de Naklua a Jomtien"
+        ],
+        "koh-samui": [
+          "Olas de hasta cuatro metros en el Golfo: alerta para embarcaciones pequeñas en Koh Samui hasta el 29 de diciembre",
+          "Llega la semana más cara del año: resorts de lujo en Samui superan los 14.000 baht por cena de Nochevieja",
+          "Tras la Full Moon Party de Nochebuena: regresos vigilados entre Koh Phangan y Koh Samui",
+          "El parque marino de Ang Thong retoma el pulso tras su reapertura del 16 de diciembre",
+          "Pese al viento del Golfo, Koh Samui rozará el lleno total para despedir 2026"
+        ],
+        "koh-chang": [
+          "Debate fronterizo en Trat: los negocios del continente piden salidas mientras Anutin mantiene la firmeza",
+          "El puente hacia Koh Chang reabre el debate entre impulso económico y calma natural",
+          "Más del 90 % de ocupación en las islas del este: los vuelos caros desvían coches hacia Trat",
+          "Días luminosos a 30 °C en Kai Bae Beach: condiciones impecables para kayak y esnórquel",
+          "Temporada alta sostenible: guardas y capitanes refuerzan protección de corales y menos plásticos"
+        ],
+        "phuket": [
+          "628.000 pasajeros en diez días: el aeropuerto de Phuket añade escáneres de rayos X y unidades K9",
+          "Autobuses eléctricos listos para pruebas en Patong antes de su lanzamiento oficial",
+          "Un incendio menor en un alquiler de motos reaviva el debate de seguridad eléctrica en Patong",
+          "La red de trata en Krabi amplía las pesquisas hasta Phuket con más de 240 migrantes resguardados",
+          "Andamán en estado puro: agua serena y 32 °C en Phuket frente al oleaje del Golfo"
+        ],
+        "chiang-mai": [
+          "Hasta 2 °C en Doi Inthanon: el frente frío chino deja escarcha y cielos cristalinos en el norte",
+          "Puesto 15 entre las calles más geniales del mundo: Time Out premia a Chang Moi Road",
+          "Broche de diciembre: Sanpakoi Christmas Street y el Festival de las Flores atraen multitudes",
+          "Estrellas sobre Chiang Dao: el retiro «Beyond the Stars» impulsa el turismo de calma",
+          "Chiang Rai combina auge en sus templos con diálogo regional Mekong contra el humo"
+        ],
+        "isaan": [
+          "Caída de 4 a 8 °C en las 20 provincias de Isaan: abrigos y sopas calientes en los mercados del alba",
+          "La autopista M6 gratuita agiliza el gran retorno navideño hacia Korat",
+          "Un año tras el alto el fuego: comunidades de Isaan equilibran calma y comercio reducido",
+          "Khon Kaen gana fama internacional en escalada gracias al Parque Nacional Nam Phong",
+          "Mercados nocturnos humeantes y recogida de mantas en Korat y Khon Kaen ante el frío"
+        ]
+      }
+    }
+  }
+}
