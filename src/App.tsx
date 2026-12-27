@@ -22,6 +22,7 @@ import { LANGUAGES, type MediaSlotId } from './data/types';
 import { Masthead } from './components/Masthead';
 import { EditionSearchBar, type BookmarkedArticleItem } from './components/EditionSearchBar';
 import { FloatingQuickNav } from './components/FloatingQuickNav';
+import { FrontPageDigestStrip } from './components/FrontPageDigestStrip';
 import { FrontPageWeatherStrip } from './components/WeatherWidgets';
 import { MarketsWidget } from './components/MarketsWidget';
 import { EditorialCartoon } from './components/EditorialCartoon';
@@ -37,6 +38,7 @@ import { ImpressumFooter } from './components/ImpressumFooter';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { FocusReaderModal } from './components/FocusReaderModal';
 import { PhotoInsertModal } from './components/PhotoInsertModal';
+import { EditorialMediaHubModal } from './components/EditorialMediaHubModal';
 import { OG_LOCALES, buildEditionJsonLd, getArticleSeo } from './utils/articleSeo';
 import {
   BOOKMARKS_STORAGE_KEY,
@@ -56,6 +58,8 @@ import {
   saveReadArticlesForIssue,
   toggleArticleReadId,
 } from './utils/focusReader';
+import { extractFrontPageDigest } from './utils/frontPageDigest';
+import { extractFrontPageCityForecasts } from './utils/frontWeatherForecast';
 import { buildStandaloneEditionHtml, triggerHtmlDownload } from './utils/htmlExporter';
 import { READER_UI_LABELS, estimateReadingMinutes, matchesArticleSearch } from './utils/readerTools';
 import {
@@ -93,6 +97,7 @@ export default function App() {
   const [sharedVideoUrl, setSharedVideoUrl] = useState<string>(() => loadSharedMedia().videoUrl);
 
   const [modalSlot, setModalSlot] = useState<{ slotId: MediaSlotId; caption: string } | null>(null);
+  const [mediaHubOpen, setMediaHubOpen] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>('');
   const [zipBusy, setZipBusy] = useState<boolean>(false);
   const [archivedIssues, setArchivedIssues] = useState<PublishedIssueEntry[]>(PUBLISHED_ISSUES_FALLBACK);
@@ -680,8 +685,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F5EE] text-[#161412]">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div className="min-h-screen bg-[#F8F5EE] text-[#161412] overflow-x-clip">
+      <div className="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 pb-14">
         <Masthead
           activeLang={activeLang}
           ui={ui}
@@ -693,6 +698,7 @@ export default function App() {
           isLiveReadOnly={isLiveReadOnly}
           previewLiveMode={previewLiveMode}
           onTogglePreviewLiveMode={() => setPreviewLiveMode((prev) => !prev)}
+          onOpenMediaHub={() => setMediaHubOpen(true)}
           mapOpen={mapDrawerOpen}
           onToggleMap={() => {
             setBriefingDrawerOpen(false);
@@ -765,9 +771,20 @@ export default function App() {
           onJumpToAnchor={handleJumpFromMap}
         />
 
-        {/* Front-Page Classic Regions Weather Overview */}
+        {/* Front-Page Top-5 Headlines Digest & Classic Regions Weather Overview */}
         {!editionSearchQuery.trim() && !bookmarksOnly && (
-          <FrontPageWeatherStrip ui={ui} cities={edition.frontWeatherCities} />
+          <>
+            <FrontPageDigestStrip
+              activeLang={activeLang}
+              items={extractFrontPageDigest(edition)}
+              onJumpToAnchor={handleJumpFromMap}
+            />
+            <FrontPageWeatherStrip
+              ui={ui}
+              cities={edition.frontWeatherCities}
+              forecasts={extractFrontPageCityForecasts(edition)}
+            />
+          </>
         )}
 
         {/* Main Broadsheet Content: All 8 Strictly Structured Rubrics */}
@@ -933,6 +950,24 @@ export default function App() {
         onClose={() => setModalSlot(null)}
         onSave={handleSavePhoto}
       />
+
+      {/* Centralized Editorial Media Hub (Editor Mode Only) */}
+      {!effectiveLiveReadOnly && (
+        <EditorialMediaHubModal
+          isOpen={mediaHubOpen}
+          edition={edition}
+          sharedImages={sharedImages}
+          sharedVideoUrl={sharedVideoUrl}
+          onClose={() => setMediaHubOpen(false)}
+          onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
+          onQuickSavePhoto={handleSavePhoto}
+          onRemovePhoto={handleRemovePhoto}
+          onJumpToVideo={() => {
+            const el = document.getElementById('ueberregional');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        />
+      )}
     </div>
   );
 }

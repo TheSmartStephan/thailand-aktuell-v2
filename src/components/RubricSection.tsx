@@ -23,6 +23,7 @@ import {
   getArticlePageHref,
   getArticlePublicHttpsUrl,
   getArticleSeo,
+  stripLeadingDateline,
 } from '../utils/articleSeo';
 import { BOOKMARK_UI_LABELS } from '../utils/bookmarks';
 import { FOCUS_READER_UI_LABELS } from '../utils/focusReader';
@@ -356,7 +357,7 @@ function ArticleCard({
                 {article.location} —
               </span>
             )}
-            {para}
+            {idx === 0 ? stripLeadingDateline(para) : para}
           </p>
         ))}
       </div>

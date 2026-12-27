@@ -1,5 +1,6 @@
 import { Cloud, CloudLightning, CloudRain, Sun, Wind } from 'lucide-react';
 import type { EditionUI, NewspaperEdition, RegionalWeather } from '../data/types';
+import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
 
 function WeatherGlyph({
   conditionKey,
@@ -25,9 +26,11 @@ function WeatherGlyph({
 export function FrontPageWeatherStrip({
   ui,
   cities,
+  forecasts = [],
 }: {
   ui: EditionUI;
   cities: NewspaperEdition['frontWeatherCities'];
+  forecasts?: FrontPageCityForecast[];
 }) {
   return (
     <section
@@ -59,6 +62,76 @@ export function FrontPageWeatherStrip({
           </div>
         ))}
       </div>
+
+      {forecasts.length > 0 && (
+        <div
+          data-testid="front-weather-forecast-band"
+          className="mt-3 pt-2.5 border-t border-[#CBC4B6]"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div className="flex flex-wrap items-baseline gap-1.5">
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8B1E24]">
+                {ui.forecastLabel}
+              </span>
+              <span aria-hidden="true" className="text-[#9A9184]">
+                ·
+              </span>
+              <span className="font-serif text-xs font-semibold text-[#3A352E]">
+                {forecasts.map((item) => item.cityName).join(' · ')}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#D6D0C4]">
+            {forecasts.map((item) => (
+              <div
+                key={item.rubricId}
+                data-testid={`front-forecast-city-${item.rubricId}`}
+                className="bg-[#EFECE3]/80 px-3 py-2.5 flex flex-col"
+              >
+                <div className="flex items-baseline justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#D6D0C4]">
+                  <a
+                    href={`#${item.rubricId}`}
+                    className="font-serif font-bold text-xs text-[#161412] hover:text-[#8B1E24] hover:underline underline-offset-2 transition-colors"
+                  >
+                    {item.cityName}
+                  </a>
+                  <span className="font-serif text-[11px] text-[#6E665B] truncate">
+                    {item.regionName}
+                  </span>
+                </div>
+
+                <div className="divide-y divide-[#DDD7C9]">
+                  {item.days.map((day) => (
+                    <div
+                      key={`${item.rubricId}-${day.dayLabel}`}
+                      data-testid="front-forecast-day"
+                      className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-x-2 py-1.5 first:pt-0 last:pb-0"
+                    >
+                      <span className="font-mono text-[11px] font-semibold tabular-nums text-[#161412] whitespace-nowrap">
+                        {day.dayLabel}
+                      </span>
+                      <span className="flex items-center gap-1.5 min-w-0">
+                        <WeatherGlyph conditionKey={day.conditionKey} className="w-3.5 h-3.5 shrink-0" />
+                        <span className="text-[11px] text-[#524B42] truncate" title={day.conditionText}>
+                          {day.conditionText}
+                        </span>
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold tabular-nums text-[#161412] whitespace-nowrap">
+                        {day.highC}°
+                        <span className="font-normal text-[#6E665B]">/{day.lowC}°C</span>
+                      </span>
+                      <span className="font-mono text-[10px] tabular-nums text-[#6E665B] whitespace-nowrap text-right min-w-[34px]">
+                        ☂ {day.rainPct}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

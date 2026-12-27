@@ -38,12 +38,22 @@ import {
   OG_LOCALES,
   buildEditionJsonLd,
   getArticlePageHref,
+  stripLeadingDateline,
   getArticlePublicHttpsUrl,
   getArticleSeo,
   serializeJsonLd,
 } from './articleSeo';
 import { BOOKMARKS_STORAGE_KEY, BOOKMARK_UI_LABELS } from './bookmarks';
 import { FOCUS_READER_UI_LABELS, READ_ARTICLES_STORAGE_KEY } from './focusReader';
+import { FRONT_DIGEST_LABELS, extractFrontPageDigest } from './frontPageDigest';
+import { extractFrontPageCityForecasts } from './frontWeatherForecast';
+import {
+  MARKET_TREND_LABELS,
+  buildMarketTrendSeries,
+  formatTrendNumber,
+  formatTrendPct,
+  renderStaticSparklineSvg,
+} from './marketHistory';
 import {
   READER_UI_LABELS,
   buildArticleShareLinks,
@@ -245,6 +255,42 @@ export function buildStandaloneEditionHtml(
     )
     .join('');
 
+  const frontDigestLabels = FRONT_DIGEST_LABELS[edition.lang];
+  const frontDigestItems = extractFrontPageDigest(edition);
+  const frontDigestHtml =
+    frontDigestItems.length > 0
+      ? `
+    <section class="front-digest" aria-label="${escapeHtml(frontDigestLabels.heading)}" data-testid="front-page-digest" data-front-page-digest="true">
+      <div class="front-digest-head">
+        <div class="front-digest-head-left">
+          <span class="front-digest-kicker">${escapeHtml(frontDigestLabels.kicker)}</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <h2 class="front-digest-title">${escapeHtml(frontDigestLabels.heading)}</h2>
+        </div>
+        <span class="front-digest-sub">${escapeHtml(frontDigestLabels.subtitle)}</span>
+      </div>
+      <ol class="front-digest-grid">
+        ${frontDigestItems
+          .map(
+            (item) => `
+        <li class="front-digest-item" data-testid="front-digest-item-${item.rank}" data-front-digest-item="${item.rank}">
+          <a href="#${escapeHtml(item.anchorId)}" class="front-digest-link" aria-label="${escapeHtml(
+              `${frontDigestLabels.jumpAriaPrefix}: ${item.headline}`
+            )}">
+            <div class="front-digest-top">
+              <span class="front-digest-num">0${item.rank}</span>
+              <span class="front-digest-rubric">${escapeHtml(item.rubricTitle)}</span>
+              <span class="front-digest-min">${item.readingMinutes} ${escapeHtml(frontDigestLabels.minShort)}</span>
+            </div>
+            <p class="front-digest-headline">${escapeHtml(item.headline)}</p>
+          </a>
+        </li>`
+          )
+          .join('')}
+      </ol>
+    </section>`
+      : '';
+
   const frontWeatherHtml = edition.frontWeatherCities
     .map(
       (c) => `
@@ -255,6 +301,60 @@ export function buildStandaloneEditionHtml(
       </div>`
     )
     .join('');
+
+  const weatherGlyphSvg = (conditionKey: 'sun' | 'partly-cloudy' | 'rain' | 'cool-clear' | 'storm'): string => {
+    switch (conditionKey) {
+      case 'sun':
+        return '<svg class="wf-icon wf-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      case 'partly-cloudy':
+        return '<svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>';
+      case 'rain':
+        return '<svg class="wf-icon wf-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6m4-4v6"/></svg>';
+      case 'storm':
+        return '<svg class="wf-icon wf-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>';
+      case 'cool-clear':
+        return '<svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>';
+    }
+  };
+
+  const frontCityForecasts = extractFrontPageCityForecasts(edition);
+  const frontForecastHtml =
+    frontCityForecasts.length > 0
+      ? `
+      <div class="front-forecast-band" data-front-weather-forecast="true">
+        <div class="front-forecast-head">
+          <span class="front-forecast-kicker">${escapeHtml(ui.forecastLabel)}</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <span class="front-forecast-cities">${escapeHtml(frontCityForecasts.map((f) => f.cityName).join(' · '))}</span>
+        </div>
+        <div class="front-forecast-grid">
+          ${frontCityForecasts
+            .map(
+              (item) => `
+          <div class="front-forecast-card" data-front-forecast-city="${escapeHtml(item.rubricId)}">
+            <div class="front-forecast-card-head">
+              <a href="#${escapeHtml(item.rubricId)}" class="front-forecast-city-link">${escapeHtml(item.cityName)}</a>
+              <span class="front-forecast-region">${escapeHtml(item.regionName)}</span>
+            </div>
+            <div class="front-forecast-days">
+              ${item.days
+                .map(
+                  (d) => `
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">${escapeHtml(d.dayLabel)}</span>
+                <span class="ff-cond" title="${escapeHtml(d.conditionText)}">${weatherGlyphSvg(d.conditionKey)}<span class="ff-cond-text">${escapeHtml(d.conditionText)}</span></span>
+                <span class="ff-temp">${d.highC}°<span class="ff-low">/${d.lowC}°C</span></span>
+                <span class="ff-rain">☂ ${d.rainPct}%</span>
+              </div>`
+                )
+                .join('')}
+            </div>
+          </div>`
+            )
+            .join('')}
+        </div>
+      </div>`
+      : '';
 
   const renderMarketRows = (rows: MarketRow[]) =>
     rows
@@ -268,6 +368,59 @@ export function buildStandaloneEditionHtml(
         </div>`
       )
       .join('');
+
+  const marketTrendLabels = MARKET_TREND_LABELS[edition.lang];
+  const marketTrendSeries = buildMarketTrendSeries(THAI_MARKET_DATA);
+  const marketTrendsHtml = `
+      <div class="mkt-trends" data-testid="markets-archive-trends" data-markets-archive-trends="true">
+        <div class="mkt-trends-head">
+          <span class="mkt-trends-kicker">${escapeHtml(marketTrendLabels.heading)}</span>
+          <span class="mkt-trends-sub">${escapeHtml(marketTrendLabels.subtitle)}</span>
+        </div>
+        <div class="mkt-trend-grid">
+          ${marketTrendSeries
+            .map((series) => {
+              const slug = series.id.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+              const firstPt = series.points[0];
+              const lastPt = series.points[series.points.length - 1];
+              const unitSuffix = series.unit ? ` ${series.unit}` : '';
+              const deltaClass =
+                series.direction === 'up'
+                  ? 'delta-up'
+                  : series.direction === 'down'
+                  ? 'delta-down'
+                  : 'meta-mono';
+              return `
+          <div class="mkt-trend-card" data-testid="market-trend-${slug}" data-market-trend="${escapeHtml(series.id)}">
+            <div class="mkt-trend-top">
+              <div class="mkt-trend-id">
+                <span class="mono-sym">${escapeHtml(series.id)}</span>
+                <span class="mkt-trend-name">${escapeHtml(marketTrendLabels.metricLabels[series.id])}</span>
+              </div>
+              <span class="mkt-trend-delta ${deltaClass}">${escapeHtml(formatTrendPct(series.pctChange, edition.lang))}</span>
+            </div>
+            <div class="mkt-trend-val-row">
+              <strong class="mkt-trend-val">${escapeHtml(
+                formatTrendNumber(series.latestValue, series.decimals, edition.lang)
+              )}${escapeHtml(unitSuffix)}</strong>
+              <span class="mkt-trend-range">${escapeHtml(marketTrendLabels.rangeLabel)}: ${escapeHtml(
+                formatTrendNumber(series.minValue, series.decimals, edition.lang)
+              )}–${escapeHtml(formatTrendNumber(series.maxValue, series.decimals, edition.lang))}</span>
+            </div>
+            ${renderStaticSparklineSvg(series)}
+            <div class="mkt-trend-foot">
+              <span>${escapeHtml(marketTrendLabels.issuePrefix)} ${firstPt.issueNumber} (${escapeHtml(
+                firstPt.shortDate
+              )}): ${escapeHtml(formatTrendNumber(firstPt.value, series.decimals, edition.lang))}</span>
+              <span>${escapeHtml(marketTrendLabels.issuePrefix)} ${lastPt.issueNumber} (${escapeHtml(
+                lastPt.shortDate
+              )})</span>
+            </div>
+          </div>`;
+            })
+            .join('')}
+        </div>
+      </div>`;
 
   const marketsHtml = `
     <aside class="markets-banner" aria-label="${escapeHtml(ui.marketsHeading)}">
@@ -320,6 +473,7 @@ export function buildStandaloneEditionHtml(
           <p class="markets-note">${escapeHtml(ui.marketsSubheading)}</p>
         </div>
       </div>
+      ${marketTrendsHtml}
     </aside>`;
 
   const cartoonHtml = `
@@ -391,7 +545,7 @@ export function buildStandaloneEditionHtml(
         const parasHtml = art.paragraphs
           .map(
             (p, i) =>
-              `<p>${i === 0 ? `<strong class="dateline">${escapeHtml(art.location)} —</strong> ` : ''}${escapeHtml(p)}</p>`
+              `<p>${i === 0 ? `<strong class="dateline">${escapeHtml(art.location)} —</strong> ` : ''}${escapeHtml(i === 0 ? stripLeadingDateline(p) : p)}</p>`
           )
           .join('\n');
         const seo = getArticleSeo(art, rubric.title, edition.lang);
@@ -1151,6 +1305,7 @@ ${hreflangLinksHtml}
     html[data-reading-theme="sepia"] { --paper:#F2E7D3; --tint:#E6D6BC; --ink:#2B2118; --muted:#5E4D3A; --rule:#C9B698; --accent:#8F261F; --up:#1F5A38; --down:#8F261F; }
     html[data-reading-theme="dark"] { --paper:#161513; --tint:#22201C; --ink:#ECE6DB; --muted:#ABA396; --rule:#3A352E; --accent:#E2746D; --up:#6CC897; --down:#E67871; color-scheme:dark; }
     * { box-sizing:border-box; }
+    html, body { overflow-x:clip; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4','Noto Serif Thai','Noto Serif SC',Georgia,serif; line-height:1.65; transition:background-color .2s,color .2s; }
     html[data-reading-theme="dark"] .print-btn, html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
     html[data-reading-theme="dark"] .edition-search-bar { background:var(--tint); }
@@ -1200,7 +1355,23 @@ ${hreflangLinksHtml}
     .rubric-nav-map-btn { display:inline-flex; align-items:center; gap:4px; border:0; background:transparent; padding:0; font-family:inherit; font-size:inherit; font-weight:700; text-transform:uppercase; letter-spacing:inherit; color:var(--accent); cursor:pointer; }
     .rubric-nav-map-btn:hover, .rubric-nav-map-btn.is-drawer-open { text-decoration:underline; text-underline-offset:4px; }
     .nav-sep { color:#ADA596; font-weight:400; }
-    .front-weather { padding:12px 16px; margin:16px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .front-digest { margin:14px 0 0; padding:11px 16px 13px; background:var(--paper); border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); }
+    .front-digest-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-digest-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; }
+    .front-digest-kicker { font-family:system-ui,sans-serif; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); }
+    .front-digest-title { font-family:'Playfair Display',Georgia,serif; font-size:15.5px; font-weight:700; margin:0; color:var(--ink); }
+    .front-digest-sub { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
+    .front-digest-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; background:var(--rule); }
+    .front-digest-item { background:var(--paper); min-width:0; }
+    .front-digest-link { display:flex; flex-direction:column; gap:5px; height:100%; padding:9px 11px; text-decoration:none; color:var(--ink); transition:background-color .15s; }
+    .front-digest-link:hover { background:var(--tint); }
+    .front-digest-top { display:flex; align-items:center; gap:6px; font-family:system-ui,sans-serif; font-size:10px; min-width:0; }
+    .front-digest-num { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--accent); flex-shrink:0; }
+    .front-digest-rubric { font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+    .front-digest-min { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); white-space:nowrap; flex-shrink:0; }
+    .front-digest-headline { margin:0; font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.32; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .front-digest-link:hover .front-digest-headline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    .front-weather { padding:12px 16px; margin:14px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
     .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
     .front-weather-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
     .front-weather-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--rule); }
@@ -1208,6 +1379,35 @@ ${hreflangLinksHtml}
     .weather-city { font-weight:700; font-size:12.5px; }
     .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; margin-top:3px; }
     .weather-desc { font-size:11px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .front-forecast-band { margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); }
+    .front-forecast-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-bottom:8px; }
+    .front-forecast-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
+    .front-forecast-cities { font-size:12px; font-weight:600; color:var(--ink); }
+    .front-forecast-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); }
+    .front-forecast-card { background:var(--paper); padding:9px 11px; display:flex; flex-direction:column; }
+    .front-forecast-card-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:6px; margin-bottom:5px; border-bottom:1px solid var(--rule); }
+    .front-forecast-city-link { font-weight:700; font-size:12.5px; color:var(--ink); text-decoration:none; }
+    .front-forecast-city-link:hover { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    .front-forecast-region { font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .front-forecast-days { display:flex; flex-direction:column; }
+    .front-forecast-day { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:8px; padding:5px 0; border-top:1px solid var(--rule); font-size:11px; }
+    .front-forecast-day:first-child { border-top:0; padding-top:0; }
+    .front-forecast-day:last-child { padding-bottom:0; }
+    .ff-day { font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .ff-cond { display:flex; align-items:center; gap:5px; min-width:0; color:var(--muted); }
+    .ff-cond-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .wf-icon { width:13px; height:13px; flex-shrink:0; }
+    .wf-sun { color:#A15E14; }
+    .wf-cloud { color:var(--muted); }
+    .wf-rain { color:#294D6E; }
+    .wf-storm { color:var(--accent); }
+    .wf-wind { color:#2D5E4C; }
+    html[data-reading-theme="dark"] .wf-sun { color:#eab05c; }
+    html[data-reading-theme="dark"] .wf-rain { color:#7eb5e6; }
+    html[data-reading-theme="dark"] .wf-wind { color:#6cc897; }
+    .ff-temp { font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .ff-low { font-weight:400; color:var(--muted); }
+    .ff-rain { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); white-space:nowrap; text-align:right; min-width:34px; font-variant-numeric:tabular-nums; }
     .rubric { border-top:3px solid var(--ink); padding-top:24px; margin-top:32px; }
     .rubric-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
     .rubric-head h2 { font-family:'Playfair Display',serif; font-size:28px; margin:0; }
@@ -1518,7 +1718,7 @@ ${hreflangLinksHtml}
     .edition-search-empty p { margin:0 0 14px; font-size:14px; color:var(--muted); }
     .edition-search-reset-btn { background:var(--ink); color:var(--paper); border:0; padding:8px 16px; font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
     .edition-search-reset-btn:hover { background:var(--accent); }
-    body.is-edition-searching .front-weather, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
+    body.is-edition-searching .front-digest, body.is-edition-searching .front-weather, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
     body.is-edition-searching .article.span-2 { grid-column:span 1; }
     body.is-edition-searching .article-body.two-col-text { columns:1; }
     .floating-quick-nav { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:850; max-width:calc(100vw - 20px); display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(22,20,18,.95); color:var(--paper); border:1px solid #3E3932; box-shadow:0 8px 24px rgba(0,0,0,.28); font-family:system-ui,sans-serif; }
@@ -1568,6 +1768,25 @@ ${hreflangLinksHtml}
     .fx-swap-btn:hover { border-color:var(--accent); color:var(--accent); }
     .fx-conv-result { margin-top:7px; padding:6px 9px; background:var(--paper); border:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:700; color:var(--ink); }
     .fx-rate-note { margin:4px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+    .mkt-trends { margin-top:16px; padding-top:14px; border-top:1px solid var(--rule); }
+    .mkt-trends-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px; margin-bottom:10px; }
+    .mkt-trends-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
+    .mkt-trends-sub { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
+    .mkt-trend-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .mkt-trend-card { border:1px solid var(--rule); background:var(--paper); padding:10px 12px; display:flex; flex-direction:column; gap:5px; min-width:0; }
+    .mkt-trend-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .mkt-trend-id { display:flex; align-items:baseline; gap:6px; min-width:0; }
+    .mkt-trend-name { font-family:system-ui,sans-serif; font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .mkt-trend-delta { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; white-space:nowrap; }
+    .mkt-trend-val-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .mkt-trend-val { font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .mkt-trend-range { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .mkt-spark-svg { display:block; width:100%; height:42px; margin:2px 0; overflow:visible; }
+    .mkt-spark-up { color:var(--up); }
+    .mkt-spark-down { color:var(--down); }
+    .mkt-spark-flat { color:var(--muted); }
+    .mkt-spark-area { fill:currentColor; opacity:.11; }
+    .mkt-trend-foot { display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
     .media-satire-row { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:stretch; margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
     .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
     .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
@@ -1705,7 +1924,8 @@ ${hreflangLinksHtml}
     .footer-flag-img { width:14px; height:10px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
     @media (max-width: 960px) {
       .page { padding:12px 14px 56px; }
-      .broadsheet-grid, .markets-cols, .media-satire-row, .privacy-grid, .impressum-grid, .archive-filter-bar { grid-template-columns:1fr; }
+      .broadsheet-grid, .markets-cols, .mkt-trend-grid, .media-satire-row, .privacy-grid, .impressum-grid, .archive-filter-bar { grid-template-columns:1fr; }
+      .front-digest-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .markets-col { padding:14px 0 0; border-left:0; border-top:1px solid var(--rule); }
       .markets-col:first-child { padding-top:0; border-top:0; }
       .article.span-2 { grid-column:span 1; }
@@ -1714,9 +1934,12 @@ ${hreflangLinksHtml}
       .consent-banner-inner { padding:14px 16px; }
       .floating-quick-nav select { max-width:230px; }
       .front-weather-grid { grid-template-columns:repeat(3,1fr); }
+      .front-forecast-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 600px) {
+      .front-digest-grid { grid-template-columns:1fr; }
       .front-weather-grid { grid-template-columns:repeat(2,1fr); }
+      .search-bar-sep { display:none; }
     }
     @media print {
       :root, html[data-reading-theme="sepia"], html[data-reading-theme="dark"] { --paper:#ffffff; --tint:#ffffff; --ink:#000000; --muted:#333333; --rule:#cccccc; --accent:#000000; }
@@ -1946,12 +2169,15 @@ ${
       </div>
     </section>
 
+    ${frontDigestHtml}
+
     <section class="front-weather" aria-label="${escapeHtml(ui.frontWeatherHeading)}">
       <div class="front-weather-head">
         <h2>${escapeHtml(ui.frontWeatherHeading)}</h2>
         <span class="meta-mono">${escapeHtml(ui.frontWeatherSubheading)}</span>
       </div>
       <div class="front-weather-grid">${frontWeatherHtml}</div>
+      ${frontForecastHtml}
     </section>
 
     <main>

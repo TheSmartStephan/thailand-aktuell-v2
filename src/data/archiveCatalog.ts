@@ -414,6 +414,111 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 15,
+    slug: 'ausgabe-15',
+    isoDate: '2026-12-27',
+    dateLine: 'Sonntag, 27. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 15 · Sonntag, 27. Dezember 2026',
+    leadHeadline: 'NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 15',
+        dateLine: 'Sonntag, 27. Dezember 2026',
+        leadHeadline: 'NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet',
+        rubricHeadlines: {
+          ueberregional: [
+            'NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet',
+            'Gipfel in Guilin statt schneller Grenzöffnung: Premier Anutin dämpft Hoffnungen an der Kambodscha-Grenze',
+            'Strenge Sicherheitswelle vor Silvester: DDPM warnt 68 Provinzen vor Kältefront, Windböen und Brandgefahr',
+            '2,82 Billionen Baht Ziel für 2027: Tourismuskomitee peilt 33 Millionen Gäste an – Silvester soll 20,44 Milliarden bringen',
+            '22 Jahre nach dem Tsunami vom 26. Dezember: Schweigeminuten und Gebete entlang der Andamanenküste',
+          ],
+          bangkok: [
+            'Frostiger Hauch am Chao Phraya: Kältefront drückt Bangkoks Morgenwerte auf 19 Grad und sorgt für klare Sicht',
+            'Doppeltes Mega-Countdown-Duell: Wat Arun und ICONSIAM rüsten sich mit Lichtshows und 240 KI-Kameras',
+            'DSI und Polizei folgen den Geldflüssen: Ermittlungen gegen Wettnetzwerke rund um Aktivist „Gun Jompalang“ ausgeweitet',
+            'Späte U-Bahn und freie Maut: Hauptstadt schaltet für den Jahreswechsel in den 24-Stunden-Mobilitätsmodus',
+            'Ziemlich beste Jahresend-Tradition: Regierungssprecher geben sich nach den Kabinetts-Spitznamen betont humorvoll',
+          ],
+          pattaya: [
+            'Großrazzia außerhalb der Party-Zone: Polizei testet 152 Gäste in Pattaya – 24 positiv, 75 „Ketamin-Vapes“ beschlagnahmt',
+            'Khao-Talo-Bahnstraße offiziell wieder offen: Pattaya feiert spürbare Entlastung für Urlauber und Pendler',
+            'Festnahme nach tödlichen Schüssen an Weihnachten: Thai nach Tod des finnischen Schwagers in Haft',
+            'Countdown 2027 an der Central Pattaya Beach: 4EVE, Jeff Satur, URBOYTJ, LYKN und 600 Food-Stände stehen bereit',
+            'Urlauber-Welle rollt in die Ostbucht: Sonnenschein, 30 Grad und strammer Ostwind locken an Jomtien und Naklua',
+          ],
+          'koh-samui': [
+            'Alarmstufe im Golf von Thailand: Wellen bis vier Meter stoppen Kleinboote rund um Samui, Phangan und Koh Tao',
+            'Fährpläne im Wackelkurs: Große Autofähren fahren weiter – Urlauber müssen Puffer einplanen',
+            'Ausgebuchte Luxusvillen trotz rauer See: Inselhotels setzen auf Wellness, Gala-Dinners und Panorama-Bars',
+            'Strenge Kontrollen an Bars und Piers: Behörden prüfen Rettungswesten, Fluchtwege und Preislisten',
+            'Statt Baden lieber Inselrundfahrt: Warum die windige Südseite Fotografen und Kaffeeliebhaber anzieht',
+          ],
+          'koh-chang': [
+            '1,5 Kilometer Blechlawine am Pier: Urlauberrush treibt Wartezeiten an der Fähre Ao Thammachat in die Höhe',
+            'Über 90 Prozent Betten belegt: Koh Chang, Koh Kood und Koh Mak erleben starken Jahresend-Boom',
+            'Kein schnelles Öffnen an Trats Ostgrenze: Händler hoffen nach Anutins Guilin-Reise auf Perspektive',
+            'Trockene Brise und klares Wasser am Kai Bae Beach: Perfektes Kajak- und Familienwetter',
+            'Park-Rangern sei Dank: Strengere Müll- und Ankerkontrollen schützen Korallenriffe vor der Feiertagsflut',
+          ],
+          phuket: [
+            'Vier Monate Haft ohne Bewährung: Gericht verurteilt russischen Vater wegen sechsjährigem Rollerfahrer',
+            'Patongs neuer Elektro-Ringbus im Praxistest: Für 40 Baht pauschal auf zwölf Haltestellen',
+            'Stille Gedenkfeier im Loma Park: Patong erinnert mit fünf Glaubensrichtungen an Tsunami-Opfer',
+            'Zwei Briten zersägen Parkkralle – und illegale Guides in Chalong gefasst: Polizei greift durch',
+            'Neujahrs-Sicherheitszentrum eröffnet: Phuket verschärft Promille-, Tempo- und Helmkontrollen',
+          ],
+          'chiang-mai': [
+            'Zwei Grad und Raureif auf dem Doi Inthanon: Nordthailands Berggipfel ziehen Winterfans in Scharen an',
+            'Gesundheitswarnung im Norden: Tückischer Sprung zwischen kühler Nacht und warmer Mittagssonne',
+            'Brandschutz-Check vor dem Laternenfest: Behörden kontrollieren Bars, Rooftops und Notausgänge',
+            '„Colors of Doi Tung“ im Hochsaison-Rausch: Chiang Rai lockt mit Bergkultur und smogfreiem Himmel',
+            'Strickjacke statt Klimaanlage: Cafés in Nimman und der Altstadt melden Rekord-Umsätze mit heißem Latte',
+          ],
+          isaan: [
+            'Bis zu acht Grad Temperatursturz: Kältewelle überzieht Korat und Khon Kaen – Behörden verteilen Decken',
+            'Welle Richtung Heimat: Starker Neujahrsverkehr rollt über Mittraphap Road und mautfreien M6-Abschnitt',
+            'Ein Jahr nach dem Waffenstillstand: Warum die Grenze zu Kambodscha im Isaan geschlossen bleibt',
+            'Feuer- und Sicherheitskontrollen in Korat und Khon Kaen: Klubs müssen Fluchtwege freihalten',
+            'Dampfende Suppe unterm Winterhimmel: Nachtmärkte im Nordosten erleben gemütlichen Rekord-Dezember',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 15',
+        dateLine: 'วันอาทิตย์ที่ 27 ธันวาคม 2569',
+        leadHeadline: 'นิด้าโพลชี้ 60.69% กังวลปากท้อง–เศรษฐกิจ ขณะนักข่าวทำเนียบตั้งฉายานายกฯ “เช้าประชุม เย็นชิม”',
+      },
+      en: {
+        issueLabel: 'Issue No. 15',
+        dateLine: 'Sunday, 27 December 2026',
+        leadHeadline: 'NIDA Poll & Cabinet Nicknames: 60.69% Cite Economic Strain as Reporters Dub PM Anutin “Morning Meetings, Evening Tastings”',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 15',
+        dateLine: 'Воскресенье, 27 декабря 2026 г.',
+        leadHeadline: 'Опрос NIDA и прозвища министров: 60,69 % жалуются на экономическое давление, Анутина прозвали «Утром заседания, вечером дегустации»',
+      },
+      zh: {
+        issueLabel: '第 15 期',
+        dateLine: '2026年12月27日 星期日',
+        leadHeadline: 'NIDA 民调与内阁年度绰号：60.69% 民众直指经济压力，阿努廷被调侃“早开会、晚品尝”',
+      },
+      fr: {
+        issueLabel: 'Édition n° 15',
+        dateLine: 'Dimanche 27 décembre 2026',
+        leadHeadline: 'Sondage NIDA et surnoms des ministres : 60,69 % dénoncent la pression économique, Anutin rebaptisé « Réunions le matin, dégustations le soir »',
+      },
+      es: {
+        issueLabel: 'Edición n.º 15',
+        dateLine: 'Domingo, 27 de diciembre de 2026',
+        leadHeadline: 'Encuesta NIDA y apodos del gabinete: el 60,69 % sufre presión económica mientras Anutin recibe el mote «Reuniones por la mañana, catas por la noche»',
+      },
+    },
+  },
+  {
     issueNumber: 14,
     slug: 'ausgabe-14',
     isoDate: '2026-12-26',

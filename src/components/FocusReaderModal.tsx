@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { CURRENT_ISSUE_SLUG, getEffectivePhotoSlotId } from '../data/sharedMedia';
 import type { EditionUI, LangCode, MediaSlotId } from '../data/types';
-import { getArticlePublicHttpsUrl } from '../utils/articleSeo';
+import { getArticlePublicHttpsUrl, stripLeadingDateline } from '../utils/articleSeo';
 import { BOOKMARK_UI_LABELS } from '../utils/bookmarks';
 import {
   FOCUS_READER_UI_LABELS,
@@ -404,7 +404,7 @@ export function FocusReaderModal({
                       {article.location} —
                     </span>
                   )}
-                  {para}
+                  {idx === 0 ? stripLeadingDateline(para) : para}
                 </p>
               ))}
             </div>

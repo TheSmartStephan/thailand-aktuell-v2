@@ -24,6 +24,7 @@ import {
   getArticlePublicHttpsUrl,
   getArticleSeo,
   serializeJsonLd,
+  stripLeadingDateline,
 } from './articleSeo';
 import { READER_UI_LABELS, buildArticleShareLinks, estimateReadingMinutes } from './readerTools';
 import { READING_PREFS_LABELS, READING_PREFS_STORAGE_KEY } from './readingExperience';
@@ -404,7 +405,7 @@ export function buildStandaloneArticleHtml(
       (p, idx) =>
         `<p${idx === 0 ? ' class="lead-para"' : ''}>${
           idx === 0 ? `<strong class="dateline">${escapeHtml(article.location)} —</strong> ` : ''
-        }${escapeHtml(p)}</p>`
+        }${escapeHtml(idx === 0 ? stripLeadingDateline(p) : p)}</p>`
     )
     .join('\n        ');
 

@@ -11,6 +11,13 @@ import {
   type ConversionDirection,
   type FxCurrencyCode,
 } from '../utils/readingExperience';
+import {
+  MARKET_TREND_LABELS,
+  buildMarketTrendSeries,
+  buildSparklineGeometry,
+  formatTrendNumber,
+  formatTrendPct,
+} from '../utils/marketHistory';
 
 interface MarketsWidgetProps {
   ui: EditionUI;
@@ -153,6 +160,109 @@ function BahtCurrencyConverter({ activeLang }: { activeLang: LangCode }) {
   );
 }
 
+function ArchiveMarketTrends({ activeLang }: { activeLang: LangCode }) {
+  const seriesList = useMemo(() => buildMarketTrendSeries(THAI_MARKET_DATA), []);
+  const copy = MARKET_TREND_LABELS[activeLang];
+
+  return (
+    <div
+      data-testid="markets-archive-trends"
+      className="mt-5 pt-4 border-t border-[#CBC4B6]"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
+        <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8B1E24]">
+          {copy.heading}
+        </span>
+        <span className="font-mono text-[10.5px] text-[#5C554B]">{copy.subtitle}</span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#D6D0C4] border border-[#D6D0C4]">
+        {seriesList.map((series) => {
+          const geom = buildSparklineGeometry(
+            series.points.map((p) => p.value),
+            220,
+            42
+          );
+          const strokeClass =
+            series.direction === 'up'
+              ? 'text-[#185A37]'
+              : series.direction === 'down'
+              ? 'text-[#8B1E24]'
+              : 'text-[#5C554B]';
+          const firstPt = series.points[0];
+          const lastPt = series.points[series.points.length - 1];
+          const suffix = series.unit ? ` ${series.unit}` : '';
+          const arrow = series.direction === 'up' ? '▲' : series.direction === 'down' ? '▼' : '–';
+
+          return (
+            <div
+              key={series.id}
+              data-testid={`market-trend-${series.id.toLowerCase().replace('/', '-')}`}
+              className="bg-[#F8F5EE] px-3 py-2.5 flex flex-col justify-between"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] font-semibold text-[#6E665B] mr-1.5">
+                    {series.id}
+                  </span>
+                  <span className="font-serif text-xs font-semibold text-[#161412]">
+                    {copy.metricLabels[series.id]}
+                  </span>
+                </div>
+                <span className={`font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap ${strokeClass}`}>
+                  <span aria-hidden="true" className="mr-0.5">
+                    {arrow}
+                  </span>
+                  {formatTrendPct(series.pctChange, activeLang)}
+                </span>
+              </div>
+
+              <div className="my-2">
+                <svg
+                  viewBox="0 0 220 42"
+                  className={`w-full h-[42px] block ${strokeClass}`}
+                  role="img"
+                  aria-label={`${copy.metricLabels[series.id]}: ${formatTrendNumber(series.firstValue, series.decimals, activeLang)} – ${formatTrendNumber(series.latestValue, series.decimals, activeLang)}${suffix}`}
+                  preserveAspectRatio="none"
+                >
+                  <polygon points={geom.areaPoints} fill="currentColor" opacity="0.1" />
+                  <polyline
+                    points={geom.polylinePoints}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx={geom.firstX} cy={geom.firstY} r="2.1" fill="currentColor" opacity="0.55" />
+                  <circle cx={geom.lastX} cy={geom.lastY} r="3" fill="currentColor" />
+                </svg>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2 font-mono text-[10px] text-[#6E665B] tabular-nums">
+                <span>
+                  {copy.issuePrefix} {firstPt?.issueNumber} ({firstPt?.shortDate}):{' '}
+                  {formatTrendNumber(series.firstValue, series.decimals, activeLang)}
+                </span>
+                <span className="font-semibold text-[#161412]">
+                  {copy.issuePrefix} {lastPt?.issueNumber}:{' '}
+                  {formatTrendNumber(series.latestValue, series.decimals, activeLang)}
+                  {suffix}
+                </span>
+              </div>
+              <div className="mt-0.5 font-mono text-[9.5px] text-[#787064] tabular-nums">
+                {copy.rangeLabel}: {formatTrendNumber(series.minValue, series.decimals, activeLang)} –{' '}
+                {formatTrendNumber(series.maxValue, series.decimals, activeLang)}
+                {suffix}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function MarketsWidget({ ui, activeLang }: MarketsWidgetProps) {
   return (
     <aside
@@ -190,6 +300,8 @@ export function MarketsWidget({ ui, activeLang }: MarketsWidgetProps) {
           </p>
         </div>
       </div>
+
+      <ArchiveMarketTrends activeLang={activeLang} />
     </aside>
   );
 }

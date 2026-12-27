@@ -1,0 +1,461 @@
+{
+  "issueNumber": 15,
+  "slug": "ausgabe-15",
+  "isoDate": "2026-12-27",
+  "dateLine": "Sonntag, 27. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 15 · Sonntag, 27. Dezember 2026",
+  "leadHeadline": "NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet",
+  "photoCount": 27,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 15",
+      "dateLine": "Sonntag, 27. Dezember 2026",
+      "leadHeadline": "NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet",
+          "Gipfel in Guilin statt schneller Grenzöffnung: Premier Anutin dämpft Hoffnungen an der Kambodscha-Grenze",
+          "Strenge Sicherheitswelle vor Silvester: DDPM warnt 68 Provinzen vor Kältefront, Windböen und Brandgefahr",
+          "2,82 Billionen Baht Ziel für 2027: Tourismuskomitee peilt 33 Millionen Gäste an – Silvester soll 20,44 Milliarden bringen",
+          "22 Jahre nach dem Tsunami vom 26. Dezember: Schweigeminuten und Gebete entlang der Andamanenküste"
+        ],
+        "bangkok": [
+          "Frostiger Hauch am Chao Phraya: Kältefront drückt Bangkoks Morgenwerte auf 19 Grad und sorgt für klare Sicht",
+          "Doppeltes Mega-Countdown-Duell: Wat Arun und ICONSIAM rüsten sich mit Lichtshows und 240 KI-Kameras",
+          "DSI und Polizei folgen den Geldflüssen: Ermittlungen gegen Wettnetzwerke rund um Aktivist „Gun Jompalang“ ausgeweitet",
+          "Späte U-Bahn und freie Maut: Hauptstadt schaltet für den Jahreswechsel in den 24-Stunden-Mobilitätsmodus",
+          "Ziemlich beste Jahresend-Tradition: Regierungssprecher geben sich nach den Kabinetts-Spitznamen betont humorvoll"
+        ],
+        "pattaya": [
+          "Großrazzia außerhalb der Party-Zone: Polizei testet 152 Gäste in Pattaya – 24 positiv, 75 „Ketamin-Vapes“ beschlagnahmt",
+          "Khao-Talo-Bahnstraße offiziell wieder offen: Pattaya feiert spürbare Entlastung für Urlauber und Pendler",
+          "Festnahme nach tödlichen Schüssen an Weihnachten: Thai nach Tod des finnischen Schwagers in Haft",
+          "Countdown 2027 an der Central Pattaya Beach: 4EVE, Jeff Satur, URBOYTJ, LYKN und 600 Food-Stände stehen bereit",
+          "Urlauber-Welle rollt in die Ostbucht: Sonnenschein, 30 Grad und strammer Ostwind locken an Jomtien und Naklua"
+        ],
+        "koh-samui": [
+          "Alarmstufe im Golf von Thailand: Wellen bis vier Meter stoppen Kleinboote rund um Samui, Phangan und Koh Tao",
+          "Fährpläne im Wackelkurs: Große Autofähren fahren weiter – Urlauber müssen Puffer einplanen",
+          "Ausgebuchte Luxusvillen trotz rauer See: Inselhotels setzen auf Wellness, Gala-Dinners und Panorama-Bars",
+          "Strenge Kontrollen an Bars und Piers: Behörden prüfen Rettungswesten, Fluchtwege und Preislisten",
+          "Statt Baden lieber Inselrundfahrt: Warum die windige Südseite Fotografen und Kaffeeliebhaber anzieht"
+        ],
+        "koh-chang": [
+          "1,5 Kilometer Blechlawine am Pier: Urlauberrush treibt Wartezeiten an der Fähre Ao Thammachat in die Höhe",
+          "Über 90 Prozent Betten belegt: Koh Chang, Koh Kood und Koh Mak erleben starken Jahresend-Boom",
+          "Kein schnelles Öffnen an Trats Ostgrenze: Händler hoffen nach Anutins Guilin-Reise auf Perspektive",
+          "Trockene Brise und klares Wasser am Kai Bae Beach: Perfektes Kajak- und Familienwetter",
+          "Park-Rangern sei Dank: Strengere Müll- und Ankerkontrollen schützen Korallenriffe vor der Feiertagsflut"
+        ],
+        "phuket": [
+          "Vier Monate Haft ohne Bewährung: Gericht verurteilt russischen Vater wegen sechsjährigem Rollerfahrer",
+          "Patongs neuer Elektro-Ringbus im Praxistest: Für 40 Baht pauschal auf zwölf Haltestellen",
+          "Stille Gedenkfeier im Loma Park: Patong erinnert mit fünf Glaubensrichtungen an Tsunami-Opfer",
+          "Zwei Briten zersägen Parkkralle – und illegale Guides in Chalong gefasst: Polizei greift durch",
+          "Neujahrs-Sicherheitszentrum eröffnet: Phuket verschärft Promille-, Tempo- und Helmkontrollen"
+        ],
+        "chiang-mai": [
+          "Zwei Grad und Raureif auf dem Doi Inthanon: Nordthailands Berggipfel ziehen Winterfans in Scharen an",
+          "Gesundheitswarnung im Norden: Tückischer Sprung zwischen kühler Nacht und warmer Mittagssonne",
+          "Brandschutz-Check vor dem Laternenfest: Behörden kontrollieren Bars, Rooftops und Notausgänge",
+          "„Colors of Doi Tung“ im Hochsaison-Rausch: Chiang Rai lockt mit Bergkultur und smogfreiem Himmel",
+          "Strickjacke statt Klimaanlage: Cafés in Nimman und der Altstadt melden Rekord-Umsätze mit heißem Latte"
+        ],
+        "isaan": [
+          "Bis zu acht Grad Temperatursturz: Kältewelle überzieht Korat und Khon Kaen – Behörden verteilen Decken",
+          "Welle Richtung Heimat: Starker Neujahrsverkehr rollt über Mittraphap Road und mautfreien M6-Abschnitt",
+          "Ein Jahr nach dem Waffenstillstand: Warum die Grenze zu Kambodscha im Isaan geschlossen bleibt",
+          "Feuer- und Sicherheitskontrollen in Korat und Khon Kaen: Klubs müssen Fluchtwege freihalten",
+          "Dampfende Suppe unterm Winterhimmel: Nachtmärkte im Nordosten erleben gemütlichen Rekord-Dezember"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 15",
+      "dateLine": "วันอาทิตย์ที่ 27 ธันวาคม 2026",
+      "leadHeadline": "นิด้าโพลและฉายา ครม.: 60.69% บ่นเศรษฐกิจกดดัน — อนุทินรับฉายา “เช้าประชุม เย็นชิม”",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "นิด้าโพลและฉายา ครม.: 60.69% บ่นเศรษฐกิจกดดัน — อนุทินรับฉายา “เช้าประชุม เย็นชิม”",
+          "เวทีกุ้ยหลินไม่เร่งเปิดด่าน: นายกฯ อนุทินเบรกความคาดหวังชายแดนไทย-กัมพูชา",
+          "คุมเข้มรับปีใหม่: ปภ. เตือน 68 จังหวัดระวังลมหนาว ลมแรง และความเสี่ยงอัคคีภัย",
+          "ตั้งเป้าปี 2027 โกย 2.82 ล้านล้านบาท: คกก.ท่องเที่ยวเล็ง 33 ล้านคน — ปีใหม่คาดสะพัด 20,440 ล้าน",
+          "22 ปีสึนามิ 26 ธันวาคม: พิธีไว้อาลัยและสวดมนต์เงียบสงบตลอดแนวฝั่งอันดามัน"
+        ],
+        "bangkok": [
+          "ลมหนาวเยือนเจ้าพระยา: กรุงเทพฯ แตะ 19 องศายามเช้า ฟ้าใสไร้ฝุ่นจนชาวกรุงหยิบเสื้อกันหนาวโชว์",
+          "ศึกเมกะเคานต์ดาวน์สองฝั่งน้ำ: วัดอรุณจัดเต็มแสงสี ICONSIAM เสริมกล้อง AI 240 ตัว",
+          "DSI และตำรวจตามเส้นทางการเงิน: ขยายผลสอบเครือข่ายพนันออนไลน์โยง “กัน จอมพลัง”",
+          "รถไฟฟ้าวิ่งดึก-มอเตอร์เวย์เปิดฟรี: กรุงเทพฯ ปรับโหมดการเดินทางรับคืนข้ามปี",
+          "ธรรมเนียมแซวข้ามปี: โฆษกรัฐบาลยิ้มรับฉายา ครม. อย่างอารมณ์ดี"
+        ],
+        "pattaya": [
+          "บุกผับนอกโซนนิ่งพัทยา: ตรวจฉี่ 152 คน พบผลบวก 24 ยึด “พอตเค” 75 ชิ้น",
+          "ถนนเลียบทางรถไฟเขาตาโลเปิดใช้งานแล้ว: ชาวพัทยาและนักท่องเที่ยวโล่งใจรับรถติดปีใหม่",
+          "รวบผู้ต้องหายิงดับวันคริสต์มาส: คุมตัวชายไทยสอบเหตุสลดพี่เขยชาวฟินแลนด์",
+          "เคานต์ดาวน์ 2027 หาดพัทยากลาง: 4EVE, Jeff Satur, URBOYTJ, LYKN และร้านอาหาร 600 บูธพร้อมเต็มที่",
+          "นักท่องเที่ยวทะลักอ่าวตะวันออก: แดดจ้า 30 องศา ลมเย็นสบายเติมสีสันจอมเทียนและนาเกลือ"
+        ],
+        "koh-samui": [
+          "เตือนภัยอ่าวไทย: คลื่นสูงถึง 4 เมตร สั่งเรือเล็กงดออกรอบสมุย พะงัน และเกาะเต่า",
+          "ตารางเรือมีขยับ: เฟอร์รีรถยนต์ขนาดใหญ่ยังวิ่งต่อ แนะผู้โดยสารเผื่อเวลาต่อเครื่อง",
+          "วิลล่าหรูยังเต็มแม้ทะเลมีคลื่น: รีสอร์ตชูสปา กาลาดินเนอร์ และเลานจ์ชมวิวรับทรัพย์",
+          "ตรวจเข้มบาร์และท่าเรือ: เจ้าหน้าที่ไล่เช็กเสื้อชูชีพ ทางหนีไฟ และป้ายราคา",
+          "งดเล่นน้ำแล้วขึ้นเขา: คาเฟ่ชมวิวฝั่งใต้ดึงช่างภาพและคอกาแฟคึกคัก"
+        ],
+        "koh-chang": [
+          "รถต่อคิวยาว 1.5 กม. หน้าท่าเรือ: คลื่นนักท่องเที่ยวทะลักรอข้ามเฟอร์รีอ่าวธรรมชาติ",
+          "ที่พักเต็มทะลุ 90%: เกาะช้าง เกาะกูด และเกาะหมากรับอานิสงส์บูมส่งท้ายปี",
+          "ชายแดนตราดยังไม่เปิดเร็ว: ผู้ค้าจับตาผลประชุมกุ้ยหลินของนายกฯ อนุทิน",
+          "ลมแห้งน้ำใสหาดไก่แบ้: สวรรค์พายคายัคและครอบครัวรับลมหนาว",
+          "เจ้าหน้าที่อุทยานเข้ม: คุมขยะและทุ่นผูกเรือปกป้องแนวปะการังรับคลื่นปีใหม่"
+        ],
+        "phuket": [
+          "จำคุก 4 เดือนไม่รอลงอาญา: ศาลลงโทษพ่อรัสเซียให้ลูก 6 ขวบจับแฮนด์มอเตอร์ไซค์",
+          "รถบัสไฟฟ้าป่าตองเริ่มวิ่งทดลอง: เหมาจ่าย 40 บาทตลอดสาย 12 จุดจอด",
+          "พิธีรำลึกเงียบสงบสวนโลมา: 5 ศาสนาในป่าตองร่วมไว้อาลัยเหยื่อสึนามิ",
+          "สองอังกฤษตัดที่ล็อกล้อ — รวบไกด์เถื่อนรัสเซียที่ฉลอง: ตำรวจภูเก็ตคุมเข้มเต็มที่",
+          "เปิดศูนย์ปลอดภัยปีใหม่: ภูเก็ตขันน็อตตรวจเมา ความเร็ว และหมวกกันน็อก"
+        ],
+        "chiang-mai": [
+          "2 องศาและเหมยขาบบนดอยอินทนนท์: นักท่องเที่ยวแห่รับลมหนาวบนยอดเขาสูงสุด",
+          "เตือนสุขภาพภาคเหนือ: ระวังอุณหภูมิแกว่งแรงระหว่างคืนหนาวกับแดดเที่ยง",
+          "เชียงใหม่ตรวจอัคคีภัยก่อนปีใหม่: เข้มบาร์ รูฟท็อป และทางหนีไฟรอบเมืองเก่า",
+          "สีสันดอยตุงคึกคักสุดขีด: เชียงรายดึงคนรักธรรมชาติและกาแฟใต้ฟ้าไร้หมอกควัน",
+          "เสื้อไหมพรมชนะแอร์: คาเฟ่นิมมานและเมืองเก่ามียอดสั่งลาเต้ร้อนพุ่งแรง"
+        ],
+        "isaan": [
+          "อุณหภูมิดิ่งสูงสุด 8 องศา: คลื่นหนาวปกคลุมโคราชและขอนแก่น เร่งแจกผ้าห่มช่วยชาวบ้าน",
+          "คลื่นรถมุ่งหน้ากลับบ้าน: ถนนมิตรภาพและมอเตอร์เวย์ M6 เปิดฟรีรับศึกเดินทางปีใหม่",
+          "ครบหนึ่งปีข้อตกลงหยุดยิง: เหตุใดด่านชายแดนกัมพูชาในอีสานใต้ยังปิดเงียบ",
+          "ตรวจเข้มอัคคีภัยโคราช-ขอนแก่น: ผับและฮอลล์ต้องเปิดโล่งทางหนีไฟ",
+          "ซุปร้อนใต้ฟ้าหนาว: ตลาดโต้รุ่งจิ้มจุ่มอีสานคึกคักทำสถิติปลายธันวาคม"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 15",
+      "dateLine": "Sunday, 27 December 2026",
+      "leadHeadline": "NIDA Poll & Cabinet Nicknames: 60.69% Cite Economic Pressure — Anutin Dubbed “Morning Meetings, Evening Tastings”",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "NIDA Poll & Cabinet Nicknames: 60.69% Cite Economic Pressure — Anutin Dubbed “Morning Meetings, Evening Tastings”",
+          "Guilin Summit Over Quick Border Reopening: PM Anutin Dampens Expectations on Cambodia Crossings",
+          "Strict Pre-New-Year Safety Drive: DDPM Warns 68 Provinces Over Cold Snap, Gusts, and Fire Risk",
+          "2.82 Trillion Baht Target for 2027: Tourism Committee Eyes 33 Million Arrivals — New Year Seen Adding 20.44 Billion",
+          "22 Years After the 26 December Tsunami: Moments of Silence and Prayers Along the Andaman Coast"
+        ],
+        "bangkok": [
+          "A Brisk Touch on the Chao Phraya: Cold Front Drops Bangkok Mornings to 19°C With Crystal-Clear Views",
+          "Twin Mega-Countdown Showdown: Wat Arun and ICONSIAM Deploy Light Shows and 240 AI Cameras",
+          "DSI and Police Trace Money Trails: Online Betting Probe Involving Activist “Gun Jompalang” Expands",
+          "Late-Night Trains and Toll-Free Highways: Bangkok Switches to Extended Holiday Mobility Mode",
+          "A Cheeky Year-End Ritual: Government Spokespeople Take Cabinet Nicknames With Practiced Humor"
+        ],
+        "pattaya": [
+          "Raid Outside Party Zoning: Police Test 152 Guests in Pattaya — 24 Positive, 75 “Ketamine Vapes” Seized",
+          "Khao Talo Railway Road Officially Reopens: Welcome Relief for Pattaya Drivers and Commuters",
+          "Arrest After Fatal Christmas Shooting: Thai Man Held Over Death of Finnish Brother-in-Law",
+          "Countdown 2027 at Central Pattaya Beach: 4EVE, Jeff Satur, URBOYTJ, LYKN & 600 Food Stalls Ready",
+          "Holiday Crowds Fill the Bay: Sunshine, 30°C & Brisk Easterly Breeze Brighten Jomtien and Naklua"
+        ],
+        "koh-samui": [
+          "Gulf Alert: Waves Up to Four Meters Ground Small Boats Around Samui, Phangan, and Koh Tao",
+          "Choppier Crossing Schedules: Large Car Ferries Still Sailing, Travelers Urged to Add Buffer Time",
+          "Booked-Out Luxury Villas Despite Rough Seas: Resorts Pivot Smoothly to Spas, Gala Dinners & Views",
+          "Tighter Checks at Bars and Piers: Authorities Inspect Life Jackets, Exits, and Displayed Prices",
+          "Skip the Swim, Drive the Hills: Why Samui’s Windy South Draws Photographers and Coffee Lovers"
+        ],
+        "koh-chang": [
+          "1.5-Kilometer Line of Cars at the Pier: Holiday Rush Stretches Wait Times at Ao Thammachat Ferry",
+          "Over 90 Percent Booked: Koh Chang, Koh Kood, and Koh Mak Enjoy Strong Year-End Surge",
+          "No Rapid Reopening Along Trat’s Eastern Border: Traders Watch Anutin’s Guilin Talks Closely",
+          "Dry Breeze and Clear Water at Kai Bae Beach: Ideal Kayaking and Family Conditions",
+          "Rangers Tighten Patrols: Stricter Litter and Mooring Rules Protect Coral Reefs From Peak Crowds"
+        ],
+        "phuket": [
+          "Four Months in Prison, No Suspension: Court Jails Russian Father Over Six-Year-Old Steering Scooter",
+          "Patong’s New Electric Loop Bus Enters Trials: 40 Baht Flat Fare Across Twelve Stops",
+          "Quiet Tribute in Loma Park: Five Faiths Unite in Patong to Remember Tsunami Victims",
+          "Two Britons Cut Wheel Clamp — Illegal Tour Guides Nabbed at Chalong Bay: Phuket Police Crack Down",
+          "New Year Safety Center Opens: Phuket Tightens Drink-Driving, Speed, and Helmet Checks"
+        ],
+        "chiang-mai": [
+          "Two Degrees and Frost on Doi Inthanon: Northern Peaks Draw Winter Crowds in Droves",
+          "Northern Health Advisory: Sharp Swings Between Cold Nights and Warm Midday Sun",
+          "Pre-New-Year Fire Sweep: Chiang Mai Inspects Bars, Rooftops, and Exits Around Old City",
+          "“Colors of Doi Tung” Hits Peak Stride: Chiang Rai Draws Crowds With Highland Culture and Clear Skies",
+          "Cardigans Over Air-Con: Nimman and Old City Cafés Report Surging Hot Latte Orders"
+        ],
+        "isaan": [
+          "Drops of Up to Eight Degrees: Cold Wave Blankets Korat & Khon Kaen as Officials Distribute Blankets",
+          "Wave Heading Home: Heavy New Year Traffic Rolls Up Mittraphap Road and Toll-Free M6 Stretch",
+          "One Year After the Ceasefire: Why Cambodia Crossings in Southern Isaan Remain Closed",
+          "Fire and Crowd Checks in Korat & Khon Kaen: Clubs Ordered to Keep Emergency Exits Clear",
+          "Steaming Soup Under Winter Skies: Isaan Night Markets Enjoy a Cozy Record December"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 15",
+      "dateLine": "Воскресенье, 27 декабря 2026",
+      "leadHeadline": "Опрос NIDA и прозвища министров: 60,69% жалуются на экономику — Анутина прозвали «Утром заседания, вечером дегустации»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Опрос NIDA и прозвища министров: 60,69% жалуются на экономику — Анутина прозвали «Утром заседания, вечером дегустации»",
+          "Саммит в Гуйлине вместо быстрого открытия границ: Анутин охладил надежды на переходы с Камбоджей",
+          "Жесткая волна проверок перед Новым годом: DDPM предупреждает 68 провинций о ветре и пожарах",
+          "Цель 2,82 трлн бат на 2027 год: власти ждут 33 млн туристов и 20,44 млрд за новогодние каникулы",
+          "22 года после цунами 26 декабря: минуты молчания и молитвы на побережье Андаманского моря"
+        ],
+        "bangkok": [
+          "Свежий ветер над Чаупхраей: фронт опустил утро в Бангкоке до 19°C и очистил небо",
+          "Двойной мегакаунтдаун: Wat Arun и ICONSIAM готовят световые шоу и 240 AI-камер",
+          "DSI и полиция идут по следу денег: расследование ставок вокруг активиста «Gun Jompalang» ширится",
+          "Позднее метро и бесплатные трассы: столица переходит на продленный новогодний режим",
+          "Традиция с улыбкой: спикеры правительства добродушно отреагировали на прозвища кабмина"
+        ],
+        "pattaya": [
+          "Облава вне зоны вечеринок: в Паттайе проверили 152 гостей — 24 позитива и 75 «кетаминовых вейпов»",
+          "Дорога у железной дороги Кхао Тало открыта: водители Паттайи вздохнули свободнее",
+          "Арест после рождественской стрельбы: таец задержан по подозрению в убийстве финского шурина",
+          "Countdown 2027 на пляже Паттайи: 4EVE, Jeff Satur, URBOYTJ, LYKN и 600 лавок еды",
+          "Наплыв гостей на восточном заливе: солнце, 30°C и свежий ветер радуют Джомтьен и Наклуа"
+        ],
+        "koh-samui": [
+          "Тревога в заливе: волны до четырех метров остановили малые лодки у Самуи, Пхангана и Ко Тао",
+          "Расписание качается: крупные автопаромы ходят, но пассажирам нужен запас времени",
+          "Люкс-виллы заполнены вопреки шторму: ставка на спа, гала-ужины и лаунджи",
+          "Строгие проверки баров и пирсов: власти смотрят жилеты, выходы и ценники",
+          "Вместо пляжа — в горы: почему ветреный юг Самуи манит фотографов и кофеманов"
+        ],
+        "koh-chang": [
+          "Полтора километра машин у пирса: праздничный поток растянул очередь на паром Ао Тхаммачат",
+          "Свыше 90% занято: Ко Чанг, Ко Куд и Ко Мак переживают мощный бум конца года",
+          "Восточная граница Трата не спешит открываться: бизнес следит за визитом Анутина в Гуйлинь",
+          "Сухой бриз и чистая вода на Кай Бэ: идеальная погода для каяков и семей",
+          "Рейнджеры начеку: строгие правила мусора и буйков берегут кораллы в праздники"
+        ],
+        "phuket": [
+          "Четыре месяца тюрьмы без условного срока: суд наказал отца из России за 6-летнего за рулем скутера",
+          "Новый электробус Патонга вышел на тесты: 40 бат фикс-цена на 12 остановок",
+          "Тихая церемония в Лома-парке: пять конфессий Патонга почтили память жертв цунами",
+          "Двое британцев распилили блокиратор — и арест нелегальных гидов в Чалонге",
+          "Открыт новогодний центр безопасности: проверки на алкоголь, скорость и шлемы"
+        ],
+        "chiang-mai": [
+          "Два градуса и иней на Дой Интханон: горные вершины собирают толпы любителей зимы",
+          "Предупреждение врачей на севере: резкие скачки между холодной ночью и теплым днем",
+          "Проверка перед запуском фонарей: инспекции баров, террас и выходов в Старом городе",
+          "«Colors of Doi Tung» на пике: Чианграй манит горной культурой и чистым небом",
+          "Кардиган вместо кондиционера: кафе Ниммана бьют рекорды по горячему латте"
+        ],
+        "isaan": [
+          "Обвал до восьми градусов: холодный фронт накрыл Корат и Кхонкэн — власти раздают одеяла",
+          "Волна к родным: новогодний поток движется по Mittraphap Road и бесплатной M6",
+          "Год после перемирия: почему граница с Камбоджей в Исане остается закрытой",
+          "Пожарные рейды в Корате и Кхонкэне: клубы обязали держать выходы свободными",
+          "Горячий суп под зимним небом: ночные рынки Исана бьют рекорды декабря"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第15期",
+      "dateLine": "2026年12月27日 星期日",
+      "leadHeadline": "NIDA民调与部长绰号：60.69%民众忧虑经济压力，阿努廷获封“早间开会，晚间品尝”",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "NIDA民调与部长绰号：60.69%民众忧虑经济压力，阿努廷获封“早间开会，晚间品尝”",
+          "桂林峰会优先于仓促重开边境：阿努廷为泰柬陆路口岸降温",
+          "跨年前夕安全大排查：防灾局向68府发出寒潮、大风与火灾预警",
+          "2027年锁定2.82万亿泰铢目标：拟吸引3300万游客，元旦4天料创收204.4亿",
+          "12·26海啸22周年：安达曼海岸举行默哀与跨宗教祈祷仪式"
+        ],
+        "bangkok": [
+          "湄南河迎来清爽晨风：冷空气压低曼谷早间气温至19°C，天空澄澈如洗",
+          "双岸跨年大对决：郑王庙灯光秀与ICONSIAM 240台AI摄像头严阵以待",
+          "DSI与警方追踪资金流：涉网红活动家“Gun Jompalang”网赌案调查扩大",
+          "地铁延长运营加免费高速：曼谷全面切换至跨年保障模式",
+          "幽默接梗的岁末传统：政府发言人笑谈内阁新绰号"
+        ],
+        "pattaya": [
+          "突袭越界夜店：芭堤雅检测152名顾客24人阳性，查获75支“氯胺酮电子烟”",
+          "考塔洛铁路路正式重开：芭堤雅东区通行压力明显缓解",
+          "圣诞枪击案嫌疑人落网：泰国男子涉枪杀芬兰籍内兄被拘押",
+          "2027芭堤雅海滩跨年阵容揭晓：4EVE、Jeff Satur、LYKN与600个美食摊就绪",
+          "度假客涌入东湾：30°C晴阳与清爽东风点亮中天与纳克卢阿"
+        ],
+        "koh-samui": [
+          "泰国湾拉响警报：最高四米大浪迫使苏梅、帕岸与涛岛小船停航",
+          "船班略显摇晃：大型汽车渡轮照常通航，建议转机游客预留缓冲时间",
+          "风浪无碍豪宅满房：苏梅高端度假村靠水疗、晚宴与全景酒廊稳收旺季",
+          "严查酒吧与码头：当局逐项核验救生衣、逃生口与透明价目表",
+          "暂别海泳进山去：风起时苏梅南部山景咖啡馆意外走红"
+        ],
+        "koh-chang": [
+          "码头外车龙长达1.5公里：度假潮推高奥塔马查渡轮等待时间",
+          "入住率突破90%：象岛、阁骨岛与玛岛迎来强劲年终旺季",
+          "达叻东境口岸暂难急开：商界紧盯阿努廷桂林之行信号",
+          "卡贝海滩干风清水：皮划艇与家庭游迎来黄金天气",
+          "公园巡护升级：严查垃圾与系泊浮标，守护节假日珊瑚礁"
+        ],
+        "phuket": [
+          "监禁四个月不缓刑：俄罗斯父亲让6岁儿子驾摩托被普吉法院重判",
+          "芭东电动环线巴士开启试运营：12站一口价40泰铢",
+          "洛玛公园静默追思：芭东五大宗教共同缅怀海啸遇难者",
+          "两名英国游客锯断车轮锁，查龙码头查获非法俄语导游：普吉警方严阵执法",
+          "新年安全中心启用：普吉严查酒驾、超速与不戴头盔"
+        ],
+        "chiang-mai": [
+          "2°C与白霜亮相茵他侬山：泰北高峰吸引大批“追冬”游客",
+          "泰北发布健康提醒：警惕寒夜与暖阳间的剧烈温差",
+          "跨年消防大扫查：清迈严检古城酒吧、屋顶与天灯管控",
+          "“董山色彩”迎来旺季高潮：清莱以山地文化与无霾晴空吸客",
+          "针织衫胜过空调：宁曼与古城咖啡馆热拿铁订单飙升"
+        ],
+        "isaan": [
+          "骤降最高八度：寒潮席卷呵叻与孔敬，当局加紧发放御寒棉被",
+          "返乡车潮滚滚：友谊大道与M6免费高速迎战跨年大军",
+          "停火一周年：依善南部泰柬口岸为何依旧紧闭",
+          "呵叻与孔敬排查消防：夜店与演出场馆须确保逃生口畅通",
+          "冬夜热汤暖人心：依善泰式陶锅砂锅夜市迎十二月热潮"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 15",
+      "dateLine": "Dimanche 27 décembre 2026",
+      "leadHeadline": "Sondage NIDA et surnoms ministériels : 60,69 % dénoncent la pression économique — Anutin surnommé « Réunions le matin, dégustations le soir »",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sondage NIDA et surnoms ministériels : 60,69 % dénoncent la pression économique — Anutin surnommé « Réunions le matin, dégustations le soir »",
+          "Sommet de Guilin plutôt qu’une réouverture rapide : Anutin tempère les espoirs à la frontière cambodgienne",
+          "Vague de contrôles avant le Nouvel An : le DDPM alerte 68 provinces sur le froid, le vent et le risque d’incendie",
+          "Objectif 2 820 milliards de bahts en 2027 : 33 millions de visiteurs visés et 20,44 milliards attendus pour le Nouvel An",
+          "22 ans après le tsunami du 26 décembre : minutes de silence et prières sur la côte d’Andaman"
+        ],
+        "bangkok": [
+          "Souffle frais sur le Chao Phraya : la vague de froid abaisse Bangkok à 19°C avec un ciel cristallin",
+          "Duel géant sur le fleuve : Wat Arun et ICONSIAM déploient jeux de lumière et 240 caméras IA",
+          "La DSI et la police suivent l’argent : l’enquête sur les paris en ligne autour de « Gun Jompalang » s’élargit",
+          "Métro tardif et autoroutes gratuites : la capitale passe en mode mobilité étendue",
+          "Un rituel plein d’esprit : les porte-parole accueillent les surnoms du cabinet avec le sourire"
+        ],
+        "pattaya": [
+          "Descente hors zone : 152 clients testés à Pattaya, 24 positifs et 75 « vapes à la kétamine » saisis",
+          "La route ferroviaire de Khao Talo rouvre officiellement pour soulager Pattaya",
+          "Arrestation après la fusillade de Noël : un Thaïlandais détenu après la mort de son beau-frère finlandais",
+          "Countdown 2027 à Central Pattaya Beach : 4EVE, Jeff Satur, LYKN et 600 stands de street food",
+          "Affluence dans la baie : soleil, 30°C et brise d’est réjouissent Jomtien et Naklua"
+        ],
+        "koh-samui": [
+          "Alerte dans le golfe : des vagues jusqu’à 4 mètres immobilisent les petits bateaux autour de Samui, Phangan et Koh Tao",
+          "Horaires secoués : les grands ferries continuent mais mieux vaut prévoir de la marge",
+          "Villas de luxe complètes malgré la houle : les resorts misent sur spas et dîners de gala",
+          "Contrôles renforcés dans les bars et embarcadères : gilets, sorties et tarifs passés au crible",
+          "Cap sur les collines : pourquoi le sud venteux attire photographes et amateurs de café"
+        ],
+        "koh-chang": [
+          "1,5 kilomètre de voitures au quai : le rush des fêtes allonge l’attente au ferry d’Ao Thammachat",
+          "Plus de 90 % d’occupation : Koh Chang, Koh Kood et Koh Mak cartonnent en fin d’année",
+          "Pas de réouverture rapide à la frontière est de Trat : les commerçants scrutent Guilin",
+          "Brise sèche et eau limpide à Kai Bae : des conditions idéales pour kayak et familles",
+          "Patrouilles renforcées : règles strictes sur les déchets et bouées pour protéger les coraux"
+        ],
+        "phuket": [
+          "Quatre mois ferme : un père russe condamné pour avoir laissé son fils de six ans piloter un scooter",
+          "Le nouveau bus électrique circulaire de Patong en test : 40 bahts forfaitaires sur douze arrêts",
+          "Recueillement au parc Loma : cinq religions unies à Patong pour les victimes du tsunami",
+          "Deux Britanniques scient un sabot — guides illégaux arrêtés à Chalong : la police serre la vis",
+          "Ouverture du centre de sécurité du Nouvel An : contrôles d’alcoolémie, vitesse et casque"
+        ],
+        "chiang-mai": [
+          "Deux degrés et givre au Doi Inthanon : les sommets du Nord attirent les foules",
+          "Alerte santé dans le Nord : gare à l’écart brutal entre nuits froides et soleil de midi",
+          "Contrôles avant les lanternes : inspections des bars, rooftops et sorties dans la vieille ville",
+          "« Colors of Doi Tung » bat son plein : Chiang Rai séduit par sa culture montagnarde et son ciel pur",
+          "Gilets contre climatisation : les cafés de Nimman battent des records sur le latte chaud"
+        ],
+        "isaan": [
+          "Jusqu’à huit degrés de moins : le froid s’abat sur Korat et Khon Kaen, distribution de couvertures",
+          "Cap sur la famille : trafic dense sur Mittraphap Road et la portion gratuite de la M6",
+          "Un an après le cessez-le-feu : pourquoi la frontière cambodgienne reste close en Isaan",
+          "Contrôles incendie à Korat et Khon Kaen : les clubs doivent libérer les sorties de secours",
+          "Soupe fumante sous ciel d’hiver : record de décembre pour les marchés nocturnes d’Isaan"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 15",
+      "dateLine": "Domingo, 27 de diciembre de 2026",
+      "leadHeadline": "Encuesta NIDA y apodos ministeriales: el 60,69 % culpa a la presión económica — Anutin apodado «Reuniones por la mañana, degustaciones por la tarde»",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Encuesta NIDA y apodos ministeriales: el 60,69 % culpa a la presión económica — Anutin apodado «Reuniones por la mañana, degustaciones por la tarde»",
+          "Cumbre de Guilin antes que reapertura rápida: Anutin frena expectativas en la frontera camboyana",
+          "Ofensiva de seguridad antes de Año Nuevo: el DDPM alerta a 68 provincias por frío, viento e incendios",
+          "Meta de 2,82 billones de bahts para 2027: apuntan a 33 millones de visitantes y 20.440 millones en Fin de Año",
+          "22 años tras el tsunami del 26 de diciembre: silencio y oraciones en la costa de Andamán"
+        ],
+        "bangkok": [
+          "Aire fresco sobre el Chao Phraya: el frente frío baja Bangkok a 19°C y limpia el horizonte",
+          "Doble duelo monumental: Wat Arun e ICONSIAM alistan luces y 240 cámaras con IA",
+          "DSI y policía rastrean el dinero: crece la pesquisa de apuestas ligada a «Gun Jompalang»",
+          "Metro nocturno y autopistas libres: Bangkok activa su plan de movilidad festiva",
+          "Tradición con sonrisa: portavoces oficiales reaccionan con humor a los apodos del gabinete"
+        ],
+        "pattaya": [
+          "Redada fuera de zona: 152 clientes analizados en Pattaya — 24 positivos y 75 «vapeadores de ketamina»",
+          "Reabre oficialmente la vía férrea de Khao Talo: gran alivio para el tráfico de Pattaya",
+          "Arrestado tras el tiroteo de Navidad: detenido un tailandés por la muerte de su cuñado finlandés",
+          "Countdown 2027 en Central Pattaya Beach: 4EVE, Jeff Satur, LYKN y 600 puestos de comida",
+          "Llega la oleada turística: sol, 30°C y brisa fresca animan Jomtien y Naklua"
+        ],
+        "koh-samui": [
+          "Alerta en el golfo: olas de hasta cuatro metros detienen barcos pequeños en Samui, Phangan y Koh Tao",
+          "Horarios ajustados: los grandes ferris navegan, pero conviene sumar tiempo de margen",
+          "Villas de lujo completas pese al oleaje: auge de spas, cenas de gala y miradores",
+          "Más inspecciones en bares y muelles: chalecos salvavidas, salidas y precios revisados",
+          "Cambio de playa por montaña: el sur ventoso seduce a fotógrafos y cafeteros"
+        ],
+        "koh-chang": [
+          "Cola de 1,5 kilómetros en el muelle: el éxodo eleva la espera en Ao Thammachat",
+          "Más del 90 % reservado: Koh Chang, Koh Kood y Koh Mak triunfan al cierre del año",
+          "Sin reapertura rápida en la frontera este de Trat: comerciantes atentos a Guilin",
+          "Brisa seca y agua clara en Kai Bae: clima ideal para kayak y familias",
+          "Guardaparques vigilantes: reglas de basura y boyas protegen los corales en fiestas"
+        ],
+        "phuket": [
+          "Cuatro meses de prisión efectiva: condenan a un padre ruso por dejar conducir a su hijo de seis años",
+          "El nuevo bus eléctrico de Patong entra en pruebas: 40 bahts fijos en doce paradas",
+          "Homenaje sereno en Loma Park: cinco religiones recuerdan en Patong a las víctimas del tsunami",
+          "Dos británicos sierran un cepo — guías ilegales detenidos en Chalong: mano firme policial",
+          "Abre el centro de seguridad de Año Nuevo: controles de alcohol, velocidad y casco"
+        ],
+        "chiang-mai": [
+          "Dos grados y escarcha en Doi Inthanon: las cumbres del norte atraen multitudes",
+          "Aviso sanitario en el norte: fuertes contrastes entre noche fría y sol de mediodía",
+          "Inspección antes de Nochevieja: revisan bares, azoteas y farolillos en la ciudad antigua",
+          "«Colors of Doi Tung» en pleno auge: Chiang Rai seduce con cultura y cielo sin humo",
+          "Jerséis en vez de aire acondicionado: récords de café con leche caliente en Nimman"
+        ],
+        "isaan": [
+          "Caídas de hasta ocho grados: ola de frío cubre Korat y Khon Kaen con reparto de mantas",
+          "Rumbo a casa: denso tráfico en Mittraphap Road y el tramo gratuito de la M6",
+          "Un año tras el alto el fuego: por qué sigue cerrada la frontera con Camboya en Isaan",
+          "Controles de incendio en Korat y Khon Kaen: clubes obligados a despejar salidas",
+          "Sopa humeante bajo cielo frío: récord de diciembre en los mercados nocturnos de Isaan"
+        ]
+      }
+    }
+  }
+}

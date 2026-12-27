@@ -1,4 +1,4 @@
-import { Download, Eye, FolderArchive, MapPin, PenLine, Printer } from 'lucide-react';
+import { Download, Eye, FolderArchive, Images, MapPin, PenLine, Printer } from 'lucide-react';
 import { ARCHIVE_LABELS } from '../data/archiveCatalog';
 import { LIVE_PREVIEW_LABELS } from '../data/editorialExtras';
 import { PRIVACY_COPY } from '../data/privacyConsent';
@@ -18,6 +18,7 @@ interface MastheadProps {
   isLiveReadOnly?: boolean;
   previewLiveMode?: boolean;
   onTogglePreviewLiveMode?: () => void;
+  onOpenMediaHub?: () => void;
   mapOpen?: boolean;
   onToggleMap?: () => void;
   onPrintPdf: () => void;
@@ -36,6 +37,7 @@ export function Masthead({
   isLiveReadOnly = false,
   previewLiveMode = false,
   onTogglePreviewLiveMode,
+  onOpenMediaHub,
   mapOpen = false,
   onToggleMap,
   onPrintPdf,
@@ -78,7 +80,7 @@ export function Masthead({
         </nav>
 
         {/* Editorial Utility Actions, Live Preview Toggle, PWA Install & Print PDF */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           {!isLiveReadOnly && onTogglePreviewLiveMode && (
             <button
               type="button"
@@ -102,6 +104,20 @@ export function Masthead({
                   <span>{previewLabels.toggleToLiveLabel}</span>
                 </>
               )}
+            </button>
+          )}
+          {showEditorialTools && onOpenMediaHub && (
+            <button
+              type="button"
+              onClick={onOpenMediaHub}
+              data-testid="masthead-media-hub-btn"
+              title="Alle 40 Bild-Slots, Nano-Banana-3-Prompts und Video zentral verwalten"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold text-[#161412] border border-[#161412] bg-[#F8F5EE] hover:bg-[#EFECE3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Images className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+              <span className="tabular-nums">
+                Medien ({uploadedPhotoCount}/{totalPhotoSlots})
+              </span>
             </button>
           )}
           {showEditorialTools && (
@@ -198,12 +214,12 @@ export function Masthead({
         </p>
       </div>
 
-      {/* Clean Single-Row Rubric Index Bar (Typography with subtle separators, zero pills) */}
+      {/* Clean Rubric Index Bar (Typography with subtle separators, zero pills) */}
       <nav
         aria-label="Rubriken"
-        className="border-b border-[#161412] py-2.5 overflow-x-auto"
+        className="border-b border-[#161412] py-2.5"
       >
-        <ul className="flex items-center justify-start lg:justify-center gap-x-2.5 gap-y-1.5 text-[11px] font-sans font-semibold uppercase tracking-[0.08em] text-[#26221E] min-w-max px-1">
+        <ul className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-[11px] font-sans font-semibold uppercase tracking-[0.08em] text-[#26221E] px-1">
           {rubrics.map((rubric, index) => (
             <li key={rubric.id} className="inline-flex items-center gap-2.5">
               {index > 0 && (

@@ -16,7 +16,7 @@ import {
   type NewspaperEdition,
 } from '../data/types';
 
-export const CURRENT_ISSUE_ISO_DATE = '2026-12-26';
+export const CURRENT_ISSUE_ISO_DATE = '2026-12-27';
 export const ARTICLE_PAGES_DIR = 'artikel';
 
 export const OG_LOCALES: Record<LangCode, string> = {
@@ -31,6 +31,15 @@ export const OG_LOCALES: Record<LangCode, string> = {
 
 function cleanText(input: string): string {
   return input.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Strips a leading dateline prefix (e.g. `Bangkok — `) from an article's opening
+ * paragraph so renderers that already prepend `<strong class="dateline">{location} —</strong>`
+ * never display a duplicated dateline.
+ */
+export function stripLeadingDateline(text: string): string {
+  return text.replace(/^[^.!?\n]{1,50}\s+—\s+/, '');
 }
 
 /**

@@ -12,6 +12,7 @@
     scroll-behavior: smooth;
     background-color: #f8f5ee;
     color: #161412;
+    overflow-x: clip;
   }
 
   body {
@@ -22,6 +23,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: clip;
   }
 
   a:focus-visible,

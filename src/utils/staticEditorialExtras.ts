@@ -17,6 +17,12 @@ import {
   buildSubscribeMailtoUrl,
 } from './editorialExtrasLogic';
 import { renderPwaStepIllustrationSvg } from './pwaGuideVisuals';
+import {
+  DEFAULT_VISA_REFERENCE_DATE,
+  VISA_CALC_LABELS,
+  calculateThailandStayDeadlines,
+  formatLocalizedIsoDate,
+} from './visaCalculator';
 
 function esc(str: string): string {
   return str
@@ -106,6 +112,30 @@ export function buildStaticExtrasCss(): string {
     .ta-service-tel:hover { text-decoration: underline; }
     .ta-service-compact { margin: 24px 0; scroll-margin-top: 72px; border: 1px solid #cbc4b6; border-top: 2px solid #161412; background: rgba(239,236,227,0.7); padding: 14px 16px; }
     .ta-service-compact summary { font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; color: #161412; cursor: pointer; }
+    .ta-visa-calc { margin-top: 22px; padding-top: 18px; border-top: 1px solid #cbc4b6; }
+    .ta-visa-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 12px; }
+    .ta-visa-title { font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8b1e24; margin: 0; }
+    .ta-visa-sub { font-family: var(--font-serif); font-size: 12.5px; color: #524b42; margin: 0; }
+    .ta-visa-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .ta-visa-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .ta-visa-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #524b42; }
+    .ta-visa-input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid #cbc4b6; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; }
+    .ta-visa-input[type="date"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ta-visa-input:focus { outline: none; border-color: #161412; }
+    .ta-visa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; }
+    .ta-visa-grid.is-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ta-visa-card { background: #f8f5ee; padding: 10px 14px; min-width: 0; }
+    .ta-visa-card[hidden] { display: none !important; }
+    .ta-visa-card-label { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; color: #524b42; margin: 0; }
+    .ta-visa-val { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #161412; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-visa-val-mono { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #161412; margin: 5px 0 0; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .ta-visa-status { font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-visa-status.is-ok { color: #185a37; }
+    .ta-visa-status.is-soon { color: #a15e14; }
+    .ta-visa-status.is-urgent, .ta-visa-status.is-overdue { color: #8b1e24; }
+    .ta-visa-error { font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: #8b1e24; margin: 6px 0; }
+    .ta-visa-error[hidden] { display: none !important; }
+    .ta-visa-disclaimer { font-family: var(--font-mono); font-size: 10px; color: #6e665b; margin: 8px 0 0; line-height: 1.5; }
 
     /* Daily Quiz */
     .ta-quiz-box { margin: 36px 0; scroll-margin-top: 72px; border-top: 3px solid #161412; border-bottom: 1px solid #161412; background: #f4f1e9; padding: 22px; }
@@ -218,8 +248,28 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-service-list li,
     html[data-reading-theme="dark"] .ta-sub-feeds { border-color: #3f3a33; }
 
+    html[data-reading-theme="sepia"] .ta-visa-card,
+    html[data-reading-theme="sepia"] .ta-visa-input { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-visa-grid { background: #c9b698; border-color: #c9b698; }
+    html[data-reading-theme="dark"] .ta-visa-calc { border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-visa-card,
+    html[data-reading-theme="dark"] .ta-visa-input { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-visa-grid { background: #3f3a33; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-visa-val,
+    html[data-reading-theme="dark"] .ta-visa-val-mono { color: #f4efe6; }
+    html[data-reading-theme="dark"] .ta-visa-title { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-visa-sub,
+    html[data-reading-theme="dark"] .ta-visa-label,
+    html[data-reading-theme="dark"] .ta-visa-card-label,
+    html[data-reading-theme="dark"] .ta-visa-disclaimer { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-visa-status.is-ok { color: #6cc897; }
+    html[data-reading-theme="dark"] .ta-visa-status.is-soon { color: #eab05c; }
+    html[data-reading-theme="dark"] .ta-visa-status.is-urgent,
+    html[data-reading-theme="dark"] .ta-visa-status.is-overdue,
+    html[data-reading-theme="dark"] .ta-visa-error { color: #e67871; }
+
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col { grid-template-columns: 1fr; }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
       .ta-service-col:first-child { border-top: none; padding-top: 0; }
     }
@@ -230,7 +280,7 @@ export function buildStaticExtrasCss(): string {
       .ta-pwa-detected { display: none !important; }
     }
     @media print {
-      .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box { display: none !important; }
+      .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box, .ta-visa-calc { display: none !important; }
     }
   `;
 }
@@ -345,6 +395,68 @@ export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = f
     </details>`;
   }
 
+  const visaCopy = VISA_CALC_LABELS[lang];
+  const initialVisa = calculateThailandStayDeadlines(
+    DEFAULT_VISA_REFERENCE_DATE,
+    'visa_exempt_30',
+    DEFAULT_VISA_REFERENCE_DATE
+  )!;
+  const initialCountdown =
+    initialVisa.daysUntilPrimary > 0
+      ? visaCopy.daysLeftLabel(initialVisa.daysUntilPrimary)
+      : initialVisa.daysUntilPrimary === 0
+      ? visaCopy.dueTodayLabel
+      : visaCopy.overdueLabel(Math.abs(initialVisa.daysUntilPrimary));
+
+  const visaCalcHtml = `<div class="ta-visa-calc no-print" data-testid="visa-deadline-calculator" data-visa-calc="true" data-visa-ref="${DEFAULT_VISA_REFERENCE_DATE}">
+      <div class="ta-visa-head">
+        <h3 class="ta-visa-title">${esc(visaCopy.heading)}</h3>
+        <p class="ta-visa-sub">${esc(visaCopy.subtitle)}</p>
+      </div>
+      <div class="ta-visa-controls">
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(visaCopy.modeLabel)}</span>
+          <select class="ta-visa-input" data-testid="visa-calc-mode" data-visa-calc-mode="true">
+            <option value="visa_exempt_30" selected>${esc(visaCopy.modes.visa_exempt_30)}</option>
+            <option value="tm47_90day">${esc(visaCopy.modes.tm47_90day)}</option>
+            <option value="tourist_tr_60">${esc(visaCopy.modes.tourist_tr_60)}</option>
+          </select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label" data-visa-date-label="true">${esc(visaCopy.dateLabelEntry)}</span>
+          <input type="date" class="ta-visa-input" value="${DEFAULT_VISA_REFERENCE_DATE}" data-testid="visa-calc-date" data-visa-calc-date="true" />
+        </label>
+      </div>
+      <div class="ta-visa-grid" aria-live="polite" data-testid="visa-calc-output" data-visa-calc-output="true">
+        <div class="ta-visa-card">
+          <p class="ta-visa-card-label" data-visa-primary-label="true">${esc(visaCopy.primaryDueLabels.visa_exempt_30)}</p>
+          <p class="ta-visa-val" data-testid="visa-calc-primary-date" data-visa-primary-date="true">${esc(
+            formatLocalizedIsoDate(initialVisa.primaryDueIsoDate, lang)
+          )}</p>
+          <p class="ta-visa-status is-${initialVisa.urgency}" data-visa-status="true">${esc(
+            `${visaCopy.statusLabels[initialVisa.urgency]} · ${initialCountdown}`
+          )}</p>
+        </div>
+        <div class="ta-visa-card">
+          <p class="ta-visa-card-label" data-visa-window-label="true">${esc(visaCopy.windowLabels.visa_exempt_30)}</p>
+          <p class="ta-visa-val-mono" data-testid="visa-calc-window" data-visa-window="true">${esc(
+            `${formatLocalizedIsoDate(initialVisa.windowStartIsoDate, lang)} — ${formatLocalizedIsoDate(
+              initialVisa.windowEndIsoDate,
+              lang
+            )}`
+          )}</p>
+        </div>
+        <div class="ta-visa-card" data-visa-ext-card="true">
+          <p class="ta-visa-card-label" data-visa-ext-label="true">${esc(visaCopy.extensionLabels.visa_exempt_30)}</p>
+          <p class="ta-visa-val" data-testid="visa-calc-extension-date" data-visa-ext-date="true">${esc(
+            initialVisa.extendedMaxIsoDate ? formatLocalizedIsoDate(initialVisa.extendedMaxIsoDate, lang) : ''
+          )}</p>
+        </div>
+      </div>
+      <p class="ta-visa-error" role="alert" data-visa-calc-error="true" hidden>${esc(visaCopy.invalidDateError)}</p>
+      <p class="ta-visa-disclaimer">${esc(visaCopy.disclaimer)}</p>
+    </div>`;
+
   return `<section class="ta-service-box" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box">
     <div class="ta-service-head">
       <div>
@@ -354,6 +466,7 @@ export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = f
       <p class="ta-box-sub">${esc(data.subtitle)}</p>
     </div>
     ${gridHtml}
+    ${visaCalcHtml}
   </section>`;
 }
 
@@ -490,6 +603,30 @@ export function buildStaticExtrasRuntimeScript(
   const pwa = PWA_UI_LABELS[lang];
   const quiz = DAILY_QUIZ_DATA[lang];
   const adCopy = ADSENSE_UI_COPY[lang];
+  const visaCopy = VISA_CALC_LABELS[lang];
+  const visaLocaleMap: Record<LangCode, string> = {
+    de: 'de-DE',
+    th: 'th-TH',
+    en: 'en-GB',
+    ru: 'ru-RU',
+    zh: 'zh-CN',
+    fr: 'fr-FR',
+    es: 'es-ES',
+  };
+  const visaScriptCopy = {
+    locale: visaLocaleMap[lang],
+    dateLabelEntry: visaCopy.dateLabelEntry,
+    dateLabelReport: visaCopy.dateLabelReport,
+    primaryDueLabels: visaCopy.primaryDueLabels,
+    windowLabels: visaCopy.windowLabels,
+    extensionLabels: visaCopy.extensionLabels,
+    statusLabels: visaCopy.statusLabels,
+    dueTodayLabel: visaCopy.dueTodayLabel,
+    daysLeftOne: visaCopy.daysLeftLabel(1),
+    daysLeftMany: visaCopy.daysLeftLabel(999),
+    overdueOne: visaCopy.overdueLabel(1),
+    overdueMany: visaCopy.overdueLabel(999),
+  };
 
   return `
   <script>
@@ -799,6 +936,133 @@ export function buildStaticExtrasRuntimeScript(
       window.addEventListener('storage', function (e) {
         if (!e || !e.key || e.key === ${JSON.stringify(CONSENT_STORAGE_KEY)}) syncConsentAdSlots();
       });
+
+      // 6. Interactive 90-Day & Visa Deadline Calculator
+      var visaRoots = document.querySelectorAll('[data-visa-calc="true"]');
+      if (visaRoots.length > 0) {
+        var vc = ${JSON.stringify(visaScriptCopy)};
+        function parseIsoUtc(iso) {
+          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso || '')) return null;
+          var parts = iso.split('-');
+          var y = Number(parts[0]);
+          var m = Number(parts[1]);
+          var d = Number(parts[2]);
+          var dt = new Date(Date.UTC(y, m - 1, d));
+          if (isNaN(dt.getTime()) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+            return null;
+          }
+          return dt;
+        }
+        function addIsoDays(iso, delta) {
+          var dt = parseIsoUtc(iso);
+          if (!dt) return null;
+          dt.setUTCDate(dt.getUTCDate() + delta);
+          var y = dt.getUTCFullYear();
+          var m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+          var d = String(dt.getUTCDate()).padStart(2, '0');
+          return y + '-' + m + '-' + d;
+        }
+        function diffIsoDays(fromIso, toIso) {
+          var a = parseIsoUtc(fromIso);
+          var b = parseIsoUtc(toIso);
+          if (!a || !b) return null;
+          return Math.round((b.getTime() - a.getTime()) / 86400000);
+        }
+        function fmtIsoDate(iso) {
+          var dt = parseIsoUtc(iso);
+          if (!dt) return iso;
+          try {
+            return new Intl.DateTimeFormat(vc.locale, {
+              weekday: 'short',
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(dt);
+          } catch (e) {
+            return iso;
+          }
+        }
+        function fmtCountdown(days) {
+          if (days > 0) return days === 1 ? vc.daysLeftOne : vc.daysLeftMany.replace('999', String(days));
+          if (days === 0) return vc.dueTodayLabel;
+          var absD = Math.abs(days);
+          return absD === 1 ? vc.overdueOne : vc.overdueMany.replace('999', String(absD));
+        }
+
+        visaRoots.forEach(function (root) {
+          var modeEl = root.querySelector('[data-visa-calc-mode]');
+          var dateEl = root.querySelector('[data-visa-calc-date]');
+          var dateLabelEl = root.querySelector('[data-visa-date-label]');
+          var outEl = root.querySelector('[data-visa-calc-output]');
+          var errEl = root.querySelector('[data-visa-calc-error]');
+          var primaryLabelEl = root.querySelector('[data-visa-primary-label]');
+          var primaryDateEl = root.querySelector('[data-visa-primary-date]');
+          var statusEl = root.querySelector('[data-visa-status]');
+          var windowLabelEl = root.querySelector('[data-visa-window-label]');
+          var windowEl = root.querySelector('[data-visa-window]');
+          var extCardEl = root.querySelector('[data-visa-ext-card]');
+          var extLabelEl = root.querySelector('[data-visa-ext-label]');
+          var extDateEl = root.querySelector('[data-visa-ext-date]');
+          var refIso = root.getAttribute('data-visa-ref') || ${JSON.stringify(DEFAULT_VISA_REFERENCE_DATE)};
+
+          function recalcVisa() {
+            if (!modeEl || !dateEl) return;
+            var mode = modeEl.value || 'visa_exempt_30';
+            var startIso = (dateEl.value || '').trim();
+            if (dateLabelEl) {
+              dateLabelEl.textContent = mode === 'tm47_90day' ? vc.dateLabelReport : vc.dateLabelEntry;
+            }
+            var startDt = parseIsoUtc(startIso);
+            if (!startDt) {
+              if (outEl) outEl.hidden = true;
+              if (errEl) errEl.hidden = false;
+              return;
+            }
+            if (outEl) outEl.hidden = false;
+            if (errEl) errEl.hidden = true;
+
+            var primaryDue, winStart, winEnd, extMax = null;
+            if (mode === 'tm47_90day') {
+              primaryDue = addIsoDays(startIso, 89);
+              winStart = addIsoDays(primaryDue, -15);
+              winEnd = addIsoDays(primaryDue, 7);
+            } else if (mode === 'visa_exempt_30') {
+              primaryDue = addIsoDays(startIso, 29);
+              winStart = addIsoDays(primaryDue, -10);
+              winEnd = addIsoDays(primaryDue, -2);
+              extMax = addIsoDays(startIso, 59);
+            } else {
+              primaryDue = addIsoDays(startIso, 59);
+              winStart = addIsoDays(primaryDue, -14);
+              winEnd = addIsoDays(primaryDue, -2);
+              extMax = addIsoDays(startIso, 89);
+            }
+            var daysUntil = diffIsoDays(refIso, primaryDue);
+            var urgency = daysUntil < 0 ? 'overdue' : daysUntil <= 7 ? 'urgent' : daysUntil <= 15 ? 'soon' : 'ok';
+
+            if (primaryLabelEl) primaryLabelEl.textContent = vc.primaryDueLabels[mode] || '';
+            if (primaryDateEl) primaryDateEl.textContent = fmtIsoDate(primaryDue);
+            if (statusEl) {
+              statusEl.className = 'ta-visa-status is-' + urgency;
+              statusEl.textContent = (vc.statusLabels[urgency] || '') + ' · ' + fmtCountdown(daysUntil);
+            }
+            if (windowLabelEl) windowLabelEl.textContent = vc.windowLabels[mode] || '';
+            if (windowEl) windowEl.textContent = fmtIsoDate(winStart) + ' — ' + fmtIsoDate(winEnd);
+            if (extCardEl) extCardEl.hidden = !extMax;
+            if (extLabelEl && extMax) extLabelEl.textContent = (vc.extensionLabels && vc.extensionLabels[mode]) || '';
+            if (extDateEl) extDateEl.textContent = extMax ? fmtIsoDate(extMax) : '';
+            if (outEl) outEl.classList.toggle('is-two-col', !extMax);
+          }
+
+          if (modeEl) modeEl.addEventListener('change', recalcVisa);
+          if (dateEl) {
+            dateEl.addEventListener('input', recalcVisa);
+            dateEl.addEventListener('change', recalcVisa);
+          }
+          recalcVisa();
+        });
+      }
     })();
   </script>`;
 }
