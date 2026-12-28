@@ -19,18 +19,19 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const rootDir = import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
           // Copy static /img folder, /ausgaben archive, shared-media.js, and standalone thailand-aktuell-*.html editions
-          const imgDir = path.resolve(__dirname, 'img');
+          const imgDir = path.resolve(rootDir, 'img');
           if (fs.existsSync(distDir) && fs.existsSync(imgDir)) {
             fs.cpSync(imgDir, path.resolve(distDir, 'img'), { recursive: true, force: true });
           }
-          const archiveDir = path.resolve(__dirname, 'ausgaben');
+          const archiveDir = path.resolve(rootDir, 'ausgaben');
           if (fs.existsSync(distDir) && fs.existsSync(archiveDir)) {
             fs.cpSync(archiveDir, path.resolve(distDir, 'ausgaben'), { recursive: true, force: true });
           }
@@ -45,7 +46,7 @@ export default defineConfig(() => {
             'thailand-aktuell-es.html',
           ];
           for (const file of staticFiles) {
-            const srcFile = path.resolve(__dirname, file);
+            const srcFile = path.resolve(rootDir, file);
             if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
               fs.copyFileSync(srcFile, path.resolve(distDir, file));
             }
@@ -56,20 +57,20 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         input: {
-          main: path.resolve(__dirname, 'index.html'),
-          de: path.resolve(__dirname, 'de.html'),
-          th: path.resolve(__dirname, 'th.html'),
-          en: path.resolve(__dirname, 'en.html'),
-          ru: path.resolve(__dirname, 'ru.html'),
-          zh: path.resolve(__dirname, 'zh.html'),
-          fr: path.resolve(__dirname, 'fr.html'),
-          es: path.resolve(__dirname, 'es.html'),
+          main: path.resolve(import.meta.dirname, 'index.html'),
+          de: path.resolve(import.meta.dirname, 'de.html'),
+          th: path.resolve(import.meta.dirname, 'th.html'),
+          en: path.resolve(import.meta.dirname, 'en.html'),
+          ru: path.resolve(import.meta.dirname, 'ru.html'),
+          zh: path.resolve(import.meta.dirname, 'zh.html'),
+          fr: path.resolve(import.meta.dirname, 'fr.html'),
+          es: path.resolve(import.meta.dirname, 'es.html'),
         },
       },
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

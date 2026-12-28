@@ -1,5 +1,5 @@
 /* THAILAND AKTUELL — Offline-First Broadsheet Service Worker (100% local, zero third-party requests) */
-const CACHE_VERSION = 'thailand-aktuell-pwa-v4';
+const CACHE_VERSION = 'thailand-aktuell-pwa-v5';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -48,8 +48,19 @@ function isCacheableSameOriginRequest(request) {
   if (request.method !== 'GET') return false;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return false;
-  // Never cache dynamic API endpoints or latest.json anti-cache manifest
+  // Never cache dynamic API endpoints, Vite dev modules, editable root /img/ uploads, or latest.json
   if (url.pathname.startsWith('/api/')) return false;
+  if (
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/@vite/') ||
+    url.pathname.startsWith('/@react-refresh') ||
+    url.pathname.startsWith('/@fs/') ||
+    url.pathname.startsWith('/@id/') ||
+    url.pathname.startsWith('/node_modules/')
+  ) {
+    return false;
+  }
+  if (url.pathname.startsWith('/img/') && url.pathname !== '/img/logo-emblem.png') return false;
   if (url.pathname.endsWith('/latest.json') || url.pathname === '/latest.json') return false;
   return true;
 }

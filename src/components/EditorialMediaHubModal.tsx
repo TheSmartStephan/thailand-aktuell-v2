@@ -1,13 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, Film, ImagePlus, Search, Trash2, Upload, X } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ClipboardCheck,
+  Copy,
+  Film,
+  ImagePlus,
+  Info,
+  Search,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
 import {
   CURRENT_ISSUE_NUMBER,
   NANO_BANANA_PROMPTS,
   getEffectivePhotoSlotId,
 } from '../data/sharedMedia';
 import type { MediaSlotId, NewspaperEdition, RubricId } from '../data/types';
+import { buildPrePublishChecklist } from '../utils/editorialChecklist';
 
-export type MediaHubFilter = 'all' | 'lead' | 'missing' | 'filled';
+export type MediaHubFilter = 'all' | 'lead' | 'lead-missing' | 'missing' | 'filled';
 
 interface EditorialMediaHubModalProps {
   isOpen: boolean;
@@ -49,6 +65,7 @@ export function EditorialMediaHubModal({
   const [search, setSearch] = useState('');
   const [copiedSlot, setCopiedSlot] = useState<MediaSlotId | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [checklistOpen, setChecklistOpen] = useState(true);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -90,10 +107,16 @@ export function EditorialMediaHubModal({
     return { total, filled, primaryTotal, primaryFilled };
   }, [entries]);
 
+  const checklist = useMemo(
+    () => buildPrePublishChecklist(edition, sharedImages, sharedVideoUrl),
+    [edition, sharedImages, sharedVideoUrl]
+  );
+
   const filteredEntries = useMemo(() => {
     const q = search.trim().toLowerCase();
     return entries.filter((entry) => {
       if (filter === 'lead' && !entry.isPrimarySlot) return false;
+      if (filter === 'lead-missing' && (!entry.isPrimarySlot || Boolean(entry.imageSrc))) return false;
       if (filter === 'missing' && entry.imageSrc) return false;
       if (filter === 'filled' && !entry.imageSrc) return false;
       if (rubricFilter !== 'all' && entry.rubricId !== rubricFilter) return false;
@@ -250,6 +273,126 @@ export function EditorialMediaHubModal({
           </button>
         </div>
 
+        {/* Collapsible Pre-Publish Editorial Checklist (Editor Mode Only) */}
+        <section
+          aria-label="Redaktions-Checkliste vor Veröffentlichung"
+          data-testid="media-hub-checklist"
+          className="border-b border-[#CBC4B6] bg-[#F4F1E9]"
+        >
+          <button
+            type="button"
+            onClick={() => setChecklistOpen((prev) => !prev)}
+            aria-expanded={checklistOpen}
+            data-testid="media-hub-checklist-toggle"
+            className="w-full px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-left hover:bg-[#EFECE3] transition-colors cursor-pointer"
+          >
+            <span className="inline-flex flex-wrap items-center gap-2 font-sans text-xs font-bold text-[#161412]">
+              <ClipboardCheck className="w-3.5 h-3.5 text-[#8B1E24] shrink-0" aria-hidden="true" />
+              <span className="uppercase tracking-[0.08em]">
+                Redaktions-Checkliste vor Veröffentlichung
+              </span>
+              <span
+                data-testid="media-hub-checklist-status"
+                className={`px-1.5 py-0.5 font-mono text-[10px] font-bold border ${
+                  checklist.readyForPublish
+                    ? 'border-[#185A37] bg-[#185A37]/10 text-[#185A37]'
+                    : 'border-[#8B1E24] bg-[#8B1E24]/10 text-[#8B1E24]'
+                }`}
+              >
+                {checklist.readyForPublish
+                  ? 'BEREIT FÜR GITHUB-PUSH'
+                  : `AUFMACHER ${checklist.leadPhotosFilled}/${checklist.leadPhotosTotal}`}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold text-[#524B42] shrink-0">
+              <span>{checklistOpen ? 'Einklappen' : 'Prüfpunkte anzeigen'}</span>
+              {checklistOpen ? (
+                <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+            </span>
+          </button>
+
+          {checklistOpen && (
+            <div className="px-4 sm:px-6 pb-3 pt-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              {checklist.items.map((item) => (
+                <div
+                  key={item.id}
+                  data-testid={`checklist-item-${item.id}`}
+                  className="bg-[#F8F5EE] border border-[#CBC4B6] px-2.5 py-2 flex items-start gap-2"
+                >
+                  {item.status === 'pass' ? (
+                    <CheckCircle2
+                      className="w-3.5 h-3.5 text-[#185A37] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  ) : item.status === 'warn' ? (
+                    <AlertCircle
+                      className="w-3.5 h-3.5 text-[#8B1E24] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Info
+                      className="w-3.5 h-3.5 text-[#524B42] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="font-sans text-[11.5px] font-bold text-[#161412] leading-snug">
+                      {item.label}
+                    </div>
+                    <p className="font-serif text-[11px] text-[#524B42] leading-snug mt-0.5">
+                      {item.detail}
+                    </p>
+                    {item.actionFilter === 'lead-missing' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRubricFilter('all');
+                          setSearch('');
+                          setFilter('lead-missing');
+                        }}
+                        data-testid="checklist-action-lead-missing"
+                        className="mt-1 font-sans text-[10.5px] font-bold text-[#8B1E24] hover:underline cursor-pointer"
+                      >
+                        Offene Aufmacher filtern →
+                      </button>
+                    )}
+                    {item.actionFilter === 'missing' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRubricFilter('all');
+                          setSearch('');
+                          setFilter('missing');
+                        }}
+                        data-testid="checklist-action-missing"
+                        className="mt-1 font-sans text-[10.5px] font-bold text-[#161412] hover:text-[#8B1E24] hover:underline cursor-pointer"
+                      >
+                        Offene Slots anzeigen →
+                      </button>
+                    )}
+                    {item.actionFilter === 'video' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onJumpToVideo();
+                        }}
+                        data-testid="checklist-action-video"
+                        className="mt-1 font-sans text-[10.5px] font-bold text-[#8B1E24] hover:underline cursor-pointer"
+                      >
+                        Zum Video-Slot springen ↗
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
         {/* Filter & Search Toolbar */}
         <div className="px-4 sm:px-6 py-2.5 border-b border-[#CBC4B6] bg-[#EFECE3]/60 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Medien-Filter">
@@ -257,9 +400,12 @@ export function EditorialMediaHubModal({
               [
                 ['all', `Alle (${stats.total})`],
                 ['lead', `Aufmacher (${stats.primaryTotal})`],
+                ...(stats.primaryTotal > stats.primaryFilled
+                  ? ([['lead-missing', `Aufmacher offen (${stats.primaryTotal - stats.primaryFilled})`]] as const)
+                  : []),
                 ['missing', `Offen (${stats.total - stats.filled})`],
                 ['filled', `Belegt (${stats.filled})`],
-              ] as const
+              ] as ReadonlyArray<readonly [MediaHubFilter, string]>
             ).map(([key, label]) => (
               <button
                 key={key}

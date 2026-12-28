@@ -1,0 +1,461 @@
+{
+  "issueNumber": 16,
+  "slug": "ausgabe-16",
+  "isoDate": "2026-12-28",
+  "dateLine": "Montag, 28. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 16 · Montag, 28. Dezember 2026",
+  "leadHeadline": "Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024",
+  "photoCount": 29,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 16",
+      "dateLine": "Montag, 28. Dezember 2026",
+      "leadHeadline": "Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024",
+          "EU mahnt dauerhaften Frieden an – Thai-Konzerne ziehen sich aus Kambodscha zurück",
+          "Großoffensive „Safe Thailand“: Polizei meldet fast 70.000 Fälle vor Neujahr und schickt 40.000 Beamte auf Streife",
+          "Ein Baht weniger pro Liter ab 30. Dezember: PTT-Neujahrsrabatt trifft auf gedämpfte 2027-Prognose der Notenbank",
+          "Kältefront erreicht Höhepunkt – und lockert ab Mittwoch: TMD meldet Frostgefahr im Norden und 4-Meter-Wellen im Golf"
+        ],
+        "bangkok": [
+          "Feinstaub-Alarm vor dem Jahreswechsel: Bangkoks Luftamt warnt vor Smog-Stau zwischen 28. Dezember und 1. Januar",
+          "Elf Millionen Fahrzeuge auf den Ausfallstraßen: Busbahnhöfe über 100.000 Gäste täglich – BTS und MRT bis 2 Uhr",
+          "Rätselhafter Doppel-Todesfall im Hotel: Zwei vermisste Polen in Bangkok tot aufgefunden",
+          "Nach Balkonsturz eines Achtjährigen: Polizei in Bangkok nimmt verdächtigen Nachbarn fest",
+          "Straßensperren am Ratchaprasong und Hochbetrieb in Suvarnabhumi: Hauptstadt schaltet in den Silvester-Takt"
+        ],
+        "pattaya": [
+          "Rote Flaggen und raue See an der Ostküste: Kleinboote in Pattaya gestoppt, Koh-Larn-Fähren mit Verspätung",
+          "Tödlicher Unfall auf der Mapprachan Road: 34-jähriger Russe prallt mit Motorrad gegen laufenden Hund",
+          "Stöckelschuh-Eklat und Prügelei am Strand: Polizei in Pattaya klärt Feiertags-Tumulte zwischen Touristen",
+          "Countdown-Fieber an der Beach Road: Sicherheitspuffer, Bühnenaufbau und tausende Besucher zum Jahreswechsel",
+          "Gerichte bleiben über Neujahr erreichbar – und Polizei verschärft Präsenz rund um Walking Street und Jomtien"
+        ],
+        "koh-samui": [
+          "Acht Golf-Provinzen im Wellen-Alarm: Zwei bis vier Meter Brandung legen Bootsausflüge um Koh Samui lahm",
+          "Flugpuffer statt Hektik am Pier: Autofähren ab Donsak fahren unter Vorbehalt – Inselreisende brauchen Geduld",
+          "Ab 30. Dezember flaut der Monsun ab: Wetteramt macht Samuis Silvester-Gästen Hoffnung auf ruhigere See",
+          "Inselprogramm bei Roter Flagge: Warum Samuis Bergtempel, Kochkurse und Spa-Resorts jetzt Hochkonjunktur haben",
+          "Scharfe Pier- und Einreisekontrollen in Surat Thani: „Safe Thailand“-Einsatz erreicht auch die Ferieninseln"
+        ],
+        "koh-chang": [
+          "Friedliche Inseln, aber Versicherungs-Falle: Warum Koh-Chang-Urlauber vor der Abreise ihre Police prüfen sollten",
+          "Nach 1,5 Kilometern Fährstau am Wochenende: Trat setzt auf zügige Abfertigung für den Silvester-Endspurt",
+          "Ein Jahr Waffenruhe, aber Schranken bleiben zu: Ban Hat Lek wartet nach EU-Appell weiter auf Entspannung",
+          "Rückzug thailändischer Marken aus Kambodscha: Was das Ende von 7-Eleven jenseits der Grenze für Trats Handel bedeutet",
+          "Sonnige 30 Grad und klare Buchten: Koh Chang, Koh Mak und Koh Kood genießen windgeschütztes Inselwetter"
+        ],
+        "phuket": [
+          "Nächtliche Raser-Razzia in Wichit: Polizei beschlagnahmt zehn Motorräder und lädt Eltern von zwölf Jugendlichen vor",
+          "Weiße Limousine auf dem Mittelstreifen: Virales Park-Foto nahe Patong Beach sorgt landesweit für Schmunzeln",
+          "Triumph für Phuket bei „The Voice Thailand 2026“: Sängerin Susira „Khao“ Clersang siegt mit über 52 Prozent",
+          "Drohnen-Suche nach angeblichem Krokodil vor Khao Lak: Meeresbehörden geben nach ersten Flügen Entwarnung",
+          "Sonnige 32 Grad an der Andamanenküste: Phuket glänzt mit Traumwetter, mahnt Ausflugsboote aber zu Wind-Vorsicht"
+        ],
+        "chiang-mai": [
+          "Tödlicher Motorradunfall auf dem Doi Inthanon: Behörden mahnen nach Kollision bei Abfahrt zu äußerster Vorsicht",
+          "Noch einmal 1 bis 3 Grad kälter: Nordthailand erlebt eisige Gipfelnächte bis zwei Grad und Frostgefahr",
+          "Bergpässe und Nationalparks im Hochsaison-Andrang: Tipps für sichere Ausflüge nach Doi Suthep, Mon Jam und Chiang Rai",
+          "Polizei-Großeinsatz im Norden: Chiang Mai und Chiang Rai verstärken Verkehrskontrollen und Einreise-Checks vor Neujahr",
+          "Klare Winterluft statt Rauch: Nordthailand feiert das alte Jahr mit glasklarem Himmel und gemütlicher Café-Kultur"
+        ],
+        "isaan": [
+          "Tragischer Morgen in Buriram: 82-jähriger Deutscher am Tag seines Rückflugs tot aufgefunden – Kälteschock vermutet",
+          "Zittern bei acht bis zwölf Grad: Kältewelle im Isaan erreicht Höhepunkt – Wind flaut erst am Mittwoch ab",
+          "„Silk & Sound“ am Stadttor: Khon Kaen macht sich bereit für großes Gratis-Countdown-Festival mit Isaan-Stars",
+          "Blütezeit am Roten Lotussee: Udon Thanis rosa Morgenwunder zieht zum Jahresende Bootsgäste in Scharen an",
+          "Flüssiger Heimreise-Auftakt Richtung Korat und Khon Kaen: Frühstarter umgehen den großen Silvester-Stau"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 16",
+      "dateLine": "วันจันทร์ที่ 28 ธันวาคม 2026",
+      "leadHeadline": "สะเทือนสภาสูง: ศาลฎีกาสั่ง 25 สว. หยุดปฏิบัติหน้าที่ ปมสงสัยฮั้วเลือกตั้งปี 2024",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "สะเทือนสภาสูง: ศาลฎีกาสั่ง 25 สว. หยุดปฏิบัติหน้าที่ ปมสงสัยฮั้วเลือกตั้งปี 2024",
+          "อียูจี้เดินหน้าสันติภาพถาวรครบ 1 ปีหยุดยิง — ยักษ์ค้าปลีกไทยทยอยถอนทัพจากกัมพูชา",
+          "กวาดล้างรับปีใหม่ “Safe Thailand”: ตำรวจจับกุมเฉียด 7 หมื่นคดี พร้อมระดม 4 หมื่นนายดูแลทั่วไทย",
+          "ปตท. ลดน้ำมันลิตรละ 1 บาทเริ่ม 30 ธ.ค. สวนทางคาดการณ์ ธปท. เตือนปี 2027 เศรษฐกิจโตแผ่ว",
+          "ลมหนาวแตะจุดพีกก่อนคลายตัวพุธนี้: กรมอุตุฯ เตือนยอดดอยมีน้ำค้างแข็ง ส่วนอ่าวไทยคลื่นสูง 4 เมตร"
+        ],
+        "bangkok": [
+          "เตือนฝุ่นพิษรับคืนข้ามปี: ศูนย์คุณภาพอากาศ กทม. ชี้ PM2.5 จ่อสะสมหนัก 28 ธ.ค. – 1 ม.ค.",
+          "ถนนสายหลักรับรถ 11 ล้านคัน: บขส. ทะลุแสนคนต่อวัน — BTS, MRT และสายสีแดงวิ่งยาวถึงตี 2 คืนสิ้นปี",
+          "ปริศนาสลดกลางโรงแรมกรุงเทพฯ: พบศพสองหนุ่มโปแลนด์ที่หายตัวไปนานหลายวัน",
+          "เด็กชาย 8 ขวบพลัดตกระเบียงในกรุงเทพฯ: ตำรวจรวบเพื่อนบ้านชาวกัมพูชา ตรวจฉี่พบสารเมทแอมเฟตามีน",
+          "ปิดถนนแยกราชประสงค์และสนามบินสุวรรณภูมิคึกคัก: เมืองหลวงเข้าสู่โหมดเคานต์ดาวน์เต็มพิกัด"
+        ],
+        "pattaya": [
+          "ธงแดงสะบัดทั่วชายหาดพัทยา: สั่งงดเรือเล็กชั่วคราว ส่วนเรือข้ามเกาะล้านเทียบท่าล่าช้าจากคลื่นแรง",
+          "สลดถนนมาบประชัน: หนุ่มรัสเซียวัย 34 ขี่บิ๊กไบก์ชนสุนัขวิ่งตัดหน้าเสียชีวิตคาที่ในหนองปรือ",
+          "วุ่นรับเทศกาลที่พัทยา: จากศึกส้นสูงฟาดหนุ่มเยอรมัน ถึงศึกตะลุมบอนริมหาดและซานต้าบาดเจ็บใกล้ซอย 6",
+          "พัทยาพร้อมนับถอยหลัง 2027: เวทีใหญ่ ระบบแสงสี และจุดตรวจความปลอดภัยริมหาดเตรียมเปิดฉาก",
+          "ศาลเปิดเวรรับปีใหม่ควบตำรวจคุมเข้ม: เสริมจุดตรวจตั้งแต่วอล์กกิ้งสตรีทถึงหาดจอมเทียน"
+        ],
+        "koh-samui": [
+          "เตือนภัย 8 จังหวัดอ่าวไทย: คลื่นสูง 2–4 เมตรซัดเกาะสมุย-พะงัน-เกาะเต่า สั่งงดทริปเรือเล็กทั้งหมด",
+          "เผื่อเวลาต่อเครื่องไว้ก่อน: เรือเฟอร์รีดอนสักยังเดินเรือภายใต้การเฝ้าระวัง แต่ตารางอาจขยับตามลม",
+          "ข่าวดีรับคืนเคานต์ดาวน์: กรมอุตุฯ ชี้มรสุมอ่าวไทยอ่อนกำลังเริ่ม 30 ธ.ค. ลุ้นทะเลสงบจัดปาร์ตี้ริมหาด",
+          "เที่ยวเกาะวันธงแดง: วัดบนเขา คลาสทำอาหารไทย และสปารีสอร์ตบนสมุยคึกคักรับยอดจองพุ่ง",
+          "คุมเข้มท่าเรือและตรวจวีซ่าสุราษฎร์ฯ: ปฏิบัติการ “Safe Thailand” ขยายถึงสมุย พะงัน และเกาะเต่า"
+        ],
+        "koh-chang": [
+          "เกาะสงบสวยสมบูรณ์ แต่ระวังเงื่อนไขเอกสาร: แนะนักท่องเที่ยวเกาะช้างเช็กกรมธรรม์ประกันเดินทางก่อนออกทริป",
+          "ถอดบทเรียนรถติดท่าเรือ 1.5 กม. สุดสัปดาห์: ตราดจัดระเบียบอ่าวธรรมชาติรับคลื่นเคานต์ดาวน์ 30–31 ธ.ค.",
+          "ครบ 1 ปีหยุดยิงแต่ด่านยังปิด: บ้านหาดเล็กรอความคืบหน้าหลังอียูเรียกร้องสันติภาพยั่งยืน",
+          "แบรนด์ไทยถอนทัพจากกัมพูชา: การปิด 7-Eleven ข้ามพรมแดนดันผู้ค้าตราดหันพึ่งตลาดเกาะท่องเที่ยวเต็มตัว",
+          "แดดสวย 30 องศาและอ่าวใสราวกระจก: เกาะช้าง เกาะหมาก เกาะกูด คว้าแชมป์อากาศดีที่สุดส่งท้ายปี"
+        ],
+        "phuket": [
+          "กวาดล้างเด็กแว้นวิชิตกลางดึก: ตำรวจยึดมอเตอร์ไซค์ 10 คัน เชิญผู้ปกครองเยาวชน 12 รายทำทัณฑ์บน",
+          "เก๋งขาวขึ้นจอดเป๊ะบนเกาะกลางถนน: ภาพไวรัลใกล้หาดป่าตองเรียกเสียงฮาปนตั้งคำถามรถติดภูเก็ต",
+          "ภูเก็ตเฮลั่น! “ข้าว” สุศิรา เกลอสังข์ คว้าแชมป์ The Voice Thailand 2026 ด้วยคะแนนโหวตทะลุ 52%",
+          "บินโดรนปูพรมหาจระเข้หน้าหาดเขาหลัก: เจ้าหน้าที่ทางทะเลยังไม่พบร่องรอย แจ้งคลายกังวลเบื้องต้น",
+          "อันดามันแดดเปรี้ยง 32 องศา: ภูเก็ตอวดโฉมฟ้าใสรับสิ้นปี แนะเรือทัวร์ระวังลมกระโชกกลางทะเลเปิด"
+        ],
+        "chiang-mai": [
+          "สลดทางลงดอยอินทนนท์: นักบิดต่างชาติชนรถเก๋งเสียชีวิต เจ้าหน้าที่ย้ำใช้เกียร์ต่ำและคุมเบรกทางลาดชัน",
+          "เย็นลงอีก 1–3 องศา! ภาคเหนือสัมผัสอากาศหนาวจับใจ ยอดดอยแตะ 2 องศาพร้อมลุ้นเหมยขาบขาวโพลน",
+          "ยอดดอยและอุทยานแน่นขนัดช่วงพีค: เคล็ดลับเที่ยวดอยสุเทพ ม่อนแจ่ม และเชียงรายแบบไม่หัวร้อน",
+          "ตำรวจภาคเหนือตั้งด่านเข้มรับปีใหม่: เชียงใหม่-เชียงรายยกระดับตรวจจราจรและวีซ่าตามแผน “Safe Thailand”",
+          "ฟ้าสีครามไร้หมอกควัน: เชียงใหม่ส่งท้ายปีเก่าด้วยอากาศบริสุทธิ์และเสน่ห์วัฒนธรรมคาเฟ่ล้านนา"
+        ],
+        "isaan": [
+          "เช้าอันน่าเศร้าที่บุรีรัมย์: ชายชาวเยอรมันวัย 82 เสียชีวิตในวันกำหนดบินกลับบ้าน คาดช็อกอากาศหนาว",
+          "สั่นสะท้าน 8–12 องศา! ลมหนาวอีสานแตะจุดพีกวันนี้-พรุ่งนี้ ก่อนลมแรงค่อยคลายตัววันพุธ",
+          "“Silk & Sound” หน้าประตูเมือง: ขอนแก่นพร้อมจัดมหกรรมเคานต์ดาวน์ฟรีสุดยิ่งใหญ่ขนทัพศิลปินอีสาน",
+          "บานสะพรั่งเต็มบึงหนองหาน: “ทะเลบัวแดง” อุดรธานีเข้าสู่ช่วงสวยที่สุด ดึงนักท่องเที่ยวลงเรือแต่เช้ามืด",
+          "ขาออกมุ่งหน้าโคราช-ขอนแก่นยังคล่องตัว: คนเดินทางล่วงหน้าพร้อมมอเตอร์เวย์ M6 ช่วยเลี่ยงรถติดใหญ่"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 16",
+      "dateLine": "Monday, 28 December 2026",
+      "leadHeadline": "Upper House Shockwave: Supreme Court Suspends 25 Senators Over 2024 Election Collusion Probe",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Upper House Shockwave: Supreme Court Suspends 25 Senators Over 2024 Election Collusion Probe",
+          "EU Urges Lasting Peace One Year After Truce — Major Thai Corporations Pull Out of Cambodia",
+          "“Safe Thailand” Crackdown: Police Log Nearly 70,000 Pre-Holiday Cases and Deploy 40,000 Officers",
+          "One Baht Off per Liter From 30 December: PTT New Year Fuel Cut Meets Cautious 2027 Central Bank Outlook",
+          "Cold Snap Hits Its Peak Before Midweek Easing: TMD Warns of Northern Frost and 4-Meter Gulf Waves"
+        ],
+        "bangkok": [
+          "Pre-New Year Smog Alert: Bangkok Air Quality Center Warns of PM2.5 Buildup From 28 December to 1 January",
+          "Eleven Million Vehicles Hit Thai Highways: Bus Terminals Pass 100,000 Daily Riders as BTS and MRT Run Until 2 AM",
+          "Mystery Double Death at Bangkok Hotel: Two Missing Polish Travelers Found Dead After Days-Long Search",
+          "Eight-Year-Old Falls From Bangkok Balcony: Police Arrest Undocumented Neighbor Who Tests Positive for Meth",
+          "Ratchaprasong Road Closures and Peak Suvarnabhumi Arrivals: Capital Shifts Into Full Countdown Mode"
+        ],
+        "pattaya": [
+          "Red Flags and Choppy Seas on the East Coast: Small Boats Halted in Pattaya as Koh Larn Ferries Face Delays",
+          "Fatal Crash on Mapprachan Road: 34-Year-Old Russian Motorcyclist Dies After Hitting Stray Dog",
+          "High-Heel Clash and Beach Brawl: Pattaya Police Untangle Series of Holiday Tourist Scuffles",
+          "Countdown Fever Hits Beach Road: Stages, Safety Corridors, and Crowds Line Up for New Year’s Eve",
+          "Holiday Courts Stay Open as Police Tighten Patrols From Walking Street to Jomtien"
+        ],
+        "koh-samui": [
+          "Eight Gulf Provinces Under Wave Alert: Two- to Four-Meter Breakers Ground Boat Tours Around Koh Samui",
+          "Build Flight Buffers, Not Pier Stress: Donsak Car Ferries Sail Under Weather Watch as Island Schedules Flex",
+          "Monsoon Eases From 30 December: Weather Office Offers Samui’s New Year Revelers Calmer Seas Ahead",
+          "Red-Flag Island Days: Why Samui’s Hilltop Temples, Cooking Classes, and Spas Are Booming Right Now",
+          "Tighter Pier and Visa Checks in Surat Thani: “Safe Thailand” Drive Reaches the Gulf Islands"
+        ],
+        "koh-chang": [
+          "Peaceful Islands, Tricky Fine Print: Why Koh Chang Visitors Should Double-Check Their Travel Insurance",
+          "After Weekend’s 1.5-Kilometer Ferry Queue, Trat Tightens Pier Flow for New Year’s Eve Rush",
+          "One Year After Ceasefire, Barriers Stay Down: Ban Hat Lek Awaits Movement Following EU Appeal",
+          "Thai Brands Exit Cambodia: What 7-Eleven Closures Across the Border Mean for Trat’s Local Commerce",
+          "Sunny 30°C and Glassy Bays: Koh Chang, Koh Mak, and Koh Kood Bask in Sheltered Year-End Weather"
+        ],
+        "phuket": [
+          "Late-Night Street-Racing Raid in Wichit: Police Seize Ten Motorbikes and Summon Parents of Twelve Teens",
+          "White Sedan Perched on Road Median: Viral Patong Parking Photo Sparks Nationwide Chuckles",
+          "Phuket Celebrates “The Voice Thailand 2026” Triumph: Singer Susira “Khao” Clersang Wins With Over 52%",
+          "Drone Sweep Follows Reported Crocodile Sighting Off Khao Lak: Marine Officials Give Initial All-Clear",
+          "Sunny 32°C on the Andaman Coast: Phuket Shines With Peak-Season Weather While Boat Skippers Watch Offshore Gusts"
+        ],
+        "chiang-mai": [
+          "Fatal Motorbike Crash on Doi Inthanon: Officials Urge Extreme Caution on Steep Mountain Descents",
+          "Down Another 1 to 3 Degrees: Northern Thailand Braces for 2°C Summit Nights and Frost",
+          "Peak-Week Crowds Hit Mountain Passes: Smart Ways to Enjoy Doi Suthep, Mon Jam, and Chiang Rai Stress-Free",
+          "Northern Police Step Up Pre-New Year Sweep: Chiang Mai and Chiang Rai Tighten Traffic and Visa Checks",
+          "Crisp Blue Skies Instead of Haze: Northern Thailand Closes the Year With Crystal Air and Thriving Café Culture"
+        ],
+        "isaan": [
+          "Sorrowful Morning in Buriram: 82-Year-Old German Found Dead on Day of Flight Home — Cold Shock Suspected",
+          "Shivering at Eight to Twelve Degrees: Isaan Cold Snap Reaches Peak Before Wind Eases Midweek",
+          "“Silk & Sound” at the City Gate: Khon Kaen Gears Up for Huge Free Countdown Festival With Isaan Stars",
+          "Peak Bloom at the Red Lotus Sea: Udon Thani’s Pink Dawn Wonder Draws Boats in Droves",
+          "Smooth Homecoming Start Toward Korat and Khon Kaen: Early Travelers Beat the Peak New Year Crush"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 16",
+      "dateLine": "Понедельник, 28 декабря 2026",
+      "leadHeadline": "Гром в верхней палате: Верховный суд отстранил 25 сенаторов по делу о сговоре на выборах 2024 года",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Гром в верхней палате: Верховный суд отстранил 25 сенаторов по делу о сговоре на выборах 2024 года",
+          "ЕС призывает к прочному миру спустя год после перемирия — тайские корпорации уходят из Камбоджи",
+          "Операция «Safe Thailand»: почти 70 000 дел перед Новым годом и 40 000 полицейских на праздничных постах",
+          "Минус 1 бат за литр с 30 декабря: новогодняя скидка PTT совпала со сдержанным прогнозом ЦБ на 2027 год",
+          "Холодный фронт выходит на пик перед смягчением в среду: на севере возможен иней, в заливе волны до 4 метров"
+        ],
+        "bangkok": [
+          "Предупреждение о смоге перед Новым годом: в Бангкоке ожидается накопление PM2.5 с 28 декабря по 1 января",
+          "Одиннадцать миллионов машин на трассах: автовокзалы принимают свыше 100 000 человек в день, BTS и MRT работают до 2 часов ночи",
+          "Загадочная гибель в бангкокском отеле: двое пропавших поляков найдены мертвыми после многодневных поисков",
+          "После падения восьмилетнего мальчика с балкона в Бангкоке задержан сосед-камбоджиец с положительным тестом на метамфетамин",
+          "Перекрытия у перекрестка Ратчапрасонг и аншлаг в Суварнабхуми: столица переходит на режим обратного отсчета"
+        ],
+        "pattaya": [
+          "Красные флаги и штормовая зыбь на восточном побережье: малые катера в Паттайе остановлены, паромы на Ко Лан опаздывают",
+          "Смертельное ДТП на Mapprachan Road: 34-летний россиянин на мотоцикле погиб после столкновения с собакой",
+          "Удар каблуком и драка на пляже: полиция Паттайи разбирает серию праздничных конфликтов с участием туристов",
+          "Лихорадка Countdown на Бич-Роуд: сцены, коридоры безопасности и тысячи гостей готовы к встрече 2027 года",
+          "Дежурные суды на Новый год и усиленный контроль от Уокинг-стрит до Джомтьена"
+        ],
+        "koh-samui": [
+          "Восемь провинций залива в штормовой тревоге: волны от двух до четырех метров остановили морские экскурсии вокруг Самуи",
+          "Запас времени вместо спешки на пирсе: автопаромы из Донсака идут с поправкой на погоду",
+          "С 30 декабря муссон отступает: метеорологи обещают Самуи более спокойное море к новогодней ночи",
+          "Программа дня под красным флагом: почему горные храмы, кулинарные курсы и спа на Самуи переживают бум",
+          "Усиленные проверки на пирсах и визовый контроль в Сураттхани: кампания «Safe Thailand» дошла до островов"
+        ],
+        "koh-chang": [
+          "Мирные острова, но коварный мелкий шрифт: зачем туристам на Ко Чанге проверить свой страховой полис",
+          "После полуторакилометровой очереди на паром в выходные Трат ускоряет погрузку перед новогодним наплывом",
+          "Год перемирия при закрытых шлагбаумах: Бан Хат Лек ждет перемен после заявления Евросоюза",
+          "Уход тайских сетей из Камбоджи: как закрытие 7-Eleven за границей меняет торговлю в провинции Трат",
+          "Солнечные 30 °C и зеркальные бухты: Ко Чанг, Ко Мак и Ко Куд наслаждаются лучшей погодой недели"
+        ],
+        "phuket": [
+          "Ночной рейд против гонщиков в Вичите: полиция изъяла десять мотоциклов и вызвала родителей двенадцати подростков",
+          "Белый седан на разделительной полосе: вирусное фото парковки у Патонга рассмешило весь Таиланд",
+          "Триумф Пхукета на «The Voice Thailand 2026»: певица Сусира «Кхао» Клерсанг победила с результатом свыше 52%",
+          "Поиски предполагаемого крокодила с дронов у Као Лака: морские службы дали предварительный отбой",
+          "Солнечные 32 °C на Андаманском берегу: Пхукет радует идеальной погодой, но капитаны следят за ветром в открытом море"
+        ],
+        "chiang-mai": [
+          "Смертельная авария мотоциклиста на Дой Интанон: власти призывают к предельной осторожности на крутых спусках",
+          "Еще на 1–3 градуса холоднее: север Таиланда переживает ночи до 2 °C и иней на горных вершинах",
+          "Высокий сезон на перевалах: как без стресса посетить Дой Сутхеп, Мон Джам и Чианграй",
+          "Усиленные патрули на севере: Чиангмай и Чианграй ужесточают проверки на дорогах и контроль виз перед Новым годом",
+          "Прозрачный зимний воздух вместо дыма: север провожает год под лазурным небом и ароматом свежего кофе"
+        ],
+        "isaan": [
+          "Трагическое утро в Бурираме: 82-летний немец найден мертвым в день обратного вылета — подозревают холодовой шок",
+          "Дрожь при восьми–двенадцати градусах: волна холода в Исане достигла пика, ветер стихнет лишь в среду",
+          "«Silk & Sound» у Городских ворот: Кхонкэн готов к масштабному бесплатному новогоднему фестивалю со звездами Исана",
+          "Пик цветения Моря красных лотосов: розовое рассветное чудо Удонтхани собирает сотни лодок",
+          "Свободный старт в сторону Кората и Кхонкэна: ранние путешественники обошли главный новогодний затор"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第16期",
+      "dateLine": "2026年12月28日 星期一",
+      "leadHeadline": "上议院突发震荡：最高法院就2024年选举串通案暂停25名参议员职务",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "上议院突发震荡：最高法院就2024年选举串通案暂停25名参议员职务",
+          "停火一周年之际欧盟敦促实现持久和平 泰国大企业陆续撤出柬埔寨市场",
+          "“安全泰国”岁末大清查：警方节前查办近7万宗案件 4万警力全面上岗护航新年",
+          "12月30日起每升直降1泰铢：PTT新年油价礼遇叠加央行谨慎的2027年增长展望",
+          "冷空气达峰后周三起缓和：气象局预警泰北高山霜冻与泰国湾4米巨浪"
+        ],
+        "bangkok": [
+          "跨年前雾霾警报拉响：曼谷空气中心预警12月28日至1月1日PM2.5再度积聚",
+          "全国公路迎1100万辆车流：客运站日客流破10万 跨年夜BTS与MRT延至凌晨2点",
+          "曼谷酒店离奇双尸案：失联多日的两名波兰游客被证实身亡",
+          "曼谷8岁男童坠落阳台案：警方拘捕无证柬埔寨籍邻居 其甲基苯丙胺检测呈阳性",
+          "拉差帕颂路口将分时封路 素万那普机场迎入境高峰：曼谷全面切入跨年节奏"
+        ],
+        "pattaya": [
+          "东海岸挂起红旗海况颠簸：芭堤雅暂停小型游船出海 格兰岛渡轮靠泊延误",
+          "马普拉占路突发致命车祸：34岁俄罗斯男子夜骑摩托撞上蹿出犬只不幸身亡",
+          "高跟鞋冲突与沙滩群殴：芭堤雅警方连日处置多起节假日游客纠纷",
+          "海滨大道倒计时热潮升温：大舞台、安全通道与美食市集齐备迎2027年",
+          "新年法院值班与警方设卡并行：步行街至中天海滩全面织密安保网"
+        ],
+        "koh-samui": [
+          "泰国湾八府拉响巨浪警报：两至四米海浪叫停苏梅岛周边所有小型出海游",
+          "留足转机缓冲莫慌张：洞萨汽车渡轮视天气谨慎开航 海岛班期弹性调整",
+          "12月30日起季风减弱：气象局为苏梅岛跨年狂欢送来海面趋稳好消息",
+          "红旗日岛上怎么玩：苏梅山顶古寺、泰菜烹饪课与水疗度假村迎来预订热潮",
+          "素叻他尼严查码头与签证合规：“安全泰国”专项行动覆盖泰国湾三岛"
+        ],
+        "koh-chang": [
+          "海岛宁静如画但保单细则需留心：象岛与狗骨岛游客行前宜核实旅行保险",
+          "吸取周末1.5公里渡轮长龙教训：达叻府提速奥塔玛察码头装船迎跨年车流",
+          "停火一周年但口岸栏杆依旧紧闭：欧盟呼吁之后班哈勒口岸仍待破冰",
+          "泰国知名品牌撤离柬埔寨：跨境7-Eleven谢幕如何改写达叻本地商贸版图",
+          "30度艳阳与玻璃海湾：象岛、玛岛与狗骨岛稳夺本周最佳海岛天气桂冠"
+        ],
+        "phuket": [
+          "威集区深夜重拳整治飙车党：警方查扣10辆摩托并依儿童保护法传唤12名少年家长",
+          "白色轿车稳停道路隔离带：芭东海滩旁神奇停车照一夜爆红引全泰会心一笑",
+          "普吉岛欢呼！本土唱将苏西拉“Khao”以逾52%得票率勇夺《泰国好声音2026》总冠军",
+          "考拉海滩疑现鳄鱼引海事无人机急搜：首轮航拍未见任何踪迹 初步解除担忧",
+          "安达曼海岸艳阳32度：普吉尽享旺季蓝天 游船船长例行关注外海阵风"
+        ],
+        "chiang-mai": [
+          "因他农山下山路段突发致命摩托事故：当局敦促山道行车善用低档发动机制动",
+          "再降1至3度！泰北迎来低至2度的寒冷山夜 高山草甸再现白霜奇观",
+          "旺季山道人气爆棚：轻松畅游素贴山、蒙占山与清莱茶园的避堵指南",
+          "泰北警方全面升级跨年前路检：清迈与清莱加紧交通、酒驾与签证合规核查",
+          "澄澈冬空告别烟霾：清迈在湛蓝晴日与浓郁咖啡香中优雅辞旧岁"
+        ],
+        "isaan": [
+          "武里南清晨传噩耗：82岁德国老人在返德航班当日不幸身亡 疑似冷水浴诱发寒潮休克",
+          "8至12度寒风凛冽：依善寒潮今明登顶 强劲北风要到周三方渐平息",
+          "城门下上演“丝与声”：孔敬免费跨年音乐节整装待发 依善巨星轮番献唱",
+          "红莲花海步入盛花期：乌隆他尼清晨粉色奇观吸引游船如织",
+          "驶往呵叻与孔敬开局顺畅：提前启程车主叠加免费M6高速巧避岁末大堵车"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 16",
+      "dateLine": "Lundi 28 décembre 2026",
+      "leadHeadline": "Coup de tonnerre au Sénat : la Cour suprême suspend 25 sénateurs soupçonnés de collusion en 2024",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Coup de tonnerre au Sénat : la Cour suprême suspend 25 sénateurs soupçonnés de collusion en 2024",
+          "L’UE appelle à une paix durable un an après la trêve — Les groupes thaïlandais se retirent du Cambodge",
+          "Opération « Safe Thailand » : près de 70 000 infractions recensées et 40 000 policiers mobilisés pour le Nouvel An",
+          "Un baht de moins par litre dès le 30 décembre : le geste de PTT face aux prévisions prudentes de la Banque de Thaïlande",
+          "La vague de froid culmine avant un léger redoux mercredi : gelées possibles au Nord et vagues de 4 m dans le Golfe"
+        ],
+        "bangkok": [
+          "Alerte aux particules fines avant le réveillon : Bangkok prévient d’un pic de PM2.5 du 28 décembre au 1er janvier",
+          "Onze millions de véhicules sur les grands axes : plus de 100 000 voyageurs par jour en bus, BTS et MRT jusqu’à 2 h",
+          "Double décès mystérieux dans un hôtel de Bangkok : deux touristes polonais disparus retrouvés morts",
+          "Chute d’un garçon de huit ans depuis un balcon à Bangkok : la police arrête un voisin cambodgien positif à la méthamphétamine",
+          "Fermetures à Ratchaprasong et affluence record à Suvarnabhumi : la capitale passe en mode compte à rebours"
+        ],
+        "pattaya": [
+          "Drapeaux rouges et mer agitée sur la côte Est : petits bateaux stoppés à Pattaya et ferries de Koh Larn retardés",
+          "Accident mortel sur Mapprachan Road : un motard russe de 34 ans décède après avoir percuté un chien errant",
+          "Coup de talon aiguille et bagarre sur la plage : la police de Pattaya démêle plusieurs échauffourées de fêtes",
+          "La fièvre du Countdown gagne Beach Road : scènes, couloirs de sécurité et foule prêts pour le passage à 2027",
+          "Tribunaux de permanence et contrôles accrus entre Walking Street et Jomtien pour le Nouvel An"
+        ],
+        "koh-samui": [
+          "Huit provinces du Golfe en alerte vagues : une houle de deux à quatre mètres paralyse les sorties en bateau à Koh Samui",
+          "Prévoyez une marge pour vos vols : les car-ferries de Donsak naviguent sous vigilance météo entre le continent et les îles",
+          "La mousson faiblit dès le 30 décembre : la météo promet une mer plus clémente pour le réveillon à Koh Samui",
+          "Journées drapeau rouge : pourquoi les temples panoramiques, cours de cuisine et spas de Samui font le plein",
+          "Contrôles renforcés aux jetées de Surat Thani : la campagne « Safe Thailand » s’étend aux îles du Golfe"
+        ],
+        "koh-chang": [
+          "Îles paisibles mais petites lignes piégeuses : pourquoi vérifier son assurance avant de partir à Koh Chang",
+          "Après 1,5 km d’embouteillage au ferry ce week-end, Trat accélère l’embarquement avant le rush du réveillon",
+          "Un an de trêve, mais les barrières restent baissées : Ban Hat Lek attend un déblocage après l’appel européen",
+          "Retrait des enseignes thaïlandaises du Cambodge : quel impact de la fermeture des 7-Eleven sur le commerce de Trat ?",
+          "30 °C ensoleillés et baies d’huile : Koh Chang, Koh Mak et Koh Kood savourent un climat insulaire protégé"
+        ],
+        "phuket": [
+          "Coup de filet nocturne contre les rodéos à Wichit : dix motos saisies et parents de douze adolescents convoqués",
+          "Une berline blanche garée sur le terre-plein central : une photo près de Patong Beach fait sourire tout le pays",
+          "Triomphe pour Phuket à « The Voice Thailand 2026 » : Susira « Khao » Clersang l’emporte avec plus de 52 % des voix",
+          "Recherche par drones après un crocodile présumé au large de Khao Lak : les autorités maritimes rassurent",
+          "Soleil radieux et 32 °C sur la mer d’Andaman : Phuket brille en haute saison mais rappelle la prudence au large"
+        ],
+        "chiang-mai": [
+          "Accident mortel de moto au Doi Inthanon : les autorités appellent à une extrême prudence dans les descentes",
+          "Encore 1 à 3 degrés en moins : le Nord affronte des nuits glaciales à 2 °C et du givre sur les sommets",
+          "Forte affluence dans les cols du Nord : nos conseils pour profiter de Doi Suthep, Mon Jam et Chiang Rai sans stress",
+          "Contrôles renforcés dans le Nord : Chiang Mai et Chiang Rai intensifient les barrages routiers et vérifications avant le Nouvel An",
+          "Ciel d’azur sans fumée : le Nord achève l’année dans un air cristallin et une culture café en plein essor"
+        ],
+        "isaan": [
+          "Matin tragique à Buriram : un Allemand de 82 ans retrouvé mort le jour de son vol retour — choc thermique suspecté",
+          "Frissons entre huit et douze degrés : la vague de froid culmine en Isaan avant l’accalmie du vent mercredi",
+          "« Silk & Sound » à la Porte de la Ville : Khon Kaen prêt pour un grand festival gratuit du Nouvel An",
+          "Pleine floraison à la Mer de Lotus rouges : le prodige rose d’Udon Thani attire les barques dès l’aube",
+          "Départ fluide vers Korat et Khon Kaen : les voyageurs prévoyants évitent le grand bouchon du réveillon"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 16",
+      "dateLine": "Lunes, 28 de diciembre de 2026",
+      "leadHeadline": "Sacudida en la Cámara Alta: el Tribunal Supremo suspende a 25 senadores por presunto amaño electoral en 2024",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Sacudida en la Cámara Alta: el Tribunal Supremo suspende a 25 senadores por presunto amaño electoral en 2024",
+          "La UE pide una paz duradera al cumplirse un año de la tregua mientras gigantes tailandeses salen de Camboya",
+          "Ofensiva «Safe Thailand»: casi 70.000 infracciones previas al Año Nuevo y 40.000 policías desplegados",
+          "Un baht menos por litro desde el 30 de diciembre: la rebaja de PTT coincide con una cauta previsión del Banco de Tailandia para 2027",
+          "La ola de frío toca techo antes de aflojar el miércoles: el TMD alerta de escarcha en el Norte y olas de 4 metros en el Golfo"
+        ],
+        "bangkok": [
+          "Alerta por esmog antes de Nochevieja: Bangkok avisa de repunte de PM2.5 del 28 de diciembre al 1 de enero",
+          "Once millones de vehículos en las carreteras: las estaciones de bus superan los 100.000 viajeros diarios y BTS y MRT operan hasta las 2:00",
+          "Misteriosa doble muerte en un hotel de Bangkok: hallan sin vida a dos turistas polacos desaparecidos",
+          "Caída de un niño de ocho años desde un balcón en Bangkok: detienen a un vecino camboyano que dio positivo por metanfetamina",
+          "Cortes de tráfico en Ratchaprasong y lleno en Suvarnabhumi: la capital entra de lleno en la cuenta atrás"
+        ],
+        "pattaya": [
+          "Banderas rojas y mar picado en la costa este: suspenden barcas pequeñas en Pattaya y retrasan ferris a Koh Larn",
+          "Accidente mortal en Mapprachan Road: fallece un motorista ruso de 34 años tras atropellar a un perro",
+          "Incidente con tacón y pelea playera: la policía de Pattaya atiende varias trifulcas festivas entre turistas",
+          "Fiebre del Countdown en Beach Road: escenarios, corredores de seguridad y miles de visitantes listos para 2027",
+          "Juzgados de guardia y vigilancia reforzada de Walking Street a Jomtien durante el Año Nuevo"
+        ],
+        "koh-samui": [
+          "Ocho provincias del Golfo en alerta por oleaje: rompientes de dos a cuatro metros paralizan excursiones en Koh Samui",
+          "Margen para vuelos en vez de prisas en el muelle: los ferris de Donsak operan bajo vigilancia meteorológica",
+          "El monzón cede desde el 30 de diciembre: la previsión promete aguas más calmas para el fin de año en Samui",
+          "Planes de bandera roja: templos de montaña, clases de cocina y spas viven su mejor semana en Koh Samui",
+          "Controles estrictos en muelles y visados de Surat Thani: la campaña «Safe Thailand» llega a las islas"
+        ],
+        "koh-chang": [
+          "Islas en calma, letra pequeña delicada: por qué los viajeros a Koh Chang deben revisar su seguro antes de salir",
+          "Tras el atasco de 1,5 km en el ferri del fin de semana, Trat refuerza el embarque para el rush de Nochevieja",
+          "Un año de tregua con las barreras cerradas: Ban Hat Lek espera avances tras el llamamiento de la UE",
+          "Retirada de marcas tailandesas de Camboya: cómo impacta el cierre de 7-Eleven en el comercio de Trat",
+          "Sol de 30 °C y bahías serenas: Koh Chang, Koh Mak y Koh Kood gozan del mejor tiempo isleño de la semana"
+        ],
+        "phuket": [
+          "Redada nocturna en Wichit contra carreras ilegales: incautan diez motos y citan a padres de doce menores",
+          "Berlina blanca sobre la mediana: una insólita foto cerca de Patong Beach desata sonrisas en toda Tailandia",
+          "Triunfo para Phuket en «The Voice Thailand 2026»: Susira «Khao» Clersang arrasa con más del 52 % de los votos",
+          "Búsqueda con drones por un presunto cocodrilo en Khao Lak: las autoridades marinas descartan su presencia inicial",
+          "Sol radiante y 32 °C en Andamán: Phuket luce clima de ensueño mientras los barcos vigilan rachas mar adentro"
+        ],
+        "chiang-mai": [
+          "Accidente mortal de moto en Doi Inthanon: las autoridades piden máxima cautela en los descensos empinados",
+          "Bajan otros 1 a 3 grados: el norte tailandés vive noches heladas de hasta 2 °C y riesgo de escarcha en cumbres",
+          "Afluencia récord en los puertos del norte: claves para disfrutar Doi Suthep, Mon Jam y Chiang Rai sin atascos",
+          "Gran despliegue policial en el norte: Chiang Mai y Chiang Rai intensifican controles viales y de visados",
+          "Aire invernal límpido sin humos: el norte despide el año con cielos azules y vibrante cultura cafetera"
+        ],
+        "isaan": [
+          "Mañana trágica en Buriram: hallan muerto a un alemán de 82 años el día de su vuelo de regreso — sospechan choque térmico",
+          "Tiritando entre ocho y doce grados: el frío alcanza su pico en Isaan antes de aflojar el viento el miércoles",
+          "«Silk & Sound» en la Puerta de la Ciudad: Khon Kaen prepara un gran festival gratuito con estrellas de Isaan",
+          "Plena floración en el Mar de Lotos Rojos: el prodigio rosado de Udon Thani llena las barcas al amanecer",
+          "Salida fluida hacia Korat y Khon Kaen: los viajeros madrugadores esquivan el gran atasco de fin de año"
+        ]
+      }
+    }
+  }
+}

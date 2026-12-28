@@ -414,13 +414,118 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 16,
+    slug: 'ausgabe-16',
+    isoDate: '2026-12-28',
+    dateLine: 'Montag, 28. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 16 · Montag, 28. Dezember 2026',
+    leadHeadline: 'Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 16',
+        dateLine: 'Montag, 28. Dezember 2026',
+        leadHeadline: 'Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024',
+        rubricHeadlines: {
+          ueberregional: [
+            'Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024',
+            'EU mahnt dauerhaften Frieden an – Thai-Konzerne ziehen sich aus Kambodscha zurück',
+            'Großoffensive „Safe Thailand“: Polizei meldet fast 70.000 Fälle vor Neujahr und schickt 40.000 Beamte auf Streife',
+            'Ein Baht weniger pro Liter ab 30. Dezember: PTT-Neujahrsrabatt trifft auf gedämpfte 2027-Prognose der Notenbank',
+            'Kältefront erreicht Höhepunkt – und lockert ab Mittwoch: TMD meldet Frostgefahr im Norden und 4-Meter-Wellen im Golf',
+          ],
+          bangkok: [
+            'Feinstaub-Alarm vor dem Jahreswechsel: Bangkoks Luftamt warnt vor Smog-Stau zwischen 28. Dezember und 1. Januar',
+            'Elf Millionen Fahrzeuge auf den Ausfallstraßen: Busbahnhöfe über 100.000 Gäste täglich – BTS und MRT bis 2 Uhr',
+            'Rätselhafter Doppel-Todesfall im Hotel: Zwei vermisste Polen in Bangkok tot aufgefunden',
+            'Nach Balkonsturz eines Achtjährigen: Polizei in Bangkok nimmt verdächtigen Nachbarn fest',
+            'Straßensperren am Ratchaprasong und Hochbetrieb in Suvarnabhumi: Hauptstadt schaltet in den Silvester-Takt',
+          ],
+          pattaya: [
+            'Rote Flaggen und raue See an der Ostküste: Kleinboote in Pattaya gestoppt, Koh-Larn-Fähren mit Verspätung',
+            'Tödlicher Unfall auf der Mapprachan Road: 34-jähriger Russe prallt mit Motorrad gegen laufenden Hund',
+            'Stöckelschuh-Eklat und Prügelei am Strand: Polizei in Pattaya klärt Feiertags-Tumulte zwischen Touristen',
+            'Countdown-Fieber an der Beach Road: Sicherheitspuffer, Bühnenaufbau und tausende Besucher zum Jahreswechsel',
+            'Gerichte bleiben über Neujahr erreichbar – und Polizei verschärft Präsenz rund um Walking Street und Jomtien',
+          ],
+          'koh-samui': [
+            'Acht Golf-Provinzen im Wellen-Alarm: Zwei bis vier Meter Brandung legen Bootsausflüge um Koh Samui lahm',
+            'Flugpuffer statt Hektik am Pier: Autofähren ab Donsak fahren unter Vorbehalt – Inselreisende brauchen Geduld',
+            'Ab 30. Dezember flaut der Monsun ab: Wetteramt macht Samuis Silvester-Gästen Hoffnung auf ruhigere See',
+            'Inselprogramm bei Roter Flagge: Warum Samuis Bergtempel, Kochkurse und Spa-Resorts jetzt Hochkonjunktur haben',
+            'Scharfe Pier- und Einreisekontrollen in Surat Thani: „Safe Thailand“-Einsatz erreicht auch die Ferieninseln',
+          ],
+          'koh-chang': [
+            'Friedliche Inseln, aber Versicherungs-Falle: Warum Koh-Chang-Urlauber vor der Abreise ihre Police prüfen sollten',
+            'Nach 1,5 Kilometern Fährstau am Wochenende: Trat setzt auf zügige Abfertigung für den Silvester-Endspurt',
+            'Ein Jahr Waffenruhe, aber Schranken bleiben zu: Ban Hat Lek wartet nach EU-Appell weiter auf Entspannung',
+            'Rückzug thailändischer Marken aus Kambodscha: Was das Ende von 7-Eleven jenseits der Grenze für Trats Handel bedeutet',
+            'Sonnige 30 Grad und klare Buchten: Koh Chang, Koh Mak und Koh Kood genießen windgeschütztes Inselwetter',
+          ],
+          phuket: [
+            'Nächtliche Raser-Razzia in Wichit: Polizei beschlagnahmt zehn Motorräder und lädt Eltern von zwölf Jugendlichen vor',
+            'Weiße Limousine auf dem Mittelstreifen: Virales Park-Foto nahe Patong Beach sorgt landesweit für Schmunzeln',
+            'Triumph für Phuket bei „The Voice Thailand 2026“: Sängerin Susira „Khao“ Clersang siegt mit über 52 Prozent',
+            'Drohnen-Suche nach angeblichem Krokodil vor Khao Lak: Meeresbehörden geben nach ersten Flügen Entwarnung',
+            'Sonnige 32 Grad an der Andamanenküste: Phuket glänzt mit Traumwetter, mahnt Ausflugsboote aber zu Wind-Vorsicht',
+          ],
+          'chiang-mai': [
+            'Tödlicher Motorradunfall auf dem Doi Inthanon: Behörden mahnen nach Kollision bei Abfahrt zu äußerster Vorsicht',
+            'Noch einmal 1 bis 3 Grad kälter: Nordthailand erlebt eisige Gipfelnächte bis zwei Grad und Frostgefahr',
+            'Bergpässe und Nationalparks im Hochsaison-Andrang: Tipps für sichere Ausflüge nach Doi Suthep, Mon Jam und Chiang Rai',
+            'Polizei-Großeinsatz im Norden: Chiang Mai und Chiang Rai verstärken Verkehrskontrollen und Einreise-Checks vor Neujahr',
+            'Klare Winterluft statt Rauch: Nordthailand feiert das alte Jahr mit glasklarem Himmel und gemütlicher Café-Kultur',
+          ],
+          isaan: [
+            'Tragischer Morgen in Buriram: 82-jähriger Deutscher am Tag seines Rückflugs tot aufgefunden – Kälteschock vermutet',
+            'Zittern bei acht bis zwölf Grad: Kältewelle im Isaan erreicht Höhepunkt – Wind flaut erst am Mittwoch ab',
+            '„Silk & Sound“ am Stadttor: Khon Kaen macht sich bereit für großes Gratis-Countdown-Festival mit Isaan-Stars',
+            'Blütezeit am Roten Lotussee: Udon Thanis rosa Morgenwunder zieht zum Jahresende Bootsgäste in Scharen an',
+            'Flüssiger Heimreise-Auftakt Richtung Korat und Khon Kaen: Frühstarter umgehen den großen Silvester-Stau',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 16',
+        dateLine: 'วันจันทร์ที่ 28 ธันวาคม 2569',
+        leadHeadline: 'เขย่าสภาสูง: ศาลฎีกาสั่งหยุดปฏิบัติหน้าที่ 25 สว. ปมคำร้องฮั้วเลือกวุฒิสภาปี 2567',
+      },
+      en: {
+        issueLabel: 'Issue No. 16',
+        dateLine: 'Monday, 28 December 2026',
+        leadHeadline: 'Shockwave in the Upper House: Supreme Court Suspends 25 Senators Over 2024 Election Collusion Petition',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 16',
+        dateLine: 'Понедельник, 28 декабря 2026 г.',
+        leadHeadline: 'Потрясение в Сенате: Верховный суд Таиланда отстранил 25 сенаторов по делу о сговоре на выборах 2024 года',
+      },
+      zh: {
+        issueLabel: '第 16 期',
+        dateLine: '2026年12月28日 星期一',
+        leadHeadline: '上议院震动：泰国最高法院就 2024 年选举串通案暂停 25 名参议员职务',
+      },
+      fr: {
+        issueLabel: 'Édition n° 16',
+        dateLine: 'Lundi 28 décembre 2026',
+        leadHeadline: 'Onde de choc au Sénat : la Cour suprême suspend 25 sénateurs pour soupçons de collusion électorale en 2024',
+      },
+      es: {
+        issueLabel: 'Edición n.º 16',
+        dateLine: 'Lunes, 28 de diciembre de 2026',
+        leadHeadline: 'Sacudida en el Senado: el Tribunal Supremo suspende a 25 senadores por presunto pacto electoral en 2024',
+      },
+    },
+  },
+  {
     issueNumber: 15,
     slug: 'ausgabe-15',
     isoDate: '2026-12-27',
     dateLine: 'Sonntag, 27. Dezember 2026',
     title: 'THAILAND AKTUELL — Ausgabe Nr. 15 · Sonntag, 27. Dezember 2026',
     leadHeadline: 'NIDA-Umfrage & Minister-Spitznamen: 60,69 % klagen über Wirtschaftsdruck – Anutin als „Morgens tagen, abends naschen“ verspottet',
-    photoCount: 0,
+    photoCount: 27,
     languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
     localized: {
       de: {

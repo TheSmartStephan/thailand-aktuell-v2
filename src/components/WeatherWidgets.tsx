@@ -1,6 +1,7 @@
 import { Cloud, CloudLightning, CloudRain, Sun, Wind } from 'lucide-react';
-import type { EditionUI, NewspaperEdition, RegionalWeather } from '../data/types';
+import type { EditionUI, LangCode, NewspaperEdition, RegionalWeather } from '../data/types';
 import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
+import { WeatherSatellitePanel } from './WeatherSatellitePanel';
 
 function WeatherGlyph({
   conditionKey,
@@ -27,10 +28,14 @@ export function FrontPageWeatherStrip({
   ui,
   cities,
   forecasts = [],
+  lang = 'de',
+  onJumpToRubric,
 }: {
   ui: EditionUI;
   cities: NewspaperEdition['frontWeatherCities'];
   forecasts?: FrontPageCityForecast[];
+  lang?: LangCode;
+  onJumpToRubric?: (rubricId: string) => void;
 }) {
   return (
     <section
@@ -132,6 +137,8 @@ export function FrontPageWeatherStrip({
           </div>
         </div>
       )}
+
+      <WeatherSatellitePanel lang={lang} onJumpToRubric={onJumpToRubric} />
     </section>
   );
 }

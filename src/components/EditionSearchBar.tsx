@@ -11,12 +11,13 @@ import {
   Play,
   Search,
   SkipForward,
+  SlidersHorizontal,
   Square,
   Sun,
   Trash2,
   X,
 } from 'lucide-react';
-import type { LangCode } from '../data/types';
+import type { LangCode, RubricId, RubricSectionData } from '../data/types';
 import {
   BRIEFING_UI_LABELS,
   type BriefingItem,
@@ -25,6 +26,7 @@ import {
 } from '../utils/audioBriefing';
 import { BOOKMARK_UI_LABELS } from '../utils/bookmarks';
 import { FOCUS_READER_UI_LABELS, type ReadingProgressStats } from '../utils/focusReader';
+import { MY_THAILAND_LABELS, type MyThailandPrefs } from '../utils/myThailandFilter';
 import { READER_UI_LABELS } from '../utils/readerTools';
 import {
   READING_FONT_SIZES,
@@ -82,6 +84,12 @@ interface EditionSearchBarProps {
   readProgress: ReadingProgressStats;
   onOpenFocusMode: () => void;
   onJumpToAnchor?: (anchorId: string) => void;
+  rubrics: RubricSectionData[];
+  myThailandPrefs: MyThailandPrefs;
+  onToggleMyThailandRubric: (rubricId: RubricId) => void;
+  onToggleMyThailandEnabled: () => void;
+  onSelectAllMyThailand: () => void;
+  onResetMyThailand: () => void;
 }
 
 function ThemeIcon({ theme }: { theme: ReadingTheme }) {
@@ -131,15 +139,24 @@ export function EditionSearchBar({
   readProgress,
   onOpenFocusMode,
   onJumpToAnchor,
+  rubrics,
+  myThailandPrefs,
+  onToggleMyThailandRubric,
+  onToggleMyThailandEnabled,
+  onSelectAllMyThailand,
+  onResetMyThailand,
 }: EditionSearchBarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [myThailandOpen, setMyThailandOpen] = useState(false);
   const labels = READER_UI_LABELS[activeLang];
   const prefsLabels = READING_PREFS_LABELS[activeLang];
   const bookmarkLabels = BOOKMARK_UI_LABELS[activeLang];
   const mapLabels = THAILAND_MAP_UI_LABELS[activeLang];
   const briefingLabels = BRIEFING_UI_LABELS[activeLang];
   const focusLabels = FOCUS_READER_UI_LABELS[activeLang];
-  const isFiltering = query.trim().length > 0 || bookmarksOnly;
+  const myThLabels = MY_THAILAND_LABELS[activeLang];
+  const myThailandActive = myThailandPrefs.enabled && myThailandPrefs.rubrics.length > 0;
+  const isFiltering = query.trim().length > 0 || bookmarksOnly || myThailandActive;
   const isMinFont = readingPrefs.fontSize === READING_FONT_SIZES[0];
   const isMaxFont = readingPrefs.fontSize === READING_FONT_SIZES[READING_FONT_SIZES.length - 1];
   const savedCount = bookmarkedArticles.length;
@@ -157,6 +174,7 @@ export function EditionSearchBar({
   useEffect(() => {
     if (mapOpen || briefingOpen) {
       setDrawerOpen(false);
+      setMyThailandOpen(false);
     }
   }, [mapOpen, briefingOpen]);
 
@@ -244,6 +262,7 @@ export function EditionSearchBar({
             type="button"
             onClick={() => {
               setDrawerOpen(false);
+              setMyThailandOpen(false);
               if (mapOpen) onCloseMap();
               onToggleBriefing();
             }}
@@ -275,6 +294,7 @@ export function EditionSearchBar({
             type="button"
             onClick={() => {
               setDrawerOpen(false);
+              setMyThailandOpen(false);
               if (briefingOpen) onCloseBriefing();
               onToggleMap();
             }}
@@ -291,12 +311,54 @@ export function EditionSearchBar({
             <span>{mapLabels.toolbarButtonLabel}</span>
           </button>
 
+          {/* Personal "Mein Thailand" Rubric Filter Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              if (!myThailandOpen) {
+                setDrawerOpen(false);
+                if (mapOpen) onCloseMap();
+                if (briefingOpen) onCloseBriefing();
+              }
+              setMyThailandOpen((prev) => !prev);
+            }}
+            aria-expanded={myThailandOpen}
+            aria-controls="my-thailand-panel"
+            data-testid="my-thailand-toggle"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 border text-[11px] font-sans font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              myThailandOpen
+                ? 'border-[#161412] bg-[#161412] text-[#F8F5EE]'
+                : myThailandActive
+                  ? 'border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE]'
+                  : 'border-[#CBC4B6] bg-[#F8F5EE] text-[#161412] hover:bg-[#EFECE3]'
+            }`}
+          >
+            <SlidersHorizontal
+              className={`w-3 h-3 shrink-0 ${myThailandOpen || myThailandActive ? '' : 'text-[#8B1E24]'}`}
+              aria-hidden="true"
+            />
+            <span>{myThLabels.toolbarButtonLabel}</span>
+            {myThailandPrefs.rubrics.length > 0 && (
+              <span
+                data-testid="my-thailand-count-badge"
+                className={`font-mono text-[10px] px-1 py-0.25 border leading-none ${
+                  myThailandOpen || myThailandActive
+                    ? 'border-[#F8F5EE]/60 text-[#F8F5EE]'
+                    : 'border-[#CBC4B6] text-[#524B42]'
+                }`}
+              >
+                {myThailandPrefs.rubrics.length}/{rubrics.length}
+              </span>
+            )}
+          </button>
+
           {/* Reading List (Bookmarks) Drawer Toggle + Saved-Only Filter */}
           <div className="inline-flex items-center border border-[#CBC4B6] bg-[#F8F5EE]">
             <button
               type="button"
               onClick={() => {
                 if (!drawerOpen) {
+                  setMyThailandOpen(false);
                   if (mapOpen) onCloseMap();
                   if (briefingOpen) onCloseBriefing();
                 }
@@ -418,6 +480,156 @@ export function EditionSearchBar({
           </div>
         </div>
       </div>
+
+      {/* Compact Active Strip for "Mein Thailand" when enabled & drawer is closed */}
+      {myThailandActive && !myThailandOpen && (
+        <div
+          data-testid="my-thailand-active-strip"
+          role="region"
+          aria-label={myThLabels.panelHeading}
+          className="border-x border-b border-[#CBC4B6] bg-[#F4F1E9] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+        >
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+            <span className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#8B1E24]">
+              {myThLabels.activeSummaryLabel(myThailandPrefs.rubrics.length, rubrics.length)}
+            </span>
+            <span className="font-serif text-[12px] text-[#3A352E] truncate">
+              {rubrics
+                .filter((r) => myThailandPrefs.rubrics.includes(r.id))
+                .map((r) => r.title)
+                .join(' · ')}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMyThailandOpen(true)}
+              className="px-2 py-0.5 border border-[#CBC4B6] bg-[#F8F5EE] hover:border-[#161412] font-sans text-[11px] font-semibold text-[#161412] transition-colors cursor-pointer"
+            >
+              {myThLabels.toolbarButtonLabel}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleMyThailandEnabled}
+              data-testid="my-thailand-show-all-inline"
+              className="px-2 py-0.5 border border-[#161412] bg-[#161412] text-[#F8F5EE] hover:bg-[#8B1E24] hover:border-[#8B1E24] font-sans text-[11px] font-semibold transition-colors cursor-pointer"
+            >
+              {myThLabels.showAllLabel}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Collapsible "Mein Thailand" Personal Rubric Picker */}
+      {myThailandOpen && (
+        <section
+          id="my-thailand-panel"
+          aria-label={myThLabels.panelHeading}
+          data-testid="my-thailand-panel"
+          className="border-x border-b border-[#CBC4B6] bg-[#F4F1E9] px-3 sm:px-5 py-3.5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[#CBC4B6]">
+            <div>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <h2 className="font-display text-base sm:text-lg font-bold text-[#161412]">
+                  {myThLabels.panelHeading}
+                </h2>
+                <span className="font-mono text-[11px] text-[#524B42]">
+                  ({myThLabels.selectedCountLabel(myThailandPrefs.rubrics.length, rubrics.length)})
+                </span>
+              </div>
+              <p className="font-serif text-xs sm:text-[13px] text-[#524B42] mt-0.5">
+                {myThLabels.panelSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {myThailandPrefs.rubrics.length > 0 && (
+                <button
+                  type="button"
+                  onClick={onToggleMyThailandEnabled}
+                  aria-pressed={myThailandActive}
+                  data-testid="my-thailand-apply-toggle"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 border text-[11px] font-sans font-semibold transition-colors cursor-pointer ${
+                    myThailandActive
+                      ? 'border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE]'
+                      : 'border-[#CBC4B6] bg-[#F8F5EE] text-[#161412] hover:border-[#8B1E24] hover:text-[#8B1E24]'
+                  }`}
+                >
+                  <Filter className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>
+                    {myThailandActive ? myThLabels.showAllLabel : myThLabels.applyFilterLabel}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onSelectAllMyThailand}
+                data-testid="my-thailand-select-all"
+                className="px-2 py-1 border border-[#CBC4B6] bg-[#F8F5EE] text-[#3A352E] hover:border-[#161412] hover:text-[#161412] text-[11px] font-sans font-semibold transition-colors cursor-pointer"
+              >
+                {myThLabels.selectAllLabel}
+              </button>
+              {myThailandPrefs.rubrics.length > 0 && (
+                <button
+                  type="button"
+                  onClick={onResetMyThailand}
+                  data-testid="my-thailand-reset"
+                  className="px-2 py-1 border border-[#CBC4B6] bg-[#F8F5EE] text-[#524B42] hover:border-[#8B1E24] hover:text-[#8B1E24] text-[11px] font-sans font-semibold transition-colors cursor-pointer"
+                >
+                  {myThLabels.resetLabel}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setMyThailandOpen(false)}
+                aria-label={myThLabels.closeLabel}
+                data-testid="my-thailand-close"
+                className="p-1 border border-[#CBC4B6] bg-[#F8F5EE] text-[#3A352E] hover:border-[#161412] hover:text-[#161412] transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {rubrics.map((rubric) => {
+              const selected = myThailandPrefs.rubrics.includes(rubric.id);
+              return (
+                <button
+                  key={rubric.id}
+                  type="button"
+                  onClick={() => onToggleMyThailandRubric(rubric.id)}
+                  aria-pressed={selected}
+                  data-testid={`my-thailand-rubric-${rubric.id}`}
+                  className={`px-2.5 py-2 border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                    selected
+                      ? 'border-[#161412] bg-[#161412] text-[#F8F5EE]'
+                      : 'border-[#CBC4B6] bg-[#F8F5EE] text-[#161412] hover:border-[#8B1E24]'
+                  }`}
+                >
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-[0.06em] truncate">
+                    {rubric.title}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] shrink-0 ${
+                      selected ? 'text-[#D8B48A]' : 'text-[#6E665B]'
+                    }`}
+                  >
+                    {selected ? '✓' : rubric.articles.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {myThailandPrefs.rubrics.length === 0 && (
+            <p className="mt-2.5 font-serif text-xs text-[#524B42] italic">
+              {myThLabels.emptySelectionHint}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Collapsible Broadsheet Reading List Drawer */}
       {drawerOpen && (

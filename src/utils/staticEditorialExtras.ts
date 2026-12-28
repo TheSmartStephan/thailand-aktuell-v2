@@ -7,16 +7,40 @@ import {
   THAILAND_SERVICE_BOX,
   type AdSlotPlacement,
 } from '../data/editorialExtras';
+import { THAI_MARKET_DATA } from '../data/marketWeather';
 import { CONSENT_STORAGE_KEY } from '../data/privacyConsent';
 import { PWA_INSTALL_WIZARD_DATA, PWA_PLATFORMS } from '../data/pwaInstallGuide';
 import { LANGUAGES, type LangCode, type NewspaperEdition } from '../data/types';
 import { getArticleSeo } from './articleSeo';
+import { parseFxRatesFromMarketData } from './readingExperience';
 import {
   DAILY_QUIZ_STORAGE_KEY,
   buildRssFeedPublicUrl,
   buildSubscribeMailtoUrl,
 } from './editorialExtrasLogic';
 import { renderPwaStepIllustrationSvg } from './pwaGuideVisuals';
+import {
+  EMBASSY_CITY_IDS,
+  EMBASSY_COUNTRY_CODES,
+  EMBASSY_DIRECTORY_LABELS,
+  EMBASSY_MISSIONS,
+  EMBASSY_MISSION_TYPES,
+  buildEmbassySearchCorpus,
+} from './embassyDirectory';
+import {
+  PHRASE_CARD_LABELS,
+  PHRASE_CATEGORIES,
+  THAI_PHRASES,
+} from './thaiPhraseCard';
+import {
+  BUDGET_CALC_LABELS,
+  BUDGET_REGIONS,
+  BUDGET_STYLE_BASES,
+  SERVICE_DESK_TAB_LABELS,
+  calculateThailandBudget,
+  formatForeignWhole,
+  formatThbWhole,
+} from './thailandBudgetCalculator';
 import {
   DEFAULT_VISA_REFERENCE_DATE,
   VISA_CALC_LABELS,
@@ -137,6 +161,83 @@ export function buildStaticExtrasCss(): string {
     .ta-visa-error[hidden] { display: none !important; }
     .ta-visa-disclaimer { font-family: var(--font-mono); font-size: 10px; color: #6e665b; margin: 8px 0 0; line-height: 1.5; }
 
+    /* 3-Tab Service Desk, Budget Calculator & Thai Phrase Card */
+    .ta-desk-wrap { margin-top: 22px; padding-top: 18px; border-top: 1px solid #cbc4b6; }
+    .ta-desk-tabs { display: flex; flex-wrap: wrap; border: 1px solid #161412; background: #f8f5ee; margin-bottom: 14px; }
+    .ta-desk-tab { flex: 1 1 200px; padding: 9px 12px; border: none; border-right: 1px solid #cbc4b6; background: transparent; color: #26221e; font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; transition: background 0.15s, color 0.15s; }
+    .ta-desk-tab:last-child { border-right: none; }
+    .ta-desk-tab:hover { background: #efece3; }
+    .ta-desk-tab.is-active { background: #161412; color: #f8f5ee; }
+    .ta-desk-panel[hidden] { display: none !important; }
+    .ta-desk-panel .ta-visa-calc { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .ta-budget-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .ta-budget-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 10px; }
+    .ta-budget-kpi { background: #f8f5ee; padding: 11px 14px; }
+    .ta-budget-kpi-val { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #161412; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-budget-kpi-val.is-accent { color: #8b1e24; }
+    .ta-budget-kpi-sub { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #524b42; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-budget-breakdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; }
+    .ta-budget-cell { background: #f8f5ee; padding: 9px 12px; }
+    .ta-budget-cell-label { font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: #524b42; margin: 0; }
+    .ta-budget-cell-day { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: #161412; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-budget-cell-total { font-family: var(--font-mono); font-size: 10px; color: #6e665b; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+
+    .ta-phrase-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .ta-phrase-cat-btn { padding: 5px 10px; border: 1px solid #cbc4b6; background: #f8f5ee; color: #26221e; font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .ta-phrase-cat-btn:hover { border-color: #161412; }
+    .ta-phrase-cat-btn.is-active { border-color: #8b1e24; background: #8b1e24; color: #f8f5ee; }
+    .ta-phrase-enlarged { margin-bottom: 12px; border: 2px solid #161412; background: #161412; color: #f8f5ee; padding: 14px 16px; }
+    .ta-phrase-enlarged[hidden] { display: none !important; }
+    .ta-phrase-enlarged-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .ta-phrase-enlarged-hint { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #d8b48a; margin: 0; }
+    .ta-phrase-enlarged-close { padding: 3px 8px; border: 1px solid #524b42; background: transparent; color: #f8f5ee; font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .ta-phrase-enlarged-close:hover { border-color: #f8f5ee; }
+    .ta-phrase-enlarged-thai { font-family: 'Noto Serif Thai', var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.35; margin: 0; color: #f8f5ee; }
+    .ta-phrase-enlarged-phonetic { font-family: var(--font-mono); font-size: 12.5px; color: #d8b48a; margin: 8px 0 0; }
+    .ta-phrase-enlarged-meaning { font-family: var(--font-serif); font-size: 13.5px; color: #efece3; margin: 4px 0 0; }
+    .ta-phrase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ta-phrase-card { background: #f8f5ee; border: 1px solid #cbc4b6; padding: 11px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .ta-phrase-card[hidden] { display: none !important; }
+    .ta-phrase-thai { font-family: 'Noto Serif Thai', var(--font-serif); font-size: 15.5px; font-weight: 700; color: #161412; line-height: 1.4; margin: 0; }
+    .ta-phrase-phonetic { font-family: var(--font-mono); font-size: 10.5px; color: #8b1e24; margin: 4px 0 0; line-height: 1.4; }
+    .ta-phrase-meaning { font-family: var(--font-serif); font-size: 12.5px; color: #3a352e; margin: 5px 0 0; line-height: 1.45; }
+    .ta-phrase-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #e2dccf; }
+    .ta-phrase-btn { padding: 4px 8px; border: 1px solid #cbc4b6; background: #efece3; color: #161412; font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+    .ta-phrase-btn:hover { border-color: #161412; }
+    .ta-phrase-btn.is-speaking { border-color: #8b1e24; background: #8b1e24; color: #f8f5ee; }
+    .ta-phrase-btn.is-secondary { background: #f8f5ee; }
+
+    .ta-embassy-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ta-embassy-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; margin-bottom: 12px; border-bottom: 1px solid #d6d0c4; }
+    .ta-embassy-count { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #524b42; margin: 0; }
+    .ta-embassy-reset { padding: 4px 10px; border: 1px solid #161412; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .ta-embassy-reset:hover { background: #161412; color: #f8f5ee; }
+    .ta-embassy-reset[hidden] { display: none !important; }
+    .ta-embassy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ta-embassy-card { background: #f8f5ee; border: 1px solid #d6d0c4; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .ta-embassy-card[hidden] { display: none !important; }
+    .ta-embassy-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .ta-embassy-loc { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #8b1e24; }
+    .ta-embassy-code { padding: 1px 4px; border: 1px solid rgba(139,30,36,0.4); background: #efece3; color: #161412; }
+    .ta-embassy-type { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #524b42; border: 1px solid #cbc4b6; padding: 1px 6px; background: rgba(239,236,227,0.6); }
+    .ta-embassy-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #161412; margin: 0; line-height: 1.3; }
+    .ta-embassy-addr { font-family: var(--font-serif); font-size: 12.5px; color: #2b2722; margin: 6px 0 0; line-height: 1.4; }
+    .ta-embassy-hours { font-family: var(--font-mono); font-size: 10.5px; color: #524b42; margin: 4px 0 0; }
+    .ta-embassy-svc { font-family: var(--font-serif); font-size: 11.5px; color: #464038; margin: 4px 0 0; line-height: 1.4; }
+    .ta-embassy-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #e6e0d3; }
+    .ta-embassy-phones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ta-embassy-tel { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #161412; text-decoration: none; }
+    .ta-embassy-tel:hover { color: #8b1e24; text-decoration: underline; }
+    .ta-embassy-tel.is-emergency { color: #8b1e24; font-size: 11px; }
+    .ta-embassy-copy { padding: 4px 8px; border: 1px solid #cbc4b6; background: #efece3; color: #161412; font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+    .ta-embassy-copy:hover { border-color: #161412; }
+    .ta-embassy-copy.is-copied { border-color: #185a37; background: #185a37; color: #f8f5ee; }
+    .ta-embassy-empty { border: 1px solid #cbc4b6; background: #f8f5ee; padding: 20px 16px; text-align: center; }
+    .ta-embassy-empty[hidden] { display: none !important; }
+    .ta-embassy-empty-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #161412; margin: 0 0 4px; }
+    .ta-embassy-empty-body { font-family: var(--font-serif); font-size: 12.5px; color: #524b42; margin: 0 0 12px; }
+
     /* Daily Quiz */
     .ta-quiz-box { margin: 36px 0; scroll-margin-top: 72px; border-top: 3px solid #161412; border-bottom: 1px solid #161412; background: #f4f1e9; padding: 22px; }
     .ta-quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #cbc4b6; }
@@ -249,19 +350,73 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-sub-feeds { border-color: #3f3a33; }
 
     html[data-reading-theme="sepia"] .ta-visa-card,
-    html[data-reading-theme="sepia"] .ta-visa-input { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
-    html[data-reading-theme="sepia"] .ta-visa-grid { background: #c9b698; border-color: #c9b698; }
-    html[data-reading-theme="dark"] .ta-visa-calc { border-color: #3f3a33; }
+    html[data-reading-theme="sepia"] .ta-visa-input,
+    html[data-reading-theme="sepia"] .ta-desk-tabs,
+    html[data-reading-theme="sepia"] .ta-budget-kpi,
+    html[data-reading-theme="sepia"] .ta-budget-cell,
+    html[data-reading-theme="sepia"] .ta-phrase-card,
+    html[data-reading-theme="sepia"] .ta-phrase-cat-btn,
+    html[data-reading-theme="sepia"] .ta-embassy-card,
+    html[data-reading-theme="sepia"] .ta-embassy-empty,
+    html[data-reading-theme="sepia"] .ta-embassy-reset,
+    html[data-reading-theme="sepia"] .ta-embassy-copy { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-visa-grid,
+    html[data-reading-theme="sepia"] .ta-budget-kpi-grid,
+    html[data-reading-theme="sepia"] .ta-budget-breakdown { background: #c9b698; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-desk-tab.is-active { background: #2b2118; color: #f6ecd9; }
+    html[data-reading-theme="dark"] .ta-visa-calc,
+    html[data-reading-theme="dark"] .ta-desk-wrap { border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-desk-tabs { background: #26231f; border-color: #5b5348; }
+    html[data-reading-theme="dark"] .ta-desk-tab { color: #ece6db; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-desk-tab:hover { background: #2c2823; }
+    html[data-reading-theme="dark"] .ta-desk-tab.is-active { background: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-visa-card,
-    html[data-reading-theme="dark"] .ta-visa-input { background: #26231f; border-color: #5b5348; color: #ece6db; }
-    html[data-reading-theme="dark"] .ta-visa-grid { background: #3f3a33; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-visa-input,
+    html[data-reading-theme="dark"] .ta-budget-kpi,
+    html[data-reading-theme="dark"] .ta-budget-cell,
+    html[data-reading-theme="dark"] .ta-phrase-card,
+    html[data-reading-theme="dark"] .ta-phrase-cat-btn,
+    html[data-reading-theme="dark"] .ta-phrase-btn,
+    html[data-reading-theme="dark"] .ta-embassy-card,
+    html[data-reading-theme="dark"] .ta-embassy-empty,
+    html[data-reading-theme="dark"] .ta-embassy-reset,
+    html[data-reading-theme="dark"] .ta-embassy-copy { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-embassy-code,
+    html[data-reading-theme="dark"] .ta-embassy-type { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-phrase-cat-btn.is-active,
+    html[data-reading-theme="dark"] .ta-phrase-btn.is-speaking { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-visa-grid,
+    html[data-reading-theme="dark"] .ta-budget-kpi-grid,
+    html[data-reading-theme="dark"] .ta-budget-breakdown { background: #3f3a33; border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-val,
-    html[data-reading-theme="dark"] .ta-visa-val-mono { color: #f4efe6; }
-    html[data-reading-theme="dark"] .ta-visa-title { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-visa-val-mono,
+    html[data-reading-theme="dark"] .ta-budget-kpi-val,
+    html[data-reading-theme="dark"] .ta-budget-cell-day,
+    html[data-reading-theme="dark"] .ta-phrase-thai,
+    html[data-reading-theme="dark"] .ta-embassy-name,
+    html[data-reading-theme="dark"] .ta-embassy-addr,
+    html[data-reading-theme="dark"] .ta-embassy-tel,
+    html[data-reading-theme="dark"] .ta-embassy-empty-title { color: #f4efe6; }
+    html[data-reading-theme="dark"] .ta-visa-title,
+    html[data-reading-theme="dark"] .ta-budget-kpi-val.is-accent,
+    html[data-reading-theme="dark"] .ta-phrase-phonetic,
+    html[data-reading-theme="dark"] .ta-embassy-loc,
+    html[data-reading-theme="dark"] .ta-embassy-tel.is-emergency { color: #e26d74; }
     html[data-reading-theme="dark"] .ta-visa-sub,
     html[data-reading-theme="dark"] .ta-visa-label,
     html[data-reading-theme="dark"] .ta-visa-card-label,
-    html[data-reading-theme="dark"] .ta-visa-disclaimer { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-visa-disclaimer,
+    html[data-reading-theme="dark"] .ta-budget-kpi-sub,
+    html[data-reading-theme="dark"] .ta-budget-cell-label,
+    html[data-reading-theme="dark"] .ta-budget-cell-total,
+    html[data-reading-theme="dark"] .ta-phrase-meaning,
+    html[data-reading-theme="dark"] .ta-embassy-count,
+    html[data-reading-theme="dark"] .ta-embassy-hours,
+    html[data-reading-theme="dark"] .ta-embassy-svc,
+    html[data-reading-theme="dark"] .ta-embassy-empty-body { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-phrase-actions,
+    html[data-reading-theme="dark"] .ta-embassy-bar,
+    html[data-reading-theme="dark"] .ta-embassy-foot { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-status.is-ok { color: #6cc897; }
     html[data-reading-theme="dark"] .ta-visa-status.is-soon { color: #eab05c; }
     html[data-reading-theme="dark"] .ta-visa-status.is-urgent,
@@ -269,9 +424,11 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-visa-error { color: #e67871; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid { grid-template-columns: 1fr; }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
       .ta-service-col:first-child { border-top: none; padding-top: 0; }
+      .ta-desk-tab { flex: 1 1 100%; border-right: none; border-bottom: 1px solid #cbc4b6; }
+      .ta-desk-tab:last-child { border-bottom: none; }
     }
     @media (max-width: 640px) {
       .ta-pwa-dialog { padding: 16px; }
@@ -280,7 +437,7 @@ export function buildStaticExtrasCss(): string {
       .ta-pwa-detected { display: none !important; }
     }
     @media print {
-      .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box, .ta-visa-calc { display: none !important; }
+      .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box, .ta-visa-calc, .ta-desk-wrap { display: none !important; }
     }
   `;
 }
@@ -457,6 +614,288 @@ export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = f
       <p class="ta-visa-disclaimer">${esc(visaCopy.disclaimer)}</p>
     </div>`;
 
+  const tabCopy = SERVICE_DESK_TAB_LABELS[lang];
+  const budgetCopy = BUDGET_CALC_LABELS[lang];
+  const phraseCopy = PHRASE_CARD_LABELS[lang];
+  const fxRates = parseFxRatesFromMarketData(THAI_MARKET_DATA.fx);
+  const initialBudget = calculateThailandBudget({
+    region: 'bangkok',
+    style: 'midrange',
+    days: 14,
+    persons: 2,
+    currency: 'EUR',
+    fxRates,
+  });
+
+  const budgetRegionOptionsHtml = BUDGET_REGIONS.map(
+    (r) =>
+      `<option value="${r.id}"${r.id === 'bangkok' ? ' selected' : ''}>${esc(r.labels[lang])}</option>`
+  ).join('');
+  const budgetStyleOptionsHtml = (
+    ['budget', 'midrange', 'boutique', 'expat_monthly'] as const
+  )
+    .map(
+      (s) =>
+        `<option value="${s}"${s === 'midrange' ? ' selected' : ''}>${esc(budgetCopy.styles[s])}</option>`
+    )
+    .join('');
+  const budgetCurrencyOptionsHtml = fxRates
+    .map(
+      (r) =>
+        `<option value="${r.code}"${r.code === 'EUR' ? ' selected' : ''}>${r.code}</option>`
+    )
+    .join('');
+
+  const budgetCalcHtml = `<div class="ta-budget-calc" data-testid="budget-calculator-panel" data-budget-calc="true">
+      <div class="ta-visa-head">
+        <h3 class="ta-visa-title">${esc(budgetCopy.heading)}</h3>
+        <p class="ta-visa-sub">${esc(budgetCopy.subtitle)}</p>
+      </div>
+      <div class="ta-budget-controls">
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(budgetCopy.regionLabel)}</span>
+          <select class="ta-visa-input" data-testid="budget-region-select" data-budget-region="true">${budgetRegionOptionsHtml}</select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(budgetCopy.styleLabel)}</span>
+          <select class="ta-visa-input" data-testid="budget-style-select" data-budget-style="true">${budgetStyleOptionsHtml}</select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(budgetCopy.daysLabel)}</span>
+          <input type="number" min="1" max="90" value="14" class="ta-visa-input" data-testid="budget-days-input" data-budget-days="true" />
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(budgetCopy.personsLabel)}</span>
+          <input type="number" min="1" max="6" value="2" class="ta-visa-input" data-testid="budget-persons-input" data-budget-persons="true" />
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(budgetCopy.currencyLabel)}</span>
+          <select class="ta-visa-input" data-testid="budget-currency-select" data-budget-currency="true">${budgetCurrencyOptionsHtml}</select>
+        </label>
+      </div>
+      <div class="ta-budget-kpi-grid" aria-live="polite" data-testid="budget-calc-output">
+        <div class="ta-budget-kpi">
+          <p class="ta-visa-card-label">${esc(budgetCopy.dailyTotalLabel)}</p>
+          <p class="ta-budget-kpi-val" data-testid="budget-daily-thb" data-budget-daily-thb="true">${esc(
+            formatThbWhole(initialBudget.dailyTotalThb, lang)
+          )}</p>
+          <p class="ta-budget-kpi-sub" data-testid="budget-daily-foreign" data-budget-daily-foreign="true">≈ ${esc(
+            formatForeignWhole(initialBudget.dailyTotalForeign, initialBudget.currency, lang)
+          )}</p>
+        </div>
+        <div class="ta-budget-kpi">
+          <p class="ta-visa-card-label" data-budget-total-label="true">${esc(
+            budgetCopy.grandTotalLabel(initialBudget.days, initialBudget.persons)
+          )}</p>
+          <p class="ta-budget-kpi-val is-accent" data-testid="budget-total-thb" data-budget-total-thb="true">${esc(
+            formatThbWhole(initialBudget.totalThb, lang)
+          )}</p>
+          <p class="ta-budget-kpi-sub" data-testid="budget-total-foreign" data-budget-total-foreign="true">≈ ${esc(
+            formatForeignWhole(initialBudget.totalForeign, initialBudget.currency, lang)
+          )}</p>
+        </div>
+      </div>
+      <div class="ta-budget-breakdown">
+        <div class="ta-budget-cell">
+          <p class="ta-budget-cell-label">${esc(budgetCopy.categories.accommodation)}</p>
+          <p class="ta-budget-cell-day" data-budget-acc-day="true">${esc(
+            formatThbWhole(initialBudget.dailyAccommodationThb, lang)
+          )} /d</p>
+          <p class="ta-budget-cell-total" data-budget-acc-total="true">${esc(
+            formatThbWhole(initialBudget.accommodationTotalThb, lang)
+          )}</p>
+        </div>
+        <div class="ta-budget-cell">
+          <p class="ta-budget-cell-label">${esc(budgetCopy.categories.food)}</p>
+          <p class="ta-budget-cell-day" data-budget-food-day="true">${esc(
+            formatThbWhole(initialBudget.dailyFoodThb, lang)
+          )} /d</p>
+          <p class="ta-budget-cell-total" data-budget-food-total="true">${esc(
+            formatThbWhole(initialBudget.foodTotalThb, lang)
+          )}</p>
+        </div>
+        <div class="ta-budget-cell">
+          <p class="ta-budget-cell-label">${esc(budgetCopy.categories.transport)}</p>
+          <p class="ta-budget-cell-day" data-budget-trans-day="true">${esc(
+            formatThbWhole(initialBudget.dailyTransportThb, lang)
+          )} /d</p>
+          <p class="ta-budget-cell-total" data-budget-trans-total="true">${esc(
+            formatThbWhole(initialBudget.transportTotalThb, lang)
+          )}</p>
+        </div>
+        <div class="ta-budget-cell">
+          <p class="ta-budget-cell-label">${esc(budgetCopy.categories.leisure)}</p>
+          <p class="ta-budget-cell-day" data-budget-leis-day="true">${esc(
+            formatThbWhole(initialBudget.dailyLeisureThb, lang)
+          )} /d</p>
+          <p class="ta-budget-cell-total" data-budget-leis-total="true">${esc(
+            formatThbWhole(initialBudget.leisureTotalThb, lang)
+          )}</p>
+        </div>
+      </div>
+      <p class="ta-visa-disclaimer"><strong>${esc(budgetCopy.benchmarksTitle)}</strong> ${esc(
+        budgetCopy.benchmarks.join(' · ')
+      )}</p>
+      <p class="ta-visa-disclaimer">${esc(budgetCopy.disclaimer)}</p>
+    </div>`;
+
+  const phraseCatButtonsHtml = [
+    `<button type="button" class="ta-phrase-cat-btn is-active" aria-pressed="true" data-phrase-cat="all" data-testid="phrase-cat-all">${esc(
+      phraseCopy.allLabel
+    )}</button>`,
+    ...PHRASE_CATEGORIES.map(
+      (cat) =>
+        `<button type="button" class="ta-phrase-cat-btn" aria-pressed="false" data-phrase-cat="${cat}" data-testid="phrase-cat-${cat}">${esc(
+          phraseCopy.categories[cat]
+        )}</button>`
+    ),
+  ].join('');
+
+  const phraseCardsHtml = THAI_PHRASES.map(
+    (entry) => `<article class="ta-phrase-card" data-phrase-item="${entry.id}" data-phrase-item-cat="${entry.category}" data-testid="phrase-card-${entry.id}">
+        <div>
+          <p class="ta-phrase-thai" lang="th">${esc(entry.thai)}</p>
+          <p class="ta-phrase-phonetic">${esc(entry.phonetic)}</p>
+          <p class="ta-phrase-meaning">${esc(entry.meaning[lang])}</p>
+        </div>
+        <div class="ta-phrase-actions">
+          <button type="button" class="ta-phrase-btn" data-phrase-speak="${entry.id}" data-phrase-thai="${esc(entry.thai)}" data-testid="phrase-speak-${entry.id}">🔊 ${esc(
+            phraseCopy.speakLabel
+          )}</button>
+          <button type="button" class="ta-phrase-btn is-secondary" data-phrase-enlarge="${entry.id}" data-phrase-thai="${esc(entry.thai)}" data-phrase-phonetic="${esc(entry.phonetic)}" data-phrase-meaning="${esc(entry.meaning[lang])}" data-testid="phrase-enlarge-${entry.id}">⛶ ${esc(
+            phraseCopy.showBigLabel
+          )}</button>
+        </div>
+      </article>`
+  ).join('');
+
+  const phraseCardHtml = `<div class="ta-phrase-desk" data-testid="thai-phrase-card-panel" data-phrase-card="true">
+      <div class="ta-visa-head">
+        <h3 class="ta-visa-title">${esc(phraseCopy.heading)}</h3>
+        <p class="ta-visa-sub">${esc(phraseCopy.subtitle)}</p>
+      </div>
+      <div class="ta-phrase-cats" role="group" aria-label="${esc(phraseCopy.heading)}">${phraseCatButtonsHtml}</div>
+      <div class="ta-phrase-enlarged" data-testid="phrase-enlarged-card" data-phrase-enlarged="true" hidden>
+        <div class="ta-phrase-enlarged-top">
+          <p class="ta-phrase-enlarged-hint">${esc(phraseCopy.showScreenHint)}</p>
+          <button type="button" class="ta-phrase-enlarged-close" data-phrase-enlarged-close="true">${esc(phraseCopy.closeBigLabel)} ×</button>
+        </div>
+        <p class="ta-phrase-enlarged-thai" lang="th" data-phrase-enlarged-thai="true"></p>
+        <p class="ta-phrase-enlarged-phonetic" data-phrase-enlarged-phonetic="true"></p>
+        <p class="ta-phrase-enlarged-meaning" data-phrase-enlarged-meaning="true"></p>
+      </div>
+      <div class="ta-phrase-grid">${phraseCardsHtml}</div>
+      <p class="ta-visa-disclaimer" data-phrase-unsupported="true" hidden>${esc(phraseCopy.unsupportedSpeechHint)}</p>
+    </div>`;
+
+  const embassyCopy = EMBASSY_DIRECTORY_LABELS[lang];
+  const embassyCountryOptionsHtml = [
+    `<option value="all" selected>${esc(embassyCopy.allCountriesLabel)}</option>`,
+    ...EMBASSY_COUNTRY_CODES.map(
+      (code) => `<option value="${code}">${esc(embassyCopy.countries[code])} (${code})</option>`
+    ),
+  ].join('');
+  const embassyCityOptionsHtml = [
+    `<option value="all" selected>${esc(embassyCopy.allCitiesLabel)}</option>`,
+    ...EMBASSY_CITY_IDS.map(
+      (cityId) => `<option value="${cityId}">${esc(embassyCopy.cities[cityId])}</option>`
+    ),
+  ].join('');
+  const embassyTypeOptionsHtml = [
+    `<option value="all" selected>${esc(embassyCopy.allTypesLabel)}</option>`,
+    ...EMBASSY_MISSION_TYPES.map(
+      (typeId) => `<option value="${typeId}">${esc(embassyCopy.types[typeId])}</option>`
+    ),
+  ].join('');
+
+  const embassyCardsHtml = EMBASSY_MISSIONS.map((m) => {
+    const corpus = buildEmbassySearchCorpus(m, lang);
+    const emergencyHtml =
+      m.emergencyPhone && m.emergencyPhoneHref
+        ? `<a class="ta-embassy-tel is-emergency" href="tel:${esc(m.emergencyPhoneHref)}">${esc(
+            embassyCopy.emergencyLabel
+          )}: ${esc(m.emergencyPhone)}</a>`
+        : '';
+    return `<article class="ta-embassy-card" data-testid="embassy-card-${m.id}" data-embassy-card="${m.id}" data-embassy-country="${m.country}" data-embassy-city="${m.city}" data-embassy-type="${m.type}" data-embassy-search="${esc(corpus)}">
+        <div>
+          <div class="ta-embassy-meta">
+            <span class="ta-embassy-loc"><span class="ta-embassy-code">${m.country}</span><span>${esc(
+              embassyCopy.countries[m.country]
+            )} · ${esc(embassyCopy.cities[m.city])}</span></span>
+            <span class="ta-embassy-type">${esc(embassyCopy.types[m.type])}</span>
+          </div>
+          <h4 class="ta-embassy-name">${esc(m.names[lang])}</h4>
+          <p class="ta-embassy-addr">📍 ${esc(m.address)}</p>
+          <p class="ta-embassy-hours">${esc(m.hours[lang])}</p>
+          <p class="ta-embassy-svc">${esc(m.services[lang])}</p>
+        </div>
+        <div class="ta-embassy-foot">
+          <div class="ta-embassy-phones">
+            <a class="ta-embassy-tel" href="tel:${esc(m.phoneHref)}">☎ ${esc(m.phone)}</a>
+            ${emergencyHtml}
+          </div>
+          <button type="button" class="ta-embassy-copy" data-testid="embassy-copy-${m.id}" data-embassy-copy="${esc(
+            m.address
+          )}">${esc(embassyCopy.copyAddressLabel)}</button>
+        </div>
+      </article>`;
+  }).join('');
+
+  const embassyDirectoryHtml = `<div class="ta-embassy-desk" data-testid="embassy-directory-panel" data-embassy-dir="true">
+      <div class="ta-visa-head">
+        <h3 class="ta-visa-title">${esc(embassyCopy.heading)}</h3>
+        <p class="ta-visa-sub">${esc(embassyCopy.subtitle)}</p>
+      </div>
+      <div class="ta-embassy-controls">
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(embassyCopy.countryFilterLabel)}</span>
+          <select class="ta-visa-input" data-testid="embassy-filter-country" data-embassy-country-filter="true">${embassyCountryOptionsHtml}</select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(embassyCopy.cityFilterLabel)}</span>
+          <select class="ta-visa-input" data-testid="embassy-filter-city" data-embassy-city-filter="true">${embassyCityOptionsHtml}</select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(embassyCopy.typeFilterLabel)}</span>
+          <select class="ta-visa-input" data-testid="embassy-filter-type" data-embassy-type-filter="true">${embassyTypeOptionsHtml}</select>
+        </label>
+        <label class="ta-visa-field">
+          <span class="ta-visa-label">${esc(embassyCopy.searchLabel)}</span>
+          <input type="search" class="ta-visa-input" placeholder="${esc(embassyCopy.searchPlaceholder)}" data-testid="embassy-filter-search" data-embassy-search-input="true" />
+        </label>
+      </div>
+      <div class="ta-embassy-bar">
+        <p class="ta-embassy-count" aria-live="polite" data-testid="embassy-result-count" data-embassy-count="true">${esc(
+          embassyCopy.resultCountLabel(EMBASSY_MISSIONS.length, EMBASSY_MISSIONS.length)
+        )}</p>
+        <button type="button" class="ta-embassy-reset" data-testid="embassy-filter-reset" data-embassy-reset="true" hidden>${esc(
+          embassyCopy.resetLabel
+        )}</button>
+      </div>
+      <div class="ta-embassy-empty" data-testid="embassy-empty-state" data-embassy-empty="true" hidden>
+        <p class="ta-embassy-empty-title">${esc(embassyCopy.emptyHeading)}</p>
+        <p class="ta-embassy-empty-body">${esc(embassyCopy.emptyBody)}</p>
+        <button type="button" class="ta-embassy-reset" data-embassy-reset="true">${esc(
+          embassyCopy.resetLabel
+        )}</button>
+      </div>
+      <div class="ta-embassy-grid">${embassyCardsHtml}</div>
+      <p class="ta-visa-disclaimer">${esc(embassyCopy.disclaimer)}</p>
+    </div>`;
+
+  const serviceDeskHtml = `<div class="ta-desk-wrap no-print" data-service-desk="true">
+      <div class="ta-desk-tabs" role="tablist" aria-label="${esc(data.heading)}" data-testid="service-desk-tabs">
+        <button type="button" role="tab" aria-selected="true" class="ta-desk-tab is-active" data-service-tab="visa" data-testid="service-tab-visa">${esc(tabCopy.visaTab)}</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="budget" data-testid="service-tab-budget">${esc(tabCopy.budgetTab)}</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">${esc(tabCopy.phrasesTab)}</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">${esc(tabCopy.embassiesTab)}</button>
+      </div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="visa">${visaCalcHtml}</div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="budget" hidden>${budgetCalcHtml}</div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="phrases" hidden>${phraseCardHtml}</div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="embassies" hidden>${embassyDirectoryHtml}</div>
+    </div>`;
+
   return `<section class="ta-service-box" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box">
     <div class="ta-service-head">
       <div>
@@ -466,7 +905,7 @@ export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = f
       <p class="ta-box-sub">${esc(data.subtitle)}</p>
     </div>
     ${gridHtml}
-    ${visaCalcHtml}
+    ${serviceDeskHtml}
   </section>`;
 }
 
@@ -612,6 +1051,39 @@ export function buildStaticExtrasRuntimeScript(
     zh: 'zh-CN',
     fr: 'fr-FR',
     es: 'es-ES',
+  };
+  const budgetCopy = BUDGET_CALC_LABELS[lang];
+  const phraseCopy = PHRASE_CARD_LABELS[lang];
+  const fxRates = parseFxRatesFromMarketData(THAI_MARKET_DATA.fx);
+  const budgetScriptConfig = {
+    locale: visaLocaleMap[lang],
+    regions: BUDGET_REGIONS.reduce<Record<string, number>>((acc, r) => {
+      acc[r.id] = r.multiplier;
+      return acc;
+    }, {}),
+    styles: BUDGET_STYLE_BASES,
+    fx: fxRates.reduce<Record<string, number>>((acc, r) => {
+      acc[r.code] = r.thbPerUnit;
+      return acc;
+    }, {}),
+    totalTemplate: budgetCopy
+      .grandTotalLabel(777, 888)
+      .replace('777', '__D__')
+      .replace('888', '__P__'),
+  };
+  const phraseScriptConfig = {
+    speakLabel: phraseCopy.speakLabel,
+    speakingLabel: phraseCopy.speakingLabel,
+  };
+  const embassyCopy = EMBASSY_DIRECTORY_LABELS[lang];
+  const embassyScriptConfig = {
+    total: EMBASSY_MISSIONS.length,
+    countTemplate: embassyCopy
+      .resultCountLabel(777, 888)
+      .replace('777', '__V__')
+      .replace('888', '__T__'),
+    copyLabel: embassyCopy.copyAddressLabel,
+    copiedLabel: embassyCopy.copiedAddressLabel,
   };
   const visaScriptCopy = {
     locale: visaLocaleMap[lang],
@@ -1061,6 +1533,285 @@ export function buildStaticExtrasRuntimeScript(
             dateEl.addEventListener('change', recalcVisa);
           }
           recalcVisa();
+        });
+      }
+
+      // 7. Interactive 3-Tab Service Desk, Thailand Trip & Living Cost Calculator & Thai Phrase Card
+      document.querySelectorAll('[data-service-desk="true"]').forEach(function (desk) {
+        var tabs = desk.querySelectorAll('[data-service-tab]');
+        var panels = desk.querySelectorAll('[data-service-panel]');
+        function selectDeskTab(key) {
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-service-tab') === key;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-service-panel') !== key;
+          });
+        }
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var key = tab.getAttribute('data-service-tab');
+            if (key) selectDeskTab(key);
+          });
+        });
+      });
+
+      var budgetRoots = document.querySelectorAll('[data-budget-calc="true"]');
+      if (budgetRoots.length > 0) {
+        var bc = ${JSON.stringify(budgetScriptConfig)};
+        function fmtInt(n) {
+          try {
+            return new Intl.NumberFormat(bc.locale, { maximumFractionDigits: 0 }).format(Math.round(n));
+          } catch (e) {
+            return String(Math.round(n));
+          }
+        }
+        budgetRoots.forEach(function (root) {
+          var regionEl = root.querySelector('[data-budget-region]');
+          var styleEl = root.querySelector('[data-budget-style]');
+          var daysEl = root.querySelector('[data-budget-days]');
+          var personsEl = root.querySelector('[data-budget-persons]');
+          var currencyEl = root.querySelector('[data-budget-currency]');
+          var dailyThbEl = root.querySelector('[data-budget-daily-thb]');
+          var dailyForEl = root.querySelector('[data-budget-daily-foreign]');
+          var totalLblEl = root.querySelector('[data-budget-total-label]');
+          var totalThbEl = root.querySelector('[data-budget-total-thb]');
+          var totalForEl = root.querySelector('[data-budget-total-foreign]');
+          var accDayEl = root.querySelector('[data-budget-acc-day]');
+          var accTotEl = root.querySelector('[data-budget-acc-total]');
+          var foodDayEl = root.querySelector('[data-budget-food-day]');
+          var foodTotEl = root.querySelector('[data-budget-food-total]');
+          var transDayEl = root.querySelector('[data-budget-trans-day]');
+          var transTotEl = root.querySelector('[data-budget-trans-total]');
+          var leisDayEl = root.querySelector('[data-budget-leis-day]');
+          var leisTotEl = root.querySelector('[data-budget-leis-total]');
+
+          function recalcBudget() {
+            var regionKey = (regionEl && regionEl.value) || 'bangkok';
+            var styleKey = (styleEl && styleEl.value) || 'midrange';
+            var days = Math.max(1, Math.min(90, Math.round(Number((daysEl && daysEl.value) || 14)) || 1));
+            var persons = Math.max(1, Math.min(6, Math.round(Number((personsEl && personsEl.value) || 2)) || 1));
+            var cur = (currencyEl && currencyEl.value) || 'EUR';
+            var mult = bc.regions[regionKey] || 1.0;
+            var base = bc.styles[styleKey] || bc.styles.midrange;
+            var rooms = Math.ceil(persons / 2);
+            var dAcc = Math.round(base.accommodationPerRoom * rooms * mult);
+            var dFood = Math.round(base.foodPerPerson * persons * mult);
+            var dTrans = Math.round(base.transportPerPerson * persons * mult);
+            var dLeis = Math.round(base.leisurePerPerson * persons * mult);
+            var dTot = dAcc + dFood + dTrans + dLeis;
+            var totThb = dTot * days;
+            var rate = bc.fx[cur] || 36.34;
+            var dFor = dTot / rate;
+            var totFor = totThb / rate;
+
+            if (dailyThbEl) dailyThbEl.textContent = fmtInt(dTot) + ' ฿';
+            if (dailyForEl) dailyForEl.textContent = '≈ ' + fmtInt(dFor) + ' ' + cur;
+            if (totalLblEl) totalLblEl.textContent = bc.totalTemplate.replace('__D__', String(days)).replace('__P__', String(persons));
+            if (totalThbEl) totalThbEl.textContent = fmtInt(totThb) + ' ฿';
+            if (totalForEl) totalForEl.textContent = '≈ ' + fmtInt(totFor) + ' ' + cur;
+            if (accDayEl) accDayEl.textContent = fmtInt(dAcc) + ' ฿ /d';
+            if (accTotEl) accTotEl.textContent = fmtInt(dAcc * days) + ' ฿';
+            if (foodDayEl) foodDayEl.textContent = fmtInt(dFood) + ' ฿ /d';
+            if (foodTotEl) foodTotEl.textContent = fmtInt(dFood * days) + ' ฿';
+            if (transDayEl) transDayEl.textContent = fmtInt(dTrans) + ' ฿ /d';
+            if (transTotEl) transTotEl.textContent = fmtInt(dTrans * days) + ' ฿';
+            if (leisDayEl) leisDayEl.textContent = fmtInt(dLeis) + ' ฿ /d';
+            if (leisTotEl) leisTotEl.textContent = fmtInt(dLeis * days) + ' ฿';
+          }
+
+          if (styleEl) {
+            styleEl.addEventListener('change', function () {
+              if (daysEl && styleEl.value === 'expat_monthly') daysEl.value = '30';
+              else if (daysEl && Number(daysEl.value) === 30) daysEl.value = '14';
+              recalcBudget();
+            });
+          }
+          [regionEl, daysEl, personsEl, currencyEl].forEach(function (el) {
+            if (!el) return;
+            el.addEventListener('input', recalcBudget);
+            el.addEventListener('change', recalcBudget);
+          });
+          recalcBudget();
+        });
+      }
+
+      var phraseRoots = document.querySelectorAll('[data-phrase-card="true"]');
+      if (phraseRoots.length > 0) {
+        var pc = ${JSON.stringify(phraseScriptConfig)};
+        phraseRoots.forEach(function (root) {
+          var catBtns = root.querySelectorAll('[data-phrase-cat]');
+          var items = root.querySelectorAll('[data-phrase-item]');
+          var enlargedBox = root.querySelector('[data-phrase-enlarged]');
+          var enlargedThai = root.querySelector('[data-phrase-enlarged-thai]');
+          var enlargedPhonetic = root.querySelector('[data-phrase-enlarged-phonetic]');
+          var enlargedMeaning = root.querySelector('[data-phrase-enlarged-meaning]');
+          var enlargedClose = root.querySelector('[data-phrase-enlarged-close]');
+          var unsupportedEl = root.querySelector('[data-phrase-unsupported]');
+
+          catBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var cat = btn.getAttribute('data-phrase-cat') || 'all';
+              catBtns.forEach(function (b) {
+                var active = b === btn;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+              items.forEach(function (card) {
+                var itemCat = card.getAttribute('data-phrase-item-cat') || '';
+                card.hidden = cat !== 'all' && itemCat !== cat;
+              });
+            });
+          });
+
+          if (enlargedClose && enlargedBox) {
+            enlargedClose.addEventListener('click', function () {
+              enlargedBox.hidden = true;
+            });
+          }
+
+          root.addEventListener('click', function (e) {
+            var target = e.target;
+            if (!target || !target.closest) return;
+            var speakBtn = target.closest('[data-phrase-speak]');
+            if (speakBtn) {
+              var thaiText = speakBtn.getAttribute('data-phrase-thai') || '';
+              if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+                if (unsupportedEl) unsupportedEl.hidden = false;
+                return;
+              }
+              try {
+                window.speechSynthesis.cancel();
+                root.querySelectorAll('[data-phrase-speak]').forEach(function (b) {
+                  b.classList.remove('is-speaking');
+                  b.textContent = '🔊 ' + pc.speakLabel;
+                });
+                var u = new window.SpeechSynthesisUtterance(thaiText);
+                u.lang = 'th-TH';
+                u.rate = 0.92;
+                var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                var thVoice = null;
+                for (var vi = 0; vi < voices.length; vi++) {
+                  if (voices[vi].lang && voices[vi].lang.toLowerCase().indexOf('th') === 0) {
+                    thVoice = voices[vi];
+                    if (voices[vi].localService) break;
+                  }
+                }
+                if (thVoice) u.voice = thVoice;
+                speakBtn.classList.add('is-speaking');
+                speakBtn.textContent = '🔊 ' + pc.speakingLabel;
+                var resetSpeak = function () {
+                  speakBtn.classList.remove('is-speaking');
+                  speakBtn.textContent = '🔊 ' + pc.speakLabel;
+                };
+                u.onend = resetSpeak;
+                u.onerror = resetSpeak;
+                window.speechSynthesis.speak(u);
+              } catch (err) {
+                if (unsupportedEl) unsupportedEl.hidden = false;
+              }
+              return;
+            }
+            var bigBtn = target.closest('[data-phrase-enlarge]');
+            if (bigBtn && enlargedBox) {
+              if (enlargedThai) enlargedThai.textContent = bigBtn.getAttribute('data-phrase-thai') || '';
+              if (enlargedPhonetic) enlargedPhonetic.textContent = bigBtn.getAttribute('data-phrase-phonetic') || '';
+              if (enlargedMeaning) enlargedMeaning.textContent = bigBtn.getAttribute('data-phrase-meaning') || '';
+              enlargedBox.hidden = false;
+            }
+          });
+        });
+      }
+
+      var embassyRoots = document.querySelectorAll('[data-embassy-dir="true"]');
+      if (embassyRoots.length > 0) {
+        var ec = ${JSON.stringify(embassyScriptConfig)};
+        embassyRoots.forEach(function (root) {
+          var countryEl = root.querySelector('[data-embassy-country-filter]');
+          var cityEl = root.querySelector('[data-embassy-city-filter]');
+          var typeEl = root.querySelector('[data-embassy-type-filter]');
+          var searchEl = root.querySelector('[data-embassy-search-input]');
+          var countEl = root.querySelector('[data-embassy-count]');
+          var emptyEl = root.querySelector('[data-embassy-empty]');
+          var barResetBtn = root.querySelector('.ta-embassy-bar [data-embassy-reset]');
+          var resetBtns = root.querySelectorAll('[data-embassy-reset]');
+          var cards = root.querySelectorAll('[data-embassy-card]');
+
+          function applyEmbassyFilter() {
+            var cVal = (countryEl && countryEl.value) || 'all';
+            var cityVal = (cityEl && cityEl.value) || 'all';
+            var tVal = (typeEl && typeEl.value) || 'all';
+            var rawQ = (searchEl && searchEl.value) || '';
+            var tokens = rawQ.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+            var visible = 0;
+
+            cards.forEach(function (card) {
+              var ok = true;
+              if (cVal !== 'all' && card.getAttribute('data-embassy-country') !== cVal) ok = false;
+              if (ok && cityVal !== 'all' && card.getAttribute('data-embassy-city') !== cityVal) ok = false;
+              if (ok && tVal !== 'all' && card.getAttribute('data-embassy-type') !== tVal) ok = false;
+              if (ok && tokens.length > 0) {
+                var corpus = (card.getAttribute('data-embassy-search') || '').toLowerCase();
+                for (var ti = 0; ti < tokens.length; ti++) {
+                  if (corpus.indexOf(tokens[ti]) === -1) {
+                    ok = false;
+                    break;
+                  }
+                }
+              }
+              card.hidden = !ok;
+              if (ok) visible++;
+            });
+
+            if (countEl) {
+              countEl.textContent = ec.countTemplate
+                .replace('__V__', String(visible))
+                .replace('__T__', String(ec.total));
+            }
+            var hasFilter = cVal !== 'all' || cityVal !== 'all' || tVal !== 'all' || tokens.length > 0;
+            if (barResetBtn) barResetBtn.hidden = !hasFilter;
+            if (emptyEl) emptyEl.hidden = visible > 0;
+          }
+
+          function resetEmbassyFilter() {
+            if (countryEl) countryEl.value = 'all';
+            if (cityEl) cityEl.value = 'all';
+            if (typeEl) typeEl.value = 'all';
+            if (searchEl) searchEl.value = '';
+            applyEmbassyFilter();
+          }
+
+          [countryEl, cityEl, typeEl].forEach(function (el) {
+            if (el) el.addEventListener('change', applyEmbassyFilter);
+          });
+          if (searchEl) {
+            searchEl.addEventListener('input', applyEmbassyFilter);
+            searchEl.addEventListener('change', applyEmbassyFilter);
+          }
+          resetBtns.forEach(function (btn) {
+            btn.addEventListener('click', resetEmbassyFilter);
+          });
+
+          root.addEventListener('click', function (e) {
+            var target = e.target;
+            if (!target || !target.closest) return;
+            var copyBtn = target.closest('[data-embassy-copy]');
+            if (!copyBtn) return;
+            var addr = copyBtn.getAttribute('data-embassy-copy') || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(addr).catch(function () {});
+            }
+            copyBtn.classList.add('is-copied');
+            copyBtn.textContent = ec.copiedLabel;
+            window.setTimeout(function () {
+              copyBtn.classList.remove('is-copied');
+              copyBtn.textContent = ec.copyLabel;
+            }, 1800);
+          });
+
+          applyEmbassyFilter();
         });
       }
     })();

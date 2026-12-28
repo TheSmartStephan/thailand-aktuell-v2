@@ -18,6 +18,9 @@ export interface ReaderUiLabels {
   rssFeedLabel: string;
   quickNavAriaLabel: string;
   jumpToSectionLabel: string;
+  serviceLinkShort: string;
+  serviceLinkAriaLabel: string;
+  serviceOptionLabel: string;
   backToTopShort: string;
 }
 
@@ -41,6 +44,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'RSS-Feed (DE)',
     quickNavAriaLabel: 'Schnellnavigation durch Rubriken',
     jumpToSectionLabel: 'Rubrik wählen',
+    serviceLinkShort: 'Service',
+    serviceLinkAriaLabel: 'Zum Thailand-Servicebereich springen',
+    serviceOptionLabel: 'Service & Praxis',
     backToTopShort: 'Nach oben',
   },
   th: {
@@ -62,6 +68,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'RSS ฟีด (TH)',
     quickNavAriaLabel: 'เมนูลัดข้ามหมวดข่าว',
     jumpToSectionLabel: 'เลือกหมวดข่าว',
+    serviceLinkShort: 'บริการ',
+    serviceLinkAriaLabel: 'ไปยังส่วนบริการข้อมูลประเทศไทย',
+    serviceOptionLabel: 'บริการข้อมูลสำคัญ',
     backToTopShort: 'ขึ้นด้านบน',
   },
   en: {
@@ -83,6 +92,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'RSS Feed (EN)',
     quickNavAriaLabel: 'Quick section navigation',
     jumpToSectionLabel: 'Jump to section',
+    serviceLinkShort: 'Service',
+    serviceLinkAriaLabel: 'Jump to Thailand Service section',
+    serviceOptionLabel: 'Practical Desk',
     backToTopShort: 'Top',
   },
   ru: {
@@ -104,6 +116,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'RSS-лента (RU)',
     quickNavAriaLabel: 'Быстрая навигация по рубрикам',
     jumpToSectionLabel: 'Выбрать рубрику',
+    serviceLinkShort: 'Сервис',
+    serviceLinkAriaLabel: 'Перейти к сервисному блоку Таиланда',
+    serviceOptionLabel: 'Справочная служба',
     backToTopShort: 'Наверх',
   },
   zh: {
@@ -125,6 +140,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'RSS 订阅 (ZH)',
     quickNavAriaLabel: '版块快速导航',
     jumpToSectionLabel: '跳转版块',
+    serviceLinkShort: '服务',
+    serviceLinkAriaLabel: '跳转到泰国实用服务区',
+    serviceOptionLabel: '实用生活服务',
     backToTopShort: '返回顶部',
   },
   fr: {
@@ -146,6 +164,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'Flux RSS (FR)',
     quickNavAriaLabel: 'Navigation rapide par rubrique',
     jumpToSectionLabel: 'Aller à la rubrique',
+    serviceLinkShort: 'Service',
+    serviceLinkAriaLabel: 'Aller à la rubrique Service Thaïlande',
+    serviceOptionLabel: 'Guide pratique',
     backToTopShort: 'Haut',
   },
   es: {
@@ -167,6 +188,9 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     rssFeedLabel: 'Feed RSS (ES)',
     quickNavAriaLabel: 'Navegación rápida por secciones',
     jumpToSectionLabel: 'Ir a sección',
+    serviceLinkShort: 'Servicio',
+    serviceLinkAriaLabel: 'Ir a la sección de Servicio de Tailandia',
+    serviceOptionLabel: 'Servicio práctico',
     backToTopShort: 'Arriba',
   },
 };

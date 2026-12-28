@@ -44,6 +44,11 @@ import {
   serializeJsonLd,
 } from './articleSeo';
 import { BOOKMARKS_STORAGE_KEY, BOOKMARK_UI_LABELS } from './bookmarks';
+import {
+  MY_THAILAND_LABELS,
+  MY_THAILAND_STORAGE_KEY,
+  VALID_RUBRIC_IDS,
+} from './myThailandFilter';
 import { FOCUS_READER_UI_LABELS, READ_ARTICLES_STORAGE_KEY } from './focusReader';
 import { FRONT_DIGEST_LABELS, extractFrontPageDigest } from './frontPageDigest';
 import { extractFrontPageCityForecasts } from './frontWeatherForecast';
@@ -96,6 +101,11 @@ import {
   buildSubscribeRssBoxHtml,
   buildThailandServiceBoxHtml,
 } from './staticEditorialExtras';
+import {
+  buildWeatherSatelliteHtml,
+  buildWeatherSatelliteRuntimeScript,
+  buildWeatherSatelliteStyles,
+} from './staticWeatherSatellite';
 
 function escapeHtml(str: string): string {
   return str
@@ -997,7 +1007,7 @@ export function buildStandaloneEditionHtml(
     noMatchHeading: readerLabels.noMatchHeading,
     noMatchBody: readerLabels.noMatchBody,
     resetSearchLabel: readerLabels.resetSearchLabel,
-    sectionIds: [...edition.rubrics.map((r) => r.id), 'archiv', 'impressum'],
+    sectionIds: [...edition.rubrics.map((r) => r.id), 'servicebox', 'archiv', 'impressum'],
   }).replace(/</g, '\\u003c');
   const serializedBookmarksUi = JSON.stringify({
     storageKey: BOOKMARKS_STORAGE_KEY,
@@ -1012,6 +1022,26 @@ export function buildStandaloneEditionHtml(
     savedOneLabel: bookmarkLabels.savedCountLabel(1),
     savedManyTemplate: bookmarkLabels.savedCountLabel(99).replace('99', '__N__'),
     savedZeroLabel: bookmarkLabels.savedCountLabel(0),
+  }).replace(/</g, '\\u003c');
+  const myThLabels = MY_THAILAND_LABELS[edition.lang];
+  const serializedMyThailandUi = JSON.stringify({
+    storageKey: MY_THAILAND_STORAGE_KEY,
+    validRubrics: VALID_RUBRIC_IDS,
+    totalRubrics: edition.rubrics.length,
+    rubricTitles: edition.rubrics.reduce<Record<string, string>>((acc, r) => {
+      acc[r.id] = r.title;
+      return acc;
+    }, {}),
+    applyFilterLabel: myThLabels.applyFilterLabel,
+    showAllLabel: myThLabels.showAllLabel,
+    selectedTemplate: myThLabels
+      .selectedCountLabel(111, 222)
+      .replace('111', '__S__')
+      .replace('222', '__T__'),
+    activeSummaryTemplate: myThLabels
+      .activeSummaryLabel(111, 222)
+      .replace('111', '__S__')
+      .replace('222', '__T__'),
   }).replace(/</g, '\\u003c');
   const serializedFocusUi = JSON.stringify({
     storageKey: READ_ARTICLES_STORAGE_KEY,
@@ -1236,6 +1266,7 @@ export function buildStandaloneEditionHtml(
 
   const floatingNavOptionsHtml = [
     ...edition.rubrics.map((r) => `<option value="${r.id}">${escapeHtml(r.title)}</option>`),
+    `<option value="servicebox">${escapeHtml(readerLabels.serviceOptionLabel)}</option>`,
     `<option value="archiv">${escapeHtml(archiveLabels.heading)}</option>`,
     `<option value="impressum">${escapeHtml(ui.impressumHeading)}</option>`,
   ].join('');
@@ -1559,6 +1590,24 @@ ${hreflangLinksHtml}
     .bookmarks-drawer-link:hover { color:var(--accent); text-decoration:underline; }
     .bookmarks-drawer-remove { flex-shrink:0; border:1px solid var(--rule); background:var(--paper); color:var(--muted); font-size:13px; line-height:1; padding:3px 7px; cursor:pointer; }
     .bookmarks-drawer-remove:hover { border-color:var(--accent); color:var(--accent); }
+    .my-th-active-strip { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:6px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-family:system-ui,sans-serif; font-size:11.5px; }
+    .my-th-active-strip[hidden] { display:none !important; }
+    .my-th-active-info { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-width:0; }
+    .my-th-active-badge { font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-size:11px; }
+    .my-th-active-list { font-family:'Source Serif 4',Georgia,serif; color:var(--ink); font-size:12px; }
+    .my-th-active-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .my-th-drawer { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:13px 16px; font-family:system-ui,sans-serif; }
+    .my-th-drawer[hidden] { display:none !important; }
+    .my-th-sub { margin:4px 0 0; font-family:'Source Serif 4',Georgia,serif; font-size:12.5px; color:var(--muted); }
+    .my-th-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+    .my-th-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; text-align:left; transition:border-color .15s,background .15s,color .15s; }
+    .my-th-chip:hover { border-color:var(--accent); }
+    .my-th-chip.is-selected { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+    .my-th-chip-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); flex-shrink:0; }
+    .my-th-chip.is-selected .my-th-chip-meta { color:#D8B48A; }
+    .my-th-hint { margin:10px 0 0; font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:12px; color:var(--muted); }
+    .my-th-hint[hidden] { display:none !important; }
+    @media (max-width: 720px) { .my-th-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     .th-map-drawer { border:1px solid var(--rule); border-top:0; background:var(--tint); padding:16px 20px; font-family:system-ui,sans-serif; }
     .th-map-drawer[hidden] { display:none !important; }
     .th-map-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--rule); }
@@ -1721,13 +1770,14 @@ ${hreflangLinksHtml}
     body.is-edition-searching .front-digest, body.is-edition-searching .front-weather, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
     body.is-edition-searching .article.span-2 { grid-column:span 1; }
     body.is-edition-searching .article-body.two-col-text { columns:1; }
-    .floating-quick-nav { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:850; max-width:calc(100vw - 20px); display:flex; align-items:center; gap:8px; padding:6px 10px; background:rgba(22,20,18,.95); color:var(--paper); border:1px solid #3E3932; box-shadow:0 8px 24px rgba(0,0,0,.28); font-family:system-ui,sans-serif; }
+    .floating-quick-nav { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:850; max-width:calc(100vw - 16px); display:flex; align-items:center; gap:6px; padding:6px 8px; background:rgba(22,20,18,.95); color:var(--paper); border:1px solid #3E3932; box-shadow:0 8px 24px rgba(0,0,0,.28); font-family:system-ui,sans-serif; }
     .floating-quick-nav.is-banner-open { bottom:auto; top:10px; }
     .floating-quick-nav[hidden] { display:none !important; }
-    .floating-quick-nav select { background:#23201D; color:var(--paper); border:1px solid #474139; font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 8px; max-width:245px; cursor:pointer; }
+    .floating-quick-nav select { min-width:0; flex:1 1 auto; background:#23201D; color:var(--paper); border:1px solid #474139; font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 8px; max-width:230px; cursor:pointer; }
     .floating-nav-sep { width:1px; height:16px; background:#474139; flex-shrink:0; }
-    .floating-top-btn { background:transparent; border:0; color:var(--paper); font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 6px; white-space:nowrap; cursor:pointer; }
-    .floating-top-btn:hover { color:#D8B48A; }
+    .floating-service-link, .floating-top-btn { display:inline-flex; align-items:center; gap:4px; background:transparent; border:0; color:var(--paper); text-decoration:none; font-family:system-ui,sans-serif; font-size:12px; font-weight:600; padding:4px 6px; white-space:nowrap; flex-shrink:0; cursor:pointer; }
+    .floating-service-link:hover, .floating-service-link.is-active, .floating-top-btn:hover { color:#D8B48A; }
+    .floating-service-dot { color:#D8B48A; font-size:11px; line-height:1; }
     .dateline { font-family:system-ui,sans-serif; font-size:11px; text-transform:uppercase; }
     .pullquote { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:10px 14px; margin:14px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:18px; text-align:center; }
     .photo-slot { margin:12px 0; }
@@ -1932,7 +1982,7 @@ ${hreflangLinksHtml}
       .article-body.two-col-text { columns:1; }
       .privacy-section, footer { padding:22px 18px; }
       .consent-banner-inner { padding:14px 16px; }
-      .floating-quick-nav select { max-width:230px; }
+      .floating-quick-nav select { max-width:155px; }
       .front-weather-grid { grid-template-columns:repeat(3,1fr); }
       .front-forecast-grid { grid-template-columns:1fr; }
     }
@@ -1950,6 +2000,7 @@ ${hreflangLinksHtml}
       article, figure, aside { break-inside:avoid; }
     }
     ${buildStaticExtrasCss()}
+    ${buildWeatherSatelliteStyles()}
   </style>
 </head>
 <body id="top" data-active-lang="${edition.lang}">
@@ -2024,6 +2075,9 @@ ${
         <div class="prefs-group">
           <button type="button" class="prefs-btn" data-map-drawer-toggle="true" aria-expanded="false" aria-controls="thailand-map-drawer"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent)" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(mapLabels.toolbarButtonLabel)}</span></button>
         </div>
+        <div class="prefs-group">
+          <button type="button" class="prefs-btn" data-my-thailand-toggle="true" data-testid="my-thailand-toggle" aria-expanded="false" aria-controls="my-thailand-panel"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent)" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg><span>${escapeHtml(myThLabels.toolbarButtonLabel)}</span><span class="bm-count-badge" data-my-thailand-count-badge="true" hidden></span></button>
+        </div>
         <div class="prefs-group" role="group" aria-label="${escapeHtml(bookmarkLabels.drawerToggleLabel)}">
           <button type="button" class="prefs-btn" data-bookmarks-drawer-toggle="true" aria-expanded="false" aria-controls="bookmarks-drawer-panel"><svg class="bm-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>${escapeHtml(bookmarkLabels.drawerToggleLabel)}</span><span class="bm-count-badge" data-bookmarks-count-badge="true">0</span></button>
           <button type="button" class="prefs-btn" data-bookmarks-filter-toggle="true" aria-pressed="false">${escapeHtml(bookmarkLabels.filterOnlyLabel)}</button>
@@ -2045,6 +2099,46 @@ ${
         </div>
       </div>
     </div>
+
+    <div class="my-th-active-strip no-print" data-my-thailand-active-strip="true" data-testid="my-thailand-active-strip" role="region" aria-label="${escapeHtml(myThLabels.panelHeading)}" hidden>
+      <div class="my-th-active-info">
+        <span class="my-th-active-badge" data-my-thailand-active-summary="true"></span>
+        <span class="my-th-active-list" data-my-thailand-active-list="true"></span>
+      </div>
+      <div class="my-th-active-actions">
+        <button type="button" class="bookmarks-drawer-btn" data-my-thailand-open-inline="true">${escapeHtml(myThLabels.toolbarButtonLabel)}</button>
+        <button type="button" class="bookmarks-drawer-btn is-active" data-my-thailand-show-all-inline="true">${escapeHtml(myThLabels.showAllLabel)}</button>
+      </div>
+    </div>
+
+    <section id="my-thailand-panel" class="my-th-drawer no-print" data-my-thailand-drawer="true" data-testid="my-thailand-panel" aria-label="${escapeHtml(myThLabels.panelHeading)}" hidden>
+      <div class="bookmarks-drawer-head">
+        <div>
+          <div class="bookmarks-drawer-title">
+            <h2>${escapeHtml(myThLabels.panelHeading)}</h2>
+            <span class="meta-mono" data-my-thailand-drawer-count="true">(${escapeHtml(myThLabels.selectedCountLabel(0, edition.rubrics.length))})</span>
+          </div>
+          <p class="my-th-sub">${escapeHtml(myThLabels.panelSubtitle)}</p>
+        </div>
+        <div class="bookmarks-drawer-actions">
+          <button type="button" class="bookmarks-drawer-btn" data-my-thailand-apply="true" hidden>${escapeHtml(myThLabels.applyFilterLabel)}</button>
+          <button type="button" class="bookmarks-drawer-btn" data-my-thailand-select-all="true">${escapeHtml(myThLabels.selectAllLabel)}</button>
+          <button type="button" class="bookmarks-drawer-btn" data-my-thailand-reset="true" hidden>${escapeHtml(myThLabels.resetLabel)}</button>
+          <button type="button" class="bookmarks-drawer-btn" data-my-thailand-close="true" aria-label="${escapeHtml(myThLabels.closeLabel)}">×</button>
+        </div>
+      </div>
+      <div class="my-th-grid">
+        ${edition.rubrics
+          .map(
+            (r) =>
+              `<button type="button" class="my-th-chip" data-my-thailand-rubric="${r.id}" data-testid="my-thailand-rubric-${r.id}" aria-pressed="false"><span>${escapeHtml(
+                r.title
+              )}</span><span class="my-th-chip-meta" data-my-thailand-chip-meta="${r.id}">${r.articles.length}</span></button>`
+          )
+          .join('')}
+      </div>
+      <p class="my-th-hint" data-my-thailand-empty-hint="true">${escapeHtml(myThLabels.emptySelectionHint)}</p>
+    </section>
 
     <div class="briefing-mini-bar no-print" data-briefing-mini-bar="true" role="region" aria-label="${escapeHtml(briefingLabels.nowPlayingLabel)}" hidden>
       <div class="briefing-mini-info">
@@ -2178,6 +2272,7 @@ ${
       </div>
       <div class="front-weather-grid">${frontWeatherHtml}</div>
       ${frontForecastHtml}
+      ${buildWeatherSatelliteHtml(edition.lang)}
     </section>
 
     <main>
@@ -2264,6 +2359,8 @@ ${
       ${floatingNavOptionsHtml}
     </select>
     <span class="floating-nav-sep" aria-hidden="true"></span>
+    <a href="#servicebox" class="floating-service-link" data-floating-service-link="true" aria-label="${escapeHtml(readerLabels.serviceLinkAriaLabel)}"><span class="floating-service-dot" aria-hidden="true">✦</span><span>${escapeHtml(readerLabels.serviceLinkShort)}</span></a>
+    <span class="floating-nav-sep" aria-hidden="true"></span>
     <button type="button" class="floating-top-btn" data-floating-top-btn="true">↑ ${escapeHtml(readerLabels.backToTopShort)}</button>
   </nav>
 ${consentBannerAndModalHtml}
@@ -2333,6 +2430,7 @@ ${consentBannerAndModalHtml}
       var ARCHIVE_UI = ${serializedArchiveUi};
       var READER_UI = ${serializedReaderUi};
       var BOOKMARKS_UI = ${serializedBookmarksUi};
+      var MY_THAILAND_UI = ${serializedMyThailandUi};
       var FOCUS_UI = ${serializedFocusUi};
       var SPEECH_UI = ${serializedSpeechUi};
       var BRIEFING_DATA = ${serializedBriefingData};
@@ -2761,6 +2859,21 @@ ${consentBannerAndModalHtml}
         var drawerCloseBtn = document.querySelector('[data-bookmarks-drawer-close]');
         var drawerEmptyEl = document.querySelector('[data-bookmarks-drawer-empty]');
         var drawerListEl = document.querySelector('[data-bookmarks-drawer-list]');
+        var myThToggleBtn = document.querySelector('[data-my-thailand-toggle]');
+        var myThBadgeEl = document.querySelector('[data-my-thailand-count-badge]');
+        var myThDrawerEl = document.querySelector('[data-my-thailand-drawer]');
+        var myThDrawerCountEl = document.querySelector('[data-my-thailand-drawer-count]');
+        var myThApplyBtn = document.querySelector('[data-my-thailand-apply]');
+        var myThSelectAllBtn = document.querySelector('[data-my-thailand-select-all]');
+        var myThResetBtn = document.querySelector('[data-my-thailand-reset]');
+        var myThCloseBtn = document.querySelector('[data-my-thailand-close]');
+        var myThEmptyHintEl = document.querySelector('[data-my-thailand-empty-hint]');
+        var myThActiveStripEl = document.querySelector('[data-my-thailand-active-strip]');
+        var myThActiveSummaryEl = document.querySelector('[data-my-thailand-active-summary]');
+        var myThActiveListEl = document.querySelector('[data-my-thailand-active-list]');
+        var myThOpenInlineBtn = document.querySelector('[data-my-thailand-open-inline]');
+        var myThShowAllInlineBtn = document.querySelector('[data-my-thailand-show-all-inline]');
+        var myThChipBtns = Array.prototype.slice.call(document.querySelectorAll('[data-my-thailand-rubric]'));
         if (!input) return;
 
         var articles = Array.prototype.slice.call(document.querySelectorAll('[data-searchable-article]'));
@@ -2786,6 +2899,121 @@ ${consentBannerAndModalHtml}
         var bookmarksOnly = false;
         var drawerOpen = false;
         var bookmarkedIds = [];
+        var myThOpen = false;
+        var myThPrefs = { rubrics: [], enabled: false };
+
+        function readMyThailandPrefs() {
+          try {
+            var raw = localStorage.getItem(MY_THAILAND_UI.storageKey);
+            if (!raw) return { rubrics: [], enabled: false };
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return { rubrics: [], enabled: false };
+            var list = Array.isArray(parsed.rubrics) ? parsed.rubrics : [];
+            var valid = [];
+            for (var i = 0; i < list.length; i++) {
+              var id = list[i];
+              if (typeof id === 'string' && MY_THAILAND_UI.validRubrics.indexOf(id) !== -1 && valid.indexOf(id) === -1) {
+                valid.push(id);
+              }
+            }
+            return { rubrics: valid, enabled: Boolean(parsed.enabled) && valid.length > 0 };
+          } catch (e) {
+            return { rubrics: [], enabled: false };
+          }
+        }
+
+        function writeMyThailandPrefs(next) {
+          var clean = {
+            rubrics: Array.isArray(next.rubrics) ? next.rubrics.slice() : [],
+            enabled: Boolean(next.enabled) && Array.isArray(next.rubrics) && next.rubrics.length > 0
+          };
+          myThPrefs = clean;
+          try {
+            localStorage.setItem(MY_THAILAND_UI.storageKey, JSON.stringify(clean));
+          } catch (e) {}
+          return clean;
+        }
+
+        function setMyThOpen(nextOpen) {
+          myThOpen = Boolean(nextOpen);
+          if (myThOpen) {
+            setDrawerOpen(false);
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-map-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-briefing-drawer'));
+          }
+          if (myThDrawerEl) {
+            if (myThOpen) myThDrawerEl.removeAttribute('hidden');
+            else myThDrawerEl.setAttribute('hidden', '');
+          }
+          renderMyThailandUi();
+        }
+        window.addEventListener('thailand-aktuell:close-my-thailand-drawer', function () {
+          setMyThOpen(false);
+        });
+
+        function renderMyThailandUi() {
+          var selCount = myThPrefs.rubrics.length;
+          var totalR = MY_THAILAND_UI.totalRubrics || 8;
+          var active = myThPrefs.enabled && selCount > 0;
+
+          if (myThToggleBtn) {
+            myThToggleBtn.setAttribute('aria-expanded', myThOpen ? 'true' : 'false');
+            myThToggleBtn.classList.toggle('is-drawer-open', myThOpen);
+            myThToggleBtn.classList.toggle('is-active', active && !myThOpen);
+          }
+          if (myThBadgeEl) {
+            if (selCount > 0) {
+              myThBadgeEl.removeAttribute('hidden');
+              myThBadgeEl.textContent = selCount + '/' + totalR;
+              myThBadgeEl.classList.toggle('has-items', active);
+            } else {
+              myThBadgeEl.setAttribute('hidden', '');
+            }
+          }
+          if (myThDrawerCountEl) {
+            myThDrawerCountEl.textContent = '(' + MY_THAILAND_UI.selectedTemplate.replace('__S__', String(selCount)).replace('__T__', String(totalR)) + ')';
+          }
+          if (myThApplyBtn) {
+            if (selCount > 0) myThApplyBtn.removeAttribute('hidden');
+            else myThApplyBtn.setAttribute('hidden', '');
+            myThApplyBtn.classList.toggle('is-active', active);
+            myThApplyBtn.textContent = active ? MY_THAILAND_UI.showAllLabel : MY_THAILAND_UI.applyFilterLabel;
+          }
+          if (myThResetBtn) {
+            if (selCount > 0) myThResetBtn.removeAttribute('hidden');
+            else myThResetBtn.setAttribute('hidden', '');
+          }
+          if (myThEmptyHintEl) {
+            if (selCount === 0) myThEmptyHintEl.removeAttribute('hidden');
+            else myThEmptyHintEl.setAttribute('hidden', '');
+          }
+          myThChipBtns.forEach(function (chip) {
+            var rid = chip.getAttribute('data-my-thailand-rubric') || '';
+            var isSel = myThPrefs.rubrics.indexOf(rid) !== -1;
+            chip.classList.toggle('is-selected', isSel);
+            chip.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            var meta = chip.querySelector('[data-my-thailand-chip-meta]');
+            if (meta) {
+              if (!meta.getAttribute('data-orig-count')) meta.setAttribute('data-orig-count', meta.textContent || '5');
+              meta.textContent = isSel ? '✓' : (meta.getAttribute('data-orig-count') || '5');
+            }
+          });
+          if (myThActiveStripEl) {
+            if (active && !myThOpen) {
+              myThActiveStripEl.removeAttribute('hidden');
+              if (myThActiveSummaryEl) {
+                myThActiveSummaryEl.textContent = MY_THAILAND_UI.activeSummaryTemplate.replace('__S__', String(selCount)).replace('__T__', String(totalR));
+              }
+              if (myThActiveListEl) {
+                myThActiveListEl.textContent = myThPrefs.rubrics.map(function (id) {
+                  return MY_THAILAND_UI.rubricTitles[id] || id;
+                }).join(' · ');
+              }
+            } else {
+              myThActiveStripEl.setAttribute('hidden', '');
+            }
+          }
+        }
 
         function readBookmarks() {
           try {
@@ -2832,6 +3060,7 @@ ${consentBannerAndModalHtml}
         function setDrawerOpen(nextOpen) {
           drawerOpen = Boolean(nextOpen);
           if (drawerOpen) {
+            if (myThOpen) setMyThOpen(false);
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-map-drawer'));
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-briefing-drawer'));
           }
@@ -2955,22 +3184,27 @@ ${consentBannerAndModalHtml}
           var raw = (input.value || '').trim().toLowerCase();
           var tokens = raw ? raw.split(/\\s+/).filter(Boolean) : [];
           var isSearching = tokens.length > 0;
-          var isFiltering = isSearching || bookmarksOnly;
+          var myThActive = myThPrefs.enabled && myThPrefs.rubrics.length > 0;
+          var isFiltering = isSearching || bookmarksOnly || myThActive;
           var visibleCount = 0;
 
-          document.body.classList.toggle('is-edition-searching', isFiltering);
+          document.body.classList.toggle('is-edition-searching', isSearching || bookmarksOnly);
           if (clearBtn) clearBtn.style.display = isSearching ? 'inline-block' : 'none';
 
           articles.forEach(function (el, idx) {
             var id = el.getAttribute('data-article-id') || '';
+            var parentSec = el.closest ? el.closest('section.rubric') : null;
+            var rubricId = parentSec ? parentSec.id : '';
+            var matchMyTh = !myThActive || (rubricId && myThPrefs.rubrics.indexOf(rubricId) !== -1);
             var matchBookmark = !bookmarksOnly || bookmarkedIds.indexOf(id) !== -1;
             var matchSearch = !isSearching || tokens.every(function (t) { return corpusMap[idx].indexOf(t) !== -1; });
-            var match = matchBookmark && matchSearch;
+            var match = matchMyTh && matchBookmark && matchSearch;
             el.style.display = match ? '' : 'none';
             if (match) visibleCount += 1;
           });
 
           rubrics.forEach(function (sec) {
+            var secAllowed = !myThActive || myThPrefs.rubrics.indexOf(sec.id) !== -1;
             var grids = sec.querySelectorAll('.broadsheet-grid');
             var secHasAny = false;
             grids.forEach(function (grid) {
@@ -2978,10 +3212,10 @@ ${consentBannerAndModalHtml}
                 grid.querySelectorAll('[data-searchable-article]'),
                 function (a) { return a.style.display !== 'none'; }
               );
-              grid.style.display = (!isFiltering || hasVisible) ? '' : 'none';
+              grid.style.display = (secAllowed && (!isFiltering || hasVisible)) ? '' : 'none';
               if (hasVisible) secHasAny = true;
             });
-            sec.style.display = (!isFiltering || secHasAny) ? '' : 'none';
+            sec.style.display = (secAllowed && (!isFiltering || secHasAny)) ? '' : 'none';
           });
 
           var focusProgBtn = document.querySelector('[data-focus-progress-btn="true"]');
@@ -3027,6 +3261,10 @@ ${consentBannerAndModalHtml}
         function clearEditionFilters() {
           input.value = '';
           bookmarksOnly = false;
+          if (myThPrefs.enabled) {
+            writeMyThailandPrefs({ rubrics: myThPrefs.rubrics, enabled: false });
+          }
+          renderMyThailandUi();
           renderBookmarksUi();
           applyEditionSearch();
         }
@@ -3101,15 +3339,79 @@ ${consentBannerAndModalHtml}
           }
         });
 
+        if (myThToggleBtn) {
+          myThToggleBtn.addEventListener('click', function () {
+            setMyThOpen(!myThOpen);
+          });
+        }
+        if (myThCloseBtn) {
+          myThCloseBtn.addEventListener('click', function () {
+            setMyThOpen(false);
+          });
+        }
+        if (myThOpenInlineBtn) {
+          myThOpenInlineBtn.addEventListener('click', function () {
+            setMyThOpen(true);
+          });
+        }
+        if (myThShowAllInlineBtn) {
+          myThShowAllInlineBtn.addEventListener('click', function () {
+            writeMyThailandPrefs({ rubrics: myThPrefs.rubrics, enabled: false });
+            renderMyThailandUi();
+            applyEditionSearch();
+          });
+        }
+        if (myThApplyBtn) {
+          myThApplyBtn.addEventListener('click', function () {
+            writeMyThailandPrefs({ rubrics: myThPrefs.rubrics, enabled: !myThPrefs.enabled });
+            renderMyThailandUi();
+            applyEditionSearch();
+          });
+        }
+        if (myThSelectAllBtn) {
+          myThSelectAllBtn.addEventListener('click', function () {
+            writeMyThailandPrefs({ rubrics: MY_THAILAND_UI.validRubrics.slice(), enabled: false });
+            renderMyThailandUi();
+            applyEditionSearch();
+          });
+        }
+        if (myThResetBtn) {
+          myThResetBtn.addEventListener('click', function () {
+            writeMyThailandPrefs({ rubrics: [], enabled: false });
+            renderMyThailandUi();
+            applyEditionSearch();
+          });
+        }
+        myThChipBtns.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var rid = chip.getAttribute('data-my-thailand-rubric') || '';
+            if (!rid) return;
+            var next = myThPrefs.rubrics.slice();
+            var idx = next.indexOf(rid);
+            if (idx !== -1) next.splice(idx, 1);
+            else next.push(rid);
+            writeMyThailandPrefs({ rubrics: next, enabled: next.length > 0 });
+            renderMyThailandUi();
+            applyEditionSearch();
+          });
+        });
+
         window.addEventListener('storage', function (e) {
           if (!e || e.key === BOOKMARKS_UI.storageKey || e.key === null) {
             bookmarkedIds = readBookmarks();
             renderBookmarksUi();
             applyEditionSearch();
           }
+          if (!e || e.key === MY_THAILAND_UI.storageKey || e.key === null) {
+            myThPrefs = readMyThailandPrefs();
+            renderMyThailandUi();
+            applyEditionSearch();
+          }
         });
 
         bookmarkedIds = readBookmarks();
+        myThPrefs = readMyThailandPrefs();
+        renderMyThailandUi();
         renderBookmarksUi();
         applyEditionSearch();
       }
@@ -3157,6 +3459,7 @@ ${consentBannerAndModalHtml}
       function initFloatingQuickNav() {
         var nav = document.querySelector('[data-floating-nav]');
         var select = document.querySelector('[data-floating-rubric-select]');
+        var serviceLink = document.querySelector('[data-floating-service-link]');
         var topBtn = document.querySelector('[data-floating-top-btn]');
         if (!nav || !select) return;
 
@@ -3184,12 +3487,24 @@ ${consentBannerAndModalHtml}
           if (select.value !== activeId) {
             select.value = activeId;
           }
+          if (serviceLink) {
+            serviceLink.classList.toggle('is-active', activeId === 'servicebox');
+          }
         }
 
         select.addEventListener('change', function () {
           var target = document.getElementById(select.value);
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+        if (serviceLink) {
+          serviceLink.addEventListener('click', function (e) {
+            var target = document.getElementById('servicebox');
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (select.value !== 'servicebox') select.value = 'servicebox';
+          });
+        }
         if (topBtn) {
           topBtn.addEventListener('click', function () {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3711,6 +4026,7 @@ ${consentBannerAndModalHtml}
           if (mapOpen) {
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-bookmarks-drawer'));
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-briefing-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-my-thailand-drawer'));
             drawer.removeAttribute('hidden');
           } else {
             drawer.setAttribute('hidden', '');
@@ -3970,6 +4286,7 @@ ${consentBannerAndModalHtml}
           if (drawerOpen) {
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-bookmarks-drawer'));
             window.dispatchEvent(new CustomEvent('thailand-aktuell:close-map-drawer'));
+            window.dispatchEvent(new CustomEvent('thailand-aktuell:close-my-thailand-drawer'));
             drawer.removeAttribute('hidden');
           } else {
             drawer.setAttribute('hidden', '');
@@ -4733,6 +5050,7 @@ ${consentBannerAndModalHtml}
   }
   ${buildPwaModalAndOfflineBannerHtml(edition.lang, 'img/logo-emblem.png')}
   ${buildStaticExtrasRuntimeScript(edition.lang, { issueSlug: currentIssueSlug, swPath })}
+  ${buildWeatherSatelliteRuntimeScript(edition.lang)}
 </body>
 </html>`;
 }

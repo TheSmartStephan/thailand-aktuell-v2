@@ -18,7 +18,7 @@ import {
   saveSharedImage,
   saveSharedVideo,
 } from './data/sharedMedia';
-import { LANGUAGES, type MediaSlotId } from './data/types';
+import { LANGUAGES, type MediaSlotId, type RubricId } from './data/types';
 import { Masthead } from './components/Masthead';
 import { EditionSearchBar, type BookmarkedArticleItem } from './components/EditionSearchBar';
 import { FloatingQuickNav } from './components/FloatingQuickNav';
@@ -61,6 +61,15 @@ import {
 import { extractFrontPageDigest } from './utils/frontPageDigest';
 import { extractFrontPageCityForecasts } from './utils/frontWeatherForecast';
 import { buildStandaloneEditionHtml, triggerHtmlDownload } from './utils/htmlExporter';
+import {
+  MY_THAILAND_STORAGE_KEY,
+  VALID_RUBRIC_IDS,
+  isRubricVisibleInMyThailand,
+  loadMyThailandPrefs,
+  saveMyThailandPrefs,
+  toggleMyThailandRubric,
+  type MyThailandPrefs,
+} from './utils/myThailandFilter';
 import { READER_UI_LABELS, estimateReadingMinutes, matchesArticleSearch } from './utils/readerTools';
 import {
   applyReadingPrefsToDocument,
@@ -116,6 +125,9 @@ export default function App() {
   );
   const [focusArticleId, setFocusArticleId] = useState<string | null>(null);
   const [bookmarksOnly, setBookmarksOnly] = useState<boolean>(false);
+  const [myThailandPrefs, setMyThailandPrefs] = useState<MyThailandPrefs>(() =>
+    loadMyThailandPrefs()
+  );
   const [mapDrawerOpen, setMapDrawerOpen] = useState<boolean>(false);
   const [briefingDrawerOpen, setBriefingDrawerOpen] = useState<boolean>(false);
   const [briefingMode, setBriefingMode] = useState<BriefingQueueMode>('briefing');
@@ -214,6 +226,32 @@ export default function App() {
     setBookmarksOnly(false);
   }
 
+  function handleToggleMyThailandRubric(rubricId: RubricId) {
+    setMyThailandPrefs((prev) => saveMyThailandPrefs(toggleMyThailandRubric(prev, rubricId)));
+  }
+
+  function handleToggleMyThailandEnabled() {
+    setMyThailandPrefs((prev) =>
+      saveMyThailandPrefs({
+        rubrics: prev.rubrics,
+        enabled: !prev.enabled && prev.rubrics.length > 0,
+      })
+    );
+  }
+
+  function handleSelectAllMyThailand() {
+    setMyThailandPrefs(
+      saveMyThailandPrefs({
+        rubrics: [...VALID_RUBRIC_IDS],
+        enabled: false,
+      })
+    );
+  }
+
+  function handleResetMyThailand() {
+    setMyThailandPrefs(saveMyThailandPrefs({ rubrics: [], enabled: false }));
+  }
+
   function handleMarkArticleRead(articleId: string) {
     setReadArticleIds((prev) =>
       saveReadArticlesForIssue(CURRENT_ISSUE_SLUG, markArticleReadId(prev, articleId))
@@ -271,6 +309,9 @@ export default function App() {
       setEditionSearchQuery('');
       setBookmarksOnly(false);
     }
+    if (myThailandPrefs.enabled) {
+      setMyThailandPrefs((prev) => saveMyThailandPrefs({ ...prev, enabled: false }));
+    }
     window.requestAnimationFrame(() => {
       const el = document.getElementById(anchorId);
       if (el) {
@@ -304,12 +345,15 @@ export default function App() {
     return ordered;
   }, [activeLang, bookmarkedIds, bookmarkedIdSet, edition.rubrics]);
 
+  const myThailandActive = myThailandPrefs.enabled && myThailandPrefs.rubrics.length > 0;
+
   const { totalArticlesCount, visibleArticlesCount } = useMemo(() => {
     let total = 0;
     let visible = 0;
     const isSearching = editionSearchQuery.trim().length > 0;
     for (const rubric of edition.rubrics) {
       total += rubric.articles.length;
+      if (!isRubricVisibleInMyThailand(rubric.id, myThailandPrefs)) continue;
       if (!isSearching && !bookmarksOnly) {
         visible += rubric.articles.length;
       } else {
@@ -321,7 +365,7 @@ export default function App() {
       }
     }
     return { totalArticlesCount: total, visibleArticlesCount: visible };
-  }, [edition.rubrics, editionSearchQuery, bookmarksOnly, bookmarkedIdSet]);
+  }, [edition.rubrics, editionSearchQuery, bookmarksOnly, bookmarkedIdSet, myThailandPrefs]);
 
   // Keep <title>, <html lang>, meta description, OpenGraph/Twitter tags, and NewsArticle JSON-LD synced
   useEffect(() => {
@@ -537,6 +581,9 @@ export default function App() {
       }
       if (e.key === READ_ARTICLES_STORAGE_KEY || e.key === null) {
         setReadArticleIds(loadReadArticlesForIssue(CURRENT_ISSUE_SLUG));
+      }
+      if (e.key === MY_THAILAND_STORAGE_KEY || e.key === null) {
+        setMyThailandPrefs(loadMyThailandPrefs());
       }
     }
     window.addEventListener('storage', handleStorage);
@@ -769,6 +816,12 @@ export default function App() {
           readProgress={readProgress}
           onOpenFocusMode={handleOpenNextUnreadFocus}
           onJumpToAnchor={handleJumpFromMap}
+          rubrics={edition.rubrics}
+          myThailandPrefs={myThailandPrefs}
+          onToggleMyThailandRubric={handleToggleMyThailandRubric}
+          onToggleMyThailandEnabled={handleToggleMyThailandEnabled}
+          onSelectAllMyThailand={handleSelectAllMyThailand}
+          onResetMyThailand={handleResetMyThailand}
         />
 
         {/* Front-Page Top-5 Headlines Digest & Classic Regions Weather Overview */}
@@ -783,13 +836,15 @@ export default function App() {
               ui={ui}
               cities={edition.frontWeatherCities}
               forecasts={extractFrontPageCityForecasts(edition)}
+              lang={activeLang}
+              onJumpToRubric={handleJumpFromMap}
             />
           </>
         )}
 
         {/* Main Broadsheet Content: All 8 Strictly Structured Rubrics */}
         <main>
-          {(editionSearchQuery.trim() || bookmarksOnly) && visibleArticlesCount === 0 ? (
+          {(editionSearchQuery.trim() || bookmarksOnly || myThailandActive) && visibleArticlesCount === 0 ? (
             <div
               data-testid="edition-search-empty"
               className="my-8 p-6 sm:p-8 border border-[#CBC4B6] bg-[#EFECE3]/80 text-center"
@@ -805,6 +860,9 @@ export default function App() {
                 onClick={() => {
                   setEditionSearchQuery('');
                   setBookmarksOnly(false);
+                  if (myThailandPrefs.enabled) {
+                    setMyThailandPrefs((prev) => saveMyThailandPrefs({ ...prev, enabled: false }));
+                  }
                 }}
                 data-testid="edition-search-reset"
                 className="mt-4 inline-flex items-center px-4 py-2 bg-[#161412] text-[#F8F5EE] hover:bg-[#8B1E24] font-sans text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
@@ -813,47 +871,52 @@ export default function App() {
               </button>
             </div>
           ) : (
-            edition.rubrics.map((rubric, idx) => (
-              <div key={rubric.id}>
-                <RubricSection
-                  rubric={rubric}
-                  activeLang={activeLang}
-                  ui={ui}
-                  sharedImages={sharedImages}
-                  sharedVideoUrl={sharedVideoUrl}
-                  searchQuery={editionSearchQuery}
-                  bookmarkedIds={bookmarkedIdSet}
-                  bookmarksOnly={bookmarksOnly}
-                  onToggleBookmark={handleToggleBookmark}
-                  readArticleIds={readArticleIdSet}
-                  onOpenFocusArticle={handleOpenFocusArticle}
-                  onToggleReadArticle={handleToggleReadArticle}
-                  speechState={speechState}
-                  onToggleArticleSpeech={handleToggleArticleSpeech}
-                  onStopArticleSpeech={handleStopArticleSpeech}
-                  isLiveReadOnly={effectiveLiveReadOnly}
-                  mediaHydrated={mediaHydrated}
-                  allowExternalMedia={hasExternalMediaConsent(consent)}
-                  onAllowExternalMedia={handleAllowExternalMedia}
-                  onOpenCookieSettings={() => setConsentModalOpen(true)}
-                  onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
-                  onRemovePhoto={handleRemovePhoto}
-                  onSaveVideo={handleSaveVideo}
-                  onUploadLocalVideo={handleUploadLocalVideo}
-                  marketsBanner={idx === 0 ? <MarketsWidget ui={ui} activeLang={activeLang} /> : undefined}
-                  cartoonFeature={idx === 0 ? <EditorialCartoon ui={ui} /> : undefined}
-                />
-                {idx === 3 && !editionSearchQuery.trim() && !bookmarksOnly && (
-                  <ConsentAdSlot
+            edition.rubrics.map((rubric, idx) => {
+              if (!isRubricVisibleInMyThailand(rubric.id, myThailandPrefs)) {
+                return null;
+              }
+              return (
+                <div key={rubric.id}>
+                  <RubricSection
+                    rubric={rubric}
                     activeLang={activeLang}
-                    placement="editionMid"
-                    consent={consent}
+                    ui={ui}
+                    sharedImages={sharedImages}
+                    sharedVideoUrl={sharedVideoUrl}
+                    searchQuery={editionSearchQuery}
+                    bookmarkedIds={bookmarkedIdSet}
+                    bookmarksOnly={bookmarksOnly}
+                    onToggleBookmark={handleToggleBookmark}
+                    readArticleIds={readArticleIdSet}
+                    onOpenFocusArticle={handleOpenFocusArticle}
+                    onToggleReadArticle={handleToggleReadArticle}
+                    speechState={speechState}
+                    onToggleArticleSpeech={handleToggleArticleSpeech}
+                    onStopArticleSpeech={handleStopArticleSpeech}
                     isLiveReadOnly={effectiveLiveReadOnly}
+                    mediaHydrated={mediaHydrated}
+                    allowExternalMedia={hasExternalMediaConsent(consent)}
+                    onAllowExternalMedia={handleAllowExternalMedia}
                     onOpenCookieSettings={() => setConsentModalOpen(true)}
+                    onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
+                    onRemovePhoto={handleRemovePhoto}
+                    onSaveVideo={handleSaveVideo}
+                    onUploadLocalVideo={handleUploadLocalVideo}
+                    marketsBanner={idx === 0 ? <MarketsWidget ui={ui} activeLang={activeLang} /> : undefined}
+                    cartoonFeature={idx === 0 ? <EditorialCartoon ui={ui} /> : undefined}
                   />
-                )}
-              </div>
-            ))
+                  {idx === 3 && !editionSearchQuery.trim() && !bookmarksOnly && !myThailandActive && (
+                    <ConsentAdSlot
+                      activeLang={activeLang}
+                      placement="editionMid"
+                      consent={consent}
+                      isLiveReadOnly={effectiveLiveReadOnly}
+                      onOpenCookieSettings={() => setConsentModalOpen(true)}
+                    />
+                  )}
+                </div>
+              );
+            })
           )}
         </main>
 
