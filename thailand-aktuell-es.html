@@ -114,14 +114,18 @@
     .front-digest-headline { margin:0; font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.32; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .front-digest-link:hover .front-digest-headline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
     .front-weather { padding:12px 16px; margin:14px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
-    .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
     .front-weather-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
+    .front-weather-studio-cta { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border:1px solid rgba(139,30,36,0.5); background:var(--paper); color:var(--accent); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-decoration:none; }
+    .front-weather-studio-cta:hover { background:var(--accent); border-color:var(--accent); color:#F8F5EE; }
     .front-weather-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--rule); }
     .weather-cell { background:var(--tint); padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between; }
     .weather-city { font-weight:700; font-size:12.5px; }
     .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; margin-top:3px; }
     .weather-desc { font-size:11px; color:var(--muted); line-height:1.3; margin-top:2px; }
     .front-forecast-band { margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); }
+    .ta-desk-panel .front-forecast-band { margin-top:12px; margin-bottom:12px; padding-top:0; border-top:0; }
     .front-forecast-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-bottom:8px; }
     .front-forecast-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
     .front-forecast-cities { font-size:12px; font-weight:600; color:var(--ink); }
@@ -1505,8 +1509,11 @@
 
     <section class="front-weather" aria-label="El tiempo en Tailandia">
       <div class="front-weather-head">
-        <h2>El tiempo en Tailandia</h2>
-        <span class="meta-mono">Regiones clásicas · 28–30 de diciembre de 2026</span>
+        <div class="front-weather-head-left">
+          <h2>El tiempo en Tailandia</h2>
+          <span class="meta-mono">Regiones clásicas · 28–30 de diciembre de 2026</span>
+        </div>
+        <a href="#servicebox" class="front-weather-studio-cta no-print" data-open-service-tab="weather" data-testid="front-weather-studio-link">🛰 Satélite, alertas y radar 12 h (Servicio) ↓</a>
       </div>
       <div class="front-weather-grid">
       <div class="weather-cell">
@@ -1569,487 +1576,6 @@
         <div class="weather-temp">27° / 10°C</div>
         <div class="weather-desc">Noche fría y clara (10–13 °C)</div>
       </div></div>
-      
-      <div class="front-forecast-band" data-front-weather-forecast="true">
-        <div class="front-forecast-head">
-          <span class="front-forecast-kicker">Previsión de 3 días</span>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <span class="front-forecast-cities">Bangkok · Phuket · Chiang Mai</span>
-        </div>
-        <div class="front-forecast-grid">
-          
-          <div class="front-forecast-card" data-front-forecast-city="bangkok">
-            <div class="front-forecast-card-head">
-              <a href="#bangkok" class="front-forecast-city-link">Bangkok</a>
-              <span class="front-forecast-region">Área Metropolitana de Bangkok</span>
-            </div>
-            <div class="front-forecast-days">
-              
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Lun 28.12.</span>
-                <span class="ff-cond" title="Claro y seco, mañana fresca"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Claro y seco, mañana fresca</span></span>
-                <span class="ff-temp">30°<span class="ff-low">/20°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mar 29.12.</span>
-                <span class="ff-cond" title="Alba de 18 °C, buen tiempo"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Alba de 18 °C, buen tiempo</span></span>
-                <span class="ff-temp">31°<span class="ff-low">/18°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mié 30.12.</span>
-                <span class="ff-cond" title="Tarde más cálida, aire seco"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Tarde más cálida, aire seco</span></span>
-                <span class="ff-temp">32°<span class="ff-low">/18°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-            </div>
-          </div>
-          <div class="front-forecast-card" data-front-forecast-city="phuket">
-            <div class="front-forecast-card-head">
-              <a href="#phuket" class="front-forecast-city-link">Phuket</a>
-              <span class="front-forecast-region">Phuket y Costa de Andamán</span>
-            </div>
-            <div class="front-forecast-days">
-              
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Lun 28.12.</span>
-                <span class="ff-cond" title="Cálido, nubes, 10 % lluvia"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Cálido, nubes, 10 % lluvia</span></span>
-                <span class="ff-temp">33°<span class="ff-low">/25°C</span></span>
-                <span class="ff-rain">☂ 10%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mar 29.12.</span>
-                <span class="ff-cond" title="Muy cálido, intervalos"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Muy cálido, intervalos</span></span>
-                <span class="ff-temp">34°<span class="ff-low">/25°C</span></span>
-                <span class="ff-rain">☂ 15%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mié 30.12.</span>
-                <span class="ff-cond" title="Buen día playero, mar calmo"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Buen día playero, mar calmo</span></span>
-                <span class="ff-temp">34°<span class="ff-low">/25°C</span></span>
-                <span class="ff-rain">☂ 15%</span>
-              </div>
-            </div>
-          </div>
-          <div class="front-forecast-card" data-front-forecast-city="chiang-mai">
-            <div class="front-forecast-card-head">
-              <a href="#chiang-mai" class="front-forecast-city-link">Chiang Mai</a>
-              <span class="front-forecast-region">Chiang Mai y Chiang Rai</span>
-            </div>
-            <div class="front-forecast-days">
-              
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Lun 28.12.</span>
-                <span class="ff-cond" title="Fresco y claro, cimas 4–12 °C"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Fresco y claro, cimas 4–12 °C</span></span>
-                <span class="ff-temp">29°<span class="ff-low">/16°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mar 29.12.</span>
-                <span class="ff-cond" title="Mañana fresca, despejado"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Mañana fresca, despejado</span></span>
-                <span class="ff-temp">29°<span class="ff-low">/16°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-              <div class="front-forecast-day" data-front-forecast-day="true">
-                <span class="ff-day">Mié 30.12.</span>
-                <span class="ff-cond" title="Soleado, seco y agradable"><svg class="wf-icon wf-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="ff-cond-text">Soleado, seco y agradable</span></span>
-                <span class="ff-temp">30°<span class="ff-low">/16°C</span></span>
-                <span class="ff-rain">☂ 0%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-    <div class="wsat-panel" data-weather-satellite="true">
-      <div class="wsat-head">
-        <div class="wsat-head-left">
-          <span class="wsat-kicker">🛰 Satélite y Alertas Meteorológicas</span>
-          <span class="nav-sep" aria-hidden="true">·</span>
-          <span class="wsat-subtitle">Imagen satelital interactiva y avisos (7 regiones)</span>
-        </div>
-        <div class="wsat-head-right">
-          <span class="wsat-source" data-wsat-source="true">Aviso TMD n.º 10 (371/2569) · 28 dic. 2026</span>
-          <button type="button" class="wsat-live-btn no-print" data-wsat-live-btn="true">Cargar satélite y alertas en vivo</button>
-        </div>
-      </div>
-
-      <div class="wsat-hub-tabs no-print" role="tablist" aria-label="Estado de alertas en 7 regiones clave"><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="bangkok">
-      <span class="wsat-dot" data-wsat-dot="bangkok" style="background:#2E8B57" aria-hidden="true"></span>
-      <span>Bangkok</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="bangkok">30°C</span>
-    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="pattaya">
-      <span class="wsat-dot" data-wsat-dot="pattaya" style="background:#D9822B" aria-hidden="true"></span>
-      <span>Pattaya</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="pattaya">29°C</span>
-    </button><button type="button" role="tab" aria-selected="true" class="wsat-hub-tab is-active" data-wsat-hub="koh-samui">
-      <span class="wsat-dot" data-wsat-dot="koh-samui" style="background:#C82832" aria-hidden="true"></span>
-      <span>Koh Samui</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="koh-samui">29°C</span>
-    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="koh-chang">
-      <span class="wsat-dot" data-wsat-dot="koh-chang" style="background:#D9822B" aria-hidden="true"></span>
-      <span>Koh Chang</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="koh-chang">29°C</span>
-    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="phuket">
-      <span class="wsat-dot" data-wsat-dot="phuket" style="background:#2E8B57" aria-hidden="true"></span>
-      <span>Phuket</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="phuket">32°C</span>
-    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="chiang-mai">
-      <span class="wsat-dot" data-wsat-dot="chiang-mai" style="background:#D9822B" aria-hidden="true"></span>
-      <span>Chiang Mai</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="chiang-mai">29°C</span>
-    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="isaan">
-      <span class="wsat-dot" data-wsat-dot="isaan" style="background:#D9822B" aria-hidden="true"></span>
-      <span>Isaan</span>
-      <span class="wsat-tab-temp" data-wsat-tab-temp="isaan">26°C</span>
-    </button></div>
-      <p class="wsat-error" data-wsat-error="true" hidden>Servicio en vivo no disponible — se mantiene el aviso oficial de la redacción.</p>
-
-      <div class="wsat-grid">
-        <div class="wsat-map-card">
-          <div class="wsat-map-bar">
-            <div class="wsat-layers no-print" role="group" aria-label="Satélite y Alertas Meteorológicas"><button type="button" aria-pressed="true" class="wsat-layer-btn is-active" data-wsat-layer="clouds">Nubes (IR)</button><button type="button" aria-pressed="false" class="wsat-layer-btn" data-wsat-layer="precip">Precipitación</button><button type="button" aria-pressed="false" class="wsat-layer-btn" data-wsat-layer="wind">Viento y Oleaje</button></div>
-            <span class="wsat-frame-badge" data-wsat-frame-badge="true">Ahora</span>
-          </div>
-
-          <div class="wsat-svg-wrap">
-            <span class="wsat-live-tile-badge" data-wsat-tile-badge="true" hidden>Capa IR en vivo activa</span>
-            <svg viewBox="0 0 380 560" role="img" aria-label="Mapa satelital interactivo de nubes para Bangkok, Pattaya, Koh Samui, Koh Chang, Phuket, Chiang Mai e Isaan" class="wsat-svg" data-wsat-svg="true">
-              <defs>
-                <filter id="wsat-cloud-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" /></filter>
-                <filter id="wsat-storm-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" /></filter>
-                <radialGradient id="wsat-ocean" cx="50%" cy="55%" r="70%"><stop offset="0%" stop-color="#1B3246" /><stop offset="100%" stop-color="#0E1A26" /></radialGradient>
-              </defs>
-              <rect x="0" y="0" width="380" height="560" fill="url(#wsat-ocean)" />
-              <line x1="0" y1="100" x2="380" y2="100" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="0" y1="200" x2="380" y2="200" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="0" y1="300" x2="380" y2="300" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="0" y1="400" x2="380" y2="400" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="0" y1="500" x2="380" y2="500" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="90" y1="0" x2="90" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="180" y1="0" x2="180" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <line x1="270" y1="0" x2="270" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
-              <g data-wsat-tiles="true"></g>
-              <path d="M 148 31 L 154 34 L 164 37 L 189 61 L 186 118 L 203 116 L 237 117 L 266 101 L 301 133 L 299 162 L 323 202 L 314 235 L 261 235 L 231 257 L 230 293 L 242 325 L 230 307 L 192 291 L 179 282 L 182 264 L 170 262 L 153 263 L 150 294 L 145 320 L 127 364 L 131 408 L 150 417 L 156 433 L 170 474 L 191 485 L 217 506 L 187 527 L 164 499 L 153 493 L 131 462 L 117 444 L 97 424 L 108 382 L 126 340 L 125 260 L 100 208 L 113 179 L 107 156 L 87 108 L 88 69 L 116 51 L 127 42 Z" fill="#243742" stroke="#6C8AA0" stroke-width="1.2" />
-              <path d="M 100 443 C 104 444 105 452 102 460 C 99 461 97 454 98 446 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
-              <path d="M 153 391 C 158 391 160 397 157 402 C 152 403 149 398 150 393 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
-              <path d="M 220 307 C 224 306 228 311 227 316 C 224 317 219 312 220 307 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
-              <g data-wsat-clouds="true"><ellipse cx="198" cy="446" rx="72.4" ry="37.2" transform="rotate(-18 198 446)" fill="#DCE8F2" fill-opacity="0.78" filter="url(#wsat-cloud-blur)" /><ellipse cx="186" cy="492" rx="31.3" ry="21.5" transform="rotate(-12 186 492)" fill="#FBD38D" fill-opacity="0.85" filter="url(#wsat-storm-blur)" /><ellipse cx="170" cy="396" rx="50.8" ry="27.4" transform="rotate(-20 170 396)" fill="#DCE8F2" fill-opacity="0.56" filter="url(#wsat-cloud-blur)" /><ellipse cx="232" cy="312" rx="45" ry="23.5" transform="rotate(-22 232 312)" fill="#DCE8F2" fill-opacity="0.62" filter="url(#wsat-cloud-blur)" /><ellipse cx="98" cy="448" rx="45" ry="25.4" transform="rotate(-10 98 448)" fill="#DCE8F2" fill-opacity="0.68" filter="url(#wsat-cloud-blur)" /><ellipse cx="74" cy="392" rx="46.9" ry="23.5" transform="rotate(-26 74 392)" fill="#A9C3D8" fill-opacity="0.44" filter="url(#wsat-cloud-blur)" /><ellipse cx="188" cy="284" rx="33.2" ry="14.7" transform="rotate(-16 188 284)" fill="#A9C3D8" fill-opacity="0.28" filter="url(#wsat-cloud-blur)" /></g>
-              <g data-wsat-wind="true" stroke="#7AD7F0" fill="none" stroke-linecap="round" style="display:none">
-                <path d="M 294 114 Q 214 128 140 100" stroke-width="1.6" stroke-dasharray="6 4" />
-                <path d="M 300 185 Q 245 215 182 248" stroke-width="1.6" stroke-dasharray="6 4" />
-                <path d="M 310 268 Q 258 292 206 318" stroke-width="1.6" stroke-dasharray="6 4" />
-                <path d="M 282 355 Q 222 380 158 402" stroke="#F6AD55" stroke-width="2.4" stroke-dasharray="6 4" />
-                <path d="M 264 432 Q 195 450 118 458" stroke-width="1.6" stroke-dasharray="6 4" />
-                <text x="232" y="420" fill="#FBD38D" font-size="10" font-family="monospace" font-weight="700" stroke="none">2–4 m ↑</text>
-                <text x="195" y="302" fill="#90CDF4" font-size="9.5" font-family="monospace" stroke="none">0.6–0.8 m</text>
-                <text x="52" y="476" fill="#90CDF4" font-size="9.5" font-family="monospace" stroke="none">0.8 m</text>
-              </g>
-              <text x="198" y="354" fill="#7D9BB3" font-size="9" font-family="serif" font-style="italic" letter-spacing="1">GULF OF THAILAND</text>
-              <text x="24" y="418" fill="#7D9BB3" font-size="8.5" font-family="serif" font-style="italic" letter-spacing="0.8">ANDAMAN</text>
-              <g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="bangkok" aria-label="Bangkok">
-      <circle data-wsat-warn-ring="bangkok" cx="167" cy="255" r="13" fill="#2E8B57" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="bangkok" cx="167" cy="255" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="bangkok" cx="167" cy="255" r="5" fill="#2E8B57" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="156" y="259" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Bangkok</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="pattaya" aria-label="Pattaya">
-      <circle data-wsat-warn-ring="pattaya" cx="179" cy="282" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="pattaya" cx="179" cy="282" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="pattaya" cx="179" cy="282" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="168" y="288" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Pattaya</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="koh-samui" aria-label="Koh Samui">
-      <circle data-wsat-warn-ring="koh-samui" cx="154" cy="397" r="16" fill="#C82832" fill-opacity="0.28" stroke="#C82832" stroke-width="1.2" />
-      <circle data-wsat-sel-ring="koh-samui" cx="154" cy="397" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="1" />
-      <circle data-wsat-pin-dot="koh-samui" cx="154" cy="397" r="6" fill="#C82832" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="165" y="401" text-anchor="start" fill="#F8F5EE" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Koh Samui</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="koh-chang" aria-label="Koh Chang">
-      <circle data-wsat-warn-ring="koh-chang" cx="224" cy="311" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="koh-chang" cx="224" cy="311" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="koh-chang" cx="224" cy="311" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="235" y="315" text-anchor="start" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Koh Chang</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="phuket" aria-label="Phuket">
-      <circle data-wsat-warn-ring="phuket" cx="101" cy="451" r="13" fill="#2E8B57" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="phuket" cx="101" cy="451" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="phuket" cx="101" cy="451" r="5" fill="#2E8B57" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="90" y="455" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Phuket</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="chiang-mai" aria-label="Chiang Mai">
-      <circle data-wsat-warn-ring="chiang-mai" cx="120" cy="87" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="chiang-mai" cx="120" cy="87" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="chiang-mai" cx="120" cy="87" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="131" y="91" text-anchor="start" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Chiang Mai</text>
-    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="isaan" aria-label="Isaan">
-      <circle data-wsat-warn-ring="isaan" cx="247" cy="172" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
-      <circle data-wsat-sel-ring="isaan" cx="247" cy="172" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
-      <circle data-wsat-pin-dot="isaan" cx="247" cy="172" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
-      <text x="247" y="161" text-anchor="middle" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Isaan</text>
-    </g>
-            </svg>
-          </div>
-
-          <div class="wsat-map-foot">
-            <div class="wsat-time-row no-print">
-              <button type="button" class="wsat-play-btn" data-wsat-play="true">▶ Reproducir</button>
-              <div class="wsat-frames" role="group" aria-label="Secuencia satelital"><button type="button" class="wsat-frame-btn" data-wsat-frame="0">−3 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="1">−2 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="2">−1 h</button><button type="button" class="wsat-frame-btn is-active" data-wsat-frame="3">Ahora</button><button type="button" class="wsat-frame-btn" data-wsat-frame="4">+1 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="5">+3 h</button></div>
-            </div>
-            <div class="wsat-legend">
-              <span><i class="wsat-swatch" style="background:rgba(169,195,216,.75)"></i>Nubes altas tenues</span>
-              <span><i class="wsat-swatch" style="background:#DCE8F2"></i>Nubosidad densa del monzón</span>
-              <span><i class="wsat-swatch" style="background:#E53E3E"></i>Lluvia intensa / tormenta</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="wsat-alerts-col">
-          <div class="wsat-summary-bar">
-            <span class="wsat-summary-title">Estado de alertas en 7 regiones clave</span>
-            <span class="wsat-summary-count" data-wsat-summary="true">1 alerta · 4 avisos · 2 estable</span>
-          </div>
-
-          <div class="wsat-detail sev-warning" data-wsat-detail="true">
-            <div class="wsat-detail-head">
-              <div class="wsat-detail-title-wrap">
-                <h3 class="wsat-detail-name" data-wsat-detail-name="true">Koh Samui</h3>
-                <span class="wsat-sev-badge sev-warning" data-wsat-detail-sev="true">Alerta</span>
-              </div>
-              <span class="wsat-detail-temp" data-wsat-detail-temp="true">29°C</span>
-            </div>
-            <p class="wsat-alert-title" data-wsat-detail-title="true">Alerta TMD n.º 10: Fuerte oleaje en el Golfo (2–4 m) · barcas a puerto</p>
-            <p class="wsat-alert-body" data-wsat-detail-body="true">En tierra en Samui el día se mantuvo seco (estación TMD: 30,3/26,6 °C, 0,0 mm de lluvia). No obstante, sigue activa hasta el 29 dic. la alerta TMD n.º 10 por olas de 2–4 m en el Golfo abierto.</p>
-
-            <div class="wsat-metrics">
-              <div class="wsat-metric"><div class="wsat-metric-lbl">Nubosidad</div><div class="wsat-metric-val" data-wsat-m-cloud="true">58%</div></div>
-              <div class="wsat-metric"><div class="wsat-metric-lbl">Viento / Rachas</div><div class="wsat-metric-val" data-wsat-m-wind="true">14/38 km/h</div></div>
-              <div class="wsat-metric"><div class="wsat-metric-lbl">Lluvia</div><div class="wsat-metric-val" data-wsat-m-rain="true">10% · 0 mm</div></div>
-              <div class="wsat-metric"><div class="wsat-metric-lbl">Oleaje</div><div class="wsat-metric-val" data-wsat-m-wave="true">2.0 m</div></div>
-            </div>
-
-            <div class="wsat-safety">
-              <strong>Recomendación:</strong>
-              <span data-wsat-detail-tip="true">Evite excursiones en embarcaciones pequeñas hasta el 29 dic. y vigile la resaca en playas orientales (Chaweng/Lamai).</span>
-            </div>
-            <div class="wsat-detail-foot">
-              <a class="wsat-jump" data-wsat-jump="true" href="#koh-samui">Ir a la sección Koh Samui ↓</a>
-              <span class="wsat-hotline">Línea meteorológica TMD: 1182</span>
-            </div>
-          </div>
-
-          <div class="wsat-list"><button type="button" class="wsat-list-row" data-wsat-row="bangkok">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="bangkok" style="background:#2E8B57" aria-hidden="true"></span>
-        <span class="wsat-list-city">Bangkok</span>
-        <span class="wsat-list-text" data-wsat-row-title="bangkok">Despejado y seco (30°/20°C) · sin alertas</span>
-      </span>
-      <span class="wsat-list-right">
-        
-        <span class="wsat-sev-badge sev-normal" data-wsat-row-sev="bangkok">Estable</span>
-      </span>
-    </button><button type="button" class="wsat-list-row" data-wsat-row="pattaya">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="pattaya" style="background:#D9822B" aria-hidden="true"></span>
-        <span class="wsat-list-city">Pattaya</span>
-        <span class="wsat-list-text" data-wsat-row-title="pattaya">Aviso TMD n.º 10: Seco y despejado · precaución embarcaciones en el Golfo</span>
-      </span>
-      <span class="wsat-list-right">
-        <span class="wsat-list-wave" data-wsat-row-wave="pattaya">≈ 0.6 m</span>
-        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="pattaya">Aviso</span>
-      </span>
-    </button><button type="button" class="wsat-list-row is-active" data-wsat-row="koh-samui">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="koh-samui" style="background:#C82832" aria-hidden="true"></span>
-        <span class="wsat-list-city">Koh Samui</span>
-        <span class="wsat-list-text" data-wsat-row-title="koh-samui">Alerta TMD n.º 10: Fuerte oleaje en el Golfo (2–4 m) · barcas a puerto</span>
-      </span>
-      <span class="wsat-list-right">
-        <span class="wsat-list-wave" data-wsat-row-wave="koh-samui">≈ 2.0 m</span>
-        <span class="wsat-sev-badge sev-warning" data-wsat-row-sev="koh-samui">Alerta</span>
-      </span>
-    </button><button type="button" class="wsat-list-row" data-wsat-row="koh-chang">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="koh-chang" style="background:#D9822B" aria-hidden="true"></span>
-        <span class="wsat-list-city">Koh Chang</span>
-        <span class="wsat-list-text" data-wsat-row-title="koh-chang">Seco (0 % lluvia) · rachas NE de 43 km/h y precaución marítima</span>
-      </span>
-      <span class="wsat-list-right">
-        <span class="wsat-list-wave" data-wsat-row-wave="koh-chang">≈ 0.8 m</span>
-        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="koh-chang">Aviso</span>
-      </span>
-    </button><button type="button" class="wsat-list-row" data-wsat-row="phuket">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="phuket" style="background:#2E8B57" aria-hidden="true"></span>
-        <span class="wsat-list-city">Phuket</span>
-        <span class="wsat-list-text" data-wsat-row-title="phuket">Cálido (33°/25°C) · intervalos nubosos, mar de Andamán estable</span>
-      </span>
-      <span class="wsat-list-right">
-        <span class="wsat-list-wave" data-wsat-row-wave="phuket">≈ 0.8 m</span>
-        <span class="wsat-sev-badge sev-normal" data-wsat-row-sev="phuket">Estable</span>
-      </span>
-    </button><button type="button" class="wsat-list-row" data-wsat-row="chiang-mai">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="chiang-mai" style="background:#D9822B" aria-hidden="true"></span>
-        <span class="wsat-list-city">Chiang Mai</span>
-        <span class="wsat-list-text" data-wsat-row-title="chiang-mai">Aviso TMD n.º 10: Valle 29°/16°C claro · cumbres 4–12 °C (escarcha)</span>
-      </span>
-      <span class="wsat-list-right">
-        
-        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="chiang-mai">Aviso</span>
-      </span>
-    </button><button type="button" class="wsat-list-row" data-wsat-row="isaan">
-      <span class="wsat-list-left">
-        <span class="wsat-dot" data-wsat-row-dot="isaan" style="background:#D9822B" aria-hidden="true"></span>
-        <span class="wsat-list-city">Isaan</span>
-        <span class="wsat-list-text" data-wsat-row-title="isaan">Aviso TMD n.º 10: Noches frías y claras (10–13 °C) y aire seco</span>
-      </span>
-      <span class="wsat-list-right">
-        
-        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="isaan">Aviso</span>
-      </span>
-    </button></div>
-          <p class="wsat-hint">Los datos externos en vivo (Open-Meteo y RainViewer) solo se cargan tras su clic.</p>
-        </div>
-      </div>
-      
-      <div class="whr-box" data-hourly-preview="true" data-hourly-city="bangkok" data-hourly-view="combined">
-        <div class="whr-head">
-          <div class="whr-head-left">
-            <span class="whr-kicker">⏱ Previsión 12 horas</span>
-            <span class="nav-sep" aria-hidden="true">·</span>
-            <span class="whr-title">Radar de lluvia y velocidad del viento por horas (Bangkok · Pattaya)</span>
-          </div>
-          <div class="whr-controls no-print">
-            <span class="whr-badge" data-whr-badge="true">28–29 dic. · 19:00–06:00 ICT</span>
-            <div class="whr-seg" role="tablist" aria-label="Radar de lluvia y velocidad del viento por horas (Bangkok · Pattaya)"><button type="button" role="tab" aria-selected="true" class="whr-city-btn is-active" data-whr-city="bangkok">Bangkok</button><button type="button" role="tab" aria-selected="false" class="whr-city-btn" data-whr-city="pattaya">Pattaya</button></div>
-            <div class="whr-seg-view" role="group" aria-label="Previsión 12 horas"><button type="button" aria-pressed="true" class="whr-view-btn is-active" data-whr-view="combined">Combinado</button><button type="button" aria-pressed="false" class="whr-view-btn" data-whr-view="rain">Radar lluvia</button><button type="button" aria-pressed="false" class="whr-view-btn" data-whr-view="wind">Viento y rachas</button></div>
-          </div>
-        </div>
-        <div class="whr-body">
-          <div class="whr-kpis">
-            <div class="whr-kpi"><div class="whr-kpi-lbl">Riesgo lluvia máx.</div><div class="whr-kpi-val is-rain" data-whr-kpi-rain="true">0% <span class="whr-kpi-sub">(19:00)</span></div></div>
-            <div class="whr-kpi"><div class="whr-kpi-lbl">Acumulado 12 h</div><div class="whr-kpi-val" data-whr-kpi-sum="true">0.0 mm</div></div>
-            <div class="whr-kpi"><div class="whr-kpi-lbl">Viento / Rachas máx.</div><div class="whr-kpi-val is-wind" data-whr-kpi-wind="true">6/16 km/h <span class="whr-kpi-sub">(19:00)</span></div></div>
-            <div class="whr-kpi"><div class="whr-kpi-lbl">Temperatura</div><div class="whr-kpi-val" data-whr-kpi-temp="true">20° – 26°C</div></div>
-          </div>
-          <div class="whr-chart-wrap">
-            <svg viewBox="0 0 960 142" role="img" aria-label="Previsión horaria de radar de lluvia y viento para Bangkok" class="whr-svg" data-whr-svg="true">
-              <line x1="36" y1="116" x2="920" y2="116" stroke="#DDD7C9" stroke-width="0.9" />
-        <text x="30" y="119.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">0</text>
-        <text x="926" y="119.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">0%</text><line x1="36" y1="66" x2="920" y2="66" stroke="#DDD7C9" stroke-width="0.9" stroke-dasharray="3 3" />
-        <text x="30" y="69.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">15</text>
-        <text x="926" y="69.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">50%</text><line x1="36" y1="16" x2="920" y2="16" stroke="#DDD7C9" stroke-width="0.9" stroke-dasharray="3 3" />
-        <text x="30" y="19.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">30</text>
-        <text x="926" y="19.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">100%</text>
-              <line x1="36" y1="12" x2="36" y2="116" stroke="#161412" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.45" />
-              <rect x="18" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.85" stroke="#161412" stroke-width="1.1" /><rect x="98.4" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="178.7" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="259.1" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="339.5" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="419.8" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="500.20000000000005" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="580.5" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="660.9" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="741.3" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="821.6" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="902" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" />
-              <path d="M 36 62.7 L 116.4 69.3 L 196.7 69.3 L 277.1 72.7 L 357.5 72.7 L 437.8 72.7 L 518.2 92.7 L 598.5 99.3 L 678.9 99.3 L 759.3 96 L 839.6 92.7 L 920 92.7" fill="none" stroke="#B86B14" stroke-width="1.9" stroke-dasharray="5 3.5" stroke-linejoin="round" />
-              <path d="M 36 96 L 116.4 96 L 196.7 96 L 277.1 96 L 357.5 96 L 437.8 106 L 518.2 112.7 L 598.5 109.3 L 678.9 109.3 L 759.3 109.3 L 839.6 106 L 920 109.3" fill="none" stroke="#8B1E24" stroke-width="2.5" stroke-linejoin="round" />
-              <circle cx="36" cy="62.7" r="4.4" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="36" cy="96" r="5.2" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="116.4" cy="69.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="116.4" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="196.7" cy="69.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="196.7" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="277.1" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="277.1" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="357.5" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="357.5" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="437.8" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="437.8" cy="106" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="518.2" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="518.2" cy="112.7" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="598.5" cy="99.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="598.5" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="678.9" cy="99.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="678.9" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="759.3" cy="96" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="759.3" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="839.6" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="839.6" cy="106" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="920" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
-        <circle cx="920" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" />
-              <text x="36" y="132" text-anchor="middle" fill="#161412" font-size="10" font-weight="700" font-family="monospace">19:00</text><text x="116.4" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">20:00</text><text x="196.7" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">21:00</text><text x="277.1" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">22:00</text><text x="357.5" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">23:00</text><text x="437.8" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">00:00</text><text x="518.2" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">01:00</text><text x="598.5" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">02:00</text><text x="678.9" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">03:00</text><text x="759.3" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">04:00</text><text x="839.6" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">05:00</text><text x="920" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">06:00</text>
-            </svg>
-            <div class="whr-legend">
-              <span><i class="wsat-swatch" style="background:#2E6FA3"></i>Probabilidad de lluvia (%)</span>
-              <span><i style="width:12px;height:2px;background:#8B1E24;display:inline-block"></i>Viento medio (km/h)</span>
-              <span><i style="width:12px;border-top:2px dashed #B86B14;display:inline-block"></i>Rachas de viento (km/h)</span>
-            </div>
-          </div>
-          <div class="whr-slots" data-whr-slots="true"><button type="button" aria-pressed="true" class="whr-slot is-active" data-whr-slot="0">
-        <span class="whr-slot-hr">19:00</span>
-        <span class="whr-slot-t">26°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">6 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(166deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="1">
-        <span class="whr-slot-hr">20:00</span>
-        <span class="whr-slot-t">26°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">6 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(163deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="2">
-        <span class="whr-slot-hr">21:00</span>
-        <span class="whr-slot-t">25°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">6 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(161deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="3">
-        <span class="whr-slot-hr">22:00</span>
-        <span class="whr-slot-t">24°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">6 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(173deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="4">
-        <span class="whr-slot-hr">23:00</span>
-        <span class="whr-slot-t">24°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">6 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(176deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="5">
-        <span class="whr-slot-hr">00:00</span>
-        <span class="whr-slot-t">23°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">3 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(184deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="6">
-        <span class="whr-slot-hr">01:00</span>
-        <span class="whr-slot-t">22°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">1 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(164deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="7">
-        <span class="whr-slot-hr">02:00</span>
-        <span class="whr-slot-t">22°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">2 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(159deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="8">
-        <span class="whr-slot-hr">03:00</span>
-        <span class="whr-slot-t">21°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">2 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(175deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="9">
-        <span class="whr-slot-hr">04:00</span>
-        <span class="whr-slot-t">21°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">2 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(180deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="10">
-        <span class="whr-slot-hr">05:00</span>
-        <span class="whr-slot-t">20°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">3 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(180deg)">↑</span>
-      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="11">
-        <span class="whr-slot-hr">06:00</span>
-        <span class="whr-slot-t">20°</span>
-        <span class="whr-slot-r">☂ 0%</span>
-        <span class="whr-slot-w">2 km/h</span>
-        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(153deg)">↑</span>
-      </button></div>
-          <div class="whr-detail" data-whr-detail="true">
-            <div class="whr-detail-grp">
-              <span class="whr-detail-city">Bangkok · 19:00</span>
-              <span class="meta-mono">26°C</span>
-              <span><strong>Radar lluvia:</strong> 0% · 0.0 mm/h (Seco)</span>
-            </div>
-            <div class="whr-detail-grp">
-              <span><strong>Viento / Rachas:</strong> 6/16 km/h (Viento flojo)</span>
-              <span class="meta-mono">N (346°)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
     </section>
 
     <main>
@@ -3945,6 +3471,7 @@
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="budget" data-testid="service-tab-budget">Presupuesto de viaje y vida</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">Frases en tailandés y emergencias</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">Embajadas y consulados</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="weather" data-testid="service-tab-weather">🛰 Estudio Meteorológico (Satélite y Radar)</button>
       </div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="visa"><div class="ta-visa-calc no-print" data-testid="visa-deadline-calculator" data-visa-calc="true" data-visa-ref="2026-12-28">
       <div class="ta-visa-head">
@@ -4651,6 +4178,486 @@
         </div>
       </article></div>
       <p class="ta-visa-disclaimer">Comprueba siempre los requisitos de cita previa y festivos antes de acudir.</p>
+    </div></div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="weather" data-testid="weather-studio-panel" hidden>
+      <div class="front-forecast-band" data-front-weather-forecast="true">
+        <div class="front-forecast-head">
+          <span class="front-forecast-kicker">Previsión de 3 días</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <span class="front-forecast-cities">Bangkok · Phuket · Chiang Mai</span>
+        </div>
+        <div class="front-forecast-grid">
+          
+          <div class="front-forecast-card" data-front-forecast-city="bangkok">
+            <div class="front-forecast-card-head">
+              <a href="#bangkok" class="front-forecast-city-link">Bangkok</a>
+              <span class="front-forecast-region">Área Metropolitana de Bangkok</span>
+            </div>
+            <div class="front-forecast-days">
+              
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Lun 28.12.</span>
+                <span class="ff-cond" title="Claro y seco, mañana fresca"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Claro y seco, mañana fresca</span></span>
+                <span class="ff-temp">30°<span class="ff-low">/20°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mar 29.12.</span>
+                <span class="ff-cond" title="Alba de 18 °C, buen tiempo"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Alba de 18 °C, buen tiempo</span></span>
+                <span class="ff-temp">31°<span class="ff-low">/18°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mié 30.12.</span>
+                <span class="ff-cond" title="Tarde más cálida, aire seco"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Tarde más cálida, aire seco</span></span>
+                <span class="ff-temp">32°<span class="ff-low">/18°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+            </div>
+          </div>
+          <div class="front-forecast-card" data-front-forecast-city="phuket">
+            <div class="front-forecast-card-head">
+              <a href="#phuket" class="front-forecast-city-link">Phuket</a>
+              <span class="front-forecast-region">Phuket y Costa de Andamán</span>
+            </div>
+            <div class="front-forecast-days">
+              
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Lun 28.12.</span>
+                <span class="ff-cond" title="Cálido, nubes, 10 % lluvia"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Cálido, nubes, 10 % lluvia</span></span>
+                <span class="ff-temp">33°<span class="ff-low">/25°C</span></span>
+                <span class="ff-rain">☂ 10%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mar 29.12.</span>
+                <span class="ff-cond" title="Muy cálido, intervalos"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Muy cálido, intervalos</span></span>
+                <span class="ff-temp">34°<span class="ff-low">/25°C</span></span>
+                <span class="ff-rain">☂ 15%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mié 30.12.</span>
+                <span class="ff-cond" title="Buen día playero, mar calmo"><svg class="wf-icon wf-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="ff-cond-text">Buen día playero, mar calmo</span></span>
+                <span class="ff-temp">34°<span class="ff-low">/25°C</span></span>
+                <span class="ff-rain">☂ 15%</span>
+              </div>
+            </div>
+          </div>
+          <div class="front-forecast-card" data-front-forecast-city="chiang-mai">
+            <div class="front-forecast-card-head">
+              <a href="#chiang-mai" class="front-forecast-city-link">Chiang Mai</a>
+              <span class="front-forecast-region">Chiang Mai y Chiang Rai</span>
+            </div>
+            <div class="front-forecast-days">
+              
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Lun 28.12.</span>
+                <span class="ff-cond" title="Fresco y claro, cimas 4–12 °C"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Fresco y claro, cimas 4–12 °C</span></span>
+                <span class="ff-temp">29°<span class="ff-low">/16°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mar 29.12.</span>
+                <span class="ff-cond" title="Mañana fresca, despejado"><svg class="wf-icon wf-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span class="ff-cond-text">Mañana fresca, despejado</span></span>
+                <span class="ff-temp">29°<span class="ff-low">/16°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+              <div class="front-forecast-day" data-front-forecast-day="true">
+                <span class="ff-day">Mié 30.12.</span>
+                <span class="ff-cond" title="Soleado, seco y agradable"><svg class="wf-icon wf-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="ff-cond-text">Soleado, seco y agradable</span></span>
+                <span class="ff-temp">30°<span class="ff-low">/16°C</span></span>
+                <span class="ff-rain">☂ 0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="wsat-panel" data-weather-satellite="true">
+      <div class="wsat-head">
+        <div class="wsat-head-left">
+          <span class="wsat-kicker">🛰 Satélite y Alertas Meteorológicas</span>
+          <span class="nav-sep" aria-hidden="true">·</span>
+          <span class="wsat-subtitle">Imagen satelital interactiva y avisos (7 regiones)</span>
+        </div>
+        <div class="wsat-head-right">
+          <span class="wsat-source" data-wsat-source="true">Aviso TMD n.º 10 (371/2569) · 28 dic. 2026</span>
+          <button type="button" class="wsat-live-btn no-print" data-wsat-live-btn="true">Cargar satélite y alertas en vivo</button>
+        </div>
+      </div>
+
+      <div class="wsat-hub-tabs no-print" role="tablist" aria-label="Estado de alertas en 7 regiones clave"><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="bangkok">
+      <span class="wsat-dot" data-wsat-dot="bangkok" style="background:#2E8B57" aria-hidden="true"></span>
+      <span>Bangkok</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="bangkok">30°C</span>
+    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="pattaya">
+      <span class="wsat-dot" data-wsat-dot="pattaya" style="background:#D9822B" aria-hidden="true"></span>
+      <span>Pattaya</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="pattaya">29°C</span>
+    </button><button type="button" role="tab" aria-selected="true" class="wsat-hub-tab is-active" data-wsat-hub="koh-samui">
+      <span class="wsat-dot" data-wsat-dot="koh-samui" style="background:#C82832" aria-hidden="true"></span>
+      <span>Koh Samui</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="koh-samui">29°C</span>
+    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="koh-chang">
+      <span class="wsat-dot" data-wsat-dot="koh-chang" style="background:#D9822B" aria-hidden="true"></span>
+      <span>Koh Chang</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="koh-chang">29°C</span>
+    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="phuket">
+      <span class="wsat-dot" data-wsat-dot="phuket" style="background:#2E8B57" aria-hidden="true"></span>
+      <span>Phuket</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="phuket">32°C</span>
+    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="chiang-mai">
+      <span class="wsat-dot" data-wsat-dot="chiang-mai" style="background:#D9822B" aria-hidden="true"></span>
+      <span>Chiang Mai</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="chiang-mai">29°C</span>
+    </button><button type="button" role="tab" aria-selected="false" class="wsat-hub-tab" data-wsat-hub="isaan">
+      <span class="wsat-dot" data-wsat-dot="isaan" style="background:#D9822B" aria-hidden="true"></span>
+      <span>Isaan</span>
+      <span class="wsat-tab-temp" data-wsat-tab-temp="isaan">26°C</span>
+    </button></div>
+      <p class="wsat-error" data-wsat-error="true" hidden>Servicio en vivo no disponible — se mantiene el aviso oficial de la redacción.</p>
+
+      <div class="wsat-grid">
+        <div class="wsat-map-card">
+          <div class="wsat-map-bar">
+            <div class="wsat-layers no-print" role="group" aria-label="Satélite y Alertas Meteorológicas"><button type="button" aria-pressed="true" class="wsat-layer-btn is-active" data-wsat-layer="clouds">Nubes (IR)</button><button type="button" aria-pressed="false" class="wsat-layer-btn" data-wsat-layer="precip">Precipitación</button><button type="button" aria-pressed="false" class="wsat-layer-btn" data-wsat-layer="wind">Viento y Oleaje</button></div>
+            <span class="wsat-frame-badge" data-wsat-frame-badge="true">Ahora</span>
+          </div>
+
+          <div class="wsat-svg-wrap">
+            <span class="wsat-live-tile-badge" data-wsat-tile-badge="true" hidden>Capa IR en vivo activa</span>
+            <svg viewBox="0 0 380 560" role="img" aria-label="Mapa satelital interactivo de nubes para Bangkok, Pattaya, Koh Samui, Koh Chang, Phuket, Chiang Mai e Isaan" class="wsat-svg" data-wsat-svg="true">
+              <defs>
+                <filter id="wsat-cloud-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" /></filter>
+                <filter id="wsat-storm-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" /></filter>
+                <radialGradient id="wsat-ocean" cx="50%" cy="55%" r="70%"><stop offset="0%" stop-color="#1B3246" /><stop offset="100%" stop-color="#0E1A26" /></radialGradient>
+              </defs>
+              <rect x="0" y="0" width="380" height="560" fill="url(#wsat-ocean)" />
+              <line x1="0" y1="100" x2="380" y2="100" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="0" y1="200" x2="380" y2="200" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="0" y1="300" x2="380" y2="300" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="0" y1="400" x2="380" y2="400" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="0" y1="500" x2="380" y2="500" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="90" y1="0" x2="90" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="180" y1="0" x2="180" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <line x1="270" y1="0" x2="270" y2="560" stroke="#2B465E" stroke-width="0.6" stroke-dasharray="3 4" />
+              <g data-wsat-tiles="true"></g>
+              <path d="M 148 31 L 154 34 L 164 37 L 189 61 L 186 118 L 203 116 L 237 117 L 266 101 L 301 133 L 299 162 L 323 202 L 314 235 L 261 235 L 231 257 L 230 293 L 242 325 L 230 307 L 192 291 L 179 282 L 182 264 L 170 262 L 153 263 L 150 294 L 145 320 L 127 364 L 131 408 L 150 417 L 156 433 L 170 474 L 191 485 L 217 506 L 187 527 L 164 499 L 153 493 L 131 462 L 117 444 L 97 424 L 108 382 L 126 340 L 125 260 L 100 208 L 113 179 L 107 156 L 87 108 L 88 69 L 116 51 L 127 42 Z" fill="#243742" stroke="#6C8AA0" stroke-width="1.2" />
+              <path d="M 100 443 C 104 444 105 452 102 460 C 99 461 97 454 98 446 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
+              <path d="M 153 391 C 158 391 160 397 157 402 C 152 403 149 398 150 393 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
+              <path d="M 220 307 C 224 306 228 311 227 316 C 224 317 219 312 220 307 Z" fill="#2C424F" stroke="#7EA0B7" stroke-width="1" />
+              <g data-wsat-clouds="true"><ellipse cx="198" cy="446" rx="72.4" ry="37.2" transform="rotate(-18 198 446)" fill="#DCE8F2" fill-opacity="0.78" filter="url(#wsat-cloud-blur)" /><ellipse cx="186" cy="492" rx="31.3" ry="21.5" transform="rotate(-12 186 492)" fill="#FBD38D" fill-opacity="0.85" filter="url(#wsat-storm-blur)" /><ellipse cx="170" cy="396" rx="50.8" ry="27.4" transform="rotate(-20 170 396)" fill="#DCE8F2" fill-opacity="0.56" filter="url(#wsat-cloud-blur)" /><ellipse cx="232" cy="312" rx="45" ry="23.5" transform="rotate(-22 232 312)" fill="#DCE8F2" fill-opacity="0.62" filter="url(#wsat-cloud-blur)" /><ellipse cx="98" cy="448" rx="45" ry="25.4" transform="rotate(-10 98 448)" fill="#DCE8F2" fill-opacity="0.68" filter="url(#wsat-cloud-blur)" /><ellipse cx="74" cy="392" rx="46.9" ry="23.5" transform="rotate(-26 74 392)" fill="#A9C3D8" fill-opacity="0.44" filter="url(#wsat-cloud-blur)" /><ellipse cx="188" cy="284" rx="33.2" ry="14.7" transform="rotate(-16 188 284)" fill="#A9C3D8" fill-opacity="0.28" filter="url(#wsat-cloud-blur)" /></g>
+              <g data-wsat-wind="true" stroke="#7AD7F0" fill="none" stroke-linecap="round" style="display:none">
+                <path d="M 294 114 Q 214 128 140 100" stroke-width="1.6" stroke-dasharray="6 4" />
+                <path d="M 300 185 Q 245 215 182 248" stroke-width="1.6" stroke-dasharray="6 4" />
+                <path d="M 310 268 Q 258 292 206 318" stroke-width="1.6" stroke-dasharray="6 4" />
+                <path d="M 282 355 Q 222 380 158 402" stroke="#F6AD55" stroke-width="2.4" stroke-dasharray="6 4" />
+                <path d="M 264 432 Q 195 450 118 458" stroke-width="1.6" stroke-dasharray="6 4" />
+                <text x="232" y="420" fill="#FBD38D" font-size="10" font-family="monospace" font-weight="700" stroke="none">2–4 m ↑</text>
+                <text x="195" y="302" fill="#90CDF4" font-size="9.5" font-family="monospace" stroke="none">0.6–0.8 m</text>
+                <text x="52" y="476" fill="#90CDF4" font-size="9.5" font-family="monospace" stroke="none">0.8 m</text>
+              </g>
+              <text x="198" y="354" fill="#7D9BB3" font-size="9" font-family="serif" font-style="italic" letter-spacing="1">GULF OF THAILAND</text>
+              <text x="24" y="418" fill="#7D9BB3" font-size="8.5" font-family="serif" font-style="italic" letter-spacing="0.8">ANDAMAN</text>
+              <g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="bangkok" aria-label="Bangkok">
+      <circle data-wsat-warn-ring="bangkok" cx="167" cy="255" r="13" fill="#2E8B57" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="bangkok" cx="167" cy="255" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="bangkok" cx="167" cy="255" r="5" fill="#2E8B57" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="156" y="259" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Bangkok</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="pattaya" aria-label="Pattaya">
+      <circle data-wsat-warn-ring="pattaya" cx="179" cy="282" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="pattaya" cx="179" cy="282" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="pattaya" cx="179" cy="282" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="168" y="288" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Pattaya</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="koh-samui" aria-label="Koh Samui">
+      <circle data-wsat-warn-ring="koh-samui" cx="154" cy="397" r="16" fill="#C82832" fill-opacity="0.28" stroke="#C82832" stroke-width="1.2" />
+      <circle data-wsat-sel-ring="koh-samui" cx="154" cy="397" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="1" />
+      <circle data-wsat-pin-dot="koh-samui" cx="154" cy="397" r="6" fill="#C82832" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="165" y="401" text-anchor="start" fill="#F8F5EE" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Koh Samui</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="koh-chang" aria-label="Koh Chang">
+      <circle data-wsat-warn-ring="koh-chang" cx="224" cy="311" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="koh-chang" cx="224" cy="311" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="koh-chang" cx="224" cy="311" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="235" y="315" text-anchor="start" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Koh Chang</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="phuket" aria-label="Phuket">
+      <circle data-wsat-warn-ring="phuket" cx="101" cy="451" r="13" fill="#2E8B57" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="phuket" cx="101" cy="451" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="phuket" cx="101" cy="451" r="5" fill="#2E8B57" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="90" y="455" text-anchor="end" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Phuket</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="chiang-mai" aria-label="Chiang Mai">
+      <circle data-wsat-warn-ring="chiang-mai" cx="120" cy="87" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="chiang-mai" cx="120" cy="87" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="chiang-mai" cx="120" cy="87" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="131" y="91" text-anchor="start" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Chiang Mai</text>
+    </g><g class="wsat-pin" role="button" tabindex="0" data-wsat-pin="isaan" aria-label="Isaan">
+      <circle data-wsat-warn-ring="isaan" cx="247" cy="172" r="13" fill="#D9822B" fill-opacity="0" stroke="none" />
+      <circle data-wsat-sel-ring="isaan" cx="247" cy="172" r="11" fill="none" stroke="#F8F5EE" stroke-width="1.6" stroke-dasharray="3 2" opacity="0" />
+      <circle data-wsat-pin-dot="isaan" cx="247" cy="172" r="5" fill="#D9822B" stroke="#F8F5EE" stroke-width="1.8" />
+      <text x="247" y="161" text-anchor="middle" fill="#F8F5EE" font-size="10.5" font-weight="600" font-family="system-ui,sans-serif" style="paint-order:stroke;stroke:#0E1A26;stroke-width:3px">Isaan</text>
+    </g>
+            </svg>
+          </div>
+
+          <div class="wsat-map-foot">
+            <div class="wsat-time-row no-print">
+              <button type="button" class="wsat-play-btn" data-wsat-play="true">▶ Reproducir</button>
+              <div class="wsat-frames" role="group" aria-label="Secuencia satelital"><button type="button" class="wsat-frame-btn" data-wsat-frame="0">−3 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="1">−2 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="2">−1 h</button><button type="button" class="wsat-frame-btn is-active" data-wsat-frame="3">Ahora</button><button type="button" class="wsat-frame-btn" data-wsat-frame="4">+1 h</button><button type="button" class="wsat-frame-btn" data-wsat-frame="5">+3 h</button></div>
+            </div>
+            <div class="wsat-legend">
+              <span><i class="wsat-swatch" style="background:rgba(169,195,216,.75)"></i>Nubes altas tenues</span>
+              <span><i class="wsat-swatch" style="background:#DCE8F2"></i>Nubosidad densa del monzón</span>
+              <span><i class="wsat-swatch" style="background:#E53E3E"></i>Lluvia intensa / tormenta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wsat-alerts-col">
+          <div class="wsat-summary-bar">
+            <span class="wsat-summary-title">Estado de alertas en 7 regiones clave</span>
+            <span class="wsat-summary-count" data-wsat-summary="true">1 alerta · 4 avisos · 2 estable</span>
+          </div>
+
+          <div class="wsat-detail sev-warning" data-wsat-detail="true">
+            <div class="wsat-detail-head">
+              <div class="wsat-detail-title-wrap">
+                <h3 class="wsat-detail-name" data-wsat-detail-name="true">Koh Samui</h3>
+                <span class="wsat-sev-badge sev-warning" data-wsat-detail-sev="true">Alerta</span>
+              </div>
+              <span class="wsat-detail-temp" data-wsat-detail-temp="true">29°C</span>
+            </div>
+            <p class="wsat-alert-title" data-wsat-detail-title="true">Alerta TMD n.º 10: Fuerte oleaje en el Golfo (2–4 m) · barcas a puerto</p>
+            <p class="wsat-alert-body" data-wsat-detail-body="true">En tierra en Samui el día se mantuvo seco (estación TMD: 30,3/26,6 °C, 0,0 mm de lluvia). No obstante, sigue activa hasta el 29 dic. la alerta TMD n.º 10 por olas de 2–4 m en el Golfo abierto.</p>
+
+            <div class="wsat-metrics">
+              <div class="wsat-metric"><div class="wsat-metric-lbl">Nubosidad</div><div class="wsat-metric-val" data-wsat-m-cloud="true">58%</div></div>
+              <div class="wsat-metric"><div class="wsat-metric-lbl">Viento / Rachas</div><div class="wsat-metric-val" data-wsat-m-wind="true">14/38 km/h</div></div>
+              <div class="wsat-metric"><div class="wsat-metric-lbl">Lluvia</div><div class="wsat-metric-val" data-wsat-m-rain="true">10% · 0 mm</div></div>
+              <div class="wsat-metric"><div class="wsat-metric-lbl">Oleaje</div><div class="wsat-metric-val" data-wsat-m-wave="true">2.0 m</div></div>
+            </div>
+
+            <div class="wsat-safety">
+              <strong>Recomendación:</strong>
+              <span data-wsat-detail-tip="true">Evite excursiones en embarcaciones pequeñas hasta el 29 dic. y vigile la resaca en playas orientales (Chaweng/Lamai).</span>
+            </div>
+            <div class="wsat-detail-foot">
+              <a class="wsat-jump" data-wsat-jump="true" href="#koh-samui">Ir a la sección Koh Samui ↓</a>
+              <span class="wsat-hotline">Línea meteorológica TMD: 1182</span>
+            </div>
+          </div>
+
+          <div class="wsat-list"><button type="button" class="wsat-list-row" data-wsat-row="bangkok">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="bangkok" style="background:#2E8B57" aria-hidden="true"></span>
+        <span class="wsat-list-city">Bangkok</span>
+        <span class="wsat-list-text" data-wsat-row-title="bangkok">Despejado y seco (30°/20°C) · sin alertas</span>
+      </span>
+      <span class="wsat-list-right">
+        
+        <span class="wsat-sev-badge sev-normal" data-wsat-row-sev="bangkok">Estable</span>
+      </span>
+    </button><button type="button" class="wsat-list-row" data-wsat-row="pattaya">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="pattaya" style="background:#D9822B" aria-hidden="true"></span>
+        <span class="wsat-list-city">Pattaya</span>
+        <span class="wsat-list-text" data-wsat-row-title="pattaya">Aviso TMD n.º 10: Seco y despejado · precaución embarcaciones en el Golfo</span>
+      </span>
+      <span class="wsat-list-right">
+        <span class="wsat-list-wave" data-wsat-row-wave="pattaya">≈ 0.6 m</span>
+        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="pattaya">Aviso</span>
+      </span>
+    </button><button type="button" class="wsat-list-row is-active" data-wsat-row="koh-samui">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="koh-samui" style="background:#C82832" aria-hidden="true"></span>
+        <span class="wsat-list-city">Koh Samui</span>
+        <span class="wsat-list-text" data-wsat-row-title="koh-samui">Alerta TMD n.º 10: Fuerte oleaje en el Golfo (2–4 m) · barcas a puerto</span>
+      </span>
+      <span class="wsat-list-right">
+        <span class="wsat-list-wave" data-wsat-row-wave="koh-samui">≈ 2.0 m</span>
+        <span class="wsat-sev-badge sev-warning" data-wsat-row-sev="koh-samui">Alerta</span>
+      </span>
+    </button><button type="button" class="wsat-list-row" data-wsat-row="koh-chang">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="koh-chang" style="background:#D9822B" aria-hidden="true"></span>
+        <span class="wsat-list-city">Koh Chang</span>
+        <span class="wsat-list-text" data-wsat-row-title="koh-chang">Seco (0 % lluvia) · rachas NE de 43 km/h y precaución marítima</span>
+      </span>
+      <span class="wsat-list-right">
+        <span class="wsat-list-wave" data-wsat-row-wave="koh-chang">≈ 0.8 m</span>
+        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="koh-chang">Aviso</span>
+      </span>
+    </button><button type="button" class="wsat-list-row" data-wsat-row="phuket">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="phuket" style="background:#2E8B57" aria-hidden="true"></span>
+        <span class="wsat-list-city">Phuket</span>
+        <span class="wsat-list-text" data-wsat-row-title="phuket">Cálido (33°/25°C) · intervalos nubosos, mar de Andamán estable</span>
+      </span>
+      <span class="wsat-list-right">
+        <span class="wsat-list-wave" data-wsat-row-wave="phuket">≈ 0.8 m</span>
+        <span class="wsat-sev-badge sev-normal" data-wsat-row-sev="phuket">Estable</span>
+      </span>
+    </button><button type="button" class="wsat-list-row" data-wsat-row="chiang-mai">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="chiang-mai" style="background:#D9822B" aria-hidden="true"></span>
+        <span class="wsat-list-city">Chiang Mai</span>
+        <span class="wsat-list-text" data-wsat-row-title="chiang-mai">Aviso TMD n.º 10: Valle 29°/16°C claro · cumbres 4–12 °C (escarcha)</span>
+      </span>
+      <span class="wsat-list-right">
+        
+        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="chiang-mai">Aviso</span>
+      </span>
+    </button><button type="button" class="wsat-list-row" data-wsat-row="isaan">
+      <span class="wsat-list-left">
+        <span class="wsat-dot" data-wsat-row-dot="isaan" style="background:#D9822B" aria-hidden="true"></span>
+        <span class="wsat-list-city">Isaan</span>
+        <span class="wsat-list-text" data-wsat-row-title="isaan">Aviso TMD n.º 10: Noches frías y claras (10–13 °C) y aire seco</span>
+      </span>
+      <span class="wsat-list-right">
+        
+        <span class="wsat-sev-badge sev-advisory" data-wsat-row-sev="isaan">Aviso</span>
+      </span>
+    </button></div>
+          <p class="wsat-hint">Los datos externos en vivo (Open-Meteo y RainViewer) solo se cargan tras su clic.</p>
+        </div>
+      </div>
+      
+      <div class="whr-box" data-hourly-preview="true" data-hourly-city="bangkok" data-hourly-view="combined">
+        <div class="whr-head">
+          <div class="whr-head-left">
+            <span class="whr-kicker">⏱ Previsión 12 horas</span>
+            <span class="nav-sep" aria-hidden="true">·</span>
+            <span class="whr-title">Radar de lluvia y velocidad del viento por horas (Bangkok · Pattaya)</span>
+          </div>
+          <div class="whr-controls no-print">
+            <span class="whr-badge" data-whr-badge="true">28–29 dic. · 19:00–06:00 ICT</span>
+            <div class="whr-seg" role="tablist" aria-label="Radar de lluvia y velocidad del viento por horas (Bangkok · Pattaya)"><button type="button" role="tab" aria-selected="true" class="whr-city-btn is-active" data-whr-city="bangkok">Bangkok</button><button type="button" role="tab" aria-selected="false" class="whr-city-btn" data-whr-city="pattaya">Pattaya</button></div>
+            <div class="whr-seg-view" role="group" aria-label="Previsión 12 horas"><button type="button" aria-pressed="true" class="whr-view-btn is-active" data-whr-view="combined">Combinado</button><button type="button" aria-pressed="false" class="whr-view-btn" data-whr-view="rain">Radar lluvia</button><button type="button" aria-pressed="false" class="whr-view-btn" data-whr-view="wind">Viento y rachas</button></div>
+          </div>
+        </div>
+        <div class="whr-body">
+          <div class="whr-kpis">
+            <div class="whr-kpi"><div class="whr-kpi-lbl">Riesgo lluvia máx.</div><div class="whr-kpi-val is-rain" data-whr-kpi-rain="true">0% <span class="whr-kpi-sub">(19:00)</span></div></div>
+            <div class="whr-kpi"><div class="whr-kpi-lbl">Acumulado 12 h</div><div class="whr-kpi-val" data-whr-kpi-sum="true">0.0 mm</div></div>
+            <div class="whr-kpi"><div class="whr-kpi-lbl">Viento / Rachas máx.</div><div class="whr-kpi-val is-wind" data-whr-kpi-wind="true">6/16 km/h <span class="whr-kpi-sub">(19:00)</span></div></div>
+            <div class="whr-kpi"><div class="whr-kpi-lbl">Temperatura</div><div class="whr-kpi-val" data-whr-kpi-temp="true">20° – 26°C</div></div>
+          </div>
+          <div class="whr-chart-wrap">
+            <svg viewBox="0 0 960 142" role="img" aria-label="Previsión horaria de radar de lluvia y viento para Bangkok" class="whr-svg" data-whr-svg="true">
+              <line x1="36" y1="116" x2="920" y2="116" stroke="#DDD7C9" stroke-width="0.9" />
+        <text x="30" y="119.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">0</text>
+        <text x="926" y="119.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">0%</text><line x1="36" y1="66" x2="920" y2="66" stroke="#DDD7C9" stroke-width="0.9" stroke-dasharray="3 3" />
+        <text x="30" y="69.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">15</text>
+        <text x="926" y="69.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">50%</text><line x1="36" y1="16" x2="920" y2="16" stroke="#DDD7C9" stroke-width="0.9" stroke-dasharray="3 3" />
+        <text x="30" y="19.5" text-anchor="end" fill="#7A7165" font-size="10" font-family="monospace">30</text>
+        <text x="926" y="19.5" text-anchor="start" fill="#295B82" font-size="10" font-family="monospace">100%</text>
+              <line x1="36" y1="12" x2="36" y2="116" stroke="#161412" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.45" />
+              <rect x="18" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.85" stroke="#161412" stroke-width="1.1" /><rect x="98.4" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="178.7" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="259.1" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="339.5" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="419.8" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="500.20000000000005" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="580.5" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="660.9" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="741.3" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="821.6" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" /><rect x="902" y="114" width="36" height="2" fill="#B7C7D4" fill-opacity="0.42" />
+              <path d="M 36 62.7 L 116.4 69.3 L 196.7 69.3 L 277.1 72.7 L 357.5 72.7 L 437.8 72.7 L 518.2 92.7 L 598.5 99.3 L 678.9 99.3 L 759.3 96 L 839.6 92.7 L 920 92.7" fill="none" stroke="#B86B14" stroke-width="1.9" stroke-dasharray="5 3.5" stroke-linejoin="round" />
+              <path d="M 36 96 L 116.4 96 L 196.7 96 L 277.1 96 L 357.5 96 L 437.8 106 L 518.2 112.7 L 598.5 109.3 L 678.9 109.3 L 759.3 109.3 L 839.6 106 L 920 109.3" fill="none" stroke="#8B1E24" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="36" cy="62.7" r="4.4" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="36" cy="96" r="5.2" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="116.4" cy="69.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="116.4" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="196.7" cy="69.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="196.7" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="277.1" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="277.1" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="357.5" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="357.5" cy="96" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="437.8" cy="72.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="437.8" cy="106" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="518.2" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="518.2" cy="112.7" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="598.5" cy="99.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="598.5" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="678.9" cy="99.3" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="678.9" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="759.3" cy="96" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="759.3" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="839.6" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="839.6" cy="106" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" /><circle cx="920" cy="92.7" r="2.8" fill="#B86B14" stroke="#FCFBF8" stroke-width="1.1" />
+        <circle cx="920" cy="109.3" r="3.4" fill="#8B1E24" stroke="#FCFBF8" stroke-width="1.3" />
+              <text x="36" y="132" text-anchor="middle" fill="#161412" font-size="10" font-weight="700" font-family="monospace">19:00</text><text x="116.4" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">20:00</text><text x="196.7" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">21:00</text><text x="277.1" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">22:00</text><text x="357.5" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">23:00</text><text x="437.8" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">00:00</text><text x="518.2" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">01:00</text><text x="598.5" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">02:00</text><text x="678.9" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">03:00</text><text x="759.3" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">04:00</text><text x="839.6" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">05:00</text><text x="920" y="132" text-anchor="middle" fill="#6E665B" font-size="10" font-weight="400" font-family="monospace">06:00</text>
+            </svg>
+            <div class="whr-legend">
+              <span><i class="wsat-swatch" style="background:#2E6FA3"></i>Probabilidad de lluvia (%)</span>
+              <span><i style="width:12px;height:2px;background:#8B1E24;display:inline-block"></i>Viento medio (km/h)</span>
+              <span><i style="width:12px;border-top:2px dashed #B86B14;display:inline-block"></i>Rachas de viento (km/h)</span>
+            </div>
+          </div>
+          <div class="whr-slots" data-whr-slots="true"><button type="button" aria-pressed="true" class="whr-slot is-active" data-whr-slot="0">
+        <span class="whr-slot-hr">19:00</span>
+        <span class="whr-slot-t">26°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">6 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(166deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="1">
+        <span class="whr-slot-hr">20:00</span>
+        <span class="whr-slot-t">26°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">6 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(163deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="2">
+        <span class="whr-slot-hr">21:00</span>
+        <span class="whr-slot-t">25°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">6 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(161deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="3">
+        <span class="whr-slot-hr">22:00</span>
+        <span class="whr-slot-t">24°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">6 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(173deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="4">
+        <span class="whr-slot-hr">23:00</span>
+        <span class="whr-slot-t">24°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">6 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(176deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="5">
+        <span class="whr-slot-hr">00:00</span>
+        <span class="whr-slot-t">23°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">3 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(184deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="6">
+        <span class="whr-slot-hr">01:00</span>
+        <span class="whr-slot-t">22°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">1 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(164deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="7">
+        <span class="whr-slot-hr">02:00</span>
+        <span class="whr-slot-t">22°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">2 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(159deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="8">
+        <span class="whr-slot-hr">03:00</span>
+        <span class="whr-slot-t">21°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">2 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(175deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="9">
+        <span class="whr-slot-hr">04:00</span>
+        <span class="whr-slot-t">21°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">2 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(180deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="10">
+        <span class="whr-slot-hr">05:00</span>
+        <span class="whr-slot-t">20°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">3 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(180deg)">↑</span>
+      </button><button type="button" aria-pressed="false" class="whr-slot" data-whr-slot="11">
+        <span class="whr-slot-hr">06:00</span>
+        <span class="whr-slot-t">20°</span>
+        <span class="whr-slot-r">☂ 0%</span>
+        <span class="whr-slot-w">2 km/h</span>
+        <span class="whr-slot-dir" aria-hidden="true" style="transform:rotate(153deg)">↑</span>
+      </button></div>
+          <div class="whr-detail" data-whr-detail="true">
+            <div class="whr-detail-grp">
+              <span class="whr-detail-city">Bangkok · 19:00</span>
+              <span class="meta-mono">26°C</span>
+              <span><strong>Radar lluvia:</strong> 0% · 0.0 mm/h (Seco)</span>
+            </div>
+            <div class="whr-detail-grp">
+              <span><strong>Viento / Rachas:</strong> 6/16 km/h (Viento flojo)</span>
+              <span class="meta-mono">N (346°)</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div></div>
     </div>
   </section>
@@ -8695,6 +8702,12 @@
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
             var key = tab.getAttribute('data-service-tab');
+            if (key) selectDeskTab(key);
+          });
+        });
+        document.querySelectorAll('[data-open-service-tab]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var key = trigger.getAttribute('data-open-service-tab');
             if (key) selectDeskTab(key);
           });
         });

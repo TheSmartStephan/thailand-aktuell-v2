@@ -274,6 +274,8 @@ export interface ServiceDeskTabLabels {
   budgetTab: string;
   phrasesTab: string;
   embassiesTab: string;
+  weatherTab: string;
+  openWeatherStudioCta: string;
 }
 
 export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
@@ -282,42 +284,56 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     budgetTab: 'Reisekosten & Lebenshaltung',
     phrasesTab: 'Thai-Phrasen & Notfallkarte',
     embassiesTab: 'Botschaften & Konsulate',
+    weatherTab: 'Wetter-Studio (Satellit & Radar)',
+    openWeatherStudioCta: 'Satellit, Warnungen & 12-Std.-Radar im Service ↓',
   },
   th: {
     visaTab: 'คำนวณวีซ่าและรายงานตัว 90 วัน',
     budgetTab: 'คำนวณงบเที่ยวและค่าครองชีพ',
     phrasesTab: 'การ์ดประโยคฉุกเฉินและคำศัพท์ไทย',
     embassiesTab: 'สถานทูตและสถานกงสุล',
+    weatherTab: 'สตูดิโออากาศ (ดาวเทียมและเรดาร์)',
+    openWeatherStudioCta: 'ภาพดาวเทียม คำเตือน และเรดาร์ 12 ชม. (บริการ) ↓',
   },
   en: {
     visaTab: 'Visa & 90-Day Calculator',
     budgetTab: 'Trip & Living Cost Calculator',
     phrasesTab: 'Thai Phrases & Emergency Card',
     embassiesTab: 'Embassies & Consulates',
+    weatherTab: 'Weather Studio (Satellite & Radar)',
+    openWeatherStudioCta: 'Satellite, Alerts & 12h Radar in Service ↓',
   },
   ru: {
     visaTab: 'Калькулятор визы и 90 дней',
     budgetTab: 'Калькулятор бюджета и жизни',
     phrasesTab: 'Тайские фразы и экстренная карта',
     embassiesTab: 'Посольства и консульства',
+    weatherTab: 'Метеостудия (спутник и радар)',
+    openWeatherStudioCta: 'Спутник, предупреждения и радар 12 ч (Сервис) ↓',
   },
   zh: {
     visaTab: '签证与90天报到计算器',
     budgetTab: '泰国旅行与生活预算',
     phrasesTab: '泰语应急短语卡',
     embassiesTab: '使领馆地址查询',
+    weatherTab: '气象雷达与卫星预警',
+    openWeatherStudioCta: '卫星云图、预警与12小时雷达（服务区）↓',
   },
   fr: {
     visaTab: 'Calculateur Visa & 90 jours',
     budgetTab: 'Budget voyage & coût de la vie',
     phrasesTab: 'Phrases thaï & carte d’urgence',
     embassiesTab: 'Ambassades & consulats',
+    weatherTab: 'Studio Météo (Satellite & Radar)',
+    openWeatherStudioCta: 'Satellite, alertes & radar 12 h (Service) ↓',
   },
   es: {
     visaTab: 'Calculadora Visa y 90 días',
     budgetTab: 'Presupuesto de viaje y vida',
     phrasesTab: 'Frases en tailandés y emergencias',
     embassiesTab: 'Embajadas y consulados',
+    weatherTab: 'Estudio Meteorológico (Satélite y Radar)',
+    openWeatherStudioCta: 'Satélite, alertas y radar 12 h (Servicio) ↓',
   },
 };
 

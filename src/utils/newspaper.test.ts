@@ -3410,5 +3410,20 @@ test('hourly rain-radar and wind-speed preview for Bangkok and Pattaya computes 
     assert.match(html, /data-whr-view="wind"/, `${lang.code}: missing wind view toggle`);
     assert.match(html, /data-whr-svg="true"/, `${lang.code}: missing hourly SVG chart`);
     assert.equal((html.match(/data-whr-slot="\d+"/g) ?? []).length, 12, `${lang.code}: expected 12 hourly slot buttons`);
+
+    // Option 2 layout: compact 12-region strip at top with Service Desk jump CTA; Weather Studio inside Service Desk tab
+    assert.ok(SERVICE_DESK_TAB_LABELS[lang.code].weatherTab.length > 4, `${lang.code}: missing weatherTab label`);
+    assert.ok(SERVICE_DESK_TAB_LABELS[lang.code].openWeatherStudioCta.length > 6, `${lang.code}: missing openWeatherStudioCta label`);
+    assert.match(html, /data-open-service-tab="weather"/, `${lang.code}: missing front-weather jump link to Service Desk weather tab`);
+    assert.match(html, /data-service-tab="weather"/, `${lang.code}: missing weather tab in Service Desk`);
+    assert.match(html, /data-service-panel="weather"/, `${lang.code}: missing weather panel in Service Desk`);
+    const mainEndIdx = html.indexOf('</main>');
+    const serviceIdx = html.indexOf('id="servicebox"');
+    const satIdx = html.indexOf('data-weather-satellite="true"');
+    const hourlyIdx = html.indexOf('data-hourly-preview="true"');
+    assert.ok(
+      mainEndIdx > 0 && serviceIdx > mainEndIdx && satIdx > serviceIdx && hourlyIdx > satIdx,
+      `${lang.code}: Weather Studio (satellite + hourly radar) must render inside #servicebox below <main>, keeping the front weather strip compact`
+    );
   }
 });

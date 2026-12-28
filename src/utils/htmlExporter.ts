@@ -106,6 +106,7 @@ import {
   buildWeatherSatelliteRuntimeScript,
   buildWeatherSatelliteStyles,
 } from './staticWeatherSatellite';
+import { SERVICE_DESK_TAB_LABELS } from './thailandBudgetCalculator';
 
 function escapeHtml(str: string): string {
   return str
@@ -1403,14 +1404,18 @@ ${hreflangLinksHtml}
     .front-digest-headline { margin:0; font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.32; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .front-digest-link:hover .front-digest-headline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
     .front-weather { padding:12px 16px; margin:14px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
-    .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
     .front-weather-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
+    .front-weather-studio-cta { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border:1px solid rgba(139,30,36,0.5); background:var(--paper); color:var(--accent); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-decoration:none; }
+    .front-weather-studio-cta:hover { background:var(--accent); border-color:var(--accent); color:#F8F5EE; }
     .front-weather-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--rule); }
     .weather-cell { background:var(--tint); padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between; }
     .weather-city { font-weight:700; font-size:12.5px; }
     .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; margin-top:3px; }
     .weather-desc { font-size:11px; color:var(--muted); line-height:1.3; margin-top:2px; }
     .front-forecast-band { margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); }
+    .ta-desk-panel .front-forecast-band { margin-top:12px; margin-bottom:12px; padding-top:0; border-top:0; }
     .front-forecast-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-bottom:8px; }
     .front-forecast-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
     .front-forecast-cities { font-size:12px; font-weight:600; color:var(--ink); }
@@ -2267,12 +2272,13 @@ ${
 
     <section class="front-weather" aria-label="${escapeHtml(ui.frontWeatherHeading)}">
       <div class="front-weather-head">
-        <h2>${escapeHtml(ui.frontWeatherHeading)}</h2>
-        <span class="meta-mono">${escapeHtml(ui.frontWeatherSubheading)}</span>
+        <div class="front-weather-head-left">
+          <h2>${escapeHtml(ui.frontWeatherHeading)}</h2>
+          <span class="meta-mono">${escapeHtml(ui.frontWeatherSubheading)}</span>
+        </div>
+        <a href="#servicebox" class="front-weather-studio-cta no-print" data-open-service-tab="weather" data-testid="front-weather-studio-link">🛰 ${escapeHtml(SERVICE_DESK_TAB_LABELS[edition.lang].openWeatherStudioCta)}</a>
       </div>
       <div class="front-weather-grid">${frontWeatherHtml}</div>
-      ${frontForecastHtml}
-      ${buildWeatherSatelliteHtml(edition.lang)}
     </section>
 
     <main>
@@ -2284,7 +2290,7 @@ ${
       ${rubricsHtml}
     </main>
 
-    ${buildThailandServiceBoxHtml(edition.lang, false)}
+    ${buildThailandServiceBoxHtml(edition.lang, false, `${frontForecastHtml}${buildWeatherSatelliteHtml(edition.lang)}`)}
     ${buildDailyQuizHtml(edition.lang, edition, { issueSlug: currentIssueSlug })}
     ${buildSubscribeRssBoxHtml(edition.lang, feedPrefix, false)}
     ${buildConsentAdSlotHtml(edition.lang, 'editionBottom')}

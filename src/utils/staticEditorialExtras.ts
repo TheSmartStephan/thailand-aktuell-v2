@@ -514,7 +514,11 @@ export function buildPwaModalAndOfflineBannerHtml(
   <div id="ta-offline-banner" class="ta-pwa-offline no-print" role="status" aria-live="polite" hidden>${esc(labels.offlineBanner)}</div>`;
 }
 
-export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = false): string {
+export function buildThailandServiceBoxHtml(
+  lang: LangCode,
+  compact: boolean = false,
+  weatherStudioHtml: string = ''
+): string {
   const data = THAILAND_SERVICE_BOX[lang];
   const renderList = (items: typeof data.holidays) =>
     `<ul class="ta-service-list">${items
@@ -883,17 +887,20 @@ export function buildThailandServiceBoxHtml(lang: LangCode, compact: boolean = f
       <p class="ta-visa-disclaimer">${esc(embassyCopy.disclaimer)}</p>
     </div>`;
 
+  const hasWeatherTab = !compact && weatherStudioHtml.trim().length > 0;
   const serviceDeskHtml = `<div class="ta-desk-wrap no-print" data-service-desk="true">
       <div class="ta-desk-tabs" role="tablist" aria-label="${esc(data.heading)}" data-testid="service-desk-tabs">
         <button type="button" role="tab" aria-selected="true" class="ta-desk-tab is-active" data-service-tab="visa" data-testid="service-tab-visa">${esc(tabCopy.visaTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="budget" data-testid="service-tab-budget">${esc(tabCopy.budgetTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">${esc(tabCopy.phrasesTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">${esc(tabCopy.embassiesTab)}</button>
+        ${hasWeatherTab ? `<button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="weather" data-testid="service-tab-weather">🛰 ${esc(tabCopy.weatherTab)}</button>` : ''}
       </div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="visa">${visaCalcHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="budget" hidden>${budgetCalcHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="phrases" hidden>${phraseCardHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="embassies" hidden>${embassyDirectoryHtml}</div>
+      ${hasWeatherTab ? `<div class="ta-desk-panel" role="tabpanel" data-service-panel="weather" data-testid="weather-studio-panel" hidden>${weatherStudioHtml}</div>` : ''}
     </div>`;
 
   return `<section class="ta-service-box" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box">
@@ -1553,6 +1560,12 @@ export function buildStaticExtrasRuntimeScript(
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
             var key = tab.getAttribute('data-service-tab');
+            if (key) selectDeskTab(key);
+          });
+        });
+        document.querySelectorAll('[data-open-service-tab]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var key = trigger.getAttribute('data-open-service-tab');
             if (key) selectDeskTab(key);
           });
         });

@@ -27,7 +27,7 @@ import { FrontPageWeatherStrip } from './components/WeatherWidgets';
 import { MarketsWidget } from './components/MarketsWidget';
 import { EditorialCartoon } from './components/EditorialCartoon';
 import { RubricSection } from './components/RubricSection';
-import { ThailandServiceBox } from './components/ThailandServiceBox';
+import { ThailandServiceBox, type ServiceDeskTab } from './components/ThailandServiceBox';
 import { DailyQuizWidget } from './components/DailyQuizWidget';
 import { ConsentAdSlot } from './components/ConsentAdSlot';
 import { SubscribeRssBox } from './components/SubscribeRssBox';
@@ -129,6 +129,10 @@ export default function App() {
     loadMyThailandPrefs()
   );
   const [mapDrawerOpen, setMapDrawerOpen] = useState<boolean>(false);
+  const [serviceTabRequest, setServiceTabRequest] = useState<{
+    tab: ServiceDeskTab;
+    nonce: number;
+  } | null>(null);
   const [briefingDrawerOpen, setBriefingDrawerOpen] = useState<boolean>(false);
   const [briefingMode, setBriefingMode] = useState<BriefingQueueMode>('briefing');
   const [readingPrefs, setReadingPrefs] = useState<ReadingPreferences>(() => loadReadingPrefs());
@@ -835,9 +839,14 @@ export default function App() {
             <FrontPageWeatherStrip
               ui={ui}
               cities={edition.frontWeatherCities}
-              forecasts={extractFrontPageCityForecasts(edition)}
               lang={activeLang}
-              onJumpToRubric={handleJumpFromMap}
+              onOpenWeatherStudio={() => {
+                setServiceTabRequest({ tab: 'weather', nonce: Date.now() });
+                window.setTimeout(() => {
+                  const el = document.getElementById('servicebox');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 40);
+              }}
             />
           </>
         )}
@@ -920,8 +929,14 @@ export default function App() {
           )}
         </main>
 
-        {/* Thailand Practical Service Box: Holidays, Visas & Emergency Numbers */}
-        <ThailandServiceBox activeLang={activeLang} />
+        {/* Thailand Practical Service Box: Holidays, Visas, Emergency Numbers & Weather Studio */}
+        <ThailandServiceBox
+          activeLang={activeLang}
+          forecasts={extractFrontPageCityForecasts(edition)}
+          forecastLabel={ui.forecastLabel}
+          onJumpToRubric={handleJumpFromMap}
+          requestedTab={serviceTabRequest}
+        />
 
         {/* Interactive Daily Edition Quiz */}
         <DailyQuizWidget

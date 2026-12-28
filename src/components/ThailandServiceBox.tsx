@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Building2,
   Calendar,
@@ -11,6 +11,7 @@ import {
   MessageSquareText,
   PhoneCall,
   RotateCcw,
+  Satellite,
   Search,
   Volume2,
   Wallet,
@@ -19,6 +20,9 @@ import {
 import { THAILAND_SERVICE_BOX } from '../data/editorialExtras';
 import { THAI_MARKET_DATA } from '../data/marketWeather';
 import type { LangCode } from '../data/types';
+import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
+import { WeatherSatellitePanel } from './WeatherSatellitePanel';
+import { FrontPageCityForecastBand } from './WeatherWidgets';
 import {
   EMBASSY_CITY_IDS,
   EMBASSY_COUNTRY_CODES,
@@ -62,10 +66,14 @@ import {
   type VisaCalcMode,
 } from '../utils/visaCalculator';
 
-type ServiceDeskTab = 'visa' | 'budget' | 'phrases' | 'embassies';
+export type ServiceDeskTab = 'visa' | 'budget' | 'phrases' | 'embassies' | 'weather';
 
 interface ThailandServiceBoxProps {
   activeLang: LangCode;
+  forecasts?: FrontPageCityForecast[];
+  forecastLabel?: string;
+  onJumpToRubric?: (rubricId: string) => void;
+  requestedTab?: { tab: ServiceDeskTab; nonce: number } | null;
 }
 
 function VisaDeadlineCalculator({ activeLang }: { activeLang: LangCode }) {
@@ -791,10 +799,22 @@ function EmbassyDirectoryPanel({ activeLang }: { activeLang: LangCode }) {
   );
 }
 
-export function ThailandServiceBox({ activeLang }: ThailandServiceBoxProps) {
+export function ThailandServiceBox({
+  activeLang,
+  forecasts = [],
+  forecastLabel = '',
+  onJumpToRubric,
+  requestedTab = null,
+}: ThailandServiceBoxProps) {
   const data = THAILAND_SERVICE_BOX[activeLang];
   const tabLabels = SERVICE_DESK_TAB_LABELS[activeLang];
   const [activeTab, setActiveTab] = useState<ServiceDeskTab>('visa');
+
+  useEffect(() => {
+    if (requestedTab?.tab) {
+      setActiveTab(requestedTab.tab);
+    }
+  }, [requestedTab]);
 
   return (
     <section
@@ -876,7 +896,7 @@ export function ThailandServiceBox({ activeLang }: ThailandServiceBoxProps) {
         </div>
       </div>
 
-      {/* Compact 3-Tab Interactive Newspaper Service Desk */}
+      {/* Compact 5-Tab Interactive Newspaper Service Desk */}
       <div className="no-print mt-6 pt-5 border-t border-[#CBC4B6]">
         <div
           role="tablist"
@@ -890,6 +910,7 @@ export function ThailandServiceBox({ activeLang }: ThailandServiceBoxProps) {
               { id: 'budget', label: tabLabels.budgetTab, icon: Wallet },
               { id: 'phrases', label: tabLabels.phrasesTab, icon: MessageSquareText },
               { id: 'embassies', label: tabLabels.embassiesTab, icon: Building2 },
+              { id: 'weather', label: tabLabels.weatherTab, icon: Satellite },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const selected = activeTab === id;
@@ -918,6 +939,12 @@ export function ThailandServiceBox({ activeLang }: ThailandServiceBoxProps) {
         {activeTab === 'budget' && <ThailandBudgetCalculator activeLang={activeLang} />}
         {activeTab === 'phrases' && <ThaiPhraseCard activeLang={activeLang} />}
         {activeTab === 'embassies' && <EmbassyDirectoryPanel activeLang={activeLang} />}
+        {activeTab === 'weather' && (
+          <div data-testid="weather-studio-panel" className="pt-4">
+            <FrontPageCityForecastBand forecasts={forecasts} forecastLabel={forecastLabel} />
+            <WeatherSatellitePanel lang={activeLang} onJumpToRubric={onJumpToRubric} />
+          </div>
+        )}
       </div>
     </section>
   );

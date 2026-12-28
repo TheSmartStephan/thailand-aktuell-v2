@@ -1749,6 +1749,12 @@
             if (key) selectDeskTab(key);
           });
         });
+        document.querySelectorAll('[data-open-service-tab]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var key = trigger.getAttribute('data-open-service-tab');
+            if (key) selectDeskTab(key);
+          });
+        });
       });
 
       var budgetRoots = document.querySelectorAll('[data-budget-calc="true"]');
