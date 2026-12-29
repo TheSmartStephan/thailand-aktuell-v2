@@ -16,7 +16,7 @@ import {
   type NewspaperEdition,
 } from '../data/types';
 
-export const CURRENT_ISSUE_ISO_DATE = '2026-12-28';
+export const CURRENT_ISSUE_ISO_DATE = '2026-12-29';
 export const ARTICLE_PAGES_DIR = 'artikel';
 
 export const OG_LOCALES: Record<LangCode, string> = {
@@ -27,6 +27,7 @@ export const OG_LOCALES: Record<LangCode, string> = {
   zh: 'zh_CN',
   fr: 'fr_FR',
   es: 'es_ES',
+  it: 'it_IT',
 };
 
 function cleanText(input: string): string {
@@ -82,7 +83,7 @@ const DE_HEADLINE_BY_ARTICLE_ID: ReadonlyMap<string, string> = (() => {
 
 /**
  * Returns a deterministic, cross-language ASCII base slug for an article
- * (e.g. `bkk-1-sterne-in-8k-schaerfe-ueber-ekkamai`), so all 7 languages share
+ * (e.g. `bkk-1-sterne-in-8k-schaerfe-ueber-ekkamai`), so all 8 languages share
  * the same base path for clean `hreflang` cross-linking.
  */
 export function getArticleBaseSlug(articleId: string, canonicalHeadline?: string): string {

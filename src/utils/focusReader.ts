@@ -186,6 +186,27 @@ export const FOCUS_READER_UI_LABELS: Record<LangCode, FocusReaderUiLabels> = {
     jumpToPaperLabel: 'Ver en el periódico',
     allReadMessage: 'Todos los artículos de esta edición leídos',
   },
+  it: {
+    openFocusButtonLabel: 'Focus',
+    openFocusAria: (h) => `Apri in modalità lettura senza distrazioni: ${h}`,
+    toolbarProgressLabel: (r, t) => `${r}/${t} letti`,
+    toolbarOpenFocusTitle: 'Apri il prossimo articolo non letto in modalità Focus',
+    toolbarOpenFocusAria: (r, t) =>
+      `Avanzamento lettura: ${r} di ${t} articoli letti — apri modalità Focus`,
+    modalAriaLabel: 'Modalità lettura Focus',
+    closeLabel: 'Chiudi',
+    articleCounterLabel: (c, t) => `Articolo ${c} di ${t}`,
+    prevArticleLabel: 'Articolo precedente',
+    nextArticleLabel: 'Articolo successivo',
+    markReadLabel: 'Segna come letto',
+    markedReadLabel: 'Letto',
+    markUnreadAria: (h) => `Segna come non letto: ${h}`,
+    markReadAria: (h) => `Segna come letto: ${h}`,
+    readBadgeLabel: 'Letto',
+    keyboardHint: 'Tastiera: ← / → sfoglia articoli · Esc chiudi',
+    jumpToPaperLabel: 'Mostra nel giornale',
+    allReadMessage: 'Tutti gli articoli di questa edizione sono stati letti',
+  },
 };
 
 interface StorageLike {

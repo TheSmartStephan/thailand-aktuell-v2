@@ -32,6 +32,7 @@ import {
   buildSitemapXml,
   type SitemapArticleGroup,
 } from './seoFeeds';
+import type { BreakingTickerConfig } from './breakingNewsTicker';
 
 export type ArchivedIssueMeta = PublishedIssueEntry;
 
@@ -39,6 +40,7 @@ export interface ArchiveSyncOptions {
   issueNumber?: number;
   slug?: string;
   dateLine?: string;
+  breakingTicker?: BreakingTickerConfig;
 }
 
 export interface ArchiveSyncResult {
@@ -395,13 +397,13 @@ export function buildLatestIssueRedirectHtml(issues: ArchivedIssueMeta[]): strin
   <script>
     (function () {
       var fallbackTarget = ${JSON.stringify(target)};
-      var allowedPattern = /^ausgabe-\\d+\\/thailand-aktuell-(?:de|th|en|ru|zh|fr|es)\\.html$/;
+      var allowedPattern = /^ausgabe-\\d+\\/thailand-aktuell-(?:de|th|en|ru|zh|fr|es|it)\\.html$/;
       var redirected = false;
       function pickRequestedLang() {
         try {
           var params = new URLSearchParams(window.location.search);
           var lang = (params.get('lang') || '').toLowerCase();
-          return /^(?:de|th|en|ru|zh|fr|es)$/.test(lang) ? lang : 'de';
+          return /^(?:de|th|en|ru|zh|fr|es|it)$/.test(lang) ? lang : 'de';
         } catch (e) {
           return 'de';
         }
@@ -553,7 +555,7 @@ export function buildArchiveNavScript(latestIssue: ArchivedIssueMeta): string {
   function detectLang(navObj) {
     var attr = (document.documentElement.getAttribute('data-edition-lang') || (document.body && document.body.getAttribute('data-active-lang')) || '').toLowerCase();
     if (navObj.byLang[attr]) return attr;
-    var m = (window.location.pathname || '').match(/thailand-aktuell-(de|th|en|ru|zh|fr|es)\\.html/i);
+    var m = (window.location.pathname || '').match(/thailand-aktuell-(de|th|en|ru|zh|fr|es|it)\\.html/i);
     if (m && navObj.byLang[m[1].toLowerCase()]) return m[1].toLowerCase();
     return 'de';
   }
@@ -1511,7 +1513,7 @@ export function syncCurrentIssueArchive(
   // Write shared-media.js inside ausgaben/ausgabe-N/
   fs.writeFileSync(
     path.join(issueDir, 'shared-media.js'),
-    buildSharedMediaScript(staticImages, videoUrl),
+    buildSharedMediaScript(staticImages, videoUrl, options.breakingTicker),
     'utf8'
   );
 
@@ -1548,6 +1550,7 @@ export function syncCurrentIssueArchive(
       archivedIssues,
       linkContext: 'archive-issue',
       currentIssueSlug: slug,
+      breakingTicker: options.breakingTicker,
       currentIssueNumber: issueNumber,
     });
     fs.writeFileSync(path.join(issueDir, `thailand-aktuell-${lang.code}.html`), html, 'utf8');
@@ -1598,7 +1601,7 @@ export function syncCurrentIssueArchive(
     const byBaseSlug = new Map<string, Set<LangCode>>();
     const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
     for (const file of files) {
-      const m = file.match(/^(.+)-(de|th|en|ru|zh|fr|es)\.html$/);
+      const m = file.match(/^(.+)-(de|th|en|ru|zh|fr|es|it)\.html$/);
       if (!m) continue;
       const baseSlug = m[1];
       const langCode = m[2] as LangCode;

@@ -148,13 +148,23 @@ export const ARCHIVE_RUBRIC_LABELS: Record<LangCode, Record<RubricId, string>> =
     'chiang-mai': 'CHIANG MAI',
     isaan: 'ISAAN',
   },
+  it: {
+    ueberregional: 'THAILANDIA NAZIONALE',
+    bangkok: 'BANGKOK',
+    pattaya: 'PATTAYA',
+    'koh-samui': 'KOH SAMUI',
+    'koh-chang': 'KOH CHANG',
+    phuket: 'PHUKET',
+    'chiang-mai': 'CHIANG MAI',
+    isaan: 'ISAAN',
+  },
 };
 
 export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   de: {
     navLabel: 'Archiv',
     heading: 'Bisher erschienene Ausgaben',
-    subheading: 'Alle Ausgaben von THAILAND AKTUELL im Überblick — direkt verlinkt in allen sieben Sprachausgaben',
+    subheading: 'Alle Ausgaben von THAILAND AKTUELL im Überblick — direkt verlinkt in allen acht Sprachausgaben',
     currentBadge: 'Aktuelle Ausgabe',
     languagesLabel: 'Sprachausgaben',
     allArchiveLink: 'Vollständiges Archiv öffnen',
@@ -180,7 +190,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   th: {
     navLabel: 'คลังฉบับย้อนหลัง',
     heading: 'ฉบับที่เผยแพร่แล้วทั้งหมด',
-    subheading: 'รวมทุกฉบับของ THAILAND AKTUELL พร้อมลิงก์อ่านตรงครบทั้ง 7 ภาษา',
+    subheading: 'รวมทุกฉบับของ THAILAND AKTUELL พร้อมลิงก์อ่านตรงครบทั้ง 8 ภาษา',
     currentBadge: 'ฉบับปัจจุบัน',
     languagesLabel: 'ฉบับภาษาต่าง ๆ',
     allArchiveLink: 'เปิดคลังฉบับทั้งหมด',
@@ -205,7 +215,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   en: {
     navLabel: 'Archive',
     heading: 'Previously Published Issues',
-    subheading: 'Browse all archived issues of THAILAND AKTUELL — directly linked across all seven language editions',
+    subheading: 'Browse all archived issues of THAILAND AKTUELL — directly linked across all eight language editions',
     currentBadge: 'Current Issue',
     languagesLabel: 'Language Editions',
     allArchiveLink: 'Open Full Archive',
@@ -231,7 +241,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   ru: {
     navLabel: 'Архив',
     heading: 'Вышедшие выпуски',
-    subheading: 'Все опубликованные выпуски THAILAND AKTUELL — прямые ссылки на все семь языковых версий',
+    subheading: 'Все опубликованные выпуски THAILAND AKTUELL — прямые ссылки на все восемь языковых версий',
     currentBadge: 'Текущий выпуск',
     languagesLabel: 'Языковые версии',
     allArchiveLink: 'Открыть полный архив',
@@ -259,7 +269,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   zh: {
     navLabel: '往期存档',
     heading: '已发行各期报纸',
-    subheading: '浏览《THAILAND AKTUELL》历期存档 — 直达全部七种语言版本',
+    subheading: '浏览《THAILAND AKTUELL》历期存档 — 直达全部八种语言版本',
     currentBadge: '当前期',
     languagesLabel: '各语言版本',
     allArchiveLink: '查看完整存档',
@@ -284,7 +294,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   fr: {
     navLabel: 'Archives',
     heading: 'Éditions publiées',
-    subheading: 'Toutes les éditions archivées de THAILAND AKTUELL — liens directs vers les sept versions linguistiques',
+    subheading: 'Toutes les éditions archivées de THAILAND AKTUELL — liens directs vers les huit versions linguistiques',
     currentBadge: 'Édition actuelle',
     languagesLabel: 'Versions linguistiques',
     allArchiveLink: 'Ouvrir les archives complètes',
@@ -310,7 +320,7 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
   es: {
     navLabel: 'Archivo',
     heading: 'Ediciones publicadas',
-    subheading: 'Todas las ediciones archivadas de THAILAND AKTUELL — enlazadas directamente en los siete idiomas',
+    subheading: 'Todas las ediciones archivadas de THAILAND AKTUELL — enlazadas directamente en los ocho idiomas',
     currentBadge: 'Edición actual',
     languagesLabel: 'Ediciones por idioma',
     allArchiveLink: 'Abrir archivo completo',
@@ -332,6 +342,32 @@ export const ARCHIVE_LABELS: Record<LangCode, ArchiveSectionLabels> = {
     archivedIssueTag: 'Edición archivada',
     backToCurrentIssueLabel: (num) => `Volver a la edición actual (n.º ${num})`,
     allIssuesShortLabel: 'Todas las ediciones',
+  },
+  it: {
+    navLabel: 'Archivio',
+    heading: 'Edizioni pubblicate',
+    subheading: 'Tutte le edizioni archiviate di THAILAND AKTUELL — collegate direttamente in tutte e otto le lingue',
+    currentBadge: 'Edizione attuale',
+    languagesLabel: 'Edizioni linguistiche',
+    allArchiveLink: 'Apri archivio completo',
+    issueCountLabel: (count) => `${count} ${count === 1 ? 'edizione' : 'edizioni'}`,
+    filteredCountLabel: (visible, total) =>
+      visible === total ? `${total} ${total === 1 ? 'edizione' : 'edizioni'}` : `${visible} di ${total} edizioni`,
+    searchLabel: 'Cerca',
+    searchPlaceholder: 'Cerca titolo, parola chiave o data…',
+    dateFilterLabel: 'Data',
+    allDatesOption: 'Tutte le date',
+    rubricFilterLabel: 'Sezione',
+    allRubricsOption: 'Tutte le sezioni',
+    resetFiltersLabel: 'Reimposta filtri',
+    noResultsHeading: 'Nessuna edizione trovata',
+    noResultsBody: 'Nessuna edizione in archivio corrisponde alla combinazione di ricerca, data e sezione selezionata.',
+    rubricArticlesHeading: (rubricName) => `Articoli in ${rubricName}`,
+    matchingArticlesHeading: 'Articoli corrispondenti in questa edizione',
+    openRubricLabel: 'Vai alla sezione',
+    archivedIssueTag: 'Edizione archiviata',
+    backToCurrentIssueLabel: (num) => `Torna all’edizione attuale (n. ${num})`,
+    allIssuesShortLabel: 'Tutte le edizioni',
   },
 };
 
@@ -357,6 +393,18 @@ const MONTH_NAME_TO_NUMBER: Record<string, string> = {
   november: '11',
   dezember: '12',
   december: '12',
+  gennaio: '01',
+  febbraio: '02',
+  marzo: '03',
+  aprile: '04',
+  maggio: '05',
+  giugno: '06',
+  luglio: '07',
+  agosto: '08',
+  settembre: '09',
+  ottobre: '10',
+  novembre: '11',
+  dicembre: '12',
 };
 
 /**
@@ -414,13 +462,123 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 17,
+    slug: 'ausgabe-17',
+    isoDate: '2026-12-29',
+    dateLine: 'Dienstag, 29. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 17 · Dienstag, 29. Dezember 2026',
+    leadHeadline: 'Start der „Sieben gefährlichen Tage“: Hochalarm auf Thailands Straßen – bis zwei Jahre Haft für Wiederholungs-Alkoholsünder',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 17',
+        dateLine: 'Dienstag, 29. Dezember 2026',
+        leadHeadline: 'Start der „Sieben gefährlichen Tage“: Hochalarm auf Thailands Straßen – bis zwei Jahre Haft für Wiederholungs-Alkoholsünder',
+        rubricHeadlines: {
+          ueberregional: [
+            'Start der „Sieben gefährlichen Tage“: Hochalarm auf Thailands Straßen – bis zwei Jahre Haft für Wiederholungs-Alkoholsünder',
+            '31,07 Millionen Gäste und Börsen-Endspurt: TAT setzt auf „Festival Economy“, SET-Index springt auf 1.484,52 Punkte',
+            'Außenminister Sihasak warnt vor Gewalt gegen Kuba – während Guilin-Gespräche nach Grenzfrieden suchen',
+            'Skurrile Sushi-Theorie im Senat sorgt für Spott – während 25 suspendierte Senatoren das Oberhaus lähmen',
+            'Kältefront mildert sich leicht, aber Golf tobt weiter: Behörden warnen vor 3-Meter-Wellen, rohem Schweinefleisch und Bränden',
+          ],
+          bangkok: [
+            'Doppel-Countdown am Wat Arun und in Ayutthaya: Hauptstadt schaltet mit Sicherheitszonen und Nacht-ÖPNV in den Silvester-Takt',
+            'Aufatmen nach Tuk-Tuk-Unfall: Vermisster indischer Urlauber wohlbehalten in Bangkoker Klinik gefunden',
+            'Morgennebel bei 19 Grad und schwacher Nordostwind: Feinstaub-Werte in Bangkok schwanken vor dem Jahreswechsel',
+            'Brandschutz-Kontrollen vor Silvester: Behörden prüfen Fluchtwege, Feuerlöscher und Pyrotechnik in Clubs und Rooftop-Bars',
+            'Abreise-Höhepunkt an Mo Chit, Ekkamai und Suvarnabhumi – ab morgen senken PTT und Bangchak Sprit um einen Baht',
+          ],
+          pattaya: [
+            'Auftakt für „Pattaya Countdown 2027“: Dreitägiges Strand-Festival an der Beach Road startet mit Bühnen, Musik und Absperrungen',
+            'Razzia in Luxusvilla in Huay Yai: Einwanderungspolizei hebt illegales Callcenter mit fünf Südkoreanern aus',
+            'Nach Stöckelschuh-Eklat auf offener Straße: Deutscher Urlauber versorgt – Polizei prüft widersprüchliche Aussagen',
+            'Ermittlungen nach tödlichen Weihnachtsschüssen in Nong Prue: Schwager des getöteten Finnen bleibt in Untersuchungshaft',
+            '31 Grad Sonne trotz Golf-Warnung: Koh-Larn-Fähren nach Schnellboot-Stopp unter verschärfter Wind- und Wellenaufsicht',
+          ],
+          'koh-samui': [
+            'Doppeldecker-Touristenbus verunglückt auf Highway 41: 45 Urlauber auf dem Weg nach Koh Samui – elf Ausländer leicht verletzt',
+            'Starker Nordostmonsun im Golf: TMD belässt 2-bis-3-Meter-Wellenwarnung und Kleinboot-Stopp bis Dienstagabend aktiv',
+            'Menschenhandels-Ermittlungen im Süden ausgeweitet: Polizei bestätigt Verstrickung von Beamten zwischen Krabi und Koh Tao',
+            'Nominee-Kontrollen auf Koh Samui laufen 2027 weiter: Behörden nehmen Luxusvillen mit Strohmann-Firmen ins Visier',
+            'Silvester-Vorfreude trotz rauer See: Samuis Hotels setzen auf geschützte Buchten, Gala-Menüs und Entspannung ab 30. Dezember',
+          ],
+          'koh-chang': [
+            'Bis zu 1,5 Kilometer Blechschlange am Pier Ao Thammachat: Neujahrs-Ansturm zwingt Koh-Chang-Fähren in den Dauerbetrieb',
+            'Keine schnelle Öffnung bei Ban Hat Lek: Premier Anutin bremst Hoffnungen an der Kambodscha-Grenze trotz Handelsdruck',
+            'Hochbetrieb am Laem Sok Pier: Fähren nach Koh Kood und Koh Mak fast ausgebucht – schärfere Schwimmwesten-Checks',
+            'Kontrast in Trat: Während der Grenzhandel ruht, spülen zehntausende Pkw-Urlauber Umsätze in Obst- und Fischmärkte',
+            '30 Grad und trockene Ostbrise auf den Inseln: White Sand Beach und Kai Bae starten windgeschützt in die Silvestertage',
+          ],
+          phuket: [
+            'Schwarzer Montag auf Phuket: Tourist stirbt nach Rettung am Karon Beach, Todesfall in Rawai-Pool und elf Verletzte bei Pickup-Überschlag',
+            'Zugriff auf Phuket: Einwanderungspolizei fasst 25-jährigen Dänen mit Haftbefehl aus der Heimat und entzieht Visum',
+            'Cannabis-Razzien auf der Ferieninsel: Drei Betreiber wegen fehlender oder widerrufener Genehmigungen festgenommen',
+            'Zechpreller-Appell in Phukets Altstadt: Gastronom bittet ausländische Gäste öffentlich um Begleichung offener Rechnungen',
+            'Großübung bei Central Phuket: Polizei Wichit probt Feueralarm und Evakuierung vor Silvester bei 33 Grad Andamanen-Sonne',
+          ],
+          'chiang-mai': [
+            '„Feuerball“-Rätsel über Chiang Mai gelöst: NARIT-Astronomen identifizieren leuchtenden Streifen als Flugzeug-Kondensstreifen',
+            '„Glow Countdown“ am One Nimman und Altstadt-Meilen: Chiang Mai feiert fünf Tage lang ins Jahr 2027',
+            'Mahnung nach tödlicher Kollision am Doi Inthanon: Parkverwaltung und Polizei appellieren nach KM40-Unfall an Tempodisziplin',
+            'Morgennebel bei 15 Grad im Tal, 4 bis 12 Grad auf den Gipfeln: Nordthailands Kältefront wird tagsüber spürbar milder',
+            'Klare Winterluft statt Smog: Familien und Kaffeeliebhaber genießen glasklare Fernsicht in Chiang Mai und Chiang Rai',
+          ],
+          isaan: [
+            'Stau-Alarm auf der mautfreien M6 bei Pak Chong: Polizei warnt E-Auto-Fahrer nach mehreren Pannen mit leerem Akku',
+            'Abschied nach 26 Jahren: „The Mall Korat“ schließt am 19. Januar 2027 – während Korat an vier Plätzen Silvester feiert',
+            'Kälteschock und Jahrtausend-Fund in Korat: Zehn Tonnen Zuchtfische verenden am Lam-Chae-Damm, 1.000-jähriges Relief gesichert',
+            'Chaos nach Unfall in Khon Kaen: Betrunkener Motorradfahrer demoliert Rettungswagen mit Sauerstoffflasche',
+            '55 Tage Overstay am Busbahnhof Udon Thani gestoppt – während die Horticultural Expo 2026 Besucherscharen anzieht',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 17',
+        dateLine: 'วันอังคารที่ 29 ธันวาคม 2569',
+        leadHeadline: 'เปิดฉาก “7 วันอันตราย” ทั่วไทย: ปภ. คุมเข้มถนนช่วงปีใหม่ เมาแล้วขับซ้ำโทษคุกสูงสุด 2 ปี',
+      },
+      en: {
+        issueLabel: 'Issue No. 17',
+        dateLine: 'Tuesday, 29 December 2026',
+        leadHeadline: '“Seven Dangerous Days” Begin Nationwide: DDPM on High Alert With Tougher Repeat-DUI Jail Terms and Live Cell Broadcasts',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 17',
+        dateLine: 'Вторник, 29 декабря 2026 г.',
+        leadHeadline: 'Старт «Семи опасных дней»: усиленный контроль на дорогах Таиланда и до двух лет тюрьмы за повторное пьяное вождение',
+      },
+      zh: {
+        issueLabel: '第 17 期',
+        dateLine: '2026年12月29日 星期二',
+        leadHeadline: '泰国“七天危险期”全面启动：防灾厅严查酒驾累犯最高判两年并启用小区广播预警',
+      },
+      fr: {
+        issueLabel: 'Édition n° 17',
+        dateLine: 'Mardi 29 décembre 2026',
+        leadHeadline: 'Début des « Sept jours dangereux » : alerte maximale sur les routes thaïlandaises et prison ferme pour récidive d’alcoolémie',
+      },
+      es: {
+        issueLabel: 'Edición n.º 17',
+        dateLine: 'Martes, 29 de diciembre de 2026',
+        leadHeadline: 'Arrancan los «Siete días peligrosos»: alerta máxima en las carreteras de Tailandia y cárcel para reincidentes por alcoholemia',
+      },
+      it: {
+        issueLabel: 'Edizione n. 17',
+        dateLine: 'Martedì 29 dicembre 2026',
+        leadHeadline: 'Al via i «Sette giorni pericolosi»: allerta massima sulle strade thailandesi e fino a due anni di carcere per i recidivi alla guida in stato di ebbrezza',
+      },
+    },
+  },
+  {
     issueNumber: 16,
     slug: 'ausgabe-16',
     isoDate: '2026-12-28',
     dateLine: 'Montag, 28. Dezember 2026',
     title: 'THAILAND AKTUELL — Ausgabe Nr. 16 · Montag, 28. Dezember 2026',
     leadHeadline: 'Paukenschlag im Oberhaus: Oberster Gerichtshof suspendiert 25 Senatoren wegen Absprache-Verdachts bei Wahl 2024',
-    photoCount: 0,
+    photoCount: 29,
     languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es'],
     localized: {
       de: {
@@ -1687,6 +1845,8 @@ export function formatLocalizedIssueNumber(issueNumber: number, lang: LangCode):
       return `Édition n° ${issueNumber}`;
     case 'es':
       return `Edición n.º ${issueNumber}`;
+    case 'it':
+      return `Edizione n. ${issueNumber}`;
     case 'de':
     default:
       return `Ausgabe Nr. ${issueNumber}`;

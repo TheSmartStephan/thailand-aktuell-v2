@@ -264,7 +264,7 @@ export function VideoPlaceholder({
                       Lokale Videodatei direkt einbetten
                     </p>
                     <p className="font-sans text-[11px] text-[#524B42] mt-0.5">
-                      MP4, WebM, OGG oder MOV (max. 50 MB) · wird in <span className="font-mono">/img/</span> gespeichert &amp; in allen 7 Sprachen angezeigt.
+                      MP4, WebM, OGG oder MOV (max. 50 MB) · wird in <span className="font-mono">/img/</span> gespeichert &amp; in allen 8 Sprachen angezeigt.
                     </p>
                   </div>
                   <button

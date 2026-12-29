@@ -106,6 +106,16 @@ import {
   buildWeatherSatelliteRuntimeScript,
   buildWeatherSatelliteStyles,
 } from './staticWeatherSatellite';
+import {
+  getDefaultBreakingTickerConfig,
+  sanitizeBreakingTickerConfig,
+  type BreakingTickerConfig,
+} from './breakingNewsTicker';
+import {
+  buildBreakingTickerCss,
+  buildBreakingTickerHtml,
+  buildBreakingTickerRuntimeScript,
+} from './staticBreakingTicker';
 import { SERVICE_DESK_TAB_LABELS } from './thailandBudgetCalculator';
 
 function escapeHtml(str: string): string {
@@ -128,7 +138,8 @@ export function getFlagImagePath(code: LangCode): string {
  */
 export function buildSharedMediaScript(
   sharedImages: Partial<Record<MediaSlotId, string>> = {},
-  sharedVideoUrl = ''
+  sharedVideoUrl = '',
+  breakingTicker?: BreakingTickerConfig
 ): string {
   const allSlotIds = Object.keys(NANO_BANANA_PROMPTS) as MediaSlotId[];
   const imageEntries = allSlotIds
@@ -138,15 +149,16 @@ export function buildSharedMediaScript(
     })
     .join('\n');
   const safeSharedVideoUrl = sharedVideoUrl ? upgradeToHttpsUrl(sharedVideoUrl) : '';
+  const safeTicker = sanitizeBreakingTickerConfig(breakingTicker ?? getDefaultBreakingTickerConfig());
 
   return `/**
- * Zentrale Medien-Konfiguration für alle 7 statischen HTML-Ausgaben von THAILAND AKTUELL.
+ * Zentrale Medien-Konfiguration für alle 8 statischen HTML-Ausgaben von THAILAND AKTUELL.
  *
  * EINMALIG EINTRAGEN — ÜBERALL ANZEIGEN:
  * 1. Speichern Sie Ihre Nano-Banana-3-Bilder im Ordner /img/ (z. B. img/photo_nat_cremation.jpg).
  * 2. Tragen Sie hier den relativen Dateipfad einmalig ein.
  * 3. Sobald ein Bildpfad gesetzt ist, verschwindet der Bild-Prompt automatisch und das Foto
- *    erscheint gleichzeitig in allen 7 Sprachausgaben (DE, TH, EN, RU, ZH, FR, ES).
+ *    erscheint gleichzeitig in allen 8 Sprachausgaben (DE, TH, EN, RU, ZH, FR, ES, IT).
  */
 window.THAILAND_AKTUELL_MEDIA = {
   images: {
@@ -154,6 +166,8 @@ ${imageEntries}
   },
   // Video-Link für die Rubrik THAILAND ÜBERREGIONAL (YouTube, Vimeo oder MP4-Datei)
   videoUrl: ${JSON.stringify(safeSharedVideoUrl)},
+  // Redaktionelle Eilmeldungen & Unwetter-Ticker-Konfiguration für alle 8 Sprachausgaben
+  breakingTicker: /* BREAKING_TICKER_JSON_START */ ${JSON.stringify(safeTicker)} /* BREAKING_TICKER_JSON_END */,
 };
 `;
 }
@@ -183,6 +197,8 @@ export interface StandaloneHtmlOptions {
   fontsHref?: string;
   /** Relative path prefix for PWA manifest, icons and service worker (e.g. '../' or ''). */
   pwaAssetPrefix?: string;
+  /** Optional editorial breaking news ticker configuration synced across all 7 languages. */
+  breakingTicker?: BreakingTickerConfig;
 }
 
 export function buildStandaloneEditionHtml(
@@ -191,6 +207,9 @@ export function buildStandaloneEditionHtml(
   sharedVideoUrl: string,
   options: StandaloneHtmlOptions = {}
 ): string {
+  const breakingTickerConfig = sanitizeBreakingTickerConfig(
+    options.breakingTicker ?? getDefaultBreakingTickerConfig()
+  );
   const langMeta = LANGUAGES.find((l) => l.code === edition.lang) || LANGUAGES[0];
   const { ui } = edition;
   const archiveLabels = ARCHIVE_LABELS[edition.lang];
@@ -2006,10 +2025,12 @@ ${hreflangLinksHtml}
     }
     ${buildStaticExtrasCss()}
     ${buildWeatherSatelliteStyles()}
+    ${buildBreakingTickerCss()}
   </style>
 </head>
 <body id="top" data-active-lang="${edition.lang}">
   <div class="page">
+    ${buildBreakingTickerHtml(edition.lang, breakingTickerConfig)}
     <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
     <nav class="flag-bar" aria-label="${escapeHtml(ui.languageBarLabel)}">
       <div class="flag-list">
@@ -5057,6 +5078,7 @@ ${consentBannerAndModalHtml}
   ${buildPwaModalAndOfflineBannerHtml(edition.lang, 'img/logo-emblem.png')}
   ${buildStaticExtrasRuntimeScript(edition.lang, { issueSlug: currentIssueSlug, swPath })}
   ${buildWeatherSatelliteRuntimeScript(edition.lang)}
+  ${buildBreakingTickerRuntimeScript(edition.lang)}
 </body>
 </html>`;
 }

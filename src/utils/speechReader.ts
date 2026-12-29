@@ -39,6 +39,7 @@ export const SPEECH_LANG_TAGS: Record<LangCode, string> = {
   zh: 'zh-CN',
   fr: 'fr-FR',
   es: 'es-ES',
+  it: 'it-IT',
 };
 
 export const SPEECH_UI_LABELS: Record<LangCode, SpeechUiLabels> = {
@@ -111,6 +112,16 @@ export const SPEECH_UI_LABELS: Record<LangCode, SpeechUiLabels> = {
     pausedStatusLabel: 'En pausa',
     unsupportedLabel: 'La lectura en voz alta no es compatible con este navegador.',
     readArticleAria: (headline) => `Escuchar artículo: ${headline}`,
+  },
+  it: {
+    listenLabel: 'Ascolta',
+    pauseLabel: 'Pausa',
+    resumeLabel: 'Riprendi',
+    stopLabel: 'Stop',
+    readingStatusLabel: 'In lettura',
+    pausedStatusLabel: 'In pausa',
+    unsupportedLabel: 'La lettura vocale non è supportata da questo browser.',
+    readArticleAria: (headline) => `Ascolta articolo: ${headline}`,
   },
 };
 

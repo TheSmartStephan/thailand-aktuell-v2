@@ -44,9 +44,10 @@ const LOCALE_MAP: Record<LangCode, string> = {
   zh: 'zh-CN',
   fr: 'fr-FR',
   es: 'es-ES',
+  it: 'it-IT',
 };
 
-export const DEFAULT_VISA_REFERENCE_DATE = '2026-12-28';
+export const DEFAULT_VISA_REFERENCE_DATE = '2026-12-29';
 
 export const VISA_CALC_LABELS: Record<LangCode, VisaCalcUiCopy> = {
   de: {
@@ -307,6 +308,43 @@ export const VISA_CALC_LABELS: Record<LangCode, VisaCalcUiCopy> = {
     },
     disclaimer: 'Cálculo orientativo (el día de entrada cuenta como Día 1). Verifica siempre el sello de tu pasaporte.',
     invalidDateError: 'Selecciona una fecha válida.',
+  },
+  it: {
+    heading: 'Calcolatore scadenze visto e notifica 90 giorni (TM.47)',
+    subtitle: 'Scegli la data di ingresso o l’ultima notifica TM.47 per calcolare subito le scadenze',
+    modeLabel: 'Tipo di soggiorno',
+    dateLabelEntry: 'Data di ingresso (Giorno 1)',
+    dateLabelReport: 'Ingresso / ultima notifica TM.47',
+    modes: {
+      visa_exempt_30: 'Esente da visto 30 giorni (+30 gg proroga)',
+      tm47_90day: 'Notifica dei 90 giorni (TM.47)',
+      tourist_tr_60: 'Visto turistico TR (60 + 30 giorni)',
+    },
+    primaryDueLabels: {
+      visa_exempt_30: 'Uscita o proroga limite (Giorno 30)',
+      tm47_90day: 'Scadenza notifica TM.47 (Giorno 90)',
+      tourist_tr_60: 'Fine soggiorno iniziale TR (Giorno 60)',
+    },
+    windowLabels: {
+      visa_exempt_30: 'Finestra consigliata all’Immigrazione',
+      tm47_90day: 'Finestra di presentazione (−15 a +7 gg di persona)',
+      tourist_tr_60: 'Finestra consigliata per la proroga',
+    },
+    extensionLabels: {
+      visa_exempt_30: 'Con proroga +30 gg (1.900 ฿, max Giorno 60)',
+      tourist_tr_60: 'Con proroga +30 gg (1.900 ฿, max Giorno 90)',
+    },
+    daysLeftLabel: (d) => `mancano ${d} ${d === 1 ? 'giorno' : 'giorni'}`,
+    dueTodayLabel: 'Scade oggi',
+    overdueLabel: (d) => `scaduto da ${d} ${d === 1 ? 'giorno' : 'giorni'}`,
+    statusLabels: {
+      ok: 'In tempo',
+      soon: 'In scadenza',
+      urgent: 'Urgente',
+      overdue: 'Scaduto',
+    },
+    disclaimer: 'Calcolo indicativo (il giorno d’ingresso conta come Giorno 1). Fa sempre fede il timbro sul passaporto.',
+    invalidDateError: 'Seleziona una data valida.',
   },
 };
 

@@ -198,7 +198,7 @@ export function EditorialMediaHubModal({
               Alle {stats.total} Bild-Slots & Video auf einen Blick
             </h2>
             <p className="font-serif text-xs sm:text-sm text-[#524B42] mt-1">
-              Hier hochgeladene Fotos werden dauerhaft im Projekt gespeichert und automatisch in alle 7 Sprachausgaben sowie 280 Artikelseiten übernommen.
+              Hier hochgeladene Fotos werden dauerhaft im Projekt gespeichert und automatisch in alle 8 Sprachausgaben sowie 320 Artikelseiten übernommen.
             </p>
           </div>
           <button

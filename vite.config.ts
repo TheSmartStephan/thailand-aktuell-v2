@@ -44,6 +44,7 @@ export default defineConfig(() => {
             'thailand-aktuell-zh.html',
             'thailand-aktuell-fr.html',
             'thailand-aktuell-es.html',
+            'thailand-aktuell-it.html',
           ];
           for (const file of staticFiles) {
             const srcFile = path.resolve(rootDir, file);
@@ -65,6 +66,7 @@ export default defineConfig(() => {
           zh: path.resolve(import.meta.dirname, 'zh.html'),
           fr: path.resolve(import.meta.dirname, 'fr.html'),
           es: path.resolve(import.meta.dirname, 'es.html'),
+          it: path.resolve(import.meta.dirname, 'it.html'),
         },
       },
     },

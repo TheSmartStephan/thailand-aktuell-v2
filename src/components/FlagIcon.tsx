@@ -76,5 +76,13 @@ export function FlagIcon({ code, className = 'w-5 h-3.5' }: FlagIconProps) {
           <rect width="3" height="4" x="6.5" y="8" fill="#AA151B" opacity="0.85" />
         </svg>
       );
+    case 'it':
+      return (
+        <svg viewBox="0 0 30 20" className={className} aria-hidden="true">
+          <rect width="10" height="20" x="0" fill="#009246" />
+          <rect width="10" height="20" x="10" fill="#FFFFFF" />
+          <rect width="10" height="20" x="20" fill="#CE2B37" />
+        </svg>
+      );
   }
 }

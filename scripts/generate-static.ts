@@ -16,7 +16,7 @@ function main() {
   const cartoonTarget = path.join(imgDir, 'cartoon.jpg');
   const cartoonSource = path.join(
     ROOT_DIR,
-    'src/assets/images/phuket_median_parking_cartoon_1798449911284.jpg'
+    'src/assets/images/isaan_ev_winter_cartoon_1798533466792.jpg'
   );
   if (fs.existsSync(cartoonSource)) {
     fs.copyFileSync(cartoonSource, cartoonTarget);
@@ -44,15 +44,20 @@ function main() {
   const sharedMediaPath = path.join(ROOT_DIR, 'shared-media.js');
   fs.writeFileSync(
     sharedMediaPath,
-    buildSharedMediaScript(existingMedia.staticImages, existingMedia.videoUrl),
+    buildSharedMediaScript(
+      existingMedia.staticImages,
+      existingMedia.videoUrl,
+      existingMedia.breakingTicker
+    ),
     'utf8'
   );
 
-  // Write self-contained current issue archive subfolder (e.g. ausgaben/ausgabe-6/) & update ausgaben/index.html
+  // Write self-contained current issue archive subfolder (e.g. ausgaben/ausgabe-16/) & update ausgaben/index.html
   const archive = syncCurrentIssueArchive(
     ROOT_DIR,
     existingMedia.staticImages,
-    existingMedia.videoUrl
+    existingMedia.videoUrl,
+    { breakingTicker: existingMedia.breakingTicker }
   );
 
   // Write all 7 standalone static HTML editions in project root with full archive list before Impressum
@@ -67,6 +72,7 @@ function main() {
       {
         archivedIssues: archive.archivedIssues,
         linkContext: 'root-static',
+        breakingTicker: existingMedia.breakingTicker,
       }
     );
     fs.writeFileSync(path.join(ROOT_DIR, filename), html, 'utf8');

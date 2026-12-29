@@ -590,4 +590,69 @@ export const PRIVACY_COPY: Record<LangCode, PrivacyCopy> = {
     videoGateBody: 'Al cargar este vídeo se establece conexión con YouTube/Vimeo y se transmite su dirección IP.',
     videoGateAllowButton: 'Permitir medios externos y cargar vídeo',
   },
+  it: {
+    navLabel: 'Privacy',
+    sectionHeading: 'Informativa privacy, cookie e pubblicità',
+    sectionSubtitle: 'Informazioni obbligatorie ai sensi del GDPR (art. 13) e del § 25 TDDDG',
+    cookieSettingsButton: 'Impostazioni cookie',
+    statusLabel: 'Consenso attuale',
+    statusNotSet: 'Non ancora impostato (solo funzioni essenziali attive)',
+    statusNecessaryOnly: 'Solo funzioni tecnicamente necessarie',
+    statusAllAccepted: 'Tutte le categorie accettate',
+    statusCustom: 'Selezione personalizzata salvata',
+    clauses: [
+      {
+        title: '1. Titolare del trattamento',
+        body: 'Il titolare del trattamento dei dati su questo sito web ai sensi del GDPR è Stephan Schmidt, Liebigstraße 29, 30163 Hannover, Germania, e-mail: stephan@trindo.de, tel.: +49 15756867198. Per domande sulla privacy o per esercitare i propri diritti è sufficiente un messaggio via e-mail.',
+      },
+      {
+        title: '2. Hosting e file di log del server',
+        body: 'Durante la consultazione delle nostre edizioni, il fornitore di hosting elabora automaticamente i dati tecnici di accesso necessari (es. indirizzo IP, data e ora, file richiesto, tipo di browser) ai sensi dell’art. 6 par. 1 lett. f GDPR per garantire sicurezza e stabilità del sito, senza incrociarli con altri profili.',
+      },
+      {
+        title: '3. Cookie e archiviazione locale (§ 25 TDDDG)',
+        body: 'Nel browser (localStorage) salviamo esclusivamente la scelta di consenso ai cookie e le impostazioni tecniche indispensabili di visualizzazione (§ 25 par. 2 n. 2 TDDDG, art. 6 par. 1 lett. f GDPR). Eventuali cookie o archivi non essenziali vengono attivati solo previo consenso esplicito.',
+      },
+      {
+        title: '4. Pubblicità e misurazione dell’audience',
+        body: 'Per impostazione predefinita questo quotidiano digitale non carica tracker pubblicitari né cookie di analisi di terze parti. Qualora in futuro vengano integrati circuiti pubblicitari o strumenti statistici, questi saranno caricati esclusivamente dopo l’attivazione esplicita della categoria «Statistiche e pubblicità».',
+      },
+      {
+        title: '5. Media esterni, video e caratteri tipografici',
+        body: 'I video incorporati di terze parti (es. YouTube in modalità privacy avanzata o Vimeo) restano bloccati fino al consenso nella categoria «Media esterni e video»; solo allora il tuo indirizzo IP viene trasmesso al fornitore. Tutti i font editoriali sono ospitati localmente sul nostro server (nessuna connessione a Google Fonts); i link esterni esulano dalla nostra responsabilità.',
+      },
+      {
+        title: '6. I tuoi diritti e revoca del consenso',
+        body: 'Ai sensi del GDPR hai diritto di accesso (art. 15), rettifica (art. 16), cancellazione (art. 17), limitazione (art. 18), portabilità (art. 20), opposizione (art. 21) e reclamo a un’autorità di controllo (art. 77). Puoi modificare o revocare il consenso in qualsiasi momento tramite «Impostazioni cookie».',
+      },
+    ],
+    bannerKicker: 'Informativa privacy e cookie',
+    bannerTitle: 'La tua privacy su THAILAND AKTUELL',
+    bannerBody:
+      'Utilizziamo esclusivamente funzioni di archiviazione tecnicamente necessarie al funzionamento di questa edizione. I media esterni opzionali (es. video YouTube/Vimeo) e gli eventuali servizi futuri di statistica o pubblicità vengono caricati solo con il tuo consenso esplicito. Puoi cambiare o revocare la scelta in ogni momento tramite «Impostazioni cookie».',
+    acceptAllButton: 'Accetta tutto',
+    necessaryOnlyButton: 'Solo necessari',
+    settingsButton: 'Impostazioni',
+    saveSelectionButton: 'Salva selezione',
+    closeButton: 'Chiudi',
+    privacyLinkLabel: 'Privacy',
+    impressumLinkLabel: 'Note legali',
+    modalTitle: 'Impostazioni cookie e privacy',
+    modalIntro:
+      'Scegli quali servizi opzionali autorizzare. Senza il tuo consenso, i video esterni incorporati, le statistiche e i cookie pubblicitari restano completamente disattivati.',
+    alwaysActiveLabel: 'Sempre attivo',
+    catNecessaryTitle: 'Tecnicamente necessari',
+    catNecessaryDesc:
+      'Salva la tua scelta di consenso e garantisce le funzioni essenziali del giornale. Base giuridica: § 25 par. 2 n. 2 TDDDG, art. 6 par. 1 lett. f GDPR.',
+    catExternalMediaTitle: 'Media esterni e video',
+    catExternalMediaDesc:
+      'Consente il caricamento di video incorporati di terze parti (es. YouTube, Vimeo), con trasmissione di dati tecnici come il tuo indirizzo IP al fornitore.',
+    catAnalyticsAdsTitle: 'Statistiche e pubblicità',
+    catAnalyticsAdsDesc:
+      'Consente la misurazione anonima opzionale dell’audience ed eventuali futuri partner pubblicitari. Disattivato per impostazione predefinita.',
+    videoGateTitle: 'Video esterno bloccato per tutelare la tua privacy',
+    videoGateBody:
+      'Caricando questo video verrà stabilita una connessione con il fornitore esterno (YouTube/Vimeo) e trasmesso il tuo indirizzo IP.',
+    videoGateAllowButton: 'Consenti media esterni e carica video',
+  },
 };

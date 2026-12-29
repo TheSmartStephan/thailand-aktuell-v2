@@ -87,6 +87,13 @@ export const FRONT_DIGEST_LABELS: Record<LangCode, FrontDigestUiCopy> = {
     minShort: 'min',
     jumpAriaPrefix: 'Ir al artículo',
   },
+  it: {
+    kicker: 'In sintesi',
+    heading: 'I 5 temi principali di oggi',
+    subtitle: 'Accesso diretto alle notizie principali di questa edizione',
+    minShort: 'min',
+    jumpAriaPrefix: 'Vai all’articolo',
+  },
 };
 
 export function extractFrontPageDigest(edition: NewspaperEdition): FrontPageDigestItem[] {

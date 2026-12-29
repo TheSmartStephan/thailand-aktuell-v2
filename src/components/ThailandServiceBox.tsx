@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Satellite,
   Search,
+  Sun,
   Volume2,
   Wallet,
   X,
@@ -21,6 +22,7 @@ import { THAILAND_SERVICE_BOX } from '../data/editorialExtras';
 import { THAI_MARKET_DATA } from '../data/marketWeather';
 import type { LangCode } from '../data/types';
 import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
+import { ThaiZodiacHoroscopePanel } from './ThaiZodiacHoroscopePanel';
 import { WeatherSatellitePanel } from './WeatherSatellitePanel';
 import { FrontPageCityForecastBand } from './WeatherWidgets';
 import {
@@ -66,7 +68,7 @@ import {
   type VisaCalcMode,
 } from '../utils/visaCalculator';
 
-export type ServiceDeskTab = 'visa' | 'budget' | 'phrases' | 'embassies' | 'weather';
+export type ServiceDeskTab = 'visa' | 'budget' | 'phrases' | 'embassies' | 'weather' | 'horoscope';
 
 interface ThailandServiceBoxProps {
   activeLang: LangCode;
@@ -896,7 +898,7 @@ export function ThailandServiceBox({
         </div>
       </div>
 
-      {/* Compact 5-Tab Interactive Newspaper Service Desk */}
+      {/* Compact 6-Tab Interactive Newspaper Service Desk */}
       <div className="no-print mt-6 pt-5 border-t border-[#CBC4B6]">
         <div
           role="tablist"
@@ -911,6 +913,7 @@ export function ThailandServiceBox({
               { id: 'phrases', label: tabLabels.phrasesTab, icon: MessageSquareText },
               { id: 'embassies', label: tabLabels.embassiesTab, icon: Building2 },
               { id: 'weather', label: tabLabels.weatherTab, icon: Satellite },
+              { id: 'horoscope', label: tabLabels.horoscopeTab, icon: Sun },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const selected = activeTab === id;
@@ -922,7 +925,7 @@ export function ThailandServiceBox({
                 aria-selected={selected}
                 data-testid={`service-tab-${id}`}
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 border text-xs font-sans font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 border text-xs font-sans font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selected
                     ? 'border-[#161412] bg-[#161412] text-[#F8F5EE]'
                     : 'border-[#CBC4B6] bg-[#F8F5EE] text-[#161412] hover:border-[#8B1E24] hover:text-[#8B1E24]'
@@ -945,6 +948,7 @@ export function ThailandServiceBox({
             <WeatherSatellitePanel lang={activeLang} onJumpToRubric={onJumpToRubric} />
           </div>
         )}
+        {activeTab === 'horoscope' && <ThaiZodiacHoroscopePanel activeLang={activeLang} />}
       </div>
     </section>
   );

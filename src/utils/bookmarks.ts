@@ -183,6 +183,29 @@ export const BOOKMARK_UI_LABELS: Record<LangCode, BookmarkUiLabels> = {
         ? `Cerrar guardados (${count} artículos)`
         : `Abrir guardados (${count} artículos)`,
   },
+  it: {
+    bookmarkLabel: 'Salva',
+    bookmarkedLabel: 'Salvato',
+    drawerToggleLabel: 'Lista lettura',
+    drawerHeading: 'La tua lista di lettura per questa edizione',
+    filterOnlyLabel: 'Solo salvati',
+    showAllLabel: 'Tutti gli articoli',
+    clearAllLabel: 'Svuota',
+    removeLabel: 'Rimuovi',
+    closeDrawerLabel: 'Chiudi lista lettura',
+    emptyDrawerText:
+      'Nessun articolo salvato finora. Clicca su «Salva» in qualsiasi articolo per ritrovarlo subito qui.',
+    emptyFilterHeading: 'Nessun articolo salvato per questa selezione',
+    emptyFilterBody:
+      'La tua lista di lettura è attualmente vuota oppure nessun articolo salvato corrisponde alla ricerca.',
+    savedCountLabel: (n) => (n === 1 ? '1 salvato' : `${n} salvati`),
+    bookmarkArticleAria: (headline, saved) =>
+      saved ? `Rimuovi dalla lista lettura: ${headline}` : `Salva articolo: ${headline}`,
+    drawerToggleAria: (count, open) =>
+      open
+        ? `Chiudi lista lettura (${count} articoli salvati)`
+        : `Apri lista lettura (${count} articoli salvati)`,
+  },
 };
 
 export type BookmarksByIssueMap = Record<string, string[]>;

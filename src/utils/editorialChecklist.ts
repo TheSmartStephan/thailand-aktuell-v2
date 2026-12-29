@@ -104,7 +104,7 @@ export function buildPrePublishChecklist(
             : 'Video-Reportage (optional offen)',
       detail:
         videoMode === 'local'
-          ? 'Direkte Wiedergabe ohne Consent-Blocker in allen 7 Sprachausgaben.'
+          ? 'Direkte Wiedergabe ohne Consent-Blocker in allen 8 Sprachausgaben.'
           : videoMode === 'external'
             ? 'Wird DSGVO-konform erst nach Einwilligung geladen.'
             : 'Kein Video eingebettet — die Karikatur des Tages wird live sauber zentriert dargestellt.',

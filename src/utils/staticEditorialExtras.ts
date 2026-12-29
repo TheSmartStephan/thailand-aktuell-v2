@@ -47,6 +47,16 @@ import {
   calculateThailandStayDeadlines,
   formatLocalizedIsoDate,
 } from './visaCalculator';
+import {
+  DEFAULT_ZODIAC_SIGN,
+  MAX_ZODIAC_YEAR,
+  MIN_ZODIAC_YEAR,
+  THAI_HOROSCOPE_UI_LABELS,
+  THAI_ZODIAC_ORDER,
+  THAI_ZODIAC_STORAGE_KEY,
+  getThaiZodiacSign,
+  renderThaiZodiacSvg,
+} from './thaiZodiacHoroscope';
 
 function esc(str: string): string {
   return str
@@ -238,6 +248,57 @@ export function buildStaticExtrasCss(): string {
     .ta-embassy-empty-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #161412; margin: 0 0 4px; }
     .ta-embassy-empty-body { font-family: var(--font-serif); font-size: 12.5px; color: #524b42; margin: 0 0 12px; }
 
+    /* Thai Zodiac Daily Horoscope (Pi Naksat) */
+    .ta-zodiac-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .ta-zodiac-date { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #161412; font-variant-numeric: tabular-nums; }
+    .ta-zodiac-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+    .ta-zodiac-year-input { width: 122px; min-height: 36px; background: #f8f5ee; border: 1px solid #cbc4b6; padding: 6px 9px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #161412; font-variant-numeric: tabular-nums; }
+    .ta-zodiac-year-input:focus { outline: none; border-color: #161412; }
+    .ta-zodiac-submit { min-height: 36px; padding: 6px 12px; border: 1px solid #161412; background: #161412; color: #f8f5ee; font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .ta-zodiac-submit:hover { background: #8b1e24; border-color: #8b1e24; }
+    .ta-zodiac-feedback { margin: 0 0 12px; padding: 8px 12px; border: 1px solid #cbc4b6; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 12px; }
+    .ta-zodiac-feedback.is-error { border-color: #8b1e24; color: #8b1e24; font-weight: 600; }
+    .ta-zodiac-feedback[hidden] { display: none !important; }
+    .ta-zodiac-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 14px; }
+    .ta-zodiac-btn { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: none; background: #f8f5ee; color: #161412; text-align: left; cursor: pointer; transition: background 0.14s, color 0.14s; min-width: 0; }
+    .ta-zodiac-btn:hover { background: #efece3; }
+    .ta-zodiac-btn.is-active { background: #161412; color: #f8f5ee; }
+    .ta-zodiac-btn-icon { flex-shrink: 0; display: inline-flex; color: #8b1e24; }
+    .ta-zodiac-btn.is-active .ta-zodiac-btn-icon { color: #d8b48a; }
+    .ta-zodiac-btn-text { min-width: 0; line-height: 1.25; }
+    .ta-zodiac-btn-name { display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ta-zodiac-btn-thai { display: block; font-family: 'Noto Serif Thai', var(--font-serif); font-size: 11px; color: #6e665b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ta-zodiac-btn.is-active .ta-zodiac-btn-thai { color: #d8b48a; }
+    .ta-zodiac-card { background: #f8f5ee; border: 1px solid #cbc4b6; padding: 16px 18px; }
+    .ta-zodiac-card-top { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #d6d0c4; }
+    .ta-zodiac-emblem { width: 48px; height: 48px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #cbc4b6; background: #efece3; color: #8b1e24; }
+    .ta-zodiac-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #161412; margin: 0; line-height: 1.2; }
+    .ta-zodiac-title-thai { font-family: 'Noto Serif Thai', var(--font-serif); font-size: 16px; font-weight: 400; color: #8b1e24; margin-left: 8px; }
+    .ta-zodiac-meta { font-family: var(--font-mono); font-size: 11px; color: #524b42; margin: 4px 0 0; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .ta-zodiac-meta strong { color: #161412; font-weight: 600; }
+    .ta-zodiac-body { padding: 14px 0; }
+    .ta-zodiac-headline { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #161412; margin: 0; line-height: 1.3; }
+    .ta-zodiac-forecast { font-family: var(--font-serif); font-size: 14px; color: #3a352e; line-height: 1.65; margin: 8px 0 0; }
+    .ta-zodiac-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 14px; }
+    .ta-zodiac-pillar { background: #f8f5ee; padding: 11px 12px; }
+    .ta-zodiac-pillar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid #e0d9cb; }
+    .ta-zodiac-pillar-label { font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #161412; }
+    .ta-zodiac-rating { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #8b1e24; font-variant-numeric: tabular-nums; }
+    .ta-zodiac-pips { display: inline-flex; gap: 2px; }
+    .ta-zodiac-pip { display: inline-block; width: 6px; height: 6px; border: 1px solid #ada596; }
+    .ta-zodiac-pip.is-on { background: #8b1e24; border-color: #8b1e24; }
+    .ta-zodiac-pillar-text { font-family: var(--font-serif); font-size: 12.5px; color: #464038; line-height: 1.5; margin: 0; }
+    .ta-zodiac-almanac-wrap { border-top: 1px solid #d6d0c4; padding-top: 12px; }
+    .ta-zodiac-almanac-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #524b42; margin: 0 0 8px; }
+    .ta-zodiac-almanac { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; }
+    .ta-zodiac-cell { background: #efece3; padding: 9px 11px; }
+    .ta-zodiac-cell-lbl { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #524b42; margin: 0; }
+    .ta-zodiac-cell-val { display: flex; align-items: center; gap: 7px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: #161412; margin: 4px 0 0; }
+    .ta-zodiac-cell-val.is-mono { font-family: var(--font-mono); color: #8b1e24; font-variant-numeric: tabular-nums; }
+    .ta-zodiac-swatch { display: inline-block; width: 13px; height: 13px; flex-shrink: 0; border: 1px solid rgba(22,20,18,0.4); }
+    .ta-zodiac-compat-btn { background: none; border: none; padding: 0; margin: 4px 0 0; font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: #8b1e24; cursor: pointer; text-align: left; }
+    .ta-zodiac-compat-btn:hover { text-decoration: underline; }
+
     /* Daily Quiz */
     .ta-quiz-box { margin: 36px 0; scroll-margin-top: 72px; border-top: 3px solid #161412; border-bottom: 1px solid #161412; background: #f4f1e9; padding: 22px; }
     .ta-quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #cbc4b6; }
@@ -359,11 +420,23 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="sepia"] .ta-embassy-card,
     html[data-reading-theme="sepia"] .ta-embassy-empty,
     html[data-reading-theme="sepia"] .ta-embassy-reset,
-    html[data-reading-theme="sepia"] .ta-embassy-copy { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-embassy-copy,
+    html[data-reading-theme="sepia"] .ta-zodiac-year-input,
+    html[data-reading-theme="sepia"] .ta-zodiac-feedback,
+    html[data-reading-theme="sepia"] .ta-zodiac-btn,
+    html[data-reading-theme="sepia"] .ta-zodiac-card,
+    html[data-reading-theme="sepia"] .ta-zodiac-pillar { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-zodiac-emblem,
+    html[data-reading-theme="sepia"] .ta-zodiac-cell { background: #e6d6bc; border-color: #c9b698; }
     html[data-reading-theme="sepia"] .ta-visa-grid,
     html[data-reading-theme="sepia"] .ta-budget-kpi-grid,
-    html[data-reading-theme="sepia"] .ta-budget-breakdown { background: #c9b698; border-color: #c9b698; }
-    html[data-reading-theme="sepia"] .ta-desk-tab.is-active { background: #2b2118; color: #f6ecd9; }
+    html[data-reading-theme="sepia"] .ta-budget-breakdown,
+    html[data-reading-theme="sepia"] .ta-zodiac-grid,
+    html[data-reading-theme="sepia"] .ta-zodiac-pillars,
+    html[data-reading-theme="sepia"] .ta-zodiac-almanac { background: #c9b698; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-desk-tab.is-active,
+    html[data-reading-theme="sepia"] .ta-zodiac-btn.is-active,
+    html[data-reading-theme="sepia"] .ta-zodiac-submit { background: #2b2118; border-color: #2b2118; color: #f6ecd9; }
     html[data-reading-theme="dark"] .ta-visa-calc,
     html[data-reading-theme="dark"] .ta-desk-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-desk-tabs { background: #26231f; border-color: #5b5348; }
@@ -380,14 +453,27 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-embassy-card,
     html[data-reading-theme="dark"] .ta-embassy-empty,
     html[data-reading-theme="dark"] .ta-embassy-reset,
-    html[data-reading-theme="dark"] .ta-embassy-copy { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-embassy-copy,
+    html[data-reading-theme="dark"] .ta-zodiac-year-input,
+    html[data-reading-theme="dark"] .ta-zodiac-feedback,
+    html[data-reading-theme="dark"] .ta-zodiac-btn,
+    html[data-reading-theme="dark"] .ta-zodiac-card,
+    html[data-reading-theme="dark"] .ta-zodiac-pillar { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-zodiac-btn:hover { background: #2f2b26; }
+    html[data-reading-theme="dark"] .ta-zodiac-btn.is-active { background: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-zodiac-submit { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-zodiac-emblem,
+    html[data-reading-theme="dark"] .ta-zodiac-cell,
     html[data-reading-theme="dark"] .ta-embassy-code,
     html[data-reading-theme="dark"] .ta-embassy-type { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-phrase-cat-btn.is-active,
     html[data-reading-theme="dark"] .ta-phrase-btn.is-speaking { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-visa-grid,
     html[data-reading-theme="dark"] .ta-budget-kpi-grid,
-    html[data-reading-theme="dark"] .ta-budget-breakdown { background: #3f3a33; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-budget-breakdown,
+    html[data-reading-theme="dark"] .ta-zodiac-grid,
+    html[data-reading-theme="dark"] .ta-zodiac-pillars,
+    html[data-reading-theme="dark"] .ta-zodiac-almanac { background: #3f3a33; border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-val,
     html[data-reading-theme="dark"] .ta-visa-val-mono,
     html[data-reading-theme="dark"] .ta-budget-kpi-val,
@@ -396,12 +482,26 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-embassy-name,
     html[data-reading-theme="dark"] .ta-embassy-addr,
     html[data-reading-theme="dark"] .ta-embassy-tel,
-    html[data-reading-theme="dark"] .ta-embassy-empty-title { color: #f4efe6; }
+    html[data-reading-theme="dark"] .ta-embassy-empty-title,
+    html[data-reading-theme="dark"] .ta-zodiac-date,
+    html[data-reading-theme="dark"] .ta-zodiac-title,
+    html[data-reading-theme="dark"] .ta-zodiac-meta strong,
+    html[data-reading-theme="dark"] .ta-zodiac-headline,
+    html[data-reading-theme="dark"] .ta-zodiac-pillar-label,
+    html[data-reading-theme="dark"] .ta-zodiac-cell-val { color: #f4efe6; }
     html[data-reading-theme="dark"] .ta-visa-title,
     html[data-reading-theme="dark"] .ta-budget-kpi-val.is-accent,
     html[data-reading-theme="dark"] .ta-phrase-phonetic,
     html[data-reading-theme="dark"] .ta-embassy-loc,
-    html[data-reading-theme="dark"] .ta-embassy-tel.is-emergency { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-embassy-tel.is-emergency,
+    html[data-reading-theme="dark"] .ta-zodiac-btn-icon,
+    html[data-reading-theme="dark"] .ta-zodiac-emblem,
+    html[data-reading-theme="dark"] .ta-zodiac-title-thai,
+    html[data-reading-theme="dark"] .ta-zodiac-rating,
+    html[data-reading-theme="dark"] .ta-zodiac-cell-val.is-mono,
+    html[data-reading-theme="dark"] .ta-zodiac-compat-btn,
+    html[data-reading-theme="dark"] .ta-zodiac-feedback.is-error { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-zodiac-pip.is-on { background: #e26d74; border-color: #e26d74; }
     html[data-reading-theme="dark"] .ta-visa-sub,
     html[data-reading-theme="dark"] .ta-visa-label,
     html[data-reading-theme="dark"] .ta-visa-card-label,
@@ -413,10 +513,19 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-embassy-count,
     html[data-reading-theme="dark"] .ta-embassy-hours,
     html[data-reading-theme="dark"] .ta-embassy-svc,
-    html[data-reading-theme="dark"] .ta-embassy-empty-body { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-embassy-empty-body,
+    html[data-reading-theme="dark"] .ta-zodiac-btn-thai,
+    html[data-reading-theme="dark"] .ta-zodiac-meta,
+    html[data-reading-theme="dark"] .ta-zodiac-forecast,
+    html[data-reading-theme="dark"] .ta-zodiac-pillar-text,
+    html[data-reading-theme="dark"] .ta-zodiac-almanac-kicker,
+    html[data-reading-theme="dark"] .ta-zodiac-cell-lbl { color: #c7bfb2; }
     html[data-reading-theme="dark"] .ta-phrase-actions,
     html[data-reading-theme="dark"] .ta-embassy-bar,
-    html[data-reading-theme="dark"] .ta-embassy-foot { border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-embassy-foot,
+    html[data-reading-theme="dark"] .ta-zodiac-card-top,
+    html[data-reading-theme="dark"] .ta-zodiac-pillar-head,
+    html[data-reading-theme="dark"] .ta-zodiac-almanac-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-status.is-ok { color: #6cc897; }
     html[data-reading-theme="dark"] .ta-visa-status.is-soon { color: #eab05c; }
     html[data-reading-theme="dark"] .ta-visa-status.is-urgent,
@@ -424,7 +533,9 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-visa-error { color: #e67871; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid, .ta-zodiac-pillars { grid-template-columns: 1fr; }
+      .ta-zodiac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ta-zodiac-almanac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
       .ta-service-col:first-child { border-top: none; padding-top: 0; }
       .ta-desk-tab { flex: 1 1 100%; border-right: none; border-bottom: 1px solid #cbc4b6; }
@@ -435,6 +546,8 @@ export function buildStaticExtrasCss(): string {
       .ta-pwa-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ta-pwa-tab { border-bottom: 1px solid #cbc4b6; }
       .ta-pwa-detected { display: none !important; }
+      .ta-zodiac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ta-zodiac-almanac { grid-template-columns: 1fr; }
     }
     @media print {
       .ta-pwa-btn, .ta-pwa-modal, .ta-pwa-offline, .ta-quiz-box, .ta-ad-slot, .ta-sub-box, .ta-visa-calc, .ta-desk-wrap { display: none !important; }
@@ -887,6 +1000,140 @@ export function buildThailandServiceBoxHtml(
       <p class="ta-visa-disclaimer">${esc(embassyCopy.disclaimer)}</p>
     </div>`;
 
+  const zodiacCopy = THAI_HOROSCOPE_UI_LABELS[lang];
+  const initialSign = getThaiZodiacSign(DEFAULT_ZODIAC_SIGN);
+  const initialReading = initialSign.readings[lang];
+  const initialCompat = getThaiZodiacSign(initialSign.compatibleWith);
+  const renderPipsHtml = (score: number): string => {
+    let pips = '';
+    for (let s = 1; s <= 5; s++) {
+      pips += `<span class="ta-zodiac-pip${s <= score ? ' is-on' : ''}"></span>`;
+    }
+    return `<span class="ta-zodiac-pips" aria-hidden="true">${pips}</span><span>${score}/5</span>`;
+  };
+  const zodiacGridButtonsHtml = THAI_ZODIAC_ORDER.map((signId) => {
+    const sign = getThaiZodiacSign(signId);
+    const active = signId === DEFAULT_ZODIAC_SIGN;
+    return `<button type="button" class="ta-zodiac-btn${active ? ' is-active' : ''}" aria-pressed="${active ? 'true' : 'false'}" data-zodiac-sign="${signId}" data-testid="zodiac-sign-${signId}"><span class="ta-zodiac-btn-icon">${renderThaiZodiacSvg(
+      signId,
+      24
+    )}</span><span class="ta-zodiac-btn-text"><span class="ta-zodiac-btn-name">${esc(
+      sign.names[lang]
+    )}</span><span class="ta-zodiac-btn-thai" lang="th">${esc(sign.thaiName)}</span></span></button>`;
+  }).join('');
+
+  const zodiacHoroscopeHtml = `<div class="ta-zodiac-desk" data-testid="thai-zodiac-horoscope-panel" data-zodiac-desk="true">
+      <div class="ta-zodiac-head">
+        <div>
+          <h3 class="ta-visa-title">${esc(zodiacCopy.heading)}</h3>
+          <p class="ta-visa-sub">${esc(zodiacCopy.subtitle)} · <span class="ta-zodiac-date">${esc(
+            zodiacCopy.issueDateBadge
+          )}</span></p>
+        </div>
+        <form class="ta-zodiac-form" data-zodiac-form="true" data-testid="zodiac-birthyear-form" novalidate>
+          <label class="ta-visa-field">
+            <span class="ta-visa-label">${esc(zodiacCopy.birthYearLabel)}</span>
+            <input type="number" inputmode="numeric" min="${MIN_ZODIAC_YEAR}" max="${MAX_ZODIAC_YEAR}" placeholder="${esc(
+              zodiacCopy.birthYearPlaceholder
+            )}" class="ta-zodiac-year-input" data-zodiac-year-input="true" data-testid="zodiac-birthyear-input" />
+          </label>
+          <button type="submit" class="ta-zodiac-submit" data-testid="zodiac-birthyear-submit">${esc(
+            zodiacCopy.birthYearAction
+          )}</button>
+        </form>
+      </div>
+      <div class="ta-zodiac-feedback" role="status" aria-live="polite" data-zodiac-feedback="true" data-testid="zodiac-birthyear-feedback" hidden></div>
+      <div class="ta-zodiac-grid" role="group" aria-label="${esc(zodiacCopy.heading)}" data-testid="zodiac-sign-grid">${zodiacGridButtonsHtml}</div>
+      <article class="ta-zodiac-card" aria-live="polite" data-zodiac-card="true" data-zodiac-active="${initialSign.id}" data-testid="zodiac-reading-card">
+        <div class="ta-zodiac-card-top">
+          <div class="ta-zodiac-emblem" data-zodiac-emblem="true">${renderThaiZodiacSvg(initialSign.id, 34)}</div>
+          <div>
+            <h4 class="ta-zodiac-title" data-testid="zodiac-active-title"><span data-zodiac-name="true">${esc(
+              initialSign.names[lang]
+            )}</span><span class="ta-zodiac-title-thai" lang="th" data-zodiac-thai="true">${esc(
+              initialSign.thaiName
+            )}</span></h4>
+            <p class="ta-zodiac-meta"><span data-zodiac-phonetic="true">${esc(
+              initialSign.phonetic
+            )}</span> · ${esc(zodiacCopy.elementLabel)}: <strong data-zodiac-element="true">${esc(
+              zodiacCopy.elements[initialSign.element]
+            )}</strong> · ${esc(zodiacCopy.yearsLabel)}: <span data-zodiac-years="true">${esc(
+              initialSign.sampleYears.join(', ')
+            )}</span></p>
+          </div>
+        </div>
+        <div class="ta-zodiac-body">
+          <h5 class="ta-zodiac-headline" data-zodiac-headline="true" data-testid="zodiac-reading-headline">${esc(
+            initialReading.headline
+          )}</h5>
+          <p class="ta-zodiac-forecast" data-zodiac-forecast="true" data-testid="zodiac-reading-forecast">${esc(
+            initialReading.forecast
+          )}</p>
+        </div>
+        <div class="ta-zodiac-pillars">
+          <div class="ta-zodiac-pillar">
+            <div class="ta-zodiac-pillar-head">
+              <span class="ta-zodiac-pillar-label">${esc(zodiacCopy.pillars.love)}</span>
+              <span class="ta-zodiac-rating" data-zodiac-rating-love="true">${renderPipsHtml(
+                initialSign.ratings.love
+              )}</span>
+            </div>
+            <p class="ta-zodiac-pillar-text" data-zodiac-text-love="true">${esc(initialReading.love)}</p>
+          </div>
+          <div class="ta-zodiac-pillar">
+            <div class="ta-zodiac-pillar-head">
+              <span class="ta-zodiac-pillar-label">${esc(zodiacCopy.pillars.work)}</span>
+              <span class="ta-zodiac-rating" data-zodiac-rating-work="true">${renderPipsHtml(
+                initialSign.ratings.work
+              )}</span>
+            </div>
+            <p class="ta-zodiac-pillar-text" data-zodiac-text-work="true">${esc(initialReading.work)}</p>
+          </div>
+          <div class="ta-zodiac-pillar">
+            <div class="ta-zodiac-pillar-head">
+              <span class="ta-zodiac-pillar-label">${esc(zodiacCopy.pillars.wellbeing)}</span>
+              <span class="ta-zodiac-rating" data-zodiac-rating-wellbeing="true">${renderPipsHtml(
+                initialSign.ratings.wellbeing
+              )}</span>
+            </div>
+            <p class="ta-zodiac-pillar-text" data-zodiac-text-wellbeing="true">${esc(initialReading.wellbeing)}</p>
+          </div>
+        </div>
+        <div class="ta-zodiac-almanac-wrap">
+          <p class="ta-zodiac-almanac-kicker">${esc(zodiacCopy.auspiciousHeading)}</p>
+          <div class="ta-zodiac-almanac">
+            <div class="ta-zodiac-cell">
+              <p class="ta-zodiac-cell-lbl">${esc(zodiacCopy.luckyColorLabel)}</p>
+              <p class="ta-zodiac-cell-val"><span class="ta-zodiac-swatch" data-zodiac-swatch="true" style="background-color:${esc(
+                initialSign.luckyColorHex
+              )};" aria-hidden="true"></span><span data-zodiac-color="true">${esc(
+                initialReading.luckyColor
+              )}</span></p>
+            </div>
+            <div class="ta-zodiac-cell">
+              <p class="ta-zodiac-cell-lbl">${esc(zodiacCopy.luckyNumbersLabel)}</p>
+              <p class="ta-zodiac-cell-val is-mono" data-zodiac-numbers="true">${esc(
+                initialSign.luckyNumbers.join(' · ')
+              )}</p>
+            </div>
+            <div class="ta-zodiac-cell">
+              <p class="ta-zodiac-cell-lbl">${esc(zodiacCopy.directionLabel)}</p>
+              <p class="ta-zodiac-cell-val" data-zodiac-direction="true">${esc(initialReading.direction)}</p>
+            </div>
+            <div class="ta-zodiac-cell">
+              <p class="ta-zodiac-cell-lbl">${esc(zodiacCopy.compatibleLabel)}</p>
+              <button type="button" class="ta-zodiac-compat-btn" data-zodiac-compat-jump="${
+                initialCompat.id
+              }" data-testid="zodiac-compatible-jump">${esc(initialCompat.names[lang])} (${esc(
+                initialCompat.thaiName
+              )}) →</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <p class="ta-visa-disclaimer">${esc(zodiacCopy.disclaimer)}</p>
+    </div>`;
+
   const hasWeatherTab = !compact && weatherStudioHtml.trim().length > 0;
   const serviceDeskHtml = `<div class="ta-desk-wrap no-print" data-service-desk="true">
       <div class="ta-desk-tabs" role="tablist" aria-label="${esc(data.heading)}" data-testid="service-desk-tabs">
@@ -895,12 +1142,14 @@ export function buildThailandServiceBoxHtml(
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">${esc(tabCopy.phrasesTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">${esc(tabCopy.embassiesTab)}</button>
         ${hasWeatherTab ? `<button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="weather" data-testid="service-tab-weather">🛰 ${esc(tabCopy.weatherTab)}</button>` : ''}
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="horoscope" data-testid="service-tab-horoscope">${esc(tabCopy.horoscopeTab)}</button>
       </div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="visa">${visaCalcHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="budget" hidden>${budgetCalcHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="phrases" hidden>${phraseCardHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="embassies" hidden>${embassyDirectoryHtml}</div>
       ${hasWeatherTab ? `<div class="ta-desk-panel" role="tabpanel" data-service-panel="weather" data-testid="weather-studio-panel" hidden>${weatherStudioHtml}</div>` : ''}
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="horoscope" hidden>${zodiacHoroscopeHtml}</div>
     </div>`;
 
   return `<section class="ta-service-box" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box">
@@ -1058,6 +1307,7 @@ export function buildStaticExtrasRuntimeScript(
     zh: 'zh-CN',
     fr: 'fr-FR',
     es: 'es-ES',
+    it: 'it-IT',
   };
   const budgetCopy = BUDGET_CALC_LABELS[lang];
   const phraseCopy = PHRASE_CARD_LABELS[lang];
@@ -1105,6 +1355,70 @@ export function buildStaticExtrasRuntimeScript(
     daysLeftMany: visaCopy.daysLeftLabel(999),
     overdueOne: visaCopy.overdueLabel(1),
     overdueMany: visaCopy.overdueLabel(999),
+  };
+  const zodiacCopy = THAI_HOROSCOPE_UI_LABELS[lang];
+  const zodiacScriptConfig = {
+    storageKey: THAI_ZODIAC_STORAGE_KEY,
+    defaultSign: DEFAULT_ZODIAC_SIGN,
+    minYear: MIN_ZODIAC_YEAR,
+    maxYear: MAX_ZODIAC_YEAR,
+    order: THAI_ZODIAC_ORDER,
+    resultTemplate: zodiacCopy
+      .birthYearResult(7777, '__SIGN__')
+      .replace('7777', '__YEAR__'),
+    errorLabel: zodiacCopy.birthYearError,
+    signs: THAI_ZODIAC_ORDER.reduce<
+      Record<
+        string,
+        {
+          id: string;
+          name: string;
+          thaiName: string;
+          phonetic: string;
+          element: string;
+          years: string;
+          svg: string;
+          headline: string;
+          forecast: string;
+          love: string;
+          work: string;
+          wellbeing: string;
+          ratings: { love: number; work: number; wellbeing: number };
+          luckyColor: string;
+          luckyColorHex: string;
+          luckyNumbers: string;
+          direction: string;
+          compatibleId: string;
+          compatibleLabel: string;
+        }
+      >
+    >((acc, signId) => {
+      const s = getThaiZodiacSign(signId);
+      const r = s.readings[lang];
+      const compat = getThaiZodiacSign(s.compatibleWith);
+      acc[signId] = {
+        id: s.id,
+        name: s.names[lang],
+        thaiName: s.thaiName,
+        phonetic: s.phonetic,
+        element: zodiacCopy.elements[s.element],
+        years: s.sampleYears.join(', '),
+        svg: renderThaiZodiacSvg(s.id, 34),
+        headline: r.headline,
+        forecast: r.forecast,
+        love: r.love,
+        work: r.work,
+        wellbeing: r.wellbeing,
+        ratings: s.ratings,
+        luckyColor: r.luckyColor,
+        luckyColorHex: s.luckyColorHex,
+        luckyNumbers: s.luckyNumbers.join(' · '),
+        direction: r.direction,
+        compatibleId: compat.id,
+        compatibleLabel: `${compat.names[lang]} (${compat.thaiName}) →`,
+      };
+      return acc;
+    }, {}),
   };
 
   return `
@@ -1825,6 +2139,144 @@ export function buildStaticExtrasRuntimeScript(
           });
 
           applyEmbassyFilter();
+        });
+      }
+
+      // 8. Interactive Thai Zodiac Daily Horoscope (Pi Naksat)
+      var zodiacRoots = document.querySelectorAll('[data-zodiac-desk="true"]');
+      if (zodiacRoots.length > 0) {
+        var zc = ${JSON.stringify(zodiacScriptConfig).replace(/</g, '\\u003c')};
+        function renderRatingHtml(score) {
+          var pips = '';
+          for (var i = 1; i <= 5; i++) {
+            pips += '<span class="ta-zodiac-pip' + (i <= score ? ' is-on' : '') + '"></span>';
+          }
+          return '<span class="ta-zodiac-pips" aria-hidden="true">' + pips + '</span><span>' + score + '/5</span>';
+        }
+        function loadSavedZodiac() {
+          try {
+            var v = localStorage.getItem(zc.storageKey);
+            if (v && zc.signs[v]) return v;
+          } catch (e) {}
+          return zc.defaultSign;
+        }
+        function saveZodiac(id) {
+          try { localStorage.setItem(zc.storageKey, id); } catch (e) {}
+        }
+        zodiacRoots.forEach(function (root) {
+          var formEl = root.querySelector('[data-zodiac-form]');
+          var yearInput = root.querySelector('[data-zodiac-year-input]');
+          var feedbackEl = root.querySelector('[data-zodiac-feedback]');
+          var signBtns = root.querySelectorAll('[data-zodiac-sign]');
+          var cardEl = root.querySelector('[data-zodiac-card]');
+          var emblemEl = root.querySelector('[data-zodiac-emblem]');
+          var nameEl = root.querySelector('[data-zodiac-name]');
+          var thaiEl = root.querySelector('[data-zodiac-thai]');
+          var phoneticEl = root.querySelector('[data-zodiac-phonetic]');
+          var elementEl = root.querySelector('[data-zodiac-element]');
+          var yearsEl = root.querySelector('[data-zodiac-years]');
+          var headlineEl = root.querySelector('[data-zodiac-headline]');
+          var forecastEl = root.querySelector('[data-zodiac-forecast]');
+          var rLoveEl = root.querySelector('[data-zodiac-rating-love]');
+          var tLoveEl = root.querySelector('[data-zodiac-text-love]');
+          var rWorkEl = root.querySelector('[data-zodiac-rating-work]');
+          var tWorkEl = root.querySelector('[data-zodiac-text-work]');
+          var rWellEl = root.querySelector('[data-zodiac-rating-wellbeing]');
+          var tWellEl = root.querySelector('[data-zodiac-text-wellbeing]');
+          var swatchEl = root.querySelector('[data-zodiac-swatch]');
+          var colorEl = root.querySelector('[data-zodiac-color]');
+          var numbersEl = root.querySelector('[data-zodiac-numbers]');
+          var dirEl = root.querySelector('[data-zodiac-direction]');
+          var compatBtn = root.querySelector('[data-zodiac-compat-jump]');
+
+          function renderSign(signId, persist) {
+            var item = zc.signs[signId] || zc.signs[zc.defaultSign];
+            if (!item) return;
+            if (persist) saveZodiac(item.id);
+            signBtns.forEach(function (btn) {
+              var active = btn.getAttribute('data-zodiac-sign') === item.id;
+              btn.classList.toggle('is-active', active);
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            if (cardEl) cardEl.setAttribute('data-zodiac-active', item.id);
+            if (emblemEl) emblemEl.innerHTML = item.svg;
+            if (nameEl) nameEl.textContent = item.name;
+            if (thaiEl) thaiEl.textContent = item.thaiName;
+            if (phoneticEl) phoneticEl.textContent = item.phonetic;
+            if (elementEl) elementEl.textContent = item.element;
+            if (yearsEl) yearsEl.textContent = item.years;
+            if (headlineEl) headlineEl.textContent = item.headline;
+            if (forecastEl) forecastEl.textContent = item.forecast;
+            if (rLoveEl) rLoveEl.innerHTML = renderRatingHtml(item.ratings.love);
+            if (tLoveEl) tLoveEl.textContent = item.love;
+            if (rWorkEl) rWorkEl.innerHTML = renderRatingHtml(item.ratings.work);
+            if (tWorkEl) tWorkEl.textContent = item.work;
+            if (rWellEl) rWellEl.innerHTML = renderRatingHtml(item.ratings.wellbeing);
+            if (tWellEl) tWellEl.textContent = item.wellbeing;
+            if (swatchEl) swatchEl.style.backgroundColor = item.luckyColorHex;
+            if (colorEl) colorEl.textContent = item.luckyColor;
+            if (numbersEl) numbersEl.textContent = item.luckyNumbers;
+            if (dirEl) dirEl.textContent = item.direction;
+            if (compatBtn) {
+              compatBtn.setAttribute('data-zodiac-compat-jump', item.compatibleId);
+              compatBtn.textContent = item.compatibleLabel;
+            }
+          }
+
+          signBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-zodiac-sign');
+              if (!id) return;
+              renderSign(id, true);
+              if (feedbackEl) feedbackEl.hidden = true;
+            });
+          });
+
+          if (compatBtn) {
+            compatBtn.addEventListener('click', function () {
+              var targetId = compatBtn.getAttribute('data-zodiac-compat-jump');
+              if (!targetId) return;
+              renderSign(targetId, true);
+              if (feedbackEl) feedbackEl.hidden = true;
+            });
+          }
+
+          if (formEl && yearInput) {
+            yearInput.addEventListener('input', function () {
+              if (feedbackEl && feedbackEl.classList.contains('is-error')) {
+                feedbackEl.hidden = true;
+              }
+            });
+            formEl.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var raw = (yearInput.value || '').trim();
+              var validFmt = /^\\d{4}$/.test(raw);
+              var y = validFmt ? Number(raw) : NaN;
+              if (!validFmt || y < zc.minYear || y > zc.maxYear) {
+                if (feedbackEl) {
+                  feedbackEl.setAttribute('role', 'alert');
+                  feedbackEl.classList.add('is-error');
+                  feedbackEl.textContent = zc.errorLabel;
+                  feedbackEl.hidden = false;
+                }
+                return;
+              }
+              var idx = (((y - 4) % 12) + 12) % 12;
+              var resolvedId = zc.order[idx] || zc.defaultSign;
+              renderSign(resolvedId, true);
+              var item = zc.signs[resolvedId];
+              if (feedbackEl && item) {
+                feedbackEl.setAttribute('role', 'status');
+                feedbackEl.classList.remove('is-error');
+                feedbackEl.textContent = zc.resultTemplate
+                  .replace('__YEAR__', String(y))
+                  .replace('__SIGN__', item.name + ' (' + item.thaiName + ')');
+                feedbackEl.hidden = false;
+              }
+            });
+          }
+
+          renderSign(loadSavedZodiac(), false);
         });
       }
     })();

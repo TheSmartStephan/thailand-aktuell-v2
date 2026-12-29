@@ -68,6 +68,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '德国驻曼谷大使馆',
       fr: 'Ambassade d’Allemagne à Bangkok',
       es: 'Embajada de Alemania en Bangkok',
+      it: 'Ambasciata di Germania a Bangkok',
     },
     address: '9 South Sathorn Road, Thung Maha Mek, Sathorn, Bangkok 10120',
     phone: '+66 2 287 9000',
@@ -82,6 +83,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 08:30–11:30（需预约）',
       fr: 'Lun–Ven 08h30–11h30 (sur rendez-vous)',
       es: 'Lun–Vie 08:30–11:30 (con cita previa)',
+      it: 'Lun–Ven 08:30–11:30 (su appuntamento)',
     },
     services: {
       de: 'Reisepässe, Visa, Beglaubigungen, 24/7-Bereitschaftsdienst',
@@ -91,6 +93,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照、签证、公证及 24 小时领事应急值班',
       fr: 'Passeports, visas, légalisations, permanence d’urgence 24h/24',
       es: 'Pasaportes, visados, legalizaciones, guardia de emergencia 24/7',
+      it: 'Passaporti, visti, legalizzazioni, reperibilità di emergenza 24/7',
     },
   },
   {
@@ -106,6 +109,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '德国驻清迈名誉领事馆',
       fr: 'Consul honoraire d’Allemagne à Chiang Mai',
       es: 'Cónsul Honorario de Alemania en Chiang Mai',
+      it: 'Console onorario di Germania a Chiang Mai',
     },
     address: '199/163 Moo 3, Kan Klong Chonpratan Road (Baan Nai Fun 2), T. Mae Hia, A. Muang, Chiang Mai 50100',
     phone: '+66 83 573 7747',
@@ -118,6 +122,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一、三、五 09:00–12:00（需预约）',
       fr: 'Lun, Mer, Ven 09h00–12h00 (sur rendez-vous)',
       es: 'Lun, Mié, Vie 09:00–12:00 (con cita)',
+      it: 'Lun, Mer, Ven 09:00–12:00 (su appuntamento)',
     },
     services: {
       de: 'Lebensbescheinigungen, Beglaubigungen, konsularische Ersthilfe (chiang-mai@hk-diplo.de)',
@@ -127,6 +132,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、签名认证与基础领事协助（chiang-mai@hk-diplo.de）',
       fr: 'Certificats de vie, légalisations de signature, assistance (chiang-mai@hk-diplo.de)',
       es: 'Fe de vida, legalización de firmas y asistencia consular (chiang-mai@hk-diplo.de)',
+      it: 'Certificati di esistenza in vita, autentiche di firma e prima assistenza (chiang-mai@hk-diplo.de)',
     },
   },
   {
@@ -142,6 +148,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '德国驻普吉名誉领事馆',
       fr: 'Consule honoraire d’Allemagne à Phuket',
       es: 'Cónsul Honoraria de Alemania en Phuket',
+      it: 'Console onoraria di Germania a Phuket',
     },
     address: '74/56 Night Plaza, Phoonpon Road, Talad Nuea, Mueang, Phuket 83000',
     phone: '+66 84 304 4242',
@@ -154,6 +161,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–13:00（需预约）',
       fr: 'Lun–Ven 09h00–13h00 (sur rendez-vous)',
       es: 'Lun–Vie 09:00–13:00 (con cita)',
+      it: 'Lun–Ven 09:00–13:00 (su appuntamento)',
     },
     services: {
       de: 'Beglaubigungen, Pass-Antragsannahme nach Absprache, Notfallhilfe (phuket@hk-diplo.de)',
@@ -163,6 +171,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '文件认证、护照协助（需预约）及紧急援助（phuket@hk-diplo.de）',
       fr: 'Légalisations, assistance passeport sur accord, aide d’urgence (phuket@hk-diplo.de)',
       es: 'Legalizaciones, apoyo en pasaportes y asistencia de emergencia (phuket@hk-diplo.de)',
+      it: 'Legalizzazioni, supporto passaporti su accordo e assistenza di emergenza (phuket@hk-diplo.de)',
     },
   },
   {
@@ -178,6 +187,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '德国驻芭堤雅名誉领事馆',
       fr: 'Consul honoraire d’Allemagne à Pattaya',
       es: 'Cónsul Honorario de Alemania en Pattaya',
+      it: 'Console onorario di Germania a Pattaya',
     },
     address: '179/168 Moo 5, North Pattaya Road (Thai Garden Resort), Naklua, Banglamung, Pattaya City 20150, Chonburi',
     phone: '+66 38 422 634',
@@ -190,6 +200,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周四 10:00–16:00（建议预约）',
       fr: 'Lun–Jeu 10h00–16h00 (rendez-vous recommandé)',
       es: 'Lun–Jue 10:00–16:00 (se recomienda cita previa)',
+      it: 'Lun–Gio 10:00–16:00 (appuntamento consigliato)',
     },
     services: {
       de: 'Lebensbescheinigungen, Kopienbeglaubigung, Ostküsten-Sprechstunde (pattaya@hk-diplo.de)',
@@ -199,6 +210,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、副本认证及东海岸领事咨询（pattaya@hk-diplo.de）',
       fr: 'Certificats de vie, copies certifiées, accueil consulaire côte Est (pattaya@hk-diplo.de)',
       es: 'Fe de vida, copias compulsadas y orientación en la costa este (pattaya@hk-diplo.de)',
+      it: 'Certificati di esistenza in vita, copie autenticate e sportello costa orientale (pattaya@hk-diplo.de)',
     },
   },
   {
@@ -214,6 +226,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '奥地利驻曼谷大使馆',
       fr: 'Ambassade d’Autriche à Bangkok',
       es: 'Embajada de Austria en Bangkok',
+      it: 'Ambasciata d’Austria a Bangkok',
     },
     address: 'Q. House Lumpini, Unit 1801, 18th Floor, 1 South Sathorn Road, Thung Maha Mek, Sathorn, Bangkok 10120',
     phone: '+66 2 105 6710',
@@ -228,6 +241,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–12:00（需预约）',
       fr: 'Lun–Ven 09h00–12h00 (sur rendez-vous)',
       es: 'Lun–Vie 09:00–12:00 (con cita previa)',
+      it: 'Lun–Ven 09:00–12:00 (su appuntamento)',
     },
     services: {
       de: 'Reisepässe, Notpässe, Beglaubigungen, Visa- & Bürgerservice',
@@ -237,6 +251,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照、紧急旅行证、公证与公民服务',
       fr: 'Passeports, titres d’urgence, légalisations, services aux citoyens',
       es: 'Pasaportes, salvoconductos, legalizaciones y atención ciudadana',
+      it: 'Passaporti, documenti di viaggio d’emergenza, legalizzazioni e servizi ai cittadini',
     },
   },
   {
@@ -252,6 +267,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '奥地利驻清迈名誉领事馆',
       fr: 'Consulat honoraire d’Autriche à Chiang Mai',
       es: 'Consulado Honorario de Austria en Chiang Mai',
+      it: 'Consolato onorario d’Austria a Chiang Mai',
     },
     address: '810/1 Moo 1, Rim Tai, Mae Rim, Chiang Mai 50180',
     phone: '+66 53 863 144',
@@ -264,6 +280,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五（需电话预约）',
       fr: 'Lun–Ven sur rendez-vous téléphonique',
       es: 'Lun–Vie con cita telefónica previa',
+      it: 'Lun–Ven su appuntamento telefonico',
     },
     services: {
       de: 'Lebensbestätigungen, Beglaubigungen, Bürgerservice Nordthailand',
@@ -273,6 +290,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、公证及泰北地区公民协助',
       fr: 'Certificats de vie, légalisations, assistance Nord-Thaïlande',
       es: 'Fe de vida, legalizaciones y apoyo en el norte de Tailandia',
+      it: 'Certificati di esistenza in vita, legalizzazioni e assistenza nel Nord Thailandia',
     },
   },
   {
@@ -288,6 +306,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '奥地利驻普吉名誉领事馆',
       fr: 'Consulat honoraire d’Autriche à Phuket',
       es: 'Consulado Honorario de Austria en Phuket',
+      it: 'Consolato onorario d’Austria a Phuket',
     },
     address: '2/4 Moo 4, Wira Thong Yok Road, T. Wichit, Mueang Phuket, Phuket 83000',
     phone: '+66 76 354 479',
@@ -300,6 +319,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–12:00（需电话预约）',
       fr: 'Lun–Ven 09h00–12h00 (sur rendez-vous téléphonique)',
       es: 'Lun–Vie 09:00–12:00 (cita telefónica)',
+      it: 'Lun–Ven 09:00–12:00 (su appuntamento telefonico)',
     },
     services: {
       de: 'Konsularische Auskünfte, Lebensbestätigungen, Hilfe im Notfall',
@@ -309,6 +329,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '领事咨询、健在证明与紧急事务协调',
       fr: 'Renseignements consulaires, certificats de vie, aide d’urgence',
       es: 'Consultas consulares, fe de vida y apoyo en emergencias',
+      it: 'Informazioni consolari, certificati di esistenza in vita e coordinamento emergenze',
     },
   },
   {
@@ -324,6 +345,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '奥地利驻芭堤雅名誉领事馆',
       fr: 'Consulat honoraire d’Autriche à Pattaya',
       es: 'Consulado Honorario de Austria en Pattaya',
+      it: 'Consolato onorario d’Austria a Pattaya',
     },
     address: '179/168 Moo 5, North Pattaya Road (Thai Garden Resort), Naklua, Banglamung, Pattaya City 20150, Chonburi',
     phone: '+66 38 422 634',
@@ -336,6 +358,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周四 10:00–16:00（建议预约）',
       fr: 'Lun–Jeu 10h00–16h00 (rendez-vous recommandé)',
       es: 'Lun–Jue 10:00–16:00 (se recomienda cita previa)',
+      it: 'Lun–Gio 10:00–16:00 (appuntamento consigliato)',
     },
     services: {
       de: 'Lebensbestätigungen, Beglaubigungen, Betreuung in Chonburi (gemeinsames Büro mit DE-Konsulat)',
@@ -345,6 +368,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、公证及春武里地区公民协助',
       fr: 'Certificats de vie, légalisations, assistance à Chonburi',
       es: 'Fe de vida, legalizaciones y atención en Chonburi',
+      it: 'Certificati di esistenza in vita, legalizzazioni e assistenza a Chonburi',
     },
   },
   {
@@ -360,6 +384,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '瑞士驻曼谷大使馆',
       fr: 'Ambassade de Suisse à Bangkok',
       es: 'Embajada de Suiza en Bangkok',
+      it: 'Ambasciata di Svizzera a Bangkok',
     },
     address: '35 North Wireless Road (Thanon Witthayu Nuea), Lumphini, Pathum Wan, Bangkok 10330',
     phone: '+66 2 674 6900',
@@ -374,6 +399,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–11:30（窗口需预约）',
       fr: 'Lun–Ven 09h00–11h30 (guichet sur rendez-vous)',
       es: 'Lun–Vie 09:00–11:30 (ventanilla con cita)',
+      it: 'Lun–Ven 09:00–11:30 (sportello su appuntamento)',
     },
     services: {
       de: 'Regionales Konsularcenter, Pässe, AHV/Zivilstand, EDA-Helpline',
@@ -383,6 +409,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '区域领事中心、护照、民事登记及 24 小时求助热线',
       fr: 'Centre consulaire régional, passeports, état civil, Helpline DFAE',
       es: 'Centro Consular Regional, pasaportes, registro civil y línea 24h',
+      it: 'Centro consolare regionale, passaporti, stato civile e Helpline DFAE',
     },
   },
   {
@@ -398,6 +425,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '瑞士驻清迈名誉领事馆',
       fr: 'Consulat honoraire de Suisse à Chiang Mai',
       es: 'Consulado Honorario de Suiza en Chiang Mai',
+      it: 'Consolato onorario di Svizzera a Chiang Mai',
     },
     address: 'Frangipani Serviced Residences, 11/1 Soi 13 Praproklao Road, T. Sriphoom, A. Muang, Chiang Mai 50200',
     phone: '+66 53 225 000',
@@ -410,6 +438,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周二、四 09:00–11:30（需预约）',
       fr: 'Mar & Jeu 09h00–11h30 (sur rendez-vous)',
       es: 'Mar y Jue 09:00–11:30 (con cita)',
+      it: 'Mar e Gio 09:00–11:30 (su appuntamento)',
     },
     services: {
       de: 'Auskünfte für Nordthailand, Lebensbescheinigungen, Notfallkontakt',
@@ -419,6 +448,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '泰北领事咨询、健在证明与紧急联络',
       fr: 'Informations Nord-Thaïlande, certificats de vie, relais d’urgence',
       es: 'Asistencia en el norte, fe de vida y contacto de emergencia',
+      it: 'Informazioni per il Nord Thailandia, certificati di esistenza in vita e contatto emergenze',
     },
   },
   {
@@ -434,6 +464,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '瑞士驻普吉名誉领事馆',
       fr: 'Consulat honoraire de Suisse à Phuket',
       es: 'Consulado Honorario de Suiza en Phuket',
+      it: 'Consolato onorario di Svizzera a Phuket',
     },
     address: '74/56 Phoonpon Road, T. Talad Nuea, A. Muang, Phuket 83000',
     phone: '+66 81 891 5987',
@@ -446,6 +477,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一、三、五 09:30–12:00（需预约）',
       fr: 'Lun, Mer, Ven 09h30–12h00 (sur rendez-vous)',
       es: 'Lun, Mié, Vie 09:30–12:00 (con cita)',
+      it: 'Lun, Mer, Ven 09:30–12:00 (su appuntamento)',
     },
     services: {
       de: 'Lebensbescheinigungen, konsularische Ersthilfe Andamanenküste',
@@ -455,6 +487,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明及安达曼海地区领事联络',
       fr: 'Certificats de vie et assistance consulaire côte d’Andaman',
       es: 'Fe de vida y enlace consular en la costa de Andamán',
+      it: 'Certificati di esistenza in vita e raccordo consolare sulla costa delle Andamane',
     },
   },
   {
@@ -470,6 +503,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '瑞士驻芭堤雅名誉领事馆',
       fr: 'Consulat honoraire de Suisse à Pattaya',
       es: 'Consulado Honorario de Suiza en Pattaya',
+      it: 'Consolato onorario di Svizzera a Pattaya',
     },
     address: 'c/o My Office Travel Co., Ltd., 489/1 Moo 12, Jomtien Soi 5, Nongprue, Banglamung, Chonburi 20150',
     phone: '+66 38 250 040',
@@ -482,6 +516,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五（需电话预约）',
       fr: 'Lun–Ven sur rendez-vous téléphonique',
       es: 'Lun–Vie con cita telefónica previa',
+      it: 'Lun–Ven su appuntamento telefonico',
     },
     services: {
       de: 'Lebensbescheinigungen, Auskünfte & Ersthilfe an der Ostküste',
@@ -491,6 +526,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、东海岸领事咨询及应急联络',
       fr: 'Certificats de vie, renseignements et relais consulaire côte Est',
       es: 'Fe de vida, orientación y enlace consular en la costa este',
+      it: 'Certificati di esistenza in vita, orientamento e raccordo consolare sulla costa orientale',
     },
   },
   {
@@ -506,6 +542,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '英国驻曼谷大使馆',
       fr: 'Ambassade du Royaume-Uni à Bangkok',
       es: 'Embajada Británica en Bangkok',
+      it: 'Ambasciata britannica a Bangkok',
     },
     address: 'AIA Sathorn Tower, Floor 12A, 11/1 South Sathorn Road, Sathorn, Bangkok 10120',
     phone: '+66 2 305 8333',
@@ -518,6 +555,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周四 08:00–16:30，周五 08:00–13:00（需预约）',
       fr: 'Lun–Jeu 08h00–16h30, Ven 08h00–13h00 (sur rendez-vous)',
       es: 'Lun–Jue 08:00–16:30, Vie 08:00–13:00 (con cita)',
+      it: 'Lun–Gio 08:00–16:30, Ven 08:00–13:00 (su appuntamento)',
     },
     services: {
       de: 'Notfall-Reisedokumente, Konsularhilfe 24/7, Beglaubigungen',
@@ -527,6 +565,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '紧急旅行证件、24 小时领事协助与公证服务',
       fr: 'Documents de voyage d’urgence, assistance 24h/24, services notariaux',
       es: 'Documentos de viaje de emergencia, asistencia 24/7 y notaría',
+      it: 'Documenti di viaggio d’emergenza, assistenza consolare 24/7 e servizi notarili',
     },
   },
   {
@@ -542,6 +581,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '美国驻曼谷大使馆',
       fr: 'Ambassade des États-Unis à Bangkok',
       es: 'Embajada de Estados Unidos en Bangkok',
+      it: 'Ambasciata degli Stati Uniti a Bangkok',
     },
     address: '95 Wireless Road, Lumpini, Pathumwan, Bangkok 10330',
     phone: '+66 2 205 4000',
@@ -554,6 +594,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 07:30–16:00（公民服务需预约）',
       fr: 'Lun–Ven 07h30–16h00 (services citoyens sur rendez-vous)',
       es: 'Lun–Vie 07:30–16:00 (servicios ciudadanos con cita)',
+      it: 'Lun–Ven 07:30–16:00 (servizi ai cittadini su appuntamento)',
     },
     services: {
       de: 'US-Bürgerservice (ACS), Reisepässe, Notariat, Notfallhilfe',
@@ -563,6 +604,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '美国公民服务（ACS）、护照、公证与紧急援助',
       fr: 'Services aux citoyens américains, passeports, notariat, urgences',
       es: 'Servicios a ciudadanos (ACS), pasaportes, notaría y emergencias',
+      it: 'Servizi ai cittadini USA (ACS), passaporti, notariato ed emergenze',
     },
   },
   {
@@ -578,6 +620,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '美国驻清迈总领事馆',
       fr: 'Consulat général des États-Unis à Chiang Mai',
       es: 'Consulado General de EE. UU. en Chiang Mai',
+      it: 'Consolato generale degli Stati Uniti a Chiang Mai',
     },
     address: '131 Moo 4, Chiang Mai–Lampang Superhighway Road, Nongpakrang, Mueang, Chiang Mai 50000',
     phone: '+66 53 237 300',
@@ -590,6 +633,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 07:30–16:30（需预约）',
       fr: 'Lun–Ven 07h30–16h30 (sur rendez-vous)',
       es: 'Lun–Vie 07:30–16:30 (con cita previa)',
+      it: 'Lun–Ven 07:30–16:30 (su appuntamento)',
     },
     services: {
       de: 'Konsular- & Passdienste für 15 Provinzen Nordthailands (neuer Neubau-Campus)',
@@ -599,6 +643,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '覆盖泰北 15 府的领事、护照及应急服务',
       fr: 'Services consulaires et passeports pour 15 provinces du Nord',
       es: 'Servicios consulares y pasaportes para 15 provincias del norte',
+      it: 'Servizi consolari, passaporti ed emergenze per 15 province del Nord',
     },
   },
   {
@@ -614,6 +659,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '法国驻曼谷大使馆',
       fr: 'Ambassade de France à Bangkok',
       es: 'Embajada de Francia en Bangkok',
+      it: 'Ambasciata di Francia a Bangkok',
     },
     address: '35 Charoenkrung Soi 36 (Rue de Brest), Bang Rak, Bangkok 10500',
     phone: '+66 2 657 5100',
@@ -628,6 +674,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 08:30–12:30（领事处需预约）',
       fr: 'Lun–Ven 08h30–12h30 (section consulaire sur rendez-vous)',
       es: 'Lun–Vie 08:30–12:30 (sección consular con cita)',
+      it: 'Lun–Ven 08:30–12:30 (sezione consolare su appuntamento)',
     },
     services: {
       de: 'Reisepässe, Personenstand, Beglaubigungen, konsularische Notfallhilfe',
@@ -637,6 +684,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照、户籍民事登记、公证及领事应急协助',
       fr: 'Passeports, état civil, légalisations, permanence d’urgence',
       es: 'Pasaportes, estado civil, legalizaciones y guardia consular',
+      it: 'Passaporti, stato civile, legalizzazioni e reperibilità d’emergenza',
     },
   },
   {
@@ -652,6 +700,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '法国驻普吉领事代理处',
       fr: 'Agence consulaire de France à Phuket',
       es: 'Agencia Consular de Francia en Phuket',
+      it: 'Agenzia consolare di Francia a Phuket',
     },
     address: '88/6 Moo 5, Chao Fah Tawan Tok Road, Chalong, Mueang Phuket, Phuket 83130',
     phone: '+66 76 390 536',
@@ -664,6 +713,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一、三、五 09:00–12:00（需预约）',
       fr: 'Lun, Mer, Ven 09h00–12h00 (sur rendez-vous)',
       es: 'Lun, Mié, Vie 09:00–12:00 (con cita)',
+      it: 'Lun, Mer, Ven 09:00–12:00 (su appuntamento)',
     },
     services: {
       de: 'Lebensbescheinigungen, Pass-Ausgabe, Ersthilfe im Süden',
@@ -673,6 +723,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '健在证明、护照领取及泰南应急联络',
       fr: 'Certificats de vie, remise de passeports, assistance locale',
       es: 'Certificados de vida, entrega de pasaportes y apoyo local',
+      it: 'Certificati di esistenza in vita, consegna passaporti e assistenza nel Sud',
     },
   },
   {
@@ -688,6 +739,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '西班牙驻曼谷大使馆',
       fr: 'Ambassade d’Espagne à Bangkok',
       es: 'Embajada de España en Bangkok',
+      it: 'Ambasciata di Spagna a Bangkok',
     },
     address: 'Lake Rajada Office Complex, 23rd Floor, 193/98-99 Ratchadaphisek Road, Khlong Toei, Bangkok 10110',
     phone: '+66 2 661 8284',
@@ -702,6 +754,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–13:00（需预约）',
       fr: 'Lun–Ven 09h00–13h00 (sur rendez-vous)',
       es: 'Lun–Vie 09:00–13:00 (con cita previa)',
+      it: 'Lun–Ven 09:00–13:00 (su appuntamento)',
     },
     services: {
       de: 'Reisepässe, Zivilregister, Beglaubigungen, 24/7-Notfallnummer',
@@ -711,6 +764,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照、民事登记、认证及 24 小时领事热线',
       fr: 'Passeports, état civil, légalisations, téléphone d’urgence 24h/24',
       es: 'Pasaportes, registro civil, notaría y teléfono de emergencia 24h',
+      it: 'Passaporti, stato civile, notariato e linea consolare d’emergenza 24/7',
     },
   },
   {
@@ -726,6 +780,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '西班牙驻普吉名誉领事馆',
       fr: 'Consulat honoraire d’Espagne à Phuket',
       es: 'Consulado Honorario de España en Phuket',
+      it: 'Consolato onorario di Spagna a Phuket',
     },
     address: '22/7-8 Moo 2, Soi Palai, Chaofa Road, T. Chalong, A. Muang, Phuket 83130',
     phone: '+66 82 106 2607',
@@ -738,6 +793,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五（需预约）',
       fr: 'Lun–Ven sur rendez-vous',
       es: 'Lun–Vie con cita previa',
+      it: 'Lun–Ven su appuntamento',
     },
     services: {
       de: 'Konsularische Ersthilfe, Beglaubigungen, Kontaktstelle Südthailand',
@@ -747,6 +803,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '基础领事协助、文件认证及泰南联络',
       fr: 'Assistance consulaire locale et relais dans le Sud',
       es: 'Asistencia consular, trámites básicos y enlace en el sur de Tailandia',
+      it: 'Prima assistenza consolare, legalizzazioni e raccordo nel Sud Thailandia',
     },
   },
   {
@@ -762,6 +819,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '俄罗斯驻曼谷大使馆',
       fr: 'Ambassade de Russie à Bangkok',
       es: 'Embajada de Rusia en Bangkok',
+      it: 'Ambasciata di Russia a Bangkok',
     },
     address: '78 Sap Road, Surawong, Bang Rak, Bangkok 10500',
     phone: '+66 2 234 9824',
@@ -776,6 +834,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–12:00（领事处需预约）',
       fr: 'Lun–Ven 09h00–12h00 (section consulaire sur rendez-vous)',
       es: 'Lun–Vie 09:00–12:00 (sección consular con cita)',
+      it: 'Lun–Ven 09:00–12:00 (sezione consolare su appuntamento)',
     },
     services: {
       de: 'Reisepässe, Notariat, Rückkehrausweise, Notfall-Hotline',
@@ -785,6 +844,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照、公证、回国证明及应急热线',
       fr: 'Passeports, notariat, laissez-passer de retour, ligne d’urgence',
       es: 'Pasaportes, notaría, salvoconductos y línea de emergencia',
+      it: 'Passaporti, atti notarili, documenti di rimpatrio e linea d’emergenza',
     },
   },
   {
@@ -800,6 +860,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '俄罗斯驻普吉总领事馆',
       fr: 'Consulat général de Russie à Phuket',
       es: 'Consulado General de Rusia en Phuket',
+      it: 'Consolato generale di Russia a Phuket',
     },
     address: '63/501 Moo 2, Thepkasattri Road (Royal Phuket Marina), Kohkaew, Mueang Phuket, Phuket 83100',
     phone: '+66 95 259 8081',
@@ -812,6 +873,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–13:00（需预约）',
       fr: 'Lun–Ven 09h00–13h00 (sur rendez-vous)',
       es: 'Lun–Vie 09:00–13:00 (con cita previa)',
+      it: 'Lun–Ven 09:00–13:00 (su appuntamento)',
     },
     services: {
       de: 'Konsular- & Passdienste für Phuket, Krabi, Phang Nga & Südthailand',
@@ -821,6 +883,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '为普吉、甲米、攀牙及泰南提供领事与护照服务',
       fr: 'Services consulaires et passeports pour Phuket, Krabi et le Sud',
       es: 'Servicios consulares y pasaportes para Phuket, Krabi y el sur',
+      it: 'Servizi consolari e passaporti per Phuket, Krabi, Phang Nga e Sud Thailandia',
     },
   },
   {
@@ -836,6 +899,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '中国驻泰国大使馆（曼谷）',
       fr: 'Ambassade de Chine à Bangkok',
       es: 'Embajada de China en Bangkok',
+      it: 'Ambasciata di Cina a Bangkok',
     },
     address: '57 Ratchadaphisek Road, Huai Khwang, Bangkok 10400',
     phone: '+66 2 245 0088',
@@ -850,6 +914,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–11:30（领事证件大厅）',
       fr: 'Lun–Ven 09h00–11h30 (service consulaire)',
       es: 'Lun–Vie 09:00–11:30 (sección consular)',
+      it: 'Lun–Ven 09:00–11:30 (ufficio consolare)',
     },
     services: {
       de: 'Reisepässe, Visa, Konsularschutz-Hotline (24/7)',
@@ -859,6 +924,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '护照旅行证、签证业务及 24 小时领事保护热线',
       fr: 'Passeports, visas, ligne de protection consulaire 24h/24',
       es: 'Pasaportes, visados y línea de protección consular 24/7',
+      it: 'Passaporti, visti e linea di tutela consolare 24/7',
     },
   },
   {
@@ -874,6 +940,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '中国驻清迈总领事馆',
       fr: 'Consulat général de Chine à Chiang Mai',
       es: 'Consulado General de China en Chiang Mai',
+      it: 'Consolato generale di Cina a Chiang Mai',
     },
     address: '111 Changlor Road, T. Haiya, Mueang Chiang Mai, Chiang Mai 50100',
     phone: '+66 53 276 125',
@@ -888,6 +955,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–11:30（领事窗口）',
       fr: 'Lun–Ven 09h00–11h30 (guichet consulaire)',
       es: 'Lun–Vie 09:00–11:30 (ventanilla consular)',
+      it: 'Lun–Ven 09:00–11:30 (sportello consolare)',
     },
     services: {
       de: 'Pass-, Notariats- und Konsularschutz-Dienste für Nordthailand',
@@ -897,6 +965,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '泰北地区护照证件、公证认证及领事保护',
       fr: 'Passeports, notariat et protection consulaire pour le Nord',
       es: 'Pasaportes, notaría y protección consular en el norte',
+      it: 'Passaporti, notariato e tutela consolare per la Thailandia del Nord',
     },
   },
   {
@@ -912,6 +981,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '中国驻宋卡总领事馆',
       fr: 'Consulat général de Chine à Songkhla',
       es: 'Consulado General de China en Songkhla',
+      it: 'Consolato generale di Cina a Songkhla',
     },
     address: '9 Sadao Alley, T. Bo Yang, Mueang Songkhla, Songkhla 90000',
     phone: '+66 74 300 798',
@@ -924,6 +994,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '周一至周五 09:00–11:30（领事窗口）',
       fr: 'Lun–Ven 09h00–11h30 (guichet consulaire)',
       es: 'Lun–Vie 09:00–11:30 (ventanilla consular)',
+      it: 'Lun–Ven 09:00–11:30 (sportello consolare)',
     },
     services: {
       de: 'Konsulardienste und Notfallhilfe für 14 Südprovinzen (inkl. Phuket-Büro)',
@@ -933,6 +1004,7 @@ export const EMBASSY_MISSIONS: readonly EmbassyMission[] = [
       zh: '覆盖泰南 14 府领事证件与应急协助（含普吉领事办公室）',
       fr: 'Services consulaires et urgences pour les 14 provinces du Sud',
       es: 'Servicios consulares y emergencias para 14 provincias del sur',
+      it: 'Servizi consolari ed emergenze per 14 province del Sud (incl. ufficio di Phuket)',
     },
   },
 ];
@@ -1262,6 +1334,49 @@ export const EMBASSY_DIRECTORY_LABELS: Record<LangCode, EmbassyDirectoryLabels> 
     copiedAddressLabel: 'Dirección copiada ✓',
     emergencyLabel: 'Emergencia',
     disclaimer: 'Comprueba siempre los requisitos de cita previa y festivos antes de acudir.',
+  },
+  it: {
+    heading: 'Ambasciate e consolati in Thailandia',
+    subtitle: 'Filtra indirizzi, numeri di telefono e orari di apertura per Paese, città o tipo di rappresentanza',
+    countryFilterLabel: 'Paese',
+    cityFilterLabel: 'Città',
+    typeFilterLabel: 'Tipo di sede',
+    searchLabel: 'Cerca',
+    searchPlaceholder: 'Città, via, Paese o telefono…',
+    allCountriesLabel: 'Tutti i Paesi',
+    allCitiesLabel: 'Tutte le città',
+    allTypesLabel: 'Tutti i tipi',
+    countries: {
+      DE: 'Germania',
+      AT: 'Austria',
+      CH: 'Svizzera',
+      GB: 'Regno Unito',
+      US: 'Stati Uniti',
+      FR: 'Francia',
+      ES: 'Spagna',
+      RU: 'Russia',
+      CN: 'Cina',
+    },
+    cities: {
+      bangkok: 'Bangkok',
+      chiang_mai: 'Chiang Mai',
+      phuket: 'Phuket',
+      pattaya: 'Pattaya',
+      songkhla: 'Songkhla',
+    },
+    types: {
+      embassy: 'Ambasciata',
+      consulate: 'Consolato generale',
+      honorary: 'Consolato onorario',
+    },
+    resultCountLabel: (visible, total) => `${visible} di ${total} rappresentanze`,
+    resetLabel: 'Reimposta filtri',
+    emptyHeading: 'Nessuna rappresentanza trovata',
+    emptyBody: 'Nessuna ambasciata o consolato corrisponde ai filtri e ai termini di ricerca selezionati.',
+    copyAddressLabel: 'Copia indirizzo',
+    copiedAddressLabel: 'Indirizzo copiato ✓',
+    emergencyLabel: 'Emergenza',
+    disclaimer: 'Verifica sempre le regole di appuntamento e le chiusure festive prima di recarti presso la sede.',
   },
 };
 

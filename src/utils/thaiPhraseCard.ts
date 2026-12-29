@@ -32,6 +32,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请帮帮我！请拨打泰国旅游警察电话 1155。',
       fr: 'À l’aide s’il vous plaît ! Appelez la police touristique (1155).',
       es: '¡Ayuda, por favor! Llame a la Policía Turística (1155).',
+      it: 'Aiuto, per favore! Chiami la Polizia Turistica (1155).',
     },
   },
   {
@@ -47,6 +48,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请送我去最近的医院。',
       fr: 'Veuillez m’emmener à l’hôpital le plus proche.',
       es: 'Por favor, lléveme al hospital más cercano.',
+      it: 'Per favore, mi porti all’ospedale più vicino.',
     },
   },
   {
@@ -62,6 +64,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '我的护照丢了，我需要去警察局报案。',
       fr: 'J’ai perdu mon passeport — je dois aller au commissariat.',
       es: 'He perdido mi pasaporte — necesito ir a la comisaría.',
+      it: 'Ho perso il passaporto — devo andare alla stazione di polizia.',
     },
   },
 
@@ -79,6 +82,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请打表计费。',
       fr: 'Veuillez mettre le compteur, s’il vous plaît.',
       es: 'Por favor, encienda el taxímetro.',
+      it: 'Per favore, accenda il tassametro.',
     },
   },
   {
@@ -94,6 +98,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请就在这里停车，非常感谢。',
       fr: 'Vous pouvez vous arrêter juste ici, merci beaucoup.',
       es: 'Puede parar justo aquí, muchas gracias.',
+      it: 'Può fermarsi proprio qui, molte grazie.',
     },
   },
   {
@@ -109,6 +114,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '去这里车费多少钱？',
       fr: 'Combien coûte le trajet jusqu’ici ?',
       es: '¿Cuánto cuesta ir hasta aquí?',
+      it: 'Quanto costa andare fino a qui?',
     },
   },
 
@@ -126,6 +132,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请不要放辣（微辣可以）。',
       fr: 'Pas épicé s’il vous plaît (très légèrement épicé ça va).',
       es: 'Sin picante, por favor (un poco picante está bien).',
+      it: 'Non piccante, per favore (un pochino piccante va bene).',
     },
   },
   {
@@ -141,6 +148,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '我对坚果和海鲜过敏，请一定不要放。',
       fr: 'Je suis allergique aux noix et fruits de mer — sans, s’il vous plaît.',
       es: 'Soy alérgico a los frutos secos y mariscos — sin ellos, por favor.',
+      it: 'Sono allergico a frutta secca e frutti di mare — senza, per favore.',
     },
   },
   {
@@ -156,6 +164,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '请买单！',
       fr: 'L’addition, s’il vous plaît !',
       es: '¡La cuenta, por favor!',
+      it: 'Il conto, per favore!',
     },
   },
 
@@ -173,6 +182,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '我肚子痛且腹泻，请问有止泻药吗？',
       fr: 'J’ai mal au ventre et de la diarrhée — avez-vous un médicament ?',
       es: 'Tengo dolor de estómago y diarrea — ¿tiene algún medicamento?',
+      it: 'Ho mal di stomaco e diarrea — ha un medicinale?',
     },
   },
   {
@@ -188,6 +198,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '我发烧而且头疼，请给我退烧药。',
       fr: 'J’ai de la fièvre et mal à la tête — un médicament contre la fièvre SVP.',
       es: 'Tengo fiebre y dolor de cabeza — un medicamento para la fiebre, por favor.',
+      it: 'Ho febbre e mal di testa — un farmaco per la febbre, per favore.',
     },
   },
   {
@@ -203,6 +214,7 @@ export const THAI_PHRASES: readonly ThaiPhraseEntry[] = [
       zh: '我对青霉素等药物过敏，开药前请先核对。',
       fr: 'Je suis allergique à la pénicilline — veuillez vérifier avant.',
       es: 'Soy alérgico a la penicilina — por favor, revíselo antes.',
+      it: 'Sono allergico alla penicillina — controlli prima, per favore.',
     },
   },
 ] as const;
@@ -344,6 +356,23 @@ export const PHRASE_CARD_LABELS: Record<LangCode, PhraseCardLabels> = {
     closeBigLabel: 'Cerrar',
     showScreenHint: 'Muestre esta tarjeta ampliada al conductor, médico o farmacéutico:',
     unsupportedSpeechHint: 'La lectura por voz no está disponible — use «Ampliar» para mostrar el texto tailandés.',
+  },
+  it: {
+    heading: 'Scheda frasi thai ed emergenze con pronuncia audio',
+    subtitle: 'Tocca «Pronuncia thai» per l’audio o «Ingrandisci» per mostrare il testo direttamente sullo schermo',
+    allLabel: 'Tutte (12)',
+    categories: {
+      emergency: 'Emergenza e Polizia',
+      transport: 'Taxi e spostamenti',
+      food: 'Ristorante',
+      pharmacy: 'Farmacia e medico',
+    },
+    speakLabel: 'Pronuncia thai',
+    speakingLabel: 'In lettura…',
+    showBigLabel: 'Ingrandisci',
+    closeBigLabel: 'Chiudi',
+    showScreenHint: 'Mostra semplicemente questa scheda ingrandita al tassista, al medico o al farmacista:',
+    unsupportedSpeechHint: 'Sintesi vocale non disponibile — usa «Ingrandisci» per mostrare il testo in thailandese.',
   },
 };
 

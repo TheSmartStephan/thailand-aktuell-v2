@@ -1202,10 +1202,93 @@
       .whr-slots { grid-template-columns:repeat(4,1fr); }
     }
   
+    
+    /* ==========================================================================
+       BREAKING NEWS & ACUTE WEATHER ALERT TICKER BAR (Top Broadsheet Ribbon)
+       ========================================================================== */
+    .breaking-ticker-bar { display:flex; align-items:stretch; background:#161412; color:#F8F5EE; border-bottom:1px solid #352F29; font-family:system-ui,-apple-system,sans-serif; min-height:36px; overflow:hidden; }
+    .breaking-ticker-bar[hidden] { display:none !important; }
+    .breaking-ticker-badge { display:inline-flex; align-items:center; gap:6px; padding:0 12px; background:#8B1E24; color:#F8F5EE; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; white-space:nowrap; flex-shrink:0; border-right:1px solid rgba(248,245,238,.18); }
+    .breaking-ticker-viewport { position:relative; flex:1 1 auto; min-width:0; overflow:hidden; display:flex; align-items:center; }
+    .breaking-ticker-track { display:inline-flex; align-items:center; width:max-content; will-change:transform; animation:ta-ticker-scroll var(--ta-ticker-duration,44s) linear infinite; }
+    .breaking-ticker-bar:hover .breaking-ticker-track,
+    .breaking-ticker-bar:focus-within .breaking-ticker-track,
+    .breaking-ticker-bar.is-paused .breaking-ticker-track { animation-play-state:paused; }
+    .breaking-ticker-group { display:inline-flex; align-items:center; flex-shrink:0; }
+    .breaking-ticker-item { display:inline-flex; align-items:center; gap:7px; padding:6px 14px; color:#F8F5EE; text-decoration:none; font-size:12px; line-height:1.25; white-space:nowrap; transition:color .15s ease; }
+    .breaking-ticker-item:hover, .breaking-ticker-item:focus-visible { color:#F2C57C; text-decoration:underline; text-underline-offset:3px; }
+    .breaking-ticker-tag { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#E88A84; }
+    .breaking-ticker-item.is-weather .breaking-ticker-tag { color:#F2C57C; }
+    .breaking-ticker-time { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#B5ADA0; font-variant-numeric:tabular-nums; }
+    .breaking-ticker-text { font-weight:500; color:#F8F5EE; }
+    .breaking-ticker-sep { color:#5A5349; font-size:11px; user-select:none; }
+    .breaking-ticker-controls { display:inline-flex; align-items:center; flex-shrink:0; border-left:1px solid #352F29; background:#161412; }
+    .breaking-ticker-btn { display:inline-flex; align-items:center; gap:5px; height:100%; padding:0 11px; background:transparent; border:0; color:#E2DCD0; font-family:system-ui,sans-serif; font-size:11px; font-weight:600; white-space:nowrap; cursor:pointer; transition:background .15s,color .15s; }
+    .breaking-ticker-btn:hover { background:#2A2622; color:#FFFFFF; }
+    .breaking-ticker-btn[aria-pressed="true"] { background:#8B1E24; color:#F8F5EE; }
+    @keyframes ta-ticker-scroll {
+      0% { transform:translate3d(0,0,0); }
+      100% { transform:translate3d(-50%,0,0); }
+    }
+    html[data-reading-theme="sepia"] .breaking-ticker-bar { background:#2B2118; border-bottom-color:#4A3A2B; color:#F6ECD9; }
+    html[data-reading-theme="sepia"] .breaking-ticker-controls { background:#2B2118; border-left-color:#4A3A2B; }
+    html[data-reading-theme="dark"] .breaking-ticker-bar { background:#221F1B; border-bottom-color:#3D3831; color:#ECE6DB; }
+    html[data-reading-theme="dark"] .breaking-ticker-badge { background:#9F2930; }
+    html[data-reading-theme="dark"] .breaking-ticker-controls { background:#221F1B; border-left-color:#3D3831; }
+    @media (prefers-reduced-motion: reduce) {
+      .breaking-ticker-viewport { overflow-x:auto; scrollbar-width:thin; }
+      .breaking-ticker-track { animation:none !important; }
+      .breaking-ticker-group[data-ticker-clone="true"] { display:none !important; }
+    }
+    @media (max-width: 640px) {
+      .breaking-ticker-badge { padding:0 9px; font-size:9.5px; letter-spacing:.09em; }
+      .breaking-ticker-item { font-size:11.5px; padding:6px 10px; }
+      .breaking-ticker-btn-label { display:none; }
+      .breaking-ticker-btn { padding:0 10px; }
+    }
+    @media print {
+      .breaking-ticker-bar { display:none !important; }
+    }
+  
   </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:START -->
+<style data-archive-return-style="true">
+    .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:#EFECE3; border:1px solid #CBC4B6; border-left:4px solid #8B1E24; font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:#161412; }
+    .archive-return-bar[hidden] { display:none !important; }
+    .archive-return-bar.is-footer-return { margin:28px 0 0; }
+    .archive-return-info { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-badge { display:inline-block; padding:2px 7px; background:#8B1E24; color:#F8F5EE; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .archive-return-meta { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:#524B42; }
+    .archive-return-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-primary { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#8B1E24; color:#F8F5EE; text-decoration:none; font-weight:700; font-size:12px; border:1px solid #8B1E24; transition:background .15s; }
+    .archive-return-primary:hover { background:#6E161B; color:#F8F5EE; }
+    .archive-return-secondary { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; background:#F8F5EE; color:#161412; text-decoration:none; font-weight:600; font-size:12px; border:1px solid #161412; transition:background .15s,color .15s; }
+    .archive-return-secondary:hover { background:#161412; color:#F8F5EE; }
+    @media print { .archive-return-bar { display:none !important; } }
+  </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:END -->
 </head>
 <body id="top" data-active-lang="fr">
   <div class="page">
+    
+    <section class="breaking-ticker-bar no-print" data-breaking-ticker="true" data-testid="breaking-news-ticker" role="region" aria-label="Dernières dépêches et alertes météo urgentes" style="--ta-ticker-duration:44s">
+      <div class="breaking-ticker-badge">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Flash Info</span>
+      </div>
+      <div class="breaking-ticker-viewport">
+        <div class="breaking-ticker-track" data-breaking-ticker-track="true">
+          <div class="breaking-ticker-group"><a class="breaking-ticker-item" href="#nat-1" title="Aller directement à l’article" data-ticker-item-id="brk-senate-25"><span class="breaking-ticker-tag">Urgent</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">18:10 ICT</span><span class="breaking-ticker-text">La Cour suprême suspend 25 sénateurs dans l’affaire de collusion présumée au scrutin de 2024</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Ouvrir le Studio Météo dans Services" data-ticker-item-id="wx-auto-koh-samui"><span class="breaking-ticker-tag">Météo</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 16:28</span><span class="breaking-ticker-text">Koh Samui: Alerte TMD n° 10 : Fortes vagues dans le Golfe (2–4 m) · petits bateaux à quai</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Ouvrir le Studio Météo dans Services" data-ticker-item-id="wx-auto-pattaya"><span class="breaking-ticker-tag">Météo</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 16:28</span><span class="breaking-ticker-text">Pattaya: Avis TMD n° 10 : Sec et clair · prudence petits bateaux (Golfe)</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#nat-4" title="Aller directement à l’article" data-ticker-item-id="brk-ptt-fuel"><span class="breaking-ticker-tag">Point</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">17:05 ICT</span><span class="breaking-ticker-text">Cadeau de Nouvel An : PTT et Bangchak baissent les carburants de 1 baht par litre</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#bkk-2" title="Aller directement à l’article" data-ticker-item-id="brk-bkk-holiday"><span class="breaking-ticker-tag">Point</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">16:40 ICT</span><span class="breaking-ticker-text">Départs du Nouvel An : gratuité sur les autoroutes M6, M7 et M81 et fréquences BTS renforcées</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span></div>
+          <div class="breaking-ticker-group" data-ticker-clone="true" aria-hidden="true"><a class="breaking-ticker-item" href="#nat-1" title="Aller directement à l’article" data-ticker-item-id="brk-senate-25"><span class="breaking-ticker-tag">Urgent</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">18:10 ICT</span><span class="breaking-ticker-text">La Cour suprême suspend 25 sénateurs dans l’affaire de collusion présumée au scrutin de 2024</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Ouvrir le Studio Météo dans Services" data-ticker-item-id="wx-auto-koh-samui"><span class="breaking-ticker-tag">Météo</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 16:28</span><span class="breaking-ticker-text">Koh Samui: Alerte TMD n° 10 : Fortes vagues dans le Golfe (2–4 m) · petits bateaux à quai</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Ouvrir le Studio Météo dans Services" data-ticker-item-id="wx-auto-pattaya"><span class="breaking-ticker-tag">Météo</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 16:28</span><span class="breaking-ticker-text">Pattaya: Avis TMD n° 10 : Sec et clair · prudence petits bateaux (Golfe)</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#nat-4" title="Aller directement à l’article" data-ticker-item-id="brk-ptt-fuel"><span class="breaking-ticker-tag">Point</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">17:05 ICT</span><span class="breaking-ticker-text">Cadeau de Nouvel An : PTT et Bangchak baissent les carburants de 1 baht par litre</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#bkk-2" title="Aller directement à l’article" data-ticker-item-id="brk-bkk-holiday"><span class="breaking-ticker-tag">Point</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">16:40 ICT</span><span class="breaking-ticker-text">Départs du Nouvel An : gratuité sur les autoroutes M6, M7 et M81 et fréquences BTS renforcées</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span></div>
+        </div>
+      </div>
+      <div class="breaking-ticker-controls">
+        <button type="button" class="breaking-ticker-btn" data-breaking-ticker-pause="true" data-testid="ticker-pause-btn" aria-pressed="false" aria-label="Mettre le bandeau d’actualités en pause" title="Mettre le bandeau d’actualités en pause">
+          <span data-ticker-pause-icon="true" aria-hidden="true">❚❚</span>
+          <span class="breaking-ticker-btn-label" data-ticker-pause-label="true">Pause</span>
+        </button>
+      </div>
+    </section>
     <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
     <nav class="flag-bar" aria-label="Choisir la langue">
       <div class="flag-list">
@@ -1225,17 +1308,17 @@
     </nav>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:START -->
-    <div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-16" data-issue-number="16" data-lang="fr" role="region" aria-label="Édition archivée" hidden>
+<div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-16" data-issue-number="16" data-lang="fr" role="region" aria-label="Édition archivée">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Édition archivée</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Édition n° 16 · Vol. 1 · Lundi 28 décembre 2026 · Bangkok / Hanovre</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Édition n° 16 · Lundi 28 décembre 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-16/thailand-aktuell-fr.html">← Retour à l&#39;édition actuelle (n° 16)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-17/thailand-aktuell-fr.html">← Retour à l&#39;édition actuelle (n° 17)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=fr">Toutes les éditions</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
 
     <header class="masthead">
       <div class="masthead-meta">
@@ -5169,17 +5252,17 @@
     </section>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:START -->
-    <div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-16" data-issue-number="16" data-lang="fr" role="region" aria-label="Édition archivée" hidden>
+<div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-16" data-issue-number="16" data-lang="fr" role="region" aria-label="Édition archivée">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Édition archivée</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Édition n° 16 · Vol. 1 · Lundi 28 décembre 2026 · Bangkok / Hanovre</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Édition n° 16 · Lundi 28 décembre 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-16/thailand-aktuell-fr.html">← Retour à l&#39;édition actuelle (n° 16)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-17/thailand-aktuell-fr.html">← Retour à l&#39;édition actuelle (n° 17)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=fr">Toutes les éditions</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
 
     <footer id="impressum">
       <div class="impressum-head">
@@ -7970,8 +8053,8 @@
     })();
   </script>
   <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:START -->
-  <script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
-  <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
+<script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
   
   <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" data-testid="pwa-install-modal" hidden>
     <div class="ta-pwa-dialog">
@@ -9487,5 +9570,53 @@
       });
     }
   })();</script>
+  
+  <script data-breaking-ticker-runtime="true">
+    (function () {
+      var bar = document.querySelector('[data-breaking-ticker="true"]');
+      if (!bar) return;
+      var pauseBtn = bar.querySelector('[data-breaking-ticker-pause="true"]');
+      var iconEl = bar.querySelector('[data-ticker-pause-icon="true"]');
+      var labelEl = bar.querySelector('[data-ticker-pause-label="true"]');
+      var LABELS = {"pauseLabel":"Pause","resumeLabel":"Lire","pauseAriaLabel":"Mettre le bandeau d’actualités en pause","resumeAriaLabel":"Reprendre le bandeau d’actualités"};
+
+      var paused = false;
+      function syncPauseUi() {
+        bar.classList.toggle('is-paused', paused);
+        if (pauseBtn) {
+          pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          pauseBtn.setAttribute('aria-label', paused ? LABELS.resumeAriaLabel : LABELS.pauseAriaLabel);
+          pauseBtn.setAttribute('title', paused ? LABELS.resumeAriaLabel : LABELS.pauseAriaLabel);
+        }
+        if (iconEl) iconEl.textContent = paused ? '▶' : '❚❚';
+        if (labelEl) labelEl.textContent = paused ? LABELS.resumeLabel : LABELS.pauseLabel;
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', function () {
+          paused = !paused;
+          syncPauseUi();
+        });
+      }
+
+      // Smooth jump to article anchors when clicked inside the ticker
+      bar.addEventListener('click', function (ev) {
+        var link = ev.target && ev.target.closest ? ev.target.closest('a.breaking-ticker-item') : null;
+        if (!link) return;
+        if (link.hasAttribute('data-open-service-tab')) {
+          // Handled by staticEditorialExtras [data-open-service-tab] listener
+          return;
+        }
+        var href = link.getAttribute('href') || '';
+        if (href.charAt(0) === '#' && href.length > 1) {
+          var target = document.getElementById(href.slice(1));
+          if (target) {
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

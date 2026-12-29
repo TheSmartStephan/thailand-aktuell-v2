@@ -7,6 +7,7 @@ import { buildAllStandaloneArticlePagesForEdition } from './articlePages';
 import { ARTICLE_PAGES_DIR } from './articleSeo';
 import { buildSharedMediaScript, buildStandaloneEditionHtml } from './htmlExporter';
 import { buildRobotsTxt, buildRssFeedXml, buildSitemapXml } from './seoFeeds';
+import type { BreakingTickerConfig } from './breakingNewsTicker';
 
 export interface DecodedImageBinary {
   ext: string;
@@ -102,7 +103,8 @@ export function buildWebPackageZip(
   sharedImages: Partial<Record<MediaSlotId, string>>,
   sharedVideoUrl: string,
   staticAssets: StaticZipAssets,
-  archivedIssues?: PublishedIssueEntry[]
+  archivedIssues?: PublishedIssueEntry[],
+  breakingTicker?: BreakingTickerConfig
 ): { zip: JSZip; extractedPhotoCount: number } {
   const zip = new JSZip();
   const imgFolder = zip.folder('img');
@@ -165,7 +167,10 @@ export function buildWebPackageZip(
     ? sharedVideoUrl.trim().replace(/^\/img\//i, 'img/').replace(/^\.\/img\//i, 'img/')
     : '';
 
-  zip.file('shared-media.js', buildSharedMediaScript(htmlPaths, normalizedZipVideoUrl));
+  zip.file(
+    'shared-media.js',
+    buildSharedMediaScript(htmlPaths, normalizedZipVideoUrl, breakingTicker)
+  );
 
   const articlesFolder = zip.folder(ARTICLE_PAGES_DIR);
 
@@ -176,6 +181,7 @@ export function buildWebPackageZip(
       linkContext: 'archive-issue',
       fontsHref: 'fonts/fonts.css',
       pwaAssetPrefix: '',
+      breakingTicker,
     });
     zip.file(`thailand-aktuell-${lang.code}.html`, html);
     zip.file(`feed-${lang.code}.xml`, buildRssFeedXml(edition, { issueSlug: CURRENT_ISSUE_SLUG }));
@@ -335,14 +341,16 @@ async function fetchStaticAssetsFromOrigin(
 export async function downloadWebPackageZip(
   sharedImages: Partial<Record<MediaSlotId, string>>,
   sharedVideoUrl: string,
-  archivedIssues?: PublishedIssueEntry[]
+  archivedIssues?: PublishedIssueEntry[],
+  breakingTicker?: BreakingTickerConfig
 ): Promise<{ extractedPhotoCount: number; filename: string }> {
   const staticAssets = await fetchStaticAssetsFromOrigin(sharedImages, sharedVideoUrl);
   const { zip, extractedPhotoCount } = buildWebPackageZip(
     sharedImages,
     sharedVideoUrl,
     staticAssets,
-    archivedIssues
+    archivedIssues,
+    breakingTicker
   );
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
   const filename = `thailand-aktuell-${CURRENT_ISSUE_SLUG}.zip`;

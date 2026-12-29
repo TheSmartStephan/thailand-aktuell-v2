@@ -93,6 +93,15 @@ export const READING_PREFS_LABELS: Record<LangCode, ReadingPrefsLabels> = {
     themeGroupLabel: 'Modo de color',
     themeLabels: { paper: 'Papel', sepia: 'Sepia', dark: 'Oscuro' },
   },
+  it: {
+    toolbarAriaLabel: 'Preferenze di lettura',
+    fontSizeGroupLabel: 'Dimensione testo',
+    decreaseFontLabel: 'Riduci dimensione testo',
+    increaseFontLabel: 'Aumenta dimensione testo',
+    resetFontLabel: 'Dimensione predefinita',
+    themeGroupLabel: 'Tema colore',
+    themeLabels: { paper: 'Carta', sepia: 'Seppia', dark: 'Scuro' },
+  },
 };
 
 export interface StorageLike {
@@ -251,6 +260,14 @@ export const CONVERTER_UI_LABELS: Record<LangCode, ConverterUiLabels> = {
     invalidAmountText: 'Introduce un importe válido',
     rateNote: (code, rate) => `Tipo orientativo: 1 ${code} = ${rate} ฿`,
   },
+  it: {
+    heading: 'Convertitore di Baht (THB)',
+    amountLabel: 'Importo',
+    currencyLabel: 'Valuta',
+    swapAriaLabel: 'Inverti direzione di conversione',
+    invalidAmountText: 'Inserisci un importo valido',
+    rateNote: (code, rate) => `Cambio indicativo: 1 ${code} = ${rate} ฿`,
+  },
 };
 
 export const NUMBER_LOCALES: Record<LangCode, string> = {
@@ -261,6 +278,7 @@ export const NUMBER_LOCALES: Record<LangCode, string> = {
   zh: 'zh-CN',
   fr: 'fr-FR',
   es: 'es-ES',
+  it: 'it-IT',
 };
 
 export function getDefaultCurrencyForLang(lang: LangCode): FxCurrencyCode {

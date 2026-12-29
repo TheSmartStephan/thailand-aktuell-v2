@@ -193,10 +193,34 @@ export const READER_UI_LABELS: Record<LangCode, ReaderUiLabels> = {
     serviceOptionLabel: 'Servicio práctico',
     backToTopShort: 'Arriba',
   },
+  it: {
+    searchPlaceholder: 'Cerca in questa edizione (es. Bangkok, visto, oro, Phuket)…',
+    searchAriaLabel: 'Cerca nell’edizione corrente',
+    clearSearchLabel: 'Cancella ricerca',
+    matchCountLabel: (visible, total) =>
+      visible === total ? `${total} articoli` : `${visible} di ${total} articoli`,
+    noMatchHeading: 'Nessun articolo corrispondente in questa edizione',
+    noMatchBody: 'Nessuno dei 40 articoli dell’edizione corrente corrisponde alla tua ricerca.',
+    resetSearchLabel: 'Mostra tutti gli articoli',
+    readingTimeLabel: (min) => `~${min} min di lettura`,
+    shareLabel: 'Condividi',
+    copyLinkLabel: 'Copia link',
+    copiedLabel: 'Link copiato',
+    whatsappLabel: 'WhatsApp',
+    xLabel: 'X',
+    emailLabel: 'E-mail',
+    rssFeedLabel: 'Feed RSS (IT)',
+    quickNavAriaLabel: 'Navigazione rapida per sezioni',
+    jumpToSectionLabel: 'Vai alla sezione',
+    serviceLinkShort: 'Servizi',
+    serviceLinkAriaLabel: 'Vai alla sezione Servizi Thailandia',
+    serviceOptionLabel: 'Guida pratica',
+    backToTopShort: 'In alto',
+  },
 };
 
 /**
- * Estimates reading time in whole minutes (minimum 1) across all 7 languages,
+ * Estimates reading time in whole minutes (minimum 1) across all 8 languages,
  * accounting for non-space-delimited scripts (Thai & Chinese) as well as Latin/Cyrillic.
  */
 export function estimateReadingMinutes(

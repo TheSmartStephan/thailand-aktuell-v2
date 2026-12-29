@@ -1,8 +1,9 @@
-import { Download, Eye, FolderArchive, Images, MapPin, PenLine, Printer } from 'lucide-react';
+import { Download, Eye, FolderArchive, Images, MapPin, PenLine, Printer, Zap } from 'lucide-react';
 import { ARCHIVE_LABELS } from '../data/archiveCatalog';
 import { LIVE_PREVIEW_LABELS } from '../data/editorialExtras';
 import { PRIVACY_COPY } from '../data/privacyConsent';
 import { LANGUAGES, type EditionUI, type LangCode, type RubricSectionData } from '../data/types';
+import { BREAKING_TICKER_LABELS } from '../utils/breakingNewsTicker';
 import { THAILAND_MAP_UI_LABELS } from '../utils/thailandMap';
 import { FlagIcon } from './FlagIcon';
 import { PwaInstallButton } from './PwaInstallControl';
@@ -19,6 +20,9 @@ interface MastheadProps {
   previewLiveMode?: boolean;
   onTogglePreviewLiveMode?: () => void;
   onOpenMediaHub?: () => void;
+  tickerEnabled?: boolean;
+  tickerActiveCount?: number;
+  onOpenTickerEditor?: () => void;
   mapOpen?: boolean;
   onToggleMap?: () => void;
   onPrintPdf: () => void;
@@ -38,6 +42,9 @@ export function Masthead({
   previewLiveMode = false,
   onTogglePreviewLiveMode,
   onOpenMediaHub,
+  tickerEnabled = true,
+  tickerActiveCount = 0,
+  onOpenTickerEditor,
   mapOpen = false,
   onToggleMap,
   onPrintPdf,
@@ -46,6 +53,7 @@ export function Masthead({
 }: MastheadProps) {
   const mapLabels = THAILAND_MAP_UI_LABELS[activeLang];
   const previewLabels = LIVE_PREVIEW_LABELS[activeLang];
+  const tickerLabels = BREAKING_TICKER_LABELS[activeLang];
   const showEditorialTools = !isLiveReadOnly && !previewLiveMode;
 
   return (
@@ -120,6 +128,25 @@ export function Masthead({
               </span>
             </button>
           )}
+          {showEditorialTools && onOpenTickerEditor && (
+            <button
+              type="button"
+              onClick={onOpenTickerEditor}
+              data-testid="masthead-ticker-editor-btn"
+              title={tickerLabels.editButtonLabel}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                tickerEnabled
+                  ? 'border-[#161412] bg-[#F8F5EE] text-[#161412] hover:bg-[#EFECE3]'
+                  : 'border-[#9A9184] bg-[#EFECE3] text-[#524B42] hover:border-[#161412] hover:text-[#161412]'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+              <span className="tabular-nums">
+                {tickerLabels.mastheadButtonLabel} (
+                {tickerEnabled ? tickerActiveCount : tickerLabels.hiddenBadgeLabel})
+              </span>
+            </button>
+          )}
           {showEditorialTools && (
             <>
               <button
@@ -134,7 +161,7 @@ export function Masthead({
                 type="button"
                 onClick={onExportWebZip}
                 disabled={zipBusy}
-                title="Alle 7 HTML-Seiten + shared-media.js + /img-Ordner mit allen eingefügten Fotos als ZIP herunterladen"
+                title="Alle 8 HTML-Seiten + shared-media.js + /img-Ordner mit allen eingefügten Fotos als ZIP herunterladen"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans font-semibold text-[#161412] border border-[#161412] bg-[#EFECE3] hover:bg-white disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FolderArchive className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />

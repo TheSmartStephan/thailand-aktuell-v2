@@ -852,4 +852,118 @@ export const PWA_INSTALL_WIZARD_DATA: Record<LangCode, PwaWizardLangData> = {
       },
     },
   },
+  it: {
+    kicker: 'Guida installazione PWA · App offline',
+    modalTitle: 'Salva THAILAND AKTUELL come app',
+    modalSubtitle:
+      'Scegli il tuo dispositivo: in tre brevi passaggi il nostro emblema apparirà sulla schermata Home, sul desktop o nel Dock — gratis e senza App Store.',
+    detectedSuffix: 'Il tuo dispositivo',
+    tabsAriaLabel: 'Scegli dispositivo per le istruzioni di installazione',
+    directInstallTitle: 'Installazione rapida in 1 clic disponibile',
+    directInstallDesc:
+      'Il tuo browser supporta l’installazione diretta — clicca qui sotto oppure segui la guida illustrata.',
+    directInstallCta: 'Installa subito',
+    offlineNote:
+      'Zero tracker e nessuno store: una volta aperta, l’edizione corrente resta leggibile offline anche in volo o senza segnale mobile.',
+    closeLabel: 'Chiudi',
+    subscribeBoxButtonLabel: 'Salva come app (Guida)',
+    platforms: {
+      ios: {
+        tabLabel: 'iPhone / iPad',
+        browserHint: 'Consigliato: Safari (iOS / iPadOS)',
+        steps: [
+          {
+            title: 'Tocca «Condividi» in Safari',
+            description:
+              'Apri trindo.de in Safari e tocca l’icona Condividi (quadrato con freccia verso l’alto) nella barra in basso (in alto a destra su iPad).',
+            callout: 'Condividi',
+          },
+          {
+            title: 'Scegli «Aggiungi alla schermata Home»',
+            description:
+              'Scorri leggermente verso il basso nel menu Condividi e tocca «Aggiungi alla schermata Home» (+).',
+            callout: 'Schermata Home',
+          },
+          {
+            title: 'Conferma con «Aggiungi»',
+            description:
+              'Tocca «Aggiungi» in alto a destra. L’emblema di THAILAND AKTUELL apparirà subito sulla schermata Home.',
+            callout: 'Aggiungi',
+          },
+        ],
+      },
+      android: {
+        tabLabel: 'Android',
+        browserHint: 'Consigliato: Google Chrome o Edge',
+        steps: [
+          {
+            title: 'Apri il menu del browser (⋮)',
+            description:
+              'Apri trindo.de in Chrome e tocca i tre puntini (⋮) in alto a destra accanto alla barra degli indirizzi.',
+            callout: 'Menu ⋮',
+          },
+          {
+            title: 'Tocca «Installa app»',
+            description:
+              'Seleziona «Installa app» (oppure «Aggiungi a schermata Home») dall’elenco.',
+            callout: 'Installa app',
+          },
+          {
+            title: 'Conferma l’installazione',
+            description:
+              'Tocca «Installa» nella finestra di conferma. THAILAND AKTUELL si aprirà a schermo intero come un’app nativa.',
+            callout: 'Installa',
+          },
+        ],
+      },
+      windows: {
+        tabLabel: 'Windows',
+        browserHint: 'Consigliato: Google Chrome o Microsoft Edge',
+        steps: [
+          {
+            title: 'Icona di installazione nella barra',
+            description:
+              'Fai clic sulla piccola icona schermo/app a destra della barra degli indirizzi di Chrome o Edge (oppure menu ⋮ → «Salva e condividi»).',
+            callout: 'Installa',
+          },
+          {
+            title: 'Conferma «Installa» nella finestra',
+            description:
+              'Nel riquadro con il nostro logo fai clic su «Installa» per salvare la web app.',
+            callout: 'Salva app',
+          },
+          {
+            title: 'Nel menu Start e barra applicazioni',
+            description:
+              'THAILAND AKTUELL si apre in una finestra dedicata e può essere fissata alla barra delle applicazioni o al desktop di Windows.',
+            callout: 'Barra app',
+          },
+        ],
+      },
+      mac: {
+        tabLabel: 'Mac',
+        browserHint: 'Consigliato: Safari (macOS Sonoma+) o Chrome',
+        steps: [
+          {
+            title: 'Apri «Condividi» o il menu «File»',
+            description:
+              'In Safari clicca sul pulsante Condividi in alto a destra (o sul menu «File»). In Chrome clicca sull’icona di installazione nella barra degli indirizzi.',
+            callout: 'File / Condividi',
+          },
+          {
+            title: 'Seleziona «Aggiungi al Dock»',
+            description:
+              'Scegli «Aggiungi al Dock…» (in Chrome: «Installa THAILAND AKTUELL») e verifica nome e icona.',
+            callout: 'Aggiungi al Dock',
+          },
+          {
+            title: 'Clicca su «Aggiungi» per fissarla',
+            description:
+              'Fai clic su «Aggiungi». Da ora THAILAND AKTUELL sarà sempre a portata di clic nel Dock di macOS.',
+            callout: 'Nel Dock macOS',
+          },
+        ],
+      },
+    },
+  },
 };

@@ -147,6 +147,19 @@ export const ARTICLE_PAGE_UI_LABELS: Record<LangCode, ArticlePageUiLabels> = {
     optionalPhotoToggleLabel: 'Foto opcional · Prompt Nano Banana 3',
     optionalPhotoHideLabel: 'Ocultar prompt',
   },
+  it: {
+    articlePageLinkLabel: 'Pagina articolo',
+    backToEditionLabel: (num) => `Torna all’edizione n. ${num}`,
+    readFullEditionCta: (num) => `Leggi l’edizione completa n. ${num}`,
+    prevArticleLabel: 'Articolo precedente',
+    nextArticleLabel: 'Articolo successivo',
+    moreInRubricHeading: (rubric) => `Altro da ${rubric}`,
+    breadcrumbAriaLabel: 'Percorso di navigazione',
+    articleNavAriaLabel: 'Navigazione articoli',
+    privacyLinkLabel: 'Privacy (GDPR / TDDDG)',
+    optionalPhotoToggleLabel: 'Foto articolo opzionale · Prompt Nano Banana 3',
+    optionalPhotoHideLabel: 'Nascondi prompt immagine',
+  },
 };
 
 function escapeHtml(str: string): string {
@@ -215,7 +228,7 @@ export interface GeneratedArticlePageFile {
  * HTML page for an individual article inside `<issueSlug>/artikel/<slug>-<lang>.html`.
  *
  * - Preserves the exact broadsheet aesthetic, reading preferences (Paper/Sepia/Dark & font size),
- *   and 7-language cross-linking of THAILAND AKTUELL.
+ *   and 8-language cross-linking of THAILAND AKTUELL.
  * - Never renders unfilled photo placeholders or Nano Banana 3 prompts in live output.
  * - Uses smart SEO image fallback (own photo -> rubric lead photo -> edition lead -> cartoon)
  *   for OpenGraph, Twitter Card, and NewsArticle JSON-LD.

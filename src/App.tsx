@@ -39,6 +39,16 @@ import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { FocusReaderModal } from './components/FocusReaderModal';
 import { PhotoInsertModal } from './components/PhotoInsertModal';
 import { EditorialMediaHubModal } from './components/EditorialMediaHubModal';
+import { BreakingNewsTicker } from './components/BreakingNewsTicker';
+import { BreakingTickerEditorModal } from './components/BreakingTickerEditorModal';
+import {
+  BREAKING_TICKER_STORAGE_KEY,
+  loadBreakingTickerFromStorage,
+  resolveBreakingTickerEntries,
+  sanitizeBreakingTickerConfig,
+  saveBreakingTickerToStorage,
+  type BreakingTickerConfig,
+} from './utils/breakingNewsTicker';
 import { OG_LOCALES, buildEditionJsonLd, getArticleSeo } from './utils/articleSeo';
 import {
   BOOKMARKS_STORAGE_KEY,
@@ -107,6 +117,18 @@ export default function App() {
 
   const [modalSlot, setModalSlot] = useState<{ slotId: MediaSlotId; caption: string } | null>(null);
   const [mediaHubOpen, setMediaHubOpen] = useState<boolean>(false);
+  const [breakingTicker, setBreakingTicker] = useState<BreakingTickerConfig>(() =>
+    loadBreakingTickerFromStorage()
+  );
+  const [tickerEditorOpen, setTickerEditorOpen] = useState<boolean>(false);
+  const [tickerSaving, setTickerSaving] = useState<boolean>(false);
+  const tickerSyncSeqRef = useRef<number>(0);
+  const tickerSyncInFlightRef = useRef<boolean>(false);
+  const pendingTickerSyncRef = useRef<{
+    config: BreakingTickerConfig;
+    statusText: string;
+    seq: number;
+  } | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>('');
   const [zipBusy, setZipBusy] = useState<boolean>(false);
   const [archivedIssues, setArchivedIssues] = useState<PublishedIssueEntry[]>(PUBLISHED_ISSUES_FALLBACK);
@@ -433,9 +455,11 @@ export default function App() {
   async function postMediaSync(patch: {
     images?: Partial<Record<MediaSlotId, string | null>>;
     videoUrl?: string | null;
+    breakingTicker?: BreakingTickerConfig;
   }): Promise<{
     images: Partial<Record<MediaSlotId, string>>;
     videoUrl: string;
+    breakingTicker?: BreakingTickerConfig;
     savedSlots: MediaSlotId[];
   } | null> {
     try {
@@ -452,12 +476,16 @@ export default function App() {
         ok?: boolean;
         images?: Partial<Record<MediaSlotId, string>>;
         videoUrl?: string;
+        breakingTicker?: BreakingTickerConfig;
         savedSlots?: MediaSlotId[];
       };
       if (!data.ok || !data.images) return null;
       return {
         images: data.images,
         videoUrl: data.videoUrl ?? '',
+        breakingTicker: data.breakingTicker
+          ? sanitizeBreakingTickerConfig(data.breakingTicker)
+          : undefined,
         savedSlots: data.savedSlots ?? [],
       };
     } catch {
@@ -476,13 +504,23 @@ export default function App() {
         const serverData = (await res.json()) as {
           images?: Partial<Record<MediaSlotId, string>>;
           videoUrl?: string;
+          breakingTicker?: BreakingTickerConfig;
           writable?: boolean;
         };
         const diskImages = serverData.images ?? {};
         const diskVideo = serverData.videoUrl ?? '';
+        const diskTicker = serverData.breakingTicker
+          ? sanitizeBreakingTickerConfig(serverData.breakingTicker)
+          : null;
         const writable = serverData.writable !== false;
         if (!cancelled) {
           setIsLiveReadOnly(!writable);
+          if (diskTicker && tickerSyncSeqRef.current === 0) {
+            setBreakingTicker(diskTicker);
+            if (writable) {
+              saveBreakingTickerToStorage(diskTicker);
+            }
+          }
         }
         const local = loadSharedMedia();
 
@@ -512,7 +550,7 @@ export default function App() {
             if (synced.videoUrl) saveSharedVideo(synced.videoUrl);
             if (synced.savedSlots.length > 0) {
               setStatusMessage(
-                `${synced.savedSlots.length} Foto${synced.savedSlots.length === 1 ? '' : 's'} automatisch im /img-Ordner gespeichert & in allen 7 HTML-Ausgaben verknüpft.`
+                `${synced.savedSlots.length} Foto${synced.savedSlots.length === 1 ? '' : 's'} automatisch im /img-Ordner gespeichert & in allen 8 HTML-Ausgaben verknüpft.`
               );
             }
             setMediaHydrated(true);
@@ -589,6 +627,9 @@ export default function App() {
       if (e.key === MY_THAILAND_STORAGE_KEY || e.key === null) {
         setMyThailandPrefs(loadMyThailandPrefs());
       }
+      if (e.key === BREAKING_TICKER_STORAGE_KEY || e.key === null) {
+        setBreakingTicker(loadBreakingTickerFromStorage());
+      }
     }
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
@@ -625,9 +666,9 @@ export default function App() {
     if (synced) {
       setSharedImages(synced.images);
       writeImagesToLocalStorage(synced.images);
-      flashStatus(`Foto direkt in /img/${slotId} gespeichert & in allen 7 HTML-Ausgaben aktiv.`);
+      flashStatus(`Foto direkt in /img/${slotId} gespeichert & in allen 8 HTML-Ausgaben aktiv.`);
     } else {
-      flashStatus('Foto im Browser gespeichert — in allen 7 Sprachausgaben aktiv.');
+      flashStatus('Foto im Browser gespeichert — in allen 8 Sprachausgaben aktiv.');
     }
   }
 
@@ -654,7 +695,7 @@ export default function App() {
       setSharedVideoUrl(synced.videoUrl);
       saveSharedVideo(synced.videoUrl || null);
     }
-    flashStatus(updated ? 'Video eingebettet — in allen 7 Ausgaben aktiv.' : 'Video entfernt.');
+    flashStatus(updated ? 'Video eingebettet — in allen 8 Ausgaben aktiv.' : 'Video entfernt.');
   }
 
   async function handleUploadLocalVideo(file: File): Promise<{ ok: boolean; error?: string }> {
@@ -693,7 +734,7 @@ export default function App() {
         setSharedImages(data.images);
         writeImagesToLocalStorage(data.images);
       }
-      flashStatus(`Lokales Video direkt in ${data.videoUrl} gespeichert & in allen 7 HTML-Ausgaben aktiv.`);
+      flashStatus(`Lokales Video direkt in ${data.videoUrl} gespeichert & in allen 8 HTML-Ausgaben aktiv.`);
       return { ok: true };
     } catch {
       return {
@@ -701,6 +742,45 @@ export default function App() {
         error: 'Verbindungsfehler beim Hochladen der Videodatei.',
       };
     }
+  }
+
+  async function handleUpdateBreakingTicker(next: BreakingTickerConfig, statusText: string) {
+    const saved = saveBreakingTickerToStorage(next);
+    setBreakingTicker(saved);
+    const seq = ++tickerSyncSeqRef.current;
+    pendingTickerSyncRef.current = { config: saved, statusText, seq };
+
+    if (tickerSyncInFlightRef.current) {
+      return;
+    }
+
+    tickerSyncInFlightRef.current = true;
+    setTickerSaving(true);
+    try {
+      while (pendingTickerSyncRef.current) {
+        const job = pendingTickerSyncRef.current;
+        pendingTickerSyncRef.current = null;
+        const synced = await postMediaSync({ breakingTicker: job.config });
+        if (job.seq === tickerSyncSeqRef.current) {
+          if (synced?.breakingTicker) {
+            const canonical = saveBreakingTickerToStorage(synced.breakingTicker);
+            setBreakingTicker(canonical);
+          }
+          flashStatus(job.statusText);
+        }
+      }
+    } finally {
+      tickerSyncInFlightRef.current = false;
+      setTickerSaving(false);
+    }
+  }
+
+  function handleOpenWeatherStudio() {
+    setServiceTabRequest({ tab: 'weather', nonce: Date.now() });
+    window.setTimeout(() => {
+      const el = document.getElementById('servicebox');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
   }
 
   function handlePrintPdf() {
@@ -711,6 +791,7 @@ export default function App() {
     const html = buildStandaloneEditionHtml(edition, sharedImages, sharedVideoUrl, {
       archivedIssues,
       linkContext: 'archive-issue',
+      breakingTicker,
     });
     triggerHtmlDownload(`thailand-aktuell-${activeLang}.html`, html);
     flashStatus(`Exportiert: thailand-aktuell-${activeLang}.html`);
@@ -723,10 +804,11 @@ export default function App() {
       const { extractedPhotoCount, filename } = await downloadWebPackageZip(
         sharedImages,
         sharedVideoUrl,
-        archivedIssues
+        archivedIssues,
+        breakingTicker
       );
       flashStatus(
-        `Web-Paket (${filename}) heruntergeladen — 7 HTML-Ausgaben, shared-media.js + ${extractedPhotoCount} Fotos im /img-Ordner.`
+        `Web-Paket (${filename}) heruntergeladen — 8 HTML-Ausgaben, shared-media.js + ${extractedPhotoCount} Fotos im /img-Ordner.`
       );
     } catch {
       flashStatus('Fehler beim Erstellen des ZIP-Pakets. Bitte erneut versuchen.');
@@ -735,9 +817,24 @@ export default function App() {
     }
   }
 
+  const activeTickerCount = useMemo(
+    () => resolveBreakingTickerEntries(breakingTicker, activeLang).length,
+    [breakingTicker, activeLang]
+  );
+
   return (
     <div className="min-h-screen bg-[#F8F5EE] text-[#161412] overflow-x-clip">
       <div className="max-w-[1360px] mx-auto px-3.5 sm:px-6 lg:px-8 pb-14">
+        {/* Urgent Breaking News & Acute TMD Weather Alert Ticker Bar right above the Masthead */}
+        <BreakingNewsTicker
+          activeLang={activeLang}
+          config={breakingTicker}
+          showEditorialControls={!effectiveLiveReadOnly}
+          onOpenEditor={() => setTickerEditorOpen(true)}
+          onJumpToAnchor={handleJumpFromMap}
+          onOpenWeatherStudio={handleOpenWeatherStudio}
+        />
+
         <Masthead
           activeLang={activeLang}
           ui={ui}
@@ -750,6 +847,9 @@ export default function App() {
           previewLiveMode={previewLiveMode}
           onTogglePreviewLiveMode={() => setPreviewLiveMode((prev) => !prev)}
           onOpenMediaHub={() => setMediaHubOpen(true)}
+          tickerEnabled={breakingTicker.enabled}
+          tickerActiveCount={activeTickerCount}
+          onOpenTickerEditor={() => setTickerEditorOpen(true)}
           mapOpen={mapDrawerOpen}
           onToggleMap={() => {
             setBriefingDrawerOpen(false);
@@ -840,13 +940,7 @@ export default function App() {
               ui={ui}
               cities={edition.frontWeatherCities}
               lang={activeLang}
-              onOpenWeatherStudio={() => {
-                setServiceTabRequest({ tab: 'weather', nonce: Date.now() });
-                window.setTimeout(() => {
-                  const el = document.getElementById('servicebox');
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 40);
-              }}
+              onOpenWeatherStudio={handleOpenWeatherStudio}
             />
           </>
         )}
@@ -1029,22 +1123,33 @@ export default function App() {
         onSave={handleSavePhoto}
       />
 
-      {/* Centralized Editorial Media Hub (Editor Mode Only) */}
+      {/* Centralized Editorial Media Hub & Breaking News Ticker Editor (Editor Mode Only) */}
       {!effectiveLiveReadOnly && (
-        <EditorialMediaHubModal
-          isOpen={mediaHubOpen}
-          edition={edition}
-          sharedImages={sharedImages}
-          sharedVideoUrl={sharedVideoUrl}
-          onClose={() => setMediaHubOpen(false)}
-          onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
-          onQuickSavePhoto={handleSavePhoto}
-          onRemovePhoto={handleRemovePhoto}
-          onJumpToVideo={() => {
-            const el = document.getElementById('ueberregional');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
-        />
+        <>
+          <EditorialMediaHubModal
+            isOpen={mediaHubOpen}
+            edition={edition}
+            sharedImages={sharedImages}
+            sharedVideoUrl={sharedVideoUrl}
+            onClose={() => setMediaHubOpen(false)}
+            onOpenInsertPhoto={(slotId, caption) => setModalSlot({ slotId, caption })}
+            onQuickSavePhoto={handleSavePhoto}
+            onRemovePhoto={handleRemovePhoto}
+            onJumpToVideo={() => {
+              const el = document.getElementById('ueberregional');
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          />
+          <BreakingTickerEditorModal
+            open={tickerEditorOpen}
+            activeLang={activeLang}
+            config={breakingTicker}
+            rubrics={edition.rubrics}
+            saving={tickerSaving}
+            onUpdateConfig={handleUpdateBreakingTicker}
+            onClose={() => setTickerEditorOpen(false)}
+          />
+        </>
       )}
     </div>
   );

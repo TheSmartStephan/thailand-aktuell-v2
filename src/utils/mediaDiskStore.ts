@@ -15,6 +15,11 @@ import { LANGUAGES, type MediaSlotId } from '../data/types';
 import { buildSharedMediaScript, buildStandaloneEditionHtml } from './htmlExporter';
 import { syncCurrentIssueArchive } from './issueArchive';
 import { dataUrlToBinary } from './zipExporter';
+import {
+  getDefaultBreakingTickerConfig,
+  sanitizeBreakingTickerConfig,
+  type BreakingTickerConfig,
+} from './breakingNewsTicker';
 
 export const VALID_SLOT_IDS = new Set<string>(Object.keys(NANO_BANANA_PROMPTS));
 export const ALLOWED_IMAGE_EXTS = ['jpg', 'png', 'webp', 'gif'] as const;
@@ -32,11 +37,14 @@ export interface DiskMediaState {
   videoUrl: string;
   /** Root-relative path or external URL for React SPA (e.g. '/img/video_ueberregional.mp4') */
   clientVideoUrl: string;
+  /** Editorial breaking news & weather ticker configuration persisted in shared-media.js */
+  breakingTicker: BreakingTickerConfig;
 }
 
 export interface MediaSyncPatch {
   images?: Record<string, string | null>;
   videoUrl?: string | null;
+  breakingTicker?: BreakingTickerConfig;
 }
 
 export interface MediaSyncResult extends DiskMediaState {
@@ -170,6 +178,7 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
   const archiveSharedMediaPath = path.resolve(rootDir, ISSUES_ARCHIVE_DIR, CURRENT_ISSUE_SLUG, 'shared-media.js');
   const staticImages: Partial<Record<MediaSlotId, string>> = {};
   let videoUrl = '';
+  let breakingTicker: BreakingTickerConfig | null = null;
 
   const restoreFromArchiveIfMissing = (filename: string): boolean => {
     const archiveCandidate = assertConfinedPath(archiveImgDir, path.join(archiveImgDir, filename));
@@ -180,7 +189,7 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
     return true;
   };
 
-  // 1. Parse configured paths and videoUrl from shared-media.js (falling back to current issue shared-media.js)
+  // 1. Parse configured paths, videoUrl, and breakingTicker from shared-media.js
   for (const cfgPath of [sharedMediaPath, archiveSharedMediaPath]) {
     if (!fs.existsSync(cfgPath)) continue;
     const content = fs.readFileSync(cfgPath, 'utf8');
@@ -202,6 +211,18 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
         const normalized = normalizeEmbedVideoUrl(candidate);
         if (normalized) {
           videoUrl = isLocalImgVideoPath(candidate) ? toStaticMediaPath(candidate) : candidate;
+        }
+      }
+    }
+    if (!breakingTicker) {
+      const tickerMatch = content.match(
+        /\/\*\s*BREAKING_TICKER_JSON_START\s*\*\/\s*([\s\S]*?)\s*\/\*\s*BREAKING_TICKER_JSON_END\s*\*\//
+      );
+      if (tickerMatch && tickerMatch[1]) {
+        try {
+          breakingTicker = sanitizeBreakingTickerConfig(JSON.parse(tickerMatch[1]));
+        } catch {
+          // Ignore malformed ticker JSON and fall back to defaults
         }
       }
     }
@@ -276,7 +297,13 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
 
   const clientVideoUrl = videoUrl ? toClientMediaPath(videoUrl) : '';
 
-  return { staticImages, clientImages, videoUrl, clientVideoUrl };
+  return {
+    staticImages,
+    clientImages,
+    videoUrl,
+    clientVideoUrl,
+    breakingTicker: breakingTicker ?? getDefaultBreakingTickerConfig(),
+  };
 }
 
 function removeExistingSlotFiles(imgDir: string, slotId: MediaSlotId, archiveImgDir?: string): void {
@@ -296,22 +323,27 @@ function persistMediaOutputs(
   rootDir: string,
   staticImages: Partial<Record<MediaSlotId, string>>,
   staticVideoUrl: string,
+  breakingTicker: BreakingTickerConfig,
   savedSlots: MediaSlotId[],
   removedSlots: MediaSlotId[]
 ): MediaSyncResult {
+  const safeTicker = sanitizeBreakingTickerConfig(breakingTicker);
   // Persist central shared-media.js
   const sharedMediaPath = path.resolve(rootDir, 'shared-media.js');
-  fs.writeFileSync(sharedMediaPath, buildSharedMediaScript(staticImages, staticVideoUrl), 'utf8');
+  fs.writeFileSync(sharedMediaPath, buildSharedMediaScript(staticImages, staticVideoUrl, safeTicker), 'utf8');
 
   // Mirror current issue into its dedicated archive subfolder (ausgaben/ausgabe-N/) without touching older issues
-  const archive = syncCurrentIssueArchive(rootDir, staticImages, staticVideoUrl);
+  const archive = syncCurrentIssueArchive(rootDir, staticImages, staticVideoUrl, {
+    breakingTicker: safeTicker,
+  });
 
-  // Regenerate all 7 static HTML editions so /img paths, hidden prompts & archive list are immediately up to date
+  // Regenerate all 7 static HTML editions so /img paths, ticker, hidden prompts & archive list are immediately up to date
   for (const lang of LANGUAGES) {
     const edition = EDITIONS[lang.code];
     const html = buildStandaloneEditionHtml(edition, staticImages, staticVideoUrl, {
       archivedIssues: archive.archivedIssues,
       linkContext: 'root-static',
+      breakingTicker: safeTicker,
     });
     fs.writeFileSync(path.resolve(rootDir, `thailand-aktuell-${lang.code}.html`), html, 'utf8');
   }
@@ -328,6 +360,7 @@ function persistMediaOutputs(
     clientImages,
     videoUrl: staticVideoUrl,
     clientVideoUrl: staticVideoUrl ? toClientMediaPath(staticVideoUrl) : '',
+    breakingTicker: safeTicker,
     savedSlots,
     removedSlots,
   };
@@ -368,7 +401,14 @@ export function saveLocalVideoToDisk(
   fs.writeFileSync(destPath, bytes);
 
   const staticVideoPath = `img/${filename}`;
-  return persistMediaOutputs(rootDir, { ...current.staticImages }, staticVideoPath, [], []);
+  return persistMediaOutputs(
+    rootDir,
+    { ...current.staticImages },
+    staticVideoPath,
+    current.breakingTicker,
+    [],
+    []
+  );
 }
 
 /**
@@ -383,6 +423,7 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
   const current = readDiskMediaState(rootDir);
   const nextStaticImages: Partial<Record<MediaSlotId, string>> = { ...current.staticImages };
   let nextVideoUrl = current.videoUrl;
+  let nextBreakingTicker = current.breakingTicker;
   const savedSlots: MediaSlotId[] = [];
   const removedSlots: MediaSlotId[] = [];
 
@@ -460,5 +501,16 @@ export function syncMediaToDisk(rootDir: string, patch: MediaSyncPatch): MediaSy
     }
   }
 
-  return persistMediaOutputs(rootDir, nextStaticImages, nextVideoUrl, savedSlots, removedSlots);
+  if (patch.breakingTicker !== undefined) {
+    nextBreakingTicker = sanitizeBreakingTickerConfig(patch.breakingTicker);
+  }
+
+  return persistMediaOutputs(
+    rootDir,
+    nextStaticImages,
+    nextVideoUrl,
+    nextBreakingTicker,
+    savedSlots,
+    removedSlots
+  );
 }

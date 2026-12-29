@@ -201,6 +201,16 @@ export const THAILAND_MAP_SHORT_LABELS: Record<LangCode, Record<RubricId, string
     'chiang-mai': 'Chiang Mai',
     isaan: 'Isaan',
   },
+  it: {
+    ueberregional: 'Nazionale',
+    bangkok: 'Bangkok',
+    pattaya: 'Pattaya',
+    'koh-samui': 'Koh Samui',
+    'koh-chang': 'Koh Chang',
+    phuket: 'Phuket',
+    'chiang-mai': 'Chiang Mai',
+    isaan: 'Isaan',
+  },
 };
 
 export const THAILAND_MAP_UI_LABELS: Record<LangCode, ThailandMapUiLabels> = {
@@ -329,6 +339,24 @@ export const THAILAND_MAP_UI_LABELS: Record<LangCode, ThailandMapUiLabels> = {
     gulfOfThailandLabel: 'Golfo de Tailandia',
     northLabel: 'N',
     hintText: 'Haga clic en un punto del mapa para elegir la región · Haga clic en un titular para ir al artículo.',
+  },
+  it: {
+    toolbarButtonLabel: 'Mappa',
+    mastheadNavLabel: 'Mappa della Thailandia',
+    drawerHeading: 'Mappa interattiva della Thailandia',
+    drawerSubtitle: 'Seleziona una regione per previsioni meteo e titoli del giorno',
+    closeLabel: 'Chiudi mappa della Thailandia',
+    nationalOverviewLabel: 'Tutta la Thailandia (Nazionale)',
+    jumpToRubricLabel: (title) => `Vai alla sezione «${title}»`,
+    articlesHeading: 'Articoli in questa regione',
+    articleCountLabel: (count) => `${count} articoli`,
+    forecastHeading: 'Previsioni a 3 giorni',
+    rainChanceShort: 'Pioggia',
+    mapAriaLabel: 'Mappa interattiva delle regioni e del meteo della Thailandia',
+    andamanSeaLabel: 'Mare delle Andamane',
+    gulfOfThailandLabel: 'Golfo di Thailandia',
+    northLabel: 'N',
+    hintText: 'Clicca su una località sulla mappa per selezionare la regione · Clicca su un titolo per andare subito all’articolo.',
   },
 };
 

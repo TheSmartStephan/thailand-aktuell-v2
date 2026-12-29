@@ -112,7 +112,7 @@ async function startServer() {
     }
   });
 
-  app.get(/^\/feed-(de|th|en|ru|zh|fr|es)\.xml$/, (req, res) => {
+  app.get(/^\/feed-(de|th|en|ru|zh|fr|es|it)\.xml$/, (req, res) => {
     const lang = req.params[0];
     const feedPath = path.join(ROOT_DIR, 'ausgaben', `feed-${lang}.xml`);
     if (fs.existsSync(feedPath)) {
@@ -134,7 +134,7 @@ async function startServer() {
     }
   });
 
-  // Read persisted media map from /img and shared-media.js
+  // Read persisted media map & breaking ticker config from /img and shared-media.js
   app.get('/api/media', (_req, res) => {
     try {
       const state = readDiskMediaState(ROOT_DIR);
@@ -142,6 +142,7 @@ async function startServer() {
       res.json({
         images: state.clientImages,
         videoUrl: state.clientVideoUrl,
+        breakingTicker: state.breakingTicker,
         writable: !IS_PROD,
       });
     } catch {
@@ -149,7 +150,7 @@ async function startServer() {
     }
   });
 
-  // Save uploaded photos or video URLs directly into /img/, update shared-media.js & regenerate all 7 static HTML pages
+  // Save uploaded photos, video URLs, or breaking ticker edits directly into /img/, update shared-media.js & regenerate all 7 static HTML pages
   app.post('/api/media/sync', (req, res) => {
     if (IS_PROD) {
       res.status(403).json({ error: 'Schreibzugriff auf /img ist in der veröffentlichten Ansicht deaktiviert.' });
@@ -173,6 +174,7 @@ async function startServer() {
         ok: true,
         images: result.clientImages,
         videoUrl: result.clientVideoUrl,
+        breakingTicker: result.breakingTicker,
         savedSlots: result.savedSlots,
         removedSlots: result.removedSlots,
       });

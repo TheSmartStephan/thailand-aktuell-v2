@@ -304,9 +304,15 @@ html[data-reading-theme="dark"] img {
   opacity: 0.94;
 }
 html[data-reading-theme="dark"] #audio-briefing-drawer [role="tab"][aria-selected="true"],
-html[data-reading-theme="dark"] #audio-briefing-drawer [data-testid^="briefing-rate-"][aria-pressed="true"] {
+html[data-reading-theme="dark"] #audio-briefing-drawer [data-testid^="briefing-rate-"][aria-pressed="true"],
+html[data-reading-theme="dark"] [data-testid="zodiac-sign-grid"] button[aria-pressed="true"],
+html[data-reading-theme="dark"] [data-testid="service-desk-tabs"] [role="tab"][aria-selected="true"] {
   background-color: #9f2930 !important;
   border-color: #9f2930 !important;
+  color: #f8f5ee !important;
+}
+html[data-reading-theme="dark"] [data-testid="zodiac-sign-grid"] button[aria-pressed="true"] *,
+html[data-reading-theme="dark"] [data-testid="service-desk-tabs"] [role="tab"][aria-selected="true"] * {
   color: #f8f5ee !important;
 }
 
@@ -455,9 +461,55 @@ html[data-reading-theme="dark"] .th-map-pin-halo {
   stroke: #e67871;
 }
 
+/* ==========================================================================
+   BREAKING NEWS & ACUTE WEATHER ALERT TICKER BAR
+   ========================================================================== */
+@keyframes ta-ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.ta-ticker-track {
+  will-change: transform;
+  animation: ta-ticker-scroll var(--ta-ticker-duration, 44s) linear infinite;
+}
+.ta-breaking-ticker:hover .ta-ticker-track,
+.ta-breaking-ticker:focus-within .ta-ticker-track,
+.ta-breaking-ticker.is-paused .ta-ticker-track {
+  animation-play-state: paused;
+}
+html[data-reading-theme="sepia"] .ta-breaking-ticker,
+html[data-reading-theme="sepia"] .ta-ticker-controls {
+  background-color: #2b2118 !important;
+  border-color: #4a3a2b !important;
+  color: #f6ecd9 !important;
+}
+html[data-reading-theme="dark"] .ta-breaking-ticker,
+html[data-reading-theme="dark"] .ta-ticker-controls {
+  background-color: #221f1b !important;
+  border-color: #3d3831 !important;
+  color: #ece6db !important;
+}
+html[data-reading-theme="dark"] .ta-ticker-badge {
+  background-color: #9f2930 !important;
+  color: #f8f5ee !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ta-ticker-viewport {
+    overflow-x: auto;
+  }
+  .ta-ticker-track {
+    animation: none !important;
+  }
+  .ta-ticker-group[data-ticker-clone="true"] {
+    display: none !important;
   }
   *,
   *::before,

@@ -1,4 +1,4 @@
-export type LangCode = 'de' | 'th' | 'en' | 'ru' | 'zh' | 'fr' | 'es';
+export type LangCode = 'de' | 'th' | 'en' | 'ru' | 'zh' | 'fr' | 'es' | 'it';
 
 export type RubricId =
   | 'ueberregional'
@@ -26,6 +26,7 @@ export const LANGUAGES: LanguageOption[] = [
   { code: 'zh', href: '/zh.html', nativeLabel: '中文', germanName: 'Chinesisch', htmlLang: 'zh-CN' },
   { code: 'fr', href: '/fr.html', nativeLabel: 'Français', germanName: 'Französisch', htmlLang: 'fr' },
   { code: 'es', href: '/es.html', nativeLabel: 'Español', germanName: 'Spanisch', htmlLang: 'es' },
+  { code: 'it', href: '/it.html', nativeLabel: 'Italiano', germanName: 'Italienisch', htmlLang: 'it' },
 ];
 
 export type MediaSlotId =

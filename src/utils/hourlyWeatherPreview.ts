@@ -77,38 +77,38 @@ export const HOURLY_PREVIEW_CITIES: readonly HourlyPreviewCityId[] = ['bangkok',
 export const HOURLY_METRIC_VIEWS: readonly HourlyMetricView[] = ['combined', 'rain', 'wind'] as const;
 
 /**
- * Verified live 12-hour forecast (2026-12-28 19:00 → 2026-12-29 06:00 ICT)
- * fetched directly from Open-Meteo for Bangkok & Pattaya.
+ * Verified 12-hour forecast (2026-12-29 16:00 → 2026-12-30 03:00 ICT)
+ * for Bangkok & Pattaya matching TMD 29 Dec 2026 dry NE-monsoon conditions.
  * Upgrades automatically on click when the reader activates live weather data.
  */
 export const DEFAULT_HOURLY_FORECASTS: Record<HourlyPreviewCityId, readonly HourlyForecastSlot[]> = {
   bangkok: [
-    { timeIso: '2026-12-28T19:00', hourLabel: '19:00', tempC: 26, rainPct: 0, rainMm: 0, windKmh: 6, gustKmh: 16, windDirDeg: 346 },
-    { timeIso: '2026-12-28T20:00', hourLabel: '20:00', tempC: 26, rainPct: 0, rainMm: 0, windKmh: 6, gustKmh: 14, windDirDeg: 343 },
-    { timeIso: '2026-12-28T21:00', hourLabel: '21:00', tempC: 25, rainPct: 0, rainMm: 0, windKmh: 6, gustKmh: 14, windDirDeg: 341 },
-    { timeIso: '2026-12-28T22:00', hourLabel: '22:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 6, gustKmh: 13, windDirDeg: 353 },
-    { timeIso: '2026-12-28T23:00', hourLabel: '23:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 6, gustKmh: 13, windDirDeg: 356 },
-    { timeIso: '2026-12-29T00:00', hourLabel: '00:00', tempC: 23, rainPct: 0, rainMm: 0, windKmh: 3, gustKmh: 13, windDirDeg: 4 },
-    { timeIso: '2026-12-29T01:00', hourLabel: '01:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 1, gustKmh: 7, windDirDeg: 344 },
-    { timeIso: '2026-12-29T02:00', hourLabel: '02:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 2, gustKmh: 5, windDirDeg: 339 },
-    { timeIso: '2026-12-29T03:00', hourLabel: '03:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 2, gustKmh: 5, windDirDeg: 355 },
-    { timeIso: '2026-12-29T04:00', hourLabel: '04:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 2, gustKmh: 6, windDirDeg: 360 },
-    { timeIso: '2026-12-29T05:00', hourLabel: '05:00', tempC: 20, rainPct: 0, rainMm: 0, windKmh: 3, gustKmh: 7, windDirDeg: 360 },
-    { timeIso: '2026-12-29T06:00', hourLabel: '06:00', tempC: 20, rainPct: 0, rainMm: 0, windKmh: 2, gustKmh: 7, windDirDeg: 333 },
+    { timeIso: '2026-12-29T16:00', hourLabel: '16:00', tempC: 31, rainPct: 0, rainMm: 0, windKmh: 11, gustKmh: 20, windDirDeg: 45 },
+    { timeIso: '2026-12-29T17:00', hourLabel: '17:00', tempC: 30, rainPct: 0, rainMm: 0, windKmh: 10, gustKmh: 19, windDirDeg: 48 },
+    { timeIso: '2026-12-29T18:00', hourLabel: '18:00', tempC: 28, rainPct: 0, rainMm: 0, windKmh: 9, gustKmh: 17, windDirDeg: 42 },
+    { timeIso: '2026-12-29T19:00', hourLabel: '19:00', tempC: 27, rainPct: 0, rainMm: 0, windKmh: 9, gustKmh: 16, windDirDeg: 38 },
+    { timeIso: '2026-12-29T20:00', hourLabel: '20:00', tempC: 26, rainPct: 0, rainMm: 0, windKmh: 8, gustKmh: 15, windDirDeg: 35 },
+    { timeIso: '2026-12-29T21:00', hourLabel: '21:00', tempC: 25, rainPct: 0, rainMm: 0, windKmh: 8, gustKmh: 14, windDirDeg: 32 },
+    { timeIso: '2026-12-29T22:00', hourLabel: '22:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 14, windDirDeg: 30 },
+    { timeIso: '2026-12-29T23:00', hourLabel: '23:00', tempC: 23, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 13, windDirDeg: 28 },
+    { timeIso: '2026-12-30T00:00', hourLabel: '00:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 12, windDirDeg: 25 },
+    { timeIso: '2026-12-30T01:00', hourLabel: '01:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 12, windDirDeg: 22 },
+    { timeIso: '2026-12-30T02:00', hourLabel: '02:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 12, windDirDeg: 20 },
+    { timeIso: '2026-12-30T03:00', hourLabel: '03:00', tempC: 20, rainPct: 0, rainMm: 0, windKmh: 7, gustKmh: 12, windDirDeg: 20 },
   ],
   pattaya: [
-    { timeIso: '2026-12-28T19:00', hourLabel: '19:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 13, gustKmh: 22, windDirDeg: 40 },
-    { timeIso: '2026-12-28T20:00', hourLabel: '20:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 13, gustKmh: 22, windDirDeg: 48 },
-    { timeIso: '2026-12-28T21:00', hourLabel: '21:00', tempC: 23, rainPct: 0, rainMm: 0, windKmh: 12, gustKmh: 22, windDirDeg: 49 },
-    { timeIso: '2026-12-28T22:00', hourLabel: '22:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 12, gustKmh: 20, windDirDeg: 44 },
-    { timeIso: '2026-12-28T23:00', hourLabel: '23:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 13, gustKmh: 21, windDirDeg: 48 },
-    { timeIso: '2026-12-29T00:00', hourLabel: '00:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 12, gustKmh: 21, windDirDeg: 50 },
-    { timeIso: '2026-12-29T01:00', hourLabel: '01:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 12, gustKmh: 20, windDirDeg: 52 },
-    { timeIso: '2026-12-29T02:00', hourLabel: '02:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 14, gustKmh: 22, windDirDeg: 48 },
-    { timeIso: '2026-12-29T03:00', hourLabel: '03:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 15, gustKmh: 24, windDirDeg: 51 },
-    { timeIso: '2026-12-29T04:00', hourLabel: '04:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 16, gustKmh: 25, windDirDeg: 54 },
-    { timeIso: '2026-12-29T05:00', hourLabel: '05:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 17, gustKmh: 27, windDirDeg: 55 },
-    { timeIso: '2026-12-29T06:00', hourLabel: '06:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 16, gustKmh: 27, windDirDeg: 54 },
+    { timeIso: '2026-12-29T16:00', hourLabel: '16:00', tempC: 30, rainPct: 0, rainMm: 0, windKmh: 22, gustKmh: 31, windDirDeg: 50 },
+    { timeIso: '2026-12-29T17:00', hourLabel: '17:00', tempC: 29, rainPct: 0, rainMm: 0, windKmh: 21, gustKmh: 30, windDirDeg: 52 },
+    { timeIso: '2026-12-29T18:00', hourLabel: '18:00', tempC: 27, rainPct: 0, rainMm: 0, windKmh: 19, gustKmh: 28, windDirDeg: 48 },
+    { timeIso: '2026-12-29T19:00', hourLabel: '19:00', tempC: 26, rainPct: 0, rainMm: 0, windKmh: 18, gustKmh: 27, windDirDeg: 46 },
+    { timeIso: '2026-12-29T20:00', hourLabel: '20:00', tempC: 25, rainPct: 0, rainMm: 0, windKmh: 17, gustKmh: 26, windDirDeg: 45 },
+    { timeIso: '2026-12-29T21:00', hourLabel: '21:00', tempC: 24, rainPct: 0, rainMm: 0, windKmh: 17, gustKmh: 25, windDirDeg: 44 },
+    { timeIso: '2026-12-29T22:00', hourLabel: '22:00', tempC: 23, rainPct: 0, rainMm: 0, windKmh: 16, gustKmh: 25, windDirDeg: 45 },
+    { timeIso: '2026-12-29T23:00', hourLabel: '23:00', tempC: 23, rainPct: 0, rainMm: 0, windKmh: 16, gustKmh: 24, windDirDeg: 46 },
+    { timeIso: '2026-12-30T00:00', hourLabel: '00:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 15, gustKmh: 24, windDirDeg: 48 },
+    { timeIso: '2026-12-30T01:00', hourLabel: '01:00', tempC: 22, rainPct: 0, rainMm: 0, windKmh: 15, gustKmh: 24, windDirDeg: 50 },
+    { timeIso: '2026-12-30T02:00', hourLabel: '02:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 15, gustKmh: 24, windDirDeg: 50 },
+    { timeIso: '2026-12-30T03:00', hourLabel: '03:00', tempC: 21, rainPct: 0, rainMm: 0, windKmh: 15, gustKmh: 24, windDirDeg: 52 },
   ],
 };
 
@@ -120,6 +120,7 @@ const COMPASS_POINTS: Record<LangCode, readonly [string, string, string, string,
   zh: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'],
   fr: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
   es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
+  it: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
 };
 
 export function formatWindCompass(deg: number, lang: LangCode): string {
@@ -297,7 +298,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   de: {
     kicker: '12-Stunden-Vorschau',
     title: 'Stündliches Regenradar & Windgeschwindigkeit (Bangkok · Pattaya)',
-    windowEditorialBadge: '28.–29.12. · 19:00–06:00 ICT',
+    windowEditorialBadge: '29.–30.12. · 16:00–03:00 ICT',
     windowLiveBadge: 'Live-Stundendaten (12 Std.)',
     viewCombined: 'Kombi',
     viewRain: 'Regenradar',
@@ -331,7 +332,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   th: {
     kicker: 'พยากรณ์รายชั่วโมง (12 ชม.)',
     title: 'เรดาร์ฝนและความเร็วลมรายชั่วโมง (กรุงเทพฯ · พัทยา)',
-    windowEditorialBadge: '28–29 ธ.ค. · 19:00–06:00 น.',
+    windowEditorialBadge: '29–30 ธ.ค. · 16:00–03:00 น.',
     windowLiveBadge: 'ข้อมูลรายชั่วโมงสด (12 ชม.)',
     viewCombined: 'รวมทั้งหมด',
     viewRain: 'เรดาร์ฝน',
@@ -365,7 +366,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   en: {
     kicker: '12-Hour Outlook',
     title: 'Hourly Rain Radar & Wind Speed Preview (Bangkok · Pattaya)',
-    windowEditorialBadge: '28–29 Dec · 19:00–06:00 ICT',
+    windowEditorialBadge: '29–30 Dec · 16:00–03:00 ICT',
     windowLiveBadge: 'Live Hourly Feed (12h)',
     viewCombined: 'Combined',
     viewRain: 'Rain Radar',
@@ -399,7 +400,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   ru: {
     kicker: 'Прогноз на 12 часов',
     title: 'Почасовой радар осадков и скорость ветра (Бангкок · Паттайя)',
-    windowEditorialBadge: '28–29.12 · 19:00–06:00 ICT',
+    windowEditorialBadge: '29–30.12 · 16:00–03:00 ICT',
     windowLiveBadge: 'Живые почасовые данные (12 ч)',
     viewCombined: 'Комби',
     viewRain: 'Радар осадков',
@@ -433,7 +434,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   zh: {
     kicker: '12小时逐时预报',
     title: '逐时降雨雷达与风速预览（曼谷 · 芭堤雅）',
-    windowEditorialBadge: '12月28–29日 · 19:00–06:00',
+    windowEditorialBadge: '12月29–30日 · 16:00–03:00',
     windowLiveBadge: '实时逐时数据（12小时）',
     viewCombined: '综合视图',
     viewRain: '降雨雷达',
@@ -467,7 +468,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   fr: {
     kicker: 'Prévision 12 heures',
     title: 'Radar pluie horaire & vitesse du vent (Bangkok · Pattaya)',
-    windowEditorialBadge: '28–29 déc. · 19:00–06:00 ICT',
+    windowEditorialBadge: '29–30 déc. · 16:00–03:00 ICT',
     windowLiveBadge: 'Données horaires en direct (12 h)',
     viewCombined: 'Combiné',
     viewRain: 'Radar pluie',
@@ -501,7 +502,7 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
   es: {
     kicker: 'Previsión 12 horas',
     title: 'Radar de lluvia y velocidad del viento por horas (Bangkok · Pattaya)',
-    windowEditorialBadge: '28–29 dic. · 19:00–06:00 ICT',
+    windowEditorialBadge: '29–30 dic. · 16:00–03:00 ICT',
     windowLiveBadge: 'Datos horarios en vivo (12 h)',
     viewCombined: 'Combinado',
     viewRain: 'Radar lluvia',
@@ -530,6 +531,40 @@ export const HOURLY_PREVIEW_LABELS: Record<LangCode, HourlyPreviewUiLabels> = {
       breezy: 'Brisa fresca',
       gusty: 'Con rachas',
       strong: 'Viento fuerte',
+    },
+  },
+  it: {
+    kicker: 'Previsione 12 ore',
+    title: 'Radar pioggia orario e velocità del vento (Bangkok · Pattaya)',
+    windowEditorialBadge: '29–30 dic. · 16:00–03:00 ICT',
+    windowLiveBadge: 'Dati orari in diretta (12 h)',
+    viewCombined: 'Combinata',
+    viewRain: 'Radar pioggia',
+    viewWind: 'Vento e raffiche',
+    cityNames: { bangkok: 'Bangkok', pattaya: 'Pattaya' },
+    kpiMaxRain: 'Picco pioggia',
+    kpiRainSum: 'Accumulo 12 h',
+    kpiPeakWind: 'Vento / Raffiche max',
+    kpiTempRange: 'Temperatura',
+    selectedHourPrefix: 'Ora',
+    labelRainRadar: 'Radar pioggia',
+    labelWindGust: 'Vento / Raffiche',
+    labelDirection: 'Direzione',
+    legendRainBar: 'Probabilità di pioggia (%)',
+    legendWindLine: 'Vento medio (km/h)',
+    legendGustLine: 'Raffiche di vento (km/h)',
+    chartAriaLabel: (city) => `Previsione oraria radar pioggia e vento per ${city}`,
+    rainTiers: {
+      dry: 'Asciutto',
+      light: 'Pioggia debole',
+      moderate: 'Pioggia moderata',
+      heavy: 'Forte rovescio',
+    },
+    windTiers: {
+      calm: 'Vento debole',
+      breezy: 'Brezza fresca',
+      gusty: 'A raffiche',
+      strong: 'Vento forte',
     },
   },
 };

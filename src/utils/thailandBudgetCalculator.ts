@@ -30,6 +30,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '曼谷',
       fr: 'Bangkok',
       es: 'Bangkok',
+      it: 'Bangkok',
     },
   },
   {
@@ -43,6 +44,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '普吉岛',
       fr: 'Phuket',
       es: 'Phuket',
+      it: 'Phuket',
     },
   },
   {
@@ -56,6 +58,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '苏梅岛',
       fr: 'Koh Samui',
       es: 'Koh Samui',
+      it: 'Koh Samui',
     },
   },
   {
@@ -69,6 +72,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '芭堤雅与中天海滩',
       fr: 'Pattaya & Jomtien',
       es: 'Pattaya y Jomtien',
+      it: 'Pattaya e Jomtien',
     },
   },
   {
@@ -82,6 +86,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '象岛与狗骨岛',
       fr: 'Koh Chang & Koh Kood',
       es: 'Koh Chang y Koh Kood',
+      it: 'Koh Chang e Koh Kood',
     },
   },
   {
@@ -95,6 +100,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '清迈与泰北',
       fr: 'Chiang Mai & Nord',
       es: 'Chiang Mai y Norte',
+      it: 'Chiang Mai e Nord',
     },
   },
   {
@@ -108,6 +114,7 @@ export const BUDGET_REGIONS: readonly BudgetRegionConfig[] = [
       zh: '伊桑（东北部）',
       fr: 'Isaan (Nord-Est)',
       es: 'Isaan (Noreste)',
+      it: 'Isaan (Nord-Est)',
     },
   },
 ] as const;
@@ -248,6 +255,7 @@ const BUDGET_NUMBER_LOCALES: Record<LangCode, string> = {
   zh: 'zh-CN',
   fr: 'fr-FR',
   es: 'es-ES',
+  it: 'it-IT',
 };
 
 function formatWholeNumber(amount: number, lang: LangCode): string {
@@ -275,6 +283,7 @@ export interface ServiceDeskTabLabels {
   phrasesTab: string;
   embassiesTab: string;
   weatherTab: string;
+  horoscopeTab: string;
   openWeatherStudioCta: string;
 }
 
@@ -285,6 +294,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'Thai-Phrasen & Notfallkarte',
     embassiesTab: 'Botschaften & Konsulate',
     weatherTab: 'Wetter-Studio (Satellit & Radar)',
+    horoscopeTab: 'Thai-Horoskop (Pi Naksat)',
     openWeatherStudioCta: 'Satellit, Warnungen & 12-Std.-Radar im Service ↓',
   },
   th: {
@@ -293,6 +303,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'การ์ดประโยคฉุกเฉินและคำศัพท์ไทย',
     embassiesTab: 'สถานทูตและสถานกงสุล',
     weatherTab: 'สตูดิโออากาศ (ดาวเทียมและเรดาร์)',
+    horoscopeTab: 'ดวงรายวัน 12 นักษัตร',
     openWeatherStudioCta: 'ภาพดาวเทียม คำเตือน และเรดาร์ 12 ชม. (บริการ) ↓',
   },
   en: {
@@ -301,6 +312,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'Thai Phrases & Emergency Card',
     embassiesTab: 'Embassies & Consulates',
     weatherTab: 'Weather Studio (Satellite & Radar)',
+    horoscopeTab: 'Thai Zodiac Horoscope',
     openWeatherStudioCta: 'Satellite, Alerts & 12h Radar in Service ↓',
   },
   ru: {
@@ -309,6 +321,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'Тайские фразы и экстренная карта',
     embassiesTab: 'Посольства и консульства',
     weatherTab: 'Метеостудия (спутник и радар)',
+    horoscopeTab: 'Тайский гороскоп',
     openWeatherStudioCta: 'Спутник, предупреждения и радар 12 ч (Сервис) ↓',
   },
   zh: {
@@ -317,6 +330,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: '泰语应急短语卡',
     embassiesTab: '使领馆地址查询',
     weatherTab: '气象雷达与卫星预警',
+    horoscopeTab: '泰国十二生肖运势',
     openWeatherStudioCta: '卫星云图、预警与12小时雷达（服务区）↓',
   },
   fr: {
@@ -325,6 +339,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'Phrases thaï & carte d’urgence',
     embassiesTab: 'Ambassades & consulats',
     weatherTab: 'Studio Météo (Satellite & Radar)',
+    horoscopeTab: 'Horoscope thaï (Pi Naksat)',
     openWeatherStudioCta: 'Satellite, alertes & radar 12 h (Service) ↓',
   },
   es: {
@@ -333,7 +348,17 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
     phrasesTab: 'Frases en tailandés y emergencias',
     embassiesTab: 'Embajadas y consulados',
     weatherTab: 'Estudio Meteorológico (Satélite y Radar)',
+    horoscopeTab: 'Horóscopo tailandés',
     openWeatherStudioCta: 'Satélite, alertas y radar 12 h (Servicio) ↓',
+  },
+  it: {
+    visaTab: 'Calcolatore Visto e 90 giorni',
+    budgetTab: 'Budget di viaggio e costo della vita',
+    phrasesTab: 'Frasi thai e scheda d’emergenza',
+    embassiesTab: 'Ambasciate e consolati',
+    weatherTab: 'Studio Meteo (Satellite e Radar)',
+    horoscopeTab: 'Oroscopo thai (Pi Naksat)',
+    openWeatherStudioCta: 'Satellite, allerte e radar 12 h (Servizi) ↓',
   },
 };
 
@@ -541,5 +566,31 @@ export const BUDGET_CALC_LABELS: Record<LangCode, BudgetCalcLabels> = {
     benchmarksTitle: 'Precios típicos de referencia:',
     benchmarks: ['Comida callejera ~70 ฿', 'Masaje tailandés 1 h ~300 ฿', 'Moto / día ~250 ฿', 'Café helado ~85 ฿'],
     disclaimer: 'Estimación orientativa sin vuelos internacionales ni seguro; las tarifas en temporada alta pueden variar.',
+  },
+  it: {
+    heading: 'Calcolatore budget di viaggio e costo della vita in Thailandia',
+    subtitle: 'Calcolato con i cambi odierni della sezione Mercati (stanza condivisa ogni 2 persone)',
+    regionLabel: 'Regione / Isola',
+    styleLabel: 'Stile di viaggio / soggiorno',
+    daysLabel: 'Giorni',
+    personsLabel: 'Persone',
+    currencyLabel: 'Valuta',
+    styles: {
+      budget: 'Zaino in spalla / Economico',
+      midrange: 'Comfort / Fascia media',
+      boutique: 'Boutique / Fascia alta',
+      expat_monthly: 'Expat / Lungo soggiorno (condo)',
+    },
+    dailyTotalLabel: 'Budget giornaliero stimato',
+    grandTotalLabel: (d, p) => `Totale stimato (${d} giorni · ${p} pers.)`,
+    categories: {
+      accommodation: 'Alloggio',
+      food: 'Cibo e bevande',
+      transport: 'Trasporti locali',
+      leisure: 'Svago ed escursioni',
+    },
+    benchmarksTitle: 'Prezzi tipici di riferimento:',
+    benchmarks: ['Piatto street food ~70 ฿', 'Massaggio thai 1 h ~300 ฿', 'Scooter / giorno ~250 ฿', 'Caffè freddo ~85 ฿'],
+    disclaimer: 'Stima indicativa esclusi voli internazionali e assicurazione; le tariffe in alta stagione possono variare.',
   },
 };

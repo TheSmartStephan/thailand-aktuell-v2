@@ -129,6 +129,19 @@ export const MY_THAILAND_LABELS: Record<LangCode, MyThailandLabels> = {
     activeSummaryLabel: (s, t) => `Mi Tailandia activo (${s} de ${t} secciones)`,
     emptySelectionHint: 'Pulse en una o más secciones para personalizar su edición diaria.',
   },
+  it: {
+    toolbarButtonLabel: 'La mia Thailandia',
+    panelHeading: 'La mia Thailandia — Sezioni preferite',
+    panelSubtitle: 'Scegli le tue regioni preferite. La selezione resta salvata localmente a ogni visita.',
+    applyFilterLabel: 'Solo le mie sezioni',
+    showAllLabel: 'Mostra tutte le sezioni',
+    selectAllLabel: 'Seleziona tutte',
+    resetLabel: 'Reimposta',
+    closeLabel: 'Chiudi',
+    selectedCountLabel: (s, t) => `${s}/${t} scelte`,
+    activeSummaryLabel: (s, t) => `La mia Thailandia attiva (${s} di ${t} sezioni)`,
+    emptySelectionHint: 'Tocca una o più sezioni qui sotto per personalizzare la tua prima pagina quotidiana.',
+  },
 };
 
 function isValidRubricId(value: unknown): value is RubricId {
