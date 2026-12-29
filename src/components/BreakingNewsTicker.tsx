@@ -4,6 +4,7 @@ import type { LangCode } from '../data/types';
 import {
   BREAKING_TICKER_LABELS,
   resolveBreakingTickerEntries,
+  sanitizeTargetAnchor,
   type BreakingTickerConfig,
   type ResolvedTickerEntry,
 } from '../utils/breakingNewsTicker';
@@ -36,11 +37,12 @@ export function BreakingNewsTicker({
   const durationSeconds = Math.max(20, Math.min(90, config.speedSeconds || 44));
 
   function handleEntryClick(entry: ResolvedTickerEntry) {
-    if (entry.targetAnchor === 'service:weather') {
+    const normalized = sanitizeTargetAnchor(entry.targetAnchor);
+    if (normalized === 'service:weather') {
       onOpenWeatherStudio();
       return;
     }
-    const cleanId = entry.targetAnchor.replace(/^#/, '');
+    const cleanId = normalized.replace(/^#/, '');
     if (cleanId) {
       onJumpToAnchor(cleanId);
     }

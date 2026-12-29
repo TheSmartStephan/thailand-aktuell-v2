@@ -52,7 +52,7 @@ export function BreakingTickerEditorModal({
   const [kind, setKind] = useState<BreakingItemKind>('breaking');
   const [severity, setSeverity] = useState<BreakingItemSeverity>('urgent');
   const [timestamp, setTimestamp] = useState(() => formatCurrentBangkokTimeLabel());
-  const [targetAnchor, setTargetAnchor] = useState('#nat-1');
+  const [targetAnchor, setTargetAnchor] = useState('#article-nat-1');
   const [showTranslations, setShowTranslations] = useState(false);
   const [translations, setTranslations] = useState<Partial<Record<LangCode, string>>>({});
   const [validationError, setValidationError] = useState('');
@@ -330,7 +330,7 @@ export function BreakingTickerEditorModal({
                   {rubrics.map((rubric) => (
                     <optgroup key={rubric.id} label={rubric.title}>
                       {rubric.articles.map((article) => (
-                        <option key={article.id} value={`#${article.id}`}>
+                        <option key={article.id} value={`#article-${article.id}`}>
                           {article.headline.slice(0, 62)}
                           {article.headline.length > 62 ? '…' : ''}
                         </option>
@@ -341,7 +341,7 @@ export function BreakingTickerEditorModal({
               </div>
             </div>
 
-            {/* Optional Manual Translations for the other 6 Languages */}
+            {/* Optional Manual Translations for the other 7 Languages */}
             <div>
               <button
                 type="button"
@@ -350,8 +350,8 @@ export function BreakingTickerEditorModal({
                 className="font-sans text-xs font-semibold text-[#8B1E24] hover:underline underline-offset-2 cursor-pointer"
               >
                 {showTranslations
-                  ? '▾ Eigene Übersetzungen (TH, EN, RU, ZH, FR, ES) ausblenden'
-                  : '▸ Optional: Eigene Übersetzungen für TH, EN, RU, ZH, FR, ES eintragen'}
+                  ? '▾ Eigene Übersetzungen (TH, EN, RU, ZH, FR, ES, IT) ausblenden'
+                  : '▸ Optional: Eigene Übersetzungen für TH, EN, RU, ZH, FR, ES, IT eintragen'}
               </button>
 
               {showTranslations && (
@@ -408,7 +408,7 @@ export function BreakingTickerEditorModal({
                 onClick={() => {
                   onUpdateConfig(
                     getDefaultBreakingTickerConfig(),
-                    'Standard-Eilmeldungen der Ausgabe Nr. 16 wiederhergestellt.'
+                    'Standard-Eilmeldungen der Ausgabe Nr. 17 wiederhergestellt.'
                   );
                 }}
                 data-testid="ticker-reset-defaults"

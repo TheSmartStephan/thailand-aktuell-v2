@@ -3,6 +3,7 @@ import {
   BREAKING_TICKER_LABELS,
   getDefaultBreakingTickerConfig,
   resolveBreakingTickerEntries,
+  sanitizeTargetAnchor,
   type BreakingTickerConfig,
   type ResolvedTickerEntry,
 } from './breakingNewsTicker';
@@ -75,9 +76,10 @@ function renderEntryAnchorHtml(entry: ResolvedTickerEntry, lang: LangCode): stri
     : entry.severity === 'info'
       ? labels.infoTag
       : labels.breakingTag;
-  const href = entry.targetAnchor === 'service:weather' ? '#servicebox' : entry.targetAnchor;
+  const normalizedAnchor = sanitizeTargetAnchor(entry.targetAnchor);
+  const href = normalizedAnchor === 'service:weather' ? '#servicebox' : normalizedAnchor;
   const openServiceAttr =
-    entry.targetAnchor === 'service:weather' ? ' data-open-service-tab="weather"' : '';
+    normalizedAnchor === 'service:weather' ? ' data-open-service-tab="weather"' : '';
   const titleHint = isWeather ? labels.jumpWeatherHint : labels.jumpArticleHint;
 
   return `<a class="breaking-ticker-item${isWeather ? ' is-weather' : ''}" href="${escapeHtml(
@@ -189,10 +191,25 @@ export function buildBreakingTickerRuntimeScript(lang: LangCode): string {
         }
         var href = link.getAttribute('href') || '';
         if (href.charAt(0) === '#' && href.length > 1) {
-          var target = document.getElementById(href.slice(1));
+          var rawId = href.slice(1);
+          var target =
+            document.getElementById(rawId) ||
+            document.getElementById('article-' + rawId) ||
+            document.querySelector('article[data-article-id="' + rawId.replace(/^article-/, '') + '"]');
           if (target) {
             ev.preventDefault();
+            if (target.hidden) {
+              var clearBtn = document.getElementById('edition-search-clear');
+              if (clearBtn && !clearBtn.hidden) clearBtn.click();
+              var bmToggle = document.getElementById('bookmarks-only-toggle');
+              if (bmToggle && bmToggle.getAttribute('aria-pressed') === 'true') bmToggle.click();
+              var myThToggle = document.querySelector('[data-my-thailand-toggle][aria-pressed="true"]');
+              if (myThToggle) myThToggle.click();
+            }
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.history && window.history.replaceState && target.id) {
+              try { window.history.replaceState(null, '', '#' + target.id); } catch (e) {}
+            }
           }
         }
       });

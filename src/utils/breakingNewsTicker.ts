@@ -201,7 +201,7 @@ const DEFAULT_BREAKING_ITEMS: readonly BreakingNewsItem[] = [
     kind: 'breaking',
     severity: 'urgent',
     timestamp: '08:15 ICT',
-    targetAnchor: '#nat-1',
+    targetAnchor: '#article-nat-1',
     enabled: true,
     texts: {
       de: 'Start der „Sieben gefährlichen Tage“ (29.12.–4.1.): DDPM auf Hochalarm – bis 2 Jahre Haft für Wiederholungs-Alkoholsünder & Cell-Broadcast-Warnungen',
@@ -219,7 +219,7 @@ const DEFAULT_BREAKING_ITEMS: readonly BreakingNewsItem[] = [
     kind: 'breaking',
     severity: 'warning',
     timestamp: '07:40 ICT',
-    targetAnchor: '#samui-1',
+    targetAnchor: '#article-samui-1',
     enabled: true,
     texts: {
       de: 'Surat Thani: Doppeldecker-Touristenbus (45 Gäste Richtung Koh Samui) kommt auf Highway 41 von Fahrbahn ab – 11 Ausländer leicht verletzt',
@@ -237,7 +237,7 @@ const DEFAULT_BREAKING_ITEMS: readonly BreakingNewsItem[] = [
     kind: 'breaking',
     severity: 'info',
     timestamp: '10:30 ICT',
-    targetAnchor: '#nat-2',
+    targetAnchor: '#article-nat-2',
     enabled: true,
     texts: {
       de: 'Jahresend-Rallye in Bangkok: SET-Index springt um +1,06 % auf 1.484,52 Punkte – ab 30.12. senken PTT & Bangchak Sprit um 1 Baht/Liter',
@@ -268,14 +268,20 @@ export function getDefaultBreakingTickerConfig(): BreakingTickerConfig {
   };
 }
 
+const BARE_ARTICLE_ANCHOR_RE = /^#((?:nat|bkk|pty|pat|samui|chang|phuket|cm|isaan)-\d+)$/i;
+
 export function sanitizeTargetAnchor(raw: unknown): string {
-  if (typeof raw !== 'string') return '#nat-1';
+  if (typeof raw !== 'string') return '#article-nat-1';
   const trimmed = raw.trim();
   if (trimmed === 'service:weather') return 'service:weather';
+  const bareMatch = trimmed.match(BARE_ARTICLE_ANCHOR_RE);
+  if (bareMatch) {
+    return `#article-${bareMatch[1].toLowerCase()}`;
+  }
   if (/^#[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(trimmed)) {
     return trimmed;
   }
-  return '#nat-1';
+  return '#article-nat-1';
 }
 
 export function sanitizeTickerText(raw: unknown, maxLen = 190): string {

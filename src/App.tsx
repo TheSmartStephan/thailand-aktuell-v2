@@ -331,6 +331,7 @@ export default function App() {
   }
 
   function handleJumpFromMap(anchorId: string) {
+    const cleanId = anchorId.replace(/^#/, '');
     if (editionSearchQuery.trim() || bookmarksOnly) {
       setEditionSearchQuery('');
       setBookmarksOnly(false);
@@ -338,11 +339,16 @@ export default function App() {
     if (myThailandPrefs.enabled) {
       setMyThailandPrefs((prev) => saveMyThailandPrefs({ ...prev, enabled: false }));
     }
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById(anchorId);
+    const scrollTarget = () => {
+      const el =
+        document.getElementById(cleanId) ??
+        document.getElementById(`article-${cleanId}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    };
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(scrollTarget);
     });
   }
 

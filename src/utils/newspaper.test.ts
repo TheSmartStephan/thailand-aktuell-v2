@@ -3523,7 +3523,36 @@ test('Breaking news ticker merges editorial breaking updates with acute TMD weat
     ],
   });
   assert.equal(sanitized.speedSeconds, 90, 'Speed must clamp to safe maximum');
-  assert.equal(sanitized.items[0].targetAnchor, '#nat-1', 'Unsafe anchor must fall back to #nat-1');
+  assert.equal(sanitized.items[0].targetAnchor, '#article-nat-1', 'Unsafe anchor must fall back to #article-nat-1');
+
+  // Legacy bare article anchors like #samui-1 or #pty-2 must normalize to #article-<id>
+  const normalizedLegacy = sanitizeBreakingTickerConfig({
+    enabled: true,
+    includeWeatherAlerts: false,
+    speedSeconds: 44,
+    items: [
+      {
+        id: 'legacy-1',
+        kind: 'breaking',
+        severity: 'warning',
+        timestamp: '10:05 ICT',
+        targetAnchor: '#samui-1',
+        enabled: true,
+        texts: { de: 'Legacy-Anker Test' },
+      },
+      {
+        id: 'legacy-2',
+        kind: 'breaking',
+        severity: 'info',
+        timestamp: '10:10 ICT',
+        targetAnchor: '#pty-2',
+        enabled: true,
+        texts: { de: 'Pattaya-Anker Test' },
+      },
+    ],
+  });
+  assert.equal(normalizedLegacy.items[0].targetAnchor, '#article-samui-1');
+  assert.equal(normalizedLegacy.items[1].targetAnchor, '#article-pty-2');
 
   // 4. Round-trip persistence in shared-media.js & readDiskMediaState
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ta-ticker-test-'));
@@ -3544,7 +3573,8 @@ test('Breaking news ticker merges editorial breaking updates with acute TMD weat
   });
   assert.match(hiddenHtml, /data-breaking-ticker="true"[^>]+hidden/);
 
-  // 6. All 7 generated static HTML editions in ausgaben/ausgabe-17/ include breaking ticker above masthead
+  // 6. All 8 generated static HTML editions in ausgaben/ausgabe-17/ include breaking ticker above masthead
+  //    AND every single ticker item href must resolve to a real DOM element id in the same document!
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
@@ -3565,6 +3595,16 @@ test('Breaking news ticker merges editorial breaking updates with acute TMD weat
       /class="breaking-ticker-item is-weather"[^>]+data-open-service-tab="weather"/,
       `${lang.code}: Acute TMD weather alert in ticker must jump directly to Service Desk Weather Studio`
     );
+
+    const tickerLinks = [...html.matchAll(/<a class="breaking-ticker-item[^"]*" href="#([^"]+)"/g)];
+    assert.ok(tickerLinks.length >= 4, `${lang.code}: Expected breaking ticker links`);
+    for (const match of tickerLinks) {
+      const targetId = match[1];
+      assert.ok(
+        html.includes(`id="${targetId}"`),
+        `${lang.code}: Breaking ticker link #${targetId} must match an existing element id in the page`
+      );
+    }
   }
 });
 
