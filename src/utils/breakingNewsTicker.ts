@@ -58,7 +58,7 @@ export interface BreakingTickerUiLabels {
   jumpWeatherHint: string;
 }
 
-export const BREAKING_TICKER_STORAGE_KEY = 'thailand_aktuell_issue17_breaking_ticker_v1';
+export const BREAKING_TICKER_STORAGE_KEY = 'thailand_aktuell_issue18_breaking_ticker_v1';
 export const MAX_BREAKING_ITEMS = 12;
 export const DEFAULT_TICKER_SPEED_SECONDS = 44;
 
@@ -197,57 +197,57 @@ export const BREAKING_TICKER_LABELS: Record<LangCode, BreakingTickerUiLabels> = 
 
 const DEFAULT_BREAKING_ITEMS: readonly BreakingNewsItem[] = [
   {
-    id: 'brk-17-seven-days',
+    id: 'brk-18-seven-days',
     kind: 'breaking',
     severity: 'urgent',
-    timestamp: '08:15 ICT',
+    timestamp: '08:30 ICT',
     targetAnchor: '#article-nat-1',
     enabled: true,
     texts: {
-      de: 'Start der „Sieben gefährlichen Tage“ (29.12.–4.1.): DDPM auf Hochalarm – bis 2 Jahre Haft für Wiederholungs-Alkoholsünder & Cell-Broadcast-Warnungen',
-      th: 'เริ่มแล้ว “7 วันอันตราย” (29 ธ.ค.–4 ม.ค.): ปภ. คุมเข้มทั่วไทย เมาแล้วขับซ้ำโทษคุกสูงสุด 2 ปี พร้อมแจ้งเตือน Cell Broadcast',
-      en: '“Seven Dangerous Days” begin (29 Dec–4 Jan): DDPM on high alert with up to 2 years’ jail for repeat DUI and live Cell Broadcast warnings',
-      ru: 'Стартовали «Семь опасных дней» (29.12–4.01): DDPM в полной готовности — до 2 лет тюрьмы за повторное пьяное вождение и оповещения Cell Broadcast',
-      zh: '“七天危险期”今日启动（12月29日至1月4日）：防灾厅高度戒备，累犯酒驾最高判2年并启用小区广播预警',
-      fr: 'Début des « Sept jours dangereux » (29 déc.–4 janv.) : DDPM en alerte maximale, jusqu’à 2 ans de prison pour récidive d’alcoolémie',
-      es: 'Arrancan los «Siete días peligrosos» (29 dic.–4 ene.): DDPM en alerta máxima con hasta 2 años de cárcel por alcoholemia reincidente',
-      it: 'Al via i «Sette giorni pericolosi» (29 dic.–4 gen.): DDPM in massima allerta, fino a 2 anni di carcere per guida in stato di ebbrezza recidiva e avvisi Cell Broadcast',
+      de: 'Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten & 50-mg-Null-Toleranz-Kontrollen – Gegenfahrspuren auf dem Mittraphap Highway aktiv',
+      th: 'วันที่ 2 “7 วันอันตราย”: ตำรวจ 40,000 นายคุมเข้มทั่วไทย เป่าแอลกอฮอล์เกิน 50 มก. จับทันที – เปิดช่องทางพิเศษถนนมิตรภาพรับคลื่นกลับบ้าน',
+      en: 'Day 2 of “Seven Dangerous Days”: 40,000 police enforce 50 mg/100 ml zero-tolerance DUI checks as reversible lanes open on Mittraphap Highway',
+      ru: 'День 2 «Семи опасных дней»: 40 000 полицейских проверяют водителей на порог 50 мг/100 мл — на трассе Миттрапхап открыты реверсивные полосы',
+      zh: '“七天危险期”第2天：4万警力全线严查50毫克酒驾红线，友谊公路开启潮汐车道疏导返乡车潮',
+      fr: '2e jour des « Sept Jours Dangereux » : 40 000 policiers appliquent la tolérance zéro (50 mg/100 ml) et voies réversibles sur Mittraphap',
+      es: 'Día 2 de los «Siete Días Peligrosos»: 40.000 policías aplican tolerancia cero (50 mg/100 ml) y carriles reversibles en Mittraphap',
+      it: 'Giorno 2 dei «Sette giorni pericolosi»: 40.000 agenti per controlli tolleranza zero (50 mg/100 ml) e corsie reversibili sulla Mittraphap',
     },
   },
   {
-    id: 'brk-17-samui-bus',
+    id: 'brk-18-fire-fuel',
     kind: 'breaking',
     severity: 'warning',
-    timestamp: '07:40 ICT',
-    targetAnchor: '#article-samui-1',
-    enabled: true,
-    texts: {
-      de: 'Surat Thani: Doppeldecker-Touristenbus (45 Gäste Richtung Koh Samui) kommt auf Highway 41 von Fahrbahn ab – 11 Ausländer leicht verletzt',
-      th: 'สุราษฎร์ธานี: รถทัวร์สองชั้นบรรทุกนักท่องเที่ยว 45 คน มุ่งหน้าสมุยเสียหลักตกถนนสาย 41 อ.ท่าฉาง ต่างชาติเจ็บเล็กน้อย 11 ราย',
-      en: 'Surat Thani: Double-decker tour bus with 45 passengers bound for Koh Samui veers off Highway 41 in Tha Chang — 11 foreigners treated for minor injuries',
-      ru: 'Сураттхани: двухэтажный автобус с 45 туристами по пути на Самуи съехал с трассы 41 в Тхачанге — 11 иностранцев получили лёгкие травмы',
-      zh: '素叻他尼：载有45名赴苏梅岛游客的双层巴士在41号公路偏离路面，11名外籍游客受轻伤送医',
-      fr: 'Surat Thani : un bus touristique à impériale (45 passagers vers Koh Samui) quitte la Highway 41 à Tha Chang — 11 étrangers légèrement blessés',
-      es: 'Surat Thani: un autobús turístico de dos pisos con 45 viajeros rumbo a Koh Samui se sale de la Highway 41 — 11 extranjeros con heridas leves',
-      it: 'Surat Thani: autobus turistico a due piani con 45 passeggeri diretti a Koh Samui esce di strada sulla Highway 41 — 11 stranieri feriti lievemente',
-    },
-  },
-  {
-    id: 'brk-17-set-rally',
-    kind: 'breaking',
-    severity: 'info',
-    timestamp: '10:30 ICT',
+    timestamp: '07:50 ICT',
     targetAnchor: '#article-nat-2',
     enabled: true,
     texts: {
-      de: 'Jahresend-Rallye in Bangkok: SET-Index springt um +1,06 % auf 1.484,52 Punkte – ab 30.12. senken PTT & Bangchak Sprit um 1 Baht/Liter',
-      th: 'ตลาดหุ้นไทยส่งท้ายปีคึกคัก: ดัชนี SET พุ่ง +1.06% แตะ 1,484.52 จุด ขณะที่ ปตท.–บางจากลดน้ำมันลิตรละ 1 บาทเริ่มพรุ่งนี้',
-      en: 'Bangkok year-end rally: SET Index jumps +1.06% to 1,484.52 as PTT & Bangchak cut nationwide fuel prices by 1 baht/litre from 30 Dec',
-      ru: 'Предновогоднее ралли в Бангкоке: индекс SET вырос на +1,06 % до 1 484,52 пункта, с 30.12 топливо PTT и Bangchak дешевле на 1 бат/л',
-      zh: '曼谷股市年末反弹：SET指数大涨1.06%至1,484.52点，PTT与Bangchak明起全泰油价每升直降1泰铢',
-      fr: 'Rallye de fin d’année à Bangkok : l’indice SET bondit de +1,06 % à 1 484,52 pts tandis que les carburants baissent de 1 baht/l dès demain',
-      es: 'Repunte de fin de año en Bangkok: el índice SET sube +1,06 % hasta 1.484,52 puntos y mañana baja 1 baht/l el combustible',
-      it: 'Rally di fine anno a Bangkok: l’indice SET balza del +1,06 % a 1.484,52 punti e da domani PTT e Bangchak tagliano i carburanti di 1 baht/l',
+      de: 'Brandschutz-Alarm für Silvester-Venues & ab heute 1 Baht/Liter Spritrabatt bei PTT & Bangchak – SET-Index legt auf 1.487,15 Punkte zu',
+      th: 'นายกฯ อนุทินสั่งตรวจเข้มอัคคีภัยเวทีเคานต์ดาวน์ทั่วประเทศ – วันนี้ ปตท.–บางจากลดน้ำมันลิตรละ 1 บาท, ดัชนี SET แตะ 1,487.15 จุด',
+      en: 'PM Anutin orders nationwide NYE fire-safety sweep as PTT & Bangchak -1 baht/L fuel cut takes effect 30 Dec; SET edges up to 1,487.15',
+      ru: 'Премьер Анутин усилил пожарный контроль площадок к Новому году; с 30.12 топливо PTT и Bangchak дешевле на 1 бат/л, SET — 1 487,15',
+      zh: '总理阿努廷下令彻查跨年会场消防隐患，PTT与Bangchak今起每升直降1泰铢，SET指数升至1,487.15点',
+      fr: 'Alerte incendie sur les lieux du Réveillon et baisse de 1 baht/L chez PTT & Bangchak dès le 30 déc. — l’indice SET grimpe à 1 487,15 pts',
+      es: 'Alerta antiincendios en locales de Nochevieja y rebaja de 1 baht/L en PTT y Bangchak desde el 30 dic.; el SET sube a 1.487,15 puntos',
+      it: 'Allerta antincendio nei locali di Capodanno e taglio di 1 baht/L da PTT e Bangchak dal 30 dic.; l’indice SET sale a 1.487,15 punti',
+    },
+  },
+  {
+    id: 'brk-18-korat-officer',
+    kind: 'breaking',
+    severity: 'info',
+    timestamp: '09:45 ICT',
+    targetAnchor: '#article-isaan-1',
+    enabled: true,
+    texts: {
+      de: 'Vom Ampel-Verkäufer zum Offizier: Korats berühmter „Donut-Junge“ rührt ganz Thailand – und UNESCO adelt „Chud Thai“ als Kulturerbe',
+      th: 'เรื่องราวสุดประทับใจส่งท้ายปี: “น้องขายโดนัท” แยกไฟแดงโคราชสู่เกียรติยศนายทหารบก – พร้อมยินดี “ชุดไทย” ขึ้นทะเบียนมรดกยูเนสโก',
+      en: 'From traffic-light vendor to Royal Thai Army officer: Korat’s viral “doughnut boy” moves Thailand — plus UNESCO inscribes Chud Thai',
+      ru: 'От продавца пончиков у светофора до офицера тайской армии: история из Кората тронула страну, а ЮНЕСКО признала костюм «Чут Тхай»',
+      zh: '年度暖心励志：呵叻“红绿灯甜甜圈男孩”荣升泰国陆军军官，联合国教科文组织同期将“泰装”列入非遗',
+      fr: 'De vendeur de beignets au feu rouge à officier de l’armée royale : le « garçon aux donuts » de Korat émeut la Thaïlande — et l’UNESCO consacre le Chud Thai',
+      es: 'De vendedor de dónuts en un semáforo a oficial del Ejército Real: la historia viral de Korat emociona a Tailandia y la UNESCO consagra el Chud Thai',
+      it: 'Da venditore di ciambelle al semaforo a ufficiale dell’Esercito Reale: la storia di Korat commuove la Thailandia e l’UNESCO consacra il Chud Thai',
     },
   },
 ];
@@ -426,7 +426,7 @@ export function extractActiveWeatherTickerItems(lang: LangCode): ResolvedTickerE
     id: `wx-auto-${hub.id}`,
     kind: 'weather' as const,
     severity: hub.defaultSeverity === 'severe' || hub.defaultSeverity === 'warning' ? 'urgent' : 'warning',
-    timestamp: 'TMD 29.12.',
+    timestamp: 'TMD 30.12.',
     targetAnchor: 'service:weather',
     text: `${hub.names[lang]}: ${hub.defaultAlertTitle[lang]}`,
     source: 'weather-auto' as const,

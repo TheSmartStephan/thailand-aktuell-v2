@@ -1,20 +1,21 @@
 import type { LangCode, NewspaperEdition, RegionalWeather, RubricId } from './types';
 
 /**
- * Verified live official weather dataset for Issue No. 17 (29–31 December 2026).
+ * Verified live official weather dataset for Issue No. 18 (30 December 2026 – 1 January 2027).
  *
- * Primary sources queried on 29 Dec 2026:
- * - Thai Meteorological Department (TMD) Daily Weather Forecast & Gulf Marine Advisory
- *   (issued 29 Dec 2026: cold high-pressure cell weakening by +1–3 °C with morning light fog
- *   across upper Thailand; strong NE monsoon persisting in the Gulf with 2–3 m waves, >3 m in
- *   thundershowers, small boats ashore through Tuesday 29 Dec; easing from Wed 30 Dec)
- * - TMD Regional Observations & 3-Day Provincial Outlook (29–31 Dec 2026)
+ * Primary sources queried on 30 Dec 2026:
+ * - Thai Meteorological Department (TMD) Daily Weather Forecast & Gulf Marine Bulletin
+ *   (issued 30 Dec 2026: high-pressure cold cell weakening by +1–3 °C with morning mist and
+ *   lighter winds across upper Thailand, causing PM2.5 accumulation in Greater Bangkok;
+ *   NE monsoon winds easing in the Gulf with lingering lower-Gulf swells around 1.5–2 m
+ *   subsiding into New Year's Eve; warm 26–31 °C with passing coastal showers along the Andaman)
+ * - TMD Regional Observations & 3-Day Provincial Outlook (30 Dec 2026 – 1 Jan 2027)
  */
 export const VERIFIED_WEATHER_METADATA = {
-  tmdWarningNumber: 'TMD 29.12.2026',
-  issuedAtIso: '2026-12-29T06:00:00+07:00',
-  effectiveThroughDate: '2026-12-31',
-  verifiedAtIso: '2026-12-29T08:30:00+07:00',
+  tmdWarningNumber: 'TMD 30.12.2026',
+  issuedAtIso: '2026-12-30T06:00:00+07:00',
+  effectiveThroughDate: '2027-01-01',
+  verifiedAtIso: '2026-12-30T08:15:00+07:00',
 } as const;
 
 type FrontCity = NewspaperEdition['frontWeatherCities'][number];
@@ -27,18 +28,18 @@ interface BaseFrontCitySpec {
 }
 
 const BASE_FRONT_CITIES: readonly BaseFrontCitySpec[] = [
-  { highC: 31, lowC: 19, conditionKey: 'cool-clear' },    // 0 Bangkok (31/19, morning light fog, dry)
-  { highC: 31, lowC: 20, conditionKey: 'cool-clear' },    // 1 Pattaya (31/20, NE 20-35 km/h, coastal 1-2 m)
-  { highC: 30, lowC: 20, conditionKey: 'cool-clear' },    // 2 Hua Hin (30/20, clear & dry, fresh breeze)
-  { highC: 33, lowC: 25, conditionKey: 'partly-cloudy' }, // 3 Phuket (33/25, Andaman 1-2 m, 15% shower)
-  { highC: 32, lowC: 24, conditionKey: 'partly-cloudy' }, // 4 Krabi (32/24, isolated shower)
-  { highC: 30, lowC: 24, conditionKey: 'partly-cloudy' }, // 5 Koh Samui (30/24, Gulf 2-3 m+, small boats ashore)
-  { highC: 30, lowC: 21, conditionKey: 'partly-cloudy' }, // 6 Koh Chang (30/21, dry, NE 20-35 km/h)
-  { highC: 31, lowC: 24, conditionKey: 'rain' },          // 7 Hat Yai (31/24, scattered showers, gusty)
-  { highC: 31, lowC: 15, conditionKey: 'cool-clear' },    // 8 Chiang Mai (31/15, morning light fog, peaks 4-12°C)
-  { highC: 29, lowC: 13, conditionKey: 'cool-clear' },    // 9 Chiang Rai (29/13, crisp dawn, valley fog)
-  { highC: 28, lowC: 13, conditionKey: 'cool-clear' },    // 10 Isaan (Korat) (28/13, +1-3°C warming, dry)
-  { highC: 28, lowC: 11, conditionKey: 'cool-clear' },    // 11 Khon Kaen (28/11, cold dawn, peaks 5-14°C)
+  { highC: 32, lowC: 20, conditionKey: 'cool-clear' },    // 0 Bangkok (32/20, morning mist, rising PM2.5 haze, 0% rain)
+  { highC: 30, lowC: 22, conditionKey: 'cool-clear' },    // 1 Pattaya (30/22, sunny & dry, good air quality, 5% rain)
+  { highC: 30, lowC: 21, conditionKey: 'cool-clear' },    // 2 Hua Hin (30/21, dry & bright, light breeze)
+  { highC: 31, lowC: 26, conditionKey: 'partly-cloudy' }, // 3 Phuket (31/26, warm, 35% brief coastal shower risk)
+  { highC: 31, lowC: 25, conditionKey: 'partly-cloudy' }, // 4 Krabi (31/25, warm, isolated passing shower)
+  { highC: 27, lowC: 23, conditionKey: 'partly-cloudy' }, // 5 Koh Samui (27/23, mostly dry ashore, subsiding Gulf swell)
+  { highC: 30, lowC: 22, conditionKey: 'cool-clear' },    // 6 Koh Chang (30/22, dry & sunny, calm west bays)
+  { highC: 31, lowC: 24, conditionKey: 'partly-cloudy' }, // 7 Hat Yai (31/24, partly cloudy, isolated shower)
+  { highC: 28, lowC: 18, conditionKey: 'cool-clear' },    // 8 Chiang Mai (28/18, crisp morning, mountain peaks 4-10°C)
+  { highC: 27, lowC: 15, conditionKey: 'cool-clear' },    // 9 Chiang Rai (27/15, valley mist, cool sunrise)
+  { highC: 29, lowC: 15, conditionKey: 'cool-clear' },    // 10 Isaan (Korat) (29/15, +1-3°C warming, dry & sunny)
+  { highC: 29, lowC: 14, conditionKey: 'cool-clear' },    // 11 Khon Kaen (29/14, crisp 14°C dawn, bright afternoon)
 ];
 
 const LOCALIZED_CITY_NAMES: Record<LangCode, readonly string[]> = {
@@ -54,116 +55,116 @@ const LOCALIZED_CITY_NAMES: Record<LangCode, readonly string[]> = {
 
 const LOCALIZED_FRONT_CONDITIONS: Record<LangCode, readonly string[]> = {
   de: [
-    'Morgennebel, tagsüber sonnig & mild',
-    'Sonnig, NO 20–35 km/h, Golf 1–2 m',
-    'Klar & trocken, frische Küstenbrise',
-    'Warm, locker bewölkt, See 1–2 m',
-    'Warm, Wolken, kurzer Einzelschauer',
-    'Meist trocken, Golf 2–3 m+ (Warnung)',
-    'Trocken (0 %), NO-Brise 20–35 km/h',
-    'Windig, vereinzelte Schauer',
-    'Morgennebel, klar, Gipfel 4–12 °C',
-    'Kühler Morgen, Nebel im Tal',
-    'Trocken & klar, +1–3 °C milder',
-    'Kalt am Morgen (11 °C), Gipfel 5–14 °C',
+    'Morgennebel, schwacher Wind & PM2.5-Dunst',
+    'Sonnig & trocken, gute Luft, Brise flaut ab',
+    'Klar & freundlich, angenehmer Abend',
+    'Warm, locker bewölkt, 35 % Schauerrisiko',
+    'Warm, wechselnd bewölkt, kurzer Schauer',
+    'Meist trocken, Golf-Dünung flaut ab (2 m)',
+    'Trocken & sonnig, ruhige Weststrände',
+    'Heiter bis wolkig, vereinzelter Schauer',
+    'Kühler Morgen, sonnig, Gipfel 4–10 °C',
+    'Talnebel am Morgen, klar & mild',
+    'Trocken & sonnig, +1–3 °C milder',
+    'Frischer Morgen (14 °C), wolkenloser Tag',
   ],
   th: [
-    'หมอกบางยามเช้า แดดดี อากาศเริ่มอุ่น',
-    'แดดดี ลม ตอ.เฉียงเหนือ 20–35 กม./ชม.',
-    'ฟ้าโปร่ง อากาศแห้ง ลมชายฝั่งเย็น',
-    'อบอุ่น มีเมฆบางส่วน คลื่นอันดามัน 1–2 ม.',
-    'อบอุ่น มีเมฆ ฝนฟ้าคะนองบางแห่ง',
-    'บนเกาะส่วนใหญ่แห้ง คลื่นอ่าวไทย 2–3 ม.+',
-    'แห้งไร้ฝน ลม ตอ.เฉียงเหนือ 20–35 กม./ชม.',
-    'ลมแรง มีฝนฟ้าคะนองเป็นแห่งๆ',
-    'หมอกบางยามเช้า ยอดดอย 4–12 °C',
-    'เช้าหนาว มีหมอกบางในหุบเขา',
-    'ฟ้าโปร่งแห้ง อุณหภูมิสูงขึ้น 1–3 °C',
-    'เช้าหนาว (11 °C) ยอดภู 5–14 °C',
+    'หมอกบางเช้า ลมอ่อน ฝุ่น PM2.5 สะสมเพิ่ม',
+    'แดดดีอากาศแห้ง อากาศบริสุทธิ์ ลมเริ่มเบา',
+    'ฟ้าโปร่งอบอุ่น ช่วงเย็นอากาศสบาย',
+    'อบอุ่น มีเมฆบางส่วน โอกาสฝน 35%',
+    'อบอุ่น มีเมฆสลับแดด ฝนเล็กน้อยบางแห่ง',
+    'บนเกาะแห้ง คลื่นอ่าวไทยเริ่มลดลง (2 ม.)',
+    'แดดสวยไร้ฝน ชายหาดฝั่งตะวันตกสงบ',
+    'มีเมฆเป็นส่วนมาก ฝนบางแห่งช่วงบ่าย',
+    'เช้าเย็นสบาย กลางวันแดดดี ยอดดอย 4–10 °C',
+    'หมอกบางในหุบเขายามเช้า กลางวันฟ้าใส',
+    'แดดจ้าอากาศแห้ง อุ่นขึ้น 1–3 °C',
+    'เช้าเย็น 14 °C กลางวันฟ้าโปร่งไร้ฝน',
   ],
   en: [
-    'Light morning fog, bright & mild',
-    'Sunny, NE 20–35 km/h, coastal 1–2 m',
-    'Clear & dry, brisk coastal breeze',
-    'Warm, scattered clouds, sea 1–2 m',
-    'Warm, clouds, isolated shower',
-    'Mostly dry ashore, Gulf 2–3 m+ alert',
-    'Dry (0%), NE breeze 20–35 km/h',
-    'Breezy with scattered showers',
-    'Morning fog, clear, peaks 4–12 °C',
-    'Crisp dawn, light valley mist',
-    'Dry & clear, +1–3 °C warming',
-    'Cold dawn (11 °C), peaks 5–14 °C',
+    'Morning mist, light wind & rising PM2.5 haze',
+    'Sunny & dry, clean air, easing sea breeze',
+    'Bright & dry, pleasant evening breeze',
+    'Warm, scattered clouds, 35% passing shower',
+    'Warm, partly cloudy, isolated coastal shower',
+    'Mostly dry ashore, Gulf swell easing (2 m)',
+    'Dry & sunny, sheltered calm west bays',
+    'Partly cloudy, isolated brief shower',
+    'Crisp morning, sunny, peaks 4–10 °C',
+    'Valley mist at dawn, bright mild day',
+    'Dry & sunny, +1–3 °C warming trend',
+    'Crisp 14 °C dawn, cloudless afternoon',
   ],
   ru: [
-    'Утренний туман, днём ясно и мягко',
-    'Солнечно, СВ 20–35 км/ч, волны 1–2 м',
-    'Ясно и сухо, свежий бриз',
-    'Тепло, переменно, Андаман 1–2 м',
-    'Тепло, облачно, местами дождь',
-    'Сухо на суше, залив 2–3 м+ (шторм)',
-    'Сухо (0 %), бриз СВ 20–35 км/ч',
-    'Ветрено, местами ливни',
-    'Утренний туман, ясно, горы 4–12 °C',
-    'Свежий рассвет, дымка в долине',
-    'Ясно и сухо, теплее на 1–3 °C',
-    'Холодное утро (11 °C), горы 5–14 °C',
+    'Утренний туман, слабый ветер и дымка PM2.5',
+    'Солнечно и сухо, чистый воздух, бриз стихает',
+    'Ясно и сухо, приятный вечерний бриз',
+    'Тепло, переменно, шанс дождя 35 %',
+    'Тепло, облачно с прояснениями, местами дождь',
+    'Сухо на острове, зыбь в заливе спадает (2 м)',
+    'Солнечно и сухо, спокойные западные бухты',
+    'Переменная облачность, краткий дождь',
+    'Свежее утро, солнечно, горы 4–10 °C',
+    'Туман в долине на рассвете, ясно днём',
+    'Сухо и солнечно, теплее на +1–3 °C',
+    'Прохладное утро (14 °C), безоблачный день',
   ],
   zh: [
-    '清晨轻雾，白天晴朗渐暖',
-    '晴朗，东北风20–35公里/小时，浪1–2米',
-    '晴朗干爽，海风清凉',
-    '温暖多云，安达曼海浪1–2米',
-    '温暖多云，局部短时阵雨',
-    '岛上多云干燥，泰国湾浪2–3米以上',
-    '干燥无雨，东北风20–35公里/小时',
-    '风大伴分散性阵雨',
-    '清晨轻雾晴朗，山顶4–12 °C',
-    '清晨寒凉，山谷有轻雾',
+    '清晨轻雾，风弱致PM2.5轻度积聚',
+    '晴朗干爽，空气洁净，海风趋缓',
+    '明媚干燥，傍晚微风宜人',
+    '温暖多云，局部阵雨概率35%',
+    '温暖多云间晴，零星沿海短雨',
+    '岛上多云干燥，泰国湾涌浪回落（2米）',
+    '晴朗无雨，西岸海湾风平浪静',
+    '多云间晴，局部偶有短时阵雨',
+    '清晨清凉白天晴好，山顶4–10 °C',
+    '晨间山谷轻雾，白天明朗温和',
     '晴朗干燥，升温1–3 °C',
-    '清晨寒冷（11 °C），山地5–14 °C',
+    '清晨14 °C清凉，午后万里无云',
   ],
   fr: [
-    'Brouillard matinal, doux et ensoleillé',
-    'Soleil, NE 20–35 km/h, houle 1–2 m',
-    'Clair et sec, brise côtière fraîche',
-    'Chaud, éclaircies, mer 1–2 m',
-    'Chaud, nuages, averse isolée',
-    'Sec à terre, Golfe 2–3 m+ (alerte)',
-    'Sec (0 %), brise NE 20–35 km/h',
-    'Venteux, averses éparses',
-    'Brume matinale, clair, pics 4–12 °C',
-    'Aube vive, léger brouillard',
-    'Sec et clair, radoucissement +1–3 °C',
-    'Matin froid (11 °C), sommets 5–14 °C',
+    'Brume matinale, vent faible et hausse PM2.5',
+    'Soleil et air pur, brise en baisse',
+    'Clair et sec, soirée très agréable',
+    'Chaud, éclaircies, 35 % risque d’averse',
+    'Chaud, nuages épars, brève averse côtière',
+    'Sec à terre, houle du Golfe en baisse (2 m)',
+    'Sec et ensoleillé, baies ouest calmes',
+    'Éclaircies et nuages, averse isolée',
+    'Matin frais, soleil, sommets 4–10 °C',
+    'Brume en vallée à l’aube, journée claire',
+    'Sec et ensoleillé, +1–3 °C plus doux',
+    'Aube fraîche (14 °C), ciel sans nuage',
   ],
   es: [
-    'Niebla matinal, tarde soleada y suave',
-    'Sol, NE 20–35 km/h, oleaje 1–2 m',
-    'Despejado y seco, brisa fresca',
-    'Cálido, nubes y claros, mar 1–2 m',
-    'Cálido, nuboso, chubasco aislado',
-    'Seco en tierra, Golfo 2–3 m+ (alerta)',
-    'Seco (0 %), brisa NE 20–35 km/h',
-    'Ventoso con chubascos dispersos',
-    'Niebla matinal, claro, cimas 4–12 °C',
-    'Amanecer frío, bruma en valle',
-    'Seco y claro, sube 1–3 °C',
-    'Mañana fría (11 °C), cumbres 5–14 °C',
+    'Bruma matinal, viento flojo y repunte PM2.5',
+    'Soleado y seco, aire limpio, brisa suave',
+    'Despejado y seco, tarde muy agradable',
+    'Cálido, intervalos, 35 % riesgo de chubasco',
+    'Cálido, parcialmente nuboso, chubasco aislado',
+    'Seco en tierra, oleaje del Golfo cediendo (2 m)',
+    'Seco y soleado, bahías del oeste calmas',
+    'Nubes y claros, chubasco breve aislado',
+    'Mañana fresca, sol, cumbres 4–10 °C',
+    'Niebla matinal en valle, día despejado',
+    'Seco y soleado, subida de +1–3 °C',
+    'Amanecer fresco (14 °C), tarde sin nubes',
   ],
   it: [
-    'Nebbia mattutina, soleggiato e mite',
-    'Sole, NE 20–35 km/h, mare 1–2 m',
-    'Sereno e asciutto, brezza fresca',
-    'Caldo, nuvole sparse, mare 1–2 m',
-    'Caldo, nubi, breve rovescio isolato',
-    'Asciutto a terra, Golfo 2–3 m+ (allerta)',
-    'Asciutto (0 %), brezza NE 20–35 km/h',
-    'Ventoso con rovesci sparsi',
-    'Nebbia al mattino, vette 4–12 °C',
-    'Alba fresca, nebbia nelle valli',
-    'Asciutto e sereno, +1–3 °C più mite',
-    'Mattino freddo (11 °C), rilievi 5–14 °C',
+    'Foschia al mattino, vento debole e foschia PM2.5',
+    'Soleggiato e asciutto, aria pulita, brezza mite',
+    'Limpido e asciutto, serata piacevole',
+    'Caldo, nuvole sparse, 35 % rischio rovescio',
+    'Caldo, parzialmente nuvoloso, breve rovescio',
+    'Asciutto a terra, onda del Golfo in calo (2 m)',
+    'Asciutto e soleggiato, baie occidentali calme',
+    'Variabile con schiarite, isolato rovescio',
+    'Mattino fresco, sole, vette 4–10 °C',
+    'Foschia in valle all’alba, giornata tersa',
+    'Asciutto e soleggiato, +1–3 °C più mite',
+    'Alba fresca (14 °C), pomeriggio sereno',
   ],
 };
 
@@ -201,19 +202,19 @@ interface BaseRubricWeatherSpec {
 const BASE_RUBRIC_SPECS: Record<RubricId, BaseRubricWeatherSpec> = {
   ueberregional: {
     regionKey: 'national',
-    currentC: 28,
+    currentC: 29,
     days: [
-      { conditionKey: 'cool-clear', highC: 29, lowC: 11, rainPct: 5 },
-      { conditionKey: 'partly-cloudy', highC: 31, lowC: 13, rainPct: 5 },
-      { conditionKey: 'sun', highC: 32, lowC: 14, rainPct: 5 },
+      { conditionKey: 'cool-clear', highC: 30, lowC: 14, rainPct: 5 },
+      { conditionKey: 'sun', highC: 31, lowC: 15, rainPct: 5 },
+      { conditionKey: 'sun', highC: 32, lowC: 16, rainPct: 5 },
     ],
   },
   bangkok: {
     regionKey: 'bangkok',
-    currentC: 29,
+    currentC: 30,
     days: [
-      { conditionKey: 'cool-clear', highC: 31, lowC: 19, rainPct: 0 },
-      { conditionKey: 'partly-cloudy', highC: 32, lowC: 20, rainPct: 0 },
+      { conditionKey: 'cool-clear', highC: 32, lowC: 20, rainPct: 0 },
+      { conditionKey: 'sun', highC: 33, lowC: 21, rainPct: 5 },
       { conditionKey: 'sun', highC: 33, lowC: 21, rainPct: 5 },
     ],
   },
@@ -221,67 +222,67 @@ const BASE_RUBRIC_SPECS: Record<RubricId, BaseRubricWeatherSpec> = {
     regionKey: 'pattaya',
     currentC: 29,
     days: [
-      { conditionKey: 'cool-clear', highC: 31, lowC: 20, rainPct: 0 },
-      { conditionKey: 'partly-cloudy', highC: 31, lowC: 21, rainPct: 0 },
-      { conditionKey: 'sun', highC: 32, lowC: 21, rainPct: 5 },
+      { conditionKey: 'cool-clear', highC: 30, lowC: 22, rainPct: 5 },
+      { conditionKey: 'sun', highC: 31, lowC: 22, rainPct: 5 },
+      { conditionKey: 'sun', highC: 31, lowC: 22, rainPct: 5 },
     ],
   },
   'koh-samui': {
     regionKey: 'samui',
-    currentC: 29,
+    currentC: 27,
     days: [
-      { conditionKey: 'partly-cloudy', highC: 30, lowC: 24, rainPct: 15 },
-      { conditionKey: 'partly-cloudy', highC: 31, lowC: 24, rainPct: 10 },
-      { conditionKey: 'sun', highC: 31, lowC: 25, rainPct: 10 },
+      { conditionKey: 'partly-cloudy', highC: 27, lowC: 23, rainPct: 15 },
+      { conditionKey: 'partly-cloudy', highC: 29, lowC: 24, rainPct: 10 },
+      { conditionKey: 'sun', highC: 30, lowC: 24, rainPct: 10 },
     ],
   },
   'koh-chang': {
     regionKey: 'chang',
     currentC: 29,
     days: [
-      { conditionKey: 'partly-cloudy', highC: 30, lowC: 21, rainPct: 0 },
-      { conditionKey: 'sun', highC: 31, lowC: 22, rainPct: 0 },
+      { conditionKey: 'cool-clear', highC: 30, lowC: 22, rainPct: 0 },
       { conditionKey: 'sun', highC: 31, lowC: 22, rainPct: 5 },
+      { conditionKey: 'sun', highC: 31, lowC: 23, rainPct: 5 },
     ],
   },
   phuket: {
     regionKey: 'phuket',
-    currentC: 31,
+    currentC: 30,
     days: [
-      { conditionKey: 'partly-cloudy', highC: 33, lowC: 25, rainPct: 15 },
-      { conditionKey: 'partly-cloudy', highC: 33, lowC: 25, rainPct: 15 },
-      { conditionKey: 'sun', highC: 34, lowC: 25, rainPct: 10 },
+      { conditionKey: 'partly-cloudy', highC: 31, lowC: 26, rainPct: 35 },
+      { conditionKey: 'partly-cloudy', highC: 32, lowC: 25, rainPct: 25 },
+      { conditionKey: 'sun', highC: 32, lowC: 25, rainPct: 15 },
     ],
   },
   'chiang-mai': {
     regionKey: 'chiang-mai',
-    currentC: 27,
+    currentC: 26,
     days: [
-      { conditionKey: 'cool-clear', highC: 31, lowC: 15, rainPct: 0 },
-      { conditionKey: 'cool-clear', highC: 31, lowC: 16, rainPct: 0 },
-      { conditionKey: 'sun', highC: 32, lowC: 16, rainPct: 0 },
+      { conditionKey: 'cool-clear', highC: 28, lowC: 18, rainPct: 10 },
+      { conditionKey: 'cool-clear', highC: 29, lowC: 16, rainPct: 5 },
+      { conditionKey: 'sun', highC: 30, lowC: 15, rainPct: 0 },
     ],
   },
   isaan: {
     regionKey: 'isaan',
-    currentC: 26,
+    currentC: 27,
     days: [
-      { conditionKey: 'cool-clear', highC: 28, lowC: 11, rainPct: 0 },
-      { conditionKey: 'cool-clear', highC: 30, lowC: 13, rainPct: 0 },
-      { conditionKey: 'sun', highC: 31, lowC: 14, rainPct: 0 },
+      { conditionKey: 'cool-clear', highC: 29, lowC: 14, rainPct: 0 },
+      { conditionKey: 'sun', highC: 30, lowC: 15, rainPct: 0 },
+      { conditionKey: 'sun', highC: 31, lowC: 16, rainPct: 0 },
     ],
   },
 };
 
 const DAY_LABELS: Record<LangCode, readonly [string, string, string]> = {
-  de: ['Di 29.12.', 'Mi 30.12.', 'Do 31.12.'],
-  th: ['อ 29.12.', 'พ 30.12.', 'พฤ 31.12.'],
-  en: ['Tue 29.12.', 'Wed 30.12.', 'Thu 31.12.'],
-  ru: ['Вт 29.12.', 'Ср 30.12.', 'Чт 31.12.'],
-  zh: ['周二 29.12.', '周三 30.12.', '周四 31.12.'],
-  fr: ['Mar 29.12.', 'Mer 30.12.', 'Jeu 31.12.'],
-  es: ['Mar 29.12.', 'Mié 30.12.', 'Jue 31.12.'],
-  it: ['Mar 29.12.', 'Mer 30.12.', 'Gio 31.12.'],
+  de: ['Mi 30.12.', 'Do 31.12.', 'Fr 01.01.'],
+  th: ['พ 30.12.', 'พฤ 31.12.', 'ศ 01.01.'],
+  en: ['Wed 30.12.', 'Thu 31.12.', 'Fri 01.01.'],
+  ru: ['Ср 30.12.', 'Чт 31.12.', 'Пт 01.01.'],
+  zh: ['周三 30.12.', '周四 31.12.', '周五 01.01.'],
+  fr: ['Mer 30.12.', 'Jeu 31.12.', 'Ven 01.01.'],
+  es: ['Mié 30.12.', 'Jue 31.12.', 'Vie 01.01.'],
+  it: ['Mer 30.12.', 'Gio 31.12.', 'Ven 01.01.'],
 };
 
 interface LocalizedRubricCopy {
@@ -295,400 +296,400 @@ const LOCALIZED_RUBRIC_COPY: Record<LangCode, Record<RubricId, LocalizedRubricCo
     ueberregional: {
       regionName: 'Landesweiter Trend (TMD)',
       summary:
-        'TMD-Bericht vom 29.12.: Das Kältehoch aus China schwächt sich leicht ab (+1–3 °C mit leichtem Morgennebel in Nord- und Zentralthailand; Gipfel weiter 4–14 °C). Im Golf von Thailand bleibt der Nordostmonsun heute noch stark mit 2–3 m Wellen (über 3 m in Gewitterböen) – Kleinboote bleiben bis Dienstagabend an Land, ab Mittwoch beruhigt sich die See rechtzeitig zu Silvester.',
-      dayTexts: ['Morgennebel, Golf 2–3 m+', 'Milder (+2 °C), See ruhiger', 'Freundliches Silvesterwetter'],
+        'TMD-Bericht vom 30.12.: Das Kältehoch über Nord- und Zentralthailand schwächt sich weiter um +1–3 °C ab. Schwächere Winde bringen Morgennebel und steigende PM2.5-Werte im Großraum Bangkok. Im Golf von Thailand flaut der Seegang rechtzeitig bis Silvester auf 1–2 m ab; perfekte Bedingungen für den Jahreswechsel 2027.',
+      dayTexts: ['Milder (+2 °C), Golf beruhigt sich', 'Freundliches Silvesterwetter', 'Sonniger Neujahrstag 2027'],
     },
     bangkok: {
       regionName: 'Großraum Bangkok',
       summary:
-        'Kühler, trockener Morgen bei 19 °C und stellenweise leichtem Morgennebel, tagsüber sonnig bis 31 °C (0 % Regen). Weil der Nordostwind abflaut, steigen bis Silvester die Nachmittagswerte auf 32–33 °C und die Feinstaub-Werte schwanken lokal leicht.',
-      dayTexts: ['Morgennebel, tagsüber 31 °C', 'Trocken & freundlich, 32 °C', 'Warmes Silvester, klarer Abend'],
+        'Milder Morgen bei 20 °C mit leichtem Nebel, tagsüber trocken bis 32 °C (0 % Regen). Weil der Nordostwind abflaut, steigen die Feinstaubwerte (PM2.5) vor allem im Westen der Hauptstadt (Nong Khaem, Bang Phlat) wieder in den orangen Warnbereich.',
+      dayTexts: ['Morgennebel, PM2.5-Dunst, 32 °C', 'Warmes Silvester, klarer Abend', 'Sonniges Neujahr, 33 °C'],
     },
     pattaya: {
       regionName: 'Pattaya & Ostküste',
       summary:
-        'Sonniger Start in den „Pattaya Countdown 2027“ bei 31 °C / 20 °C und 0 % Regen. Frischer Nordostwind mit 20–35 km/h sorgt draußen für 1–2 m Wellen – große Koh-Larn-Fähren laufen regulär, Kleinboote beachten heute noch den Golf-Hinweis.',
-      dayTexts: ['Sonnig, NO 20–35 km/h', 'Freundlich, Wind lässt nach', 'Perfektes Silvester-Strandwetter'],
+        'Bestes Countdown-Wetter am Golf: 30 °C / 22 °C, trockene Luft (5 % Regenrisiko) und saubere Küstenluft. Die Nordostbrise lässt spürbar nach, sodass die Fähren nach Koh Larn und die Beach-Road-Konzerte unter ruhigen Bedingungen stattfinden.',
+      dayTexts: ['Sonnig & stabil, gute Luft', 'Perfektes Silvester-Strandwetter', 'Freundlicher Neujahrstag'],
     },
     'koh-samui': {
       regionName: 'Koh Samui · Phangan · Koh Tao',
       summary:
-        'Auf den Inseln bleibt es bei 30 °C / 24 °C überwiegend trocken (15 % Schauerrisiko). Im offenen Golf erzeugt der Nordostmonsun heute jedoch weiter 2–3 m Wellen (über 3 m in Gewitterböen) samt auflandiger Brandung; ab Mittwoch deutliche Entspannung.',
-      dayTexts: ['Meist trocken, Golf 2–3 m+', 'Wellen flauen ab, heiter', 'Ruhigere See zum Jahreswechsel'],
+        'An Land angenehm und meist trocken bei 27 °C / 23 °C (15 % Schauerrisiko). Im unteren Golf laufen heute noch Restwellen um 1,5–2 m aus – Kleinboote bleiben vorsichtig, bevor die See pünktlich zur Silvesternacht ruhiger wird.',
+      dayTexts: ['Meist trocken, Restdünung 2 m', 'Ruhigere See zum Countdown', 'Sonniger Start ins Jahr 2027'],
     },
     'koh-chang': {
       regionName: 'Koh Chang · Koh Kood · Trat',
       summary:
-        'Trockenes Inselwetter (0 % Regen, 30 °C / 21 °C) begleitet den Neujahrs-Ansturm an den Piers von Trat. Frische Nordostbrise (20–35 km/h) hält die Weststrände wie White Sand Beach und Kai Bae gut geschützt und klar.',
-      dayTexts: ['Trocken, NO 20–35 km/h', 'Sonnig, Brise beruhigt sich', 'Traumhaftes Silvester auf See'],
+        'Trockenes, sonniges Inselwetter (0 % Regen, 30 °C / 22 °C) belohnt Urlauber nach den langen Fährschlangen in Trat. Die Nordostbrise flaut ab und sorgt an White Sand Beach und Kai Bae für spiegelglatte Westbuchten.',
+      dayTexts: ['Trocken & sonnig, Brise flaut ab', 'Traumhaftes Silvester am Meer', 'Klares Neujahrs-Badewetter'],
     },
     phuket: {
       regionName: 'Phuket & Andamanenküste',
       summary:
-        'Warmes Hochsaison-Wetter an der Andamanensee bei 33 °C / 25 °C, lockerer Bewölkung und nur 15 % Risiko für kurze Einzelschauer (vor allem Richtung Krabi/Trang). Wellen bleiben mit 1–2 m gut beherrschbar.',
-      dayTexts: ['Warm, locker bewölkt, 1–2 m', 'Freundlich, kurzes Schauerrisiko', 'Sonniges Silvester, ruhige See'],
+        'Warmes Andamanen-Wetter bei 31 °C / 26 °C mit sonnigen Abschnitten und 35 % Risiko für kurze, vorüberziehende Tropenschauer an der Küste. Die See bleibt mit 1–1,5 m angenehm für Bootsausflüge.',
+      dayTexts: ['Warm, kurzer Küstenschauer (35 %)', 'Freundliches Silvester, 25 % Regen', 'Sonniger Neujahrstag, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Chiang Mai & Chiang Rai',
       summary:
-        'Kühler Morgen mit leichtem Talnebel (15 °C in Chiang Mai, 13 °C in Chiang Rai, 4–12 °C auf den Gipfeln), tagsüber sonnig und spürbar milder bei 31 °C (+1–3 °C). Klare, smogfreie Luft für den „Glow Countdown“.',
-      dayTexts: ['Morgennebel, klar, 31 °C', 'Frischer Morgen, viel Sonne', 'Klare, trockene Silvesternacht'],
+        'Klare, frische Hochsaison bei 28 °C / 18 °C im Tal und winterlichen 4–10 °C auf dem Doi Inthanon. Vereinzelt kann über den Nordbergen ein kurzer Schauer fallen; früh auf Bergstraßen dichter Talnebel.',
+      dayTexts: ['Frischer Morgen, isolierter Bergschauer', 'Klar & trocken zu Silvester', 'Sonniges Neujahr, saubere Luft'],
     },
     isaan: {
       regionName: 'Isaan (Korat · Khon Kaen · Udon Thani)',
       summary:
-        'Nach frostigen Nächten kündigt das TMD +1–3 °C Milderung an: Morgens noch knackig kalt (11 °C in Khon Kaen, 13 °C in Korat, 5–14 °C auf den Höhen), tagsüber wolkenlos und trocken bei 28–31 °C. Weiterhin erhöhte Trockenheits-Brandgefahr.',
-      dayTexts: ['Kalt am Morgen, trocken & klar', 'Milder (+2 °C), wolkenlos', 'Trockenes, klares Silvester'],
+        'Nach den eisigen Nächten steigt das Thermometer um +1–3 °C: Morgens noch knackig frisch (14 °C in Khon Kaen, 15 °C in Korat), tagsüber wolkenlos und trocken bis 29–31 °C. Perfektes Reisewetter für die Heimkehrer.',
+      dayTexts: ['Frischer Morgen (14 °C), wolkenlos', 'Trockenes, klares Silvester', 'Sonniges Neujahr, 31 °C'],
     },
   },
   th: {
     ueberregional: {
       regionName: 'แนวโน้มทั่วประเทศ (กรมอุตุฯ)',
       summary:
-        'รายงานกรมอุตุฯ 29 ธ.ค.: มวลอากาศเย็นจากจีนเริ่มอ่อนกำลังลง อุณหภูมิไทยตอนบนสูงขึ้น 1–3 °C มีหมอกบางยามเช้า (ยอดดอยและยอดภูยังหนาว 4–14 °C) ส่วนอ่าวไทยมรสุมยังแรง คลื่น 2–3 ม. (ฝนฟ้าคะนองสูงกว่า 3 ม.) เรือเล็กงดออกจากฝั่งถึงคืนวันอังคาร ก่อนเริ่มสงบตั้งแต่วันพุธ',
-      dayTexts: ['หมอกบางเช้า อ่าวไทยคลื่น 2–3 ม.+', 'อุ่นขึ้น (+2 °C) คลื่นเริ่มเบา', 'อากาศดีรับคืนส่งท้ายปีเก่า'],
+        'รายงานกรมอุตุฯ 30 ธ.ค.: มวลอากาศเย็นตอนบนอ่อนกำลังลงต่อเนื่อง อุณหภูมิสูงขึ้น 1–3 °C ลมอ่อนทำให้มีหมอกบางยามเช้าและฝุ่น PM2.5 สะสมเพิ่มในกรุงเทพฯ ส่วนคลื่นอ่าวไทยเริ่มลดลงเหลือ 1–2 ม. ทันคืนส่งท้ายปีเก่า 2027',
+      dayTexts: ['อุ่นขึ้น (+2 °C) คลื่นอ่าวไทยเริ่มเบา', 'อากาศดีรับคืนส่งท้ายปีเก่า', 'วันขึ้นปีใหม่ 2027 แดดสวย'],
     },
     bangkok: {
       regionName: 'กรุงเทพฯ และปริมณฑล',
       summary:
-        'เช้าอากาศเย็นสบาย 19 °C มีหมอกบางบางพื้นที่ กลางวันแดดดีสูงสุด 31 °C ไร้ฝน (0%) เมื่อลมตะวันออกเฉียงเหนือเริ่มอ่อนลง ช่วงสิ้นปีอุณหภูมิจะแตะ 32–33 °C และควรติดตามค่าฝุ่น PM2.5 เป็นระยะ',
-      dayTexts: ['หมอกบางยามเช้า กลางวัน 31 °C', 'แดดดีอากาศแห้ง 32 °C', 'คืนเคาท์ดาวน์ฟ้าโปร่ง อบอุ่น'],
+        'เช้าอากาศเย็นสบาย 20 °C มีหมอกบาง กลางวันแห้งสูงสุด 32 °C (ฝน 0%) แต่เนื่องจากลมอ่อนลง ค่าฝุ่น PM2.5 โดยเฉพาะฝั่งธนบุรี–หนองแขม และบางพลัด กลับขึ้นมาแตะระดับสีส้มอีกครั้ง',
+      dayTexts: ['หมอกบางเช้า ฝุ่น PM2.5 เพิ่ม 32 °C', 'คืนเคาท์ดาวน์ฟ้าโปร่งอบอุ่น', 'วันปีใหม่แดดดี 33 °C'],
     },
     pattaya: {
       regionName: 'พัทยาและฝั่งตะวันออก',
       summary:
-        'เปิดฉากงาน “Pattaya Countdown 2027” ท่ามกลางแดดสวย 31 / 20 °C ฝน 0% ลมตะวันออกเฉียงเหนือ 20–35 กม./ชม. คลื่นชายฝั่ง 1–2 ม. เรือเฟอร์รี่ใหญ่ไปเกาะล้านวิ่งปกติ แต่เรือเล็กยังต้องระวังคลื่นในอ่าวไทยวันนี้',
-      dayTexts: ['แดดดี ลม ตอ.เฉียงเหนือ 20–35 กม./ชม.', 'ฟ้าโปร่ง ลมเริ่มเบาลง', 'อากาศเหมาะฉลองปีใหม่ริมหาด'],
+        'สภาพอากาศเหมาะที่สุดสำหรับงานเคาท์ดาวน์: 30 / 22 °C อากาศแห้งและโปร่งใส (โอกาสฝน 5%) ลมตะวันออกเฉียงเหนือเริ่มอ่อนลง เรือเฟอร์รี่เกาะล้านและคอนเสิร์ตริมหาดจัดได้ราบรื่น',
+      dayTexts: ['แดดดีอากาศบริสุทธิ์ ลมเบาลง', 'อากาศเหมาะฉลองปีใหม่ริมหาด', 'วันปีใหม่ฟ้าใสแดดสวย'],
     },
     'koh-samui': {
       regionName: 'เกาะสมุย · พะงัน · เกาะเต่า',
       summary:
-        'บนเกาะส่วนใหญ่แห้งและอบอุ่น 30 / 24 °C (โอกาสฝน 15%) แต่มรสุมตะวันออกเฉียงเหนือในอ่าวไทยวันนี้ยังทำให้คลื่นสูง 2–3 ม. และมากกว่า 3 ม. บริเวณฝนฟ้าคะนอง เรือเล็กงดออกจากฝั่งก่อนคลื่นลดลงวันพุธ',
-      dayTexts: ['บนเกาะแห้ง คลื่นอ่าวไทย 2–3 ม.+', 'คลื่นเริ่มลดลง มีแดดสลับเมฆ', 'ทะเลสงบขึ้นรับคืนปีใหม่'],
+        'บนเกาะอากาศเย็นสบายและส่วนใหญ่แห้ง 27 / 23 °C (โอกาสฝน 15%) แต่อ่าวไทยตอนล่างยังมีคลื่นตกค้างราว 1.5–2 ม. เรือเล็กควรเดินเรือด้วยความระมัดระวังก่อนทะเลสงบลงในคืนสิ้นปี',
+      dayTexts: ['บนเกาะแห้ง คลื่นอ่าวไทยลดลง (2 ม.)', 'ทะเลสงบขึ้นรับคืนเคาท์ดาวน์', 'วันปีใหม่ฟ้าโปร่งแดดดี'],
     },
     'koh-chang': {
       regionName: 'เกาะช้าง · เกาะกูด · ตราด',
       summary:
-        'อากาศแห้งไร้ฝน (0%, 30 / 21 °C) รองรับคลื่นนักท่องเที่ยวที่ท่าเรือตราด ลมตะวันออกเฉียงเหนือ 20–35 กม./ชม. ชายหาดฝั่งตะวันตกอย่างหาดทรายขาวและไก่แบ้ยังคงสงบและน้ำใส',
-      dayTexts: ['แห้งไร้ฝน ลม 20–35 กม./ชม.', 'แดดสวย ลมเริ่มอ่อนลง', 'ฟ้าใสเหมาะฉลองปีใหม่บนเกาะ'],
+        'อากาศแห้งไร้ฝน (0%, 30 / 22 °C) คุ้มค่าการรอคิวเฟอร์รี่ที่ตราด ลมตะวันออกเฉียงเหนืออ่อนกำลังลง ทำให้หาดทรายขาวและไก่แบ้ฝั่งตะวันตกน้ำใสและคลื่นสงบ',
+      dayTexts: ['แดดสวยไร้ฝน ลมเริ่มเบาลง', 'คืนส่งท้ายปีฟ้าใสริมทะเล', 'วันปีใหม่เหมาะเล่นน้ำทะเล'],
     },
     phuket: {
       regionName: 'ภูเก็ตและฝั่งอันดามัน',
       summary:
-        'อากาศอบอุ่นรับไฮซีซัน 33 / 25 °C มีเมฆบางส่วน โอกาสฝนเพียง 15% (ส่วนใหญ่แถวกระบี่–ตรัง) คลื่นทะเลอันดามัน 1–2 ม. เหมาะแก่การท่องเที่ยวและงานส่งท้ายปีเก่า',
-      dayTexts: ['อบอุ่น เมฆบางส่วน คลื่น 1–2 ม.', 'อากาศดี โอกาสฝนเล็กน้อย', 'แดดสวยรับคืนเคาท์ดาวน์'],
+        'อากาศอบอุ่นฝั่งอันดามัน 31 / 26 °C แดดสลับเมฆ มีโอกาสฝนโปรยปรายระยะสั้นริมชายฝั่งราว 35% คลื่นทะเล 1–1.5 ม. เหมาะแก่การท่องเที่ยวทางทะเล',
+      dayTexts: ['อบอุ่น ฝนผ่านสั้นๆ ชายฝั่ง (35%)', 'คืนเคาท์ดาวน์อากาศดี โอกาสฝน 25%', 'วันปีใหม่แดดสวย 32 °C'],
     },
     'chiang-mai': {
       regionName: 'เชียงใหม่และเชียงราย',
       summary:
-        'เช้าอากาศเย็นมีหมอกบาง (เชียงใหม่ 15 °C เชียงราย 13 °C ยอดดอย 4–12 °C) กลางวันแดดจ้าและอุ่นขึ้นเป็น 31 °C (+1–3 °C) อากาศปลอดโปร่งไร้หมอกควันรับงาน “Glow Countdown”',
-      dayTexts: ['หมอกบางเช้า ฟ้าใส 31 °C', 'เช้าเย็น แดดสวยทั้งวัน', 'คืนสิ้นปีฟ้าโปร่งอากาศแห้ง'],
+        'ไฮซีซันอากาศเย็นสดชื่น 28 / 18 °C ในตัวเมือง และหนาวจัด 4–10 °C บนยอดดอยอินทนนท์ อาจมีฝนตกเล็กน้อยบางจุดตามแนวเขา และหมอกหนาช่วงเช้าบนถนนขึ้นดอย',
+      dayTexts: ['เช้าเย็น อาจมีฝนบางแห่งบนดอย', 'คืนสิ้นปีฟ้าโปร่งอากาศแห้ง', 'วันปีใหม่แดดดี อากาศสะอาด'],
     },
     isaan: {
       regionName: 'อีสาน (โคราช · ขอนแก่น · อุดรธานี)',
       summary:
-        'หลังอากาศหนาวจัด กรมอุตุฯ คาดอุ่นขึ้น 1–3 °C: เช้ายังหนาว (ขอนแก่น 11 °C โคราช 13 °C ยอดภู 5–14 °C) กลางวันแดดแรงและแห้ง 28–31 °C ยังคงเตือนระวังอัคคีภัยจากอากาศแห้ง',
-      dayTexts: ['เช้าหนาว ฟ้าใสไร้ฝน', 'อุ่นขึ้น (+2 °C) ท้องฟ้าโปร่ง', 'คืนส่งท้ายปีอากาศแห้งเย็นสบาย'],
+        'หลังอากาศหนาวจัด อุณหภูมิขยับขึ้น 1–3 °C เช้ายังเย็นสดชื่น (ขอนแก่น 14 °C โคราช 15 °C) กลางวันฟ้าโปร่งไร้ฝน 29–31 °C เหมาะแก่การเดินทางกลับภูมิลำเนา',
+      dayTexts: ['เช้าเย็น 14 °C ฟ้าโปร่งทั้งวัน', 'คืนส่งท้ายปีอากาศแห้งเย็นสบาย', 'วันขึ้นปีใหม่แดดดี 31 °C'],
     },
   },
   en: {
     ueberregional: {
       regionName: 'National Trend (TMD)',
       summary:
-        'TMD 29 Dec outlook: the Chinese cold high-pressure cell is easing (+1–3 °C warming with light morning fog across upper Thailand; peaks still 4–14 °C). Strong NE monsoon keeps Gulf waves at 2–3 m (>3 m in thundershowers) with small boats ashore through Tuesday; seas calm from Wednesday in time for New Year’s Eve.',
-      dayTexts: ['Morning fog, Gulf 2–3 m+', 'Milder (+2 °C), seas easing', 'Fine New Year’s Eve weather'],
+        'TMD 30 Dec outlook: upper Thailand’s cold high-pressure cell weakens further by +1–3 °C. Lighter winds trigger morning mist and rising PM2.5 haze in Greater Bangkok. Gulf swells subside to 1–2 m in time for New Year’s Eve 2027 celebrations.',
+      dayTexts: ['Milder (+2 °C), Gulf swell easing', 'Fine New Year’s Eve weather', 'Sunny New Year’s Day 2027'],
     },
     bangkok: {
       regionName: 'Greater Bangkok',
       summary:
-        'Crisp, dry 19 °C morning with patchy light mist, warming to a sunny 31 °C (0% rain). As NE winds ease into New Year’s Eve, afternoon highs climb to 32–33 °C with localized PM2.5 fluctuations.',
-      dayTexts: ['Light dawn fog, sunny 31 °C', 'Dry & bright, 32 °C', 'Warm clear New Year’s Eve'],
+        'Mild 20 °C morning with light mist, warming to a dry 32 °C (0% rain). As NE winds slacken, fine-dust PM2.5 levels rebound into the orange alert range across western districts such as Nong Khaem and Bang Phlat.',
+      dayTexts: ['Morning mist, PM2.5 haze, 32 °C', 'Warm clear New Year’s Eve', 'Sunny New Year’s Day, 33 °C'],
     },
     pattaya: {
       regionName: 'Pattaya & Eastern Seaboard',
       summary:
-        'Sunny kickoff for “Pattaya Countdown 2027” at 31 °C / 20 °C and 0% rain. NE winds of 20–35 km/h kick up 1–2 m coastal waves; large Koh Larn ferries run normally while small boats observe Gulf caution today.',
-      dayTexts: ['Sunny, NE 20–35 km/h', 'Bright, wind gradually easing', 'Ideal beach weather for NYE'],
+        'Prime Countdown conditions along the Eastern Seaboard: 30 °C / 22 °C, dry skies (5% rain risk), and clean coastal air. Easing NE winds keep Koh Larn ferries and Beach Road concerts running smoothly.',
+      dayTexts: ['Sunny & stable, clean air', 'Ideal beach weather for NYE', 'Bright sunny New Year’s Day'],
     },
     'koh-samui': {
       regionName: 'Koh Samui · Phangan · Koh Tao',
       summary:
-        'Mostly dry ashore at 30 °C / 24 °C (15% shower chance). Across the open Gulf, however, the NE monsoon maintains 2–3 m waves (>3 m in thundershowers) and inshore surges today before easing noticeably from Wednesday.',
-      dayTexts: ['Mostly dry, Gulf 2–3 m+', 'Swell easing, brighter skies', 'Calmer seas for NYE'],
+        'Pleasant and mostly dry ashore at 27 °C / 23 °C (15% shower chance). Lingering 1.5–2 m lower-Gulf swells warrant small-boat caution today before seas calm noticeably for New Year’s Eve.',
+      dayTexts: ['Mostly dry, 2 m lingering swell', 'Calmer seas for Countdown', 'Sunny start to 2027'],
     },
     'koh-chang': {
       regionName: 'Koh Chang · Koh Kood · Trat',
       summary:
-        'Dry island weather (0% rain, 30 °C / 21 °C) greets the New Year ferry rush in Trat. A steady 20–35 km/h NE breeze leaves western beaches like White Sand Beach and Kai Bae sheltered and clear.',
-      dayTexts: ['Dry, NE 20–35 km/h', 'Sunny, breeze calming down', 'Clear skies for New Year’s Eve'],
+        'Dry, sunny island weather (0% rain, 30 °C / 22 °C) rewards holidaymakers after long Trat ferry queues. Easing NE breezes leave White Sand Beach and Kai Bae calm and crystal clear.',
+      dayTexts: ['Dry & sunny, easing breeze', 'Clear skies for NYE by the sea', 'Bright New Year beach day'],
     },
     phuket: {
       regionName: 'Phuket & Andaman Coast',
       summary:
-        'Warm peak-season Andaman weather at 33 °C / 25 °C with scattered clouds and just a 15% isolated shower chance (mostly toward Krabi/Trang). Waves hold at a manageable 1–2 m.',
-      dayTexts: ['Warm, scattered clouds, 1–2 m', 'Fair skies, brief shower risk', 'Sunny NYE, calmer sea'],
+        'Warm Andaman conditions at 31 °C / 26 °C with sunny intervals and a 35% chance of brief passing tropical coastal showers. Seas hold at a comfortable 1–1.5 m for island excursions.',
+      dayTexts: ['Warm, brief coastal shower (35%)', 'Pleasant NYE, 25% rain risk', 'Sunny New Year’s Day, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Chiang Mai & Chiang Rai',
       summary:
-        'Cool morning with light valley mist (15 °C in Chiang Mai, 13 °C in Chiang Rai, 4–12 °C on northern peaks), warming under clear sun to 31 °C (+1–3 °C). Crisp, smog-free air for “Glow Countdown”.',
-      dayTexts: ['Morning mist, clear 31 °C', 'Crisp dawn, bright sunshine', 'Clear dry New Year’s Eve'],
+        'Crisp high-season air at 28 °C / 18 °C in the valley and wintry 4–10 °C atop Doi Inthanon. Isolated mountain showers are possible, with thick early-morning fog along hill routes.',
+      dayTexts: ['Crisp dawn, isolated hill shower', 'Clear & dry New Year’s Eve', 'Sunny New Year, clean air'],
     },
     isaan: {
       regionName: 'Isaan (Korat · Khon Kaen · Udon Thani)',
       summary:
-        'Following biting winter nights, TMD expects +1–3 °C warming: mornings stay cold (11 °C in Khon Kaen, 13 °C in Korat, 5–14 °C on peaks), followed by cloudless dry afternoons at 28–31 °C. Dry-air fire caution remains.',
-      dayTexts: ['Cold dawn, dry & clear', 'Milder (+2 °C), cloudless', 'Crisp dry New Year’s Eve'],
+        'Temperatures climb +1–3 °C after chilly nights: crisp mornings (14 °C in Khon Kaen, 15 °C in Korat) give way to cloudless, dry afternoons at 29–31 °C — ideal weather for holiday homecomings.',
+      dayTexts: ['Crisp dawn (14 °C), cloudless', 'Dry clear New Year’s Eve', 'Sunny New Year’s Day, 31 °C'],
     },
   },
   ru: {
     ueberregional: {
       regionName: 'Сводка по стране (TMD)',
       summary:
-        'Прогноз TMD от 29.12: антициклон из Китая начинает слабеть (потепление на +1–3 °C и утренний туман на севере и в центре; на вершинах 4–14 °C). В Сиамском заливе муссон ещё удерживает волны 2–3 м (до 3 м+ при грозе), малые суда на берегу до вечера вторника; со среды море успокоится к Новому году.',
-      dayTexts: ['Утренний туман, залив 2–3 м+', 'Теплее (+2 °C), море тише', 'Хорошая погода на Новый год'],
+        'Прогноз TMD от 30.12: антициклон над севером и центром продолжает слабеть (+1–3 °C). Ослабление ветра вызывает утренний туман и рост PM2.5 в Бангкоке. В Сиамском заливе волнение стихает до 1–2 м к встрече 2027 года.',
+      dayTexts: ['Теплее (+2 °C), залив тише', 'Отличная погода на Новый год', 'Солнечное 1 января 2027'],
     },
     bangkok: {
       regionName: 'Большой Бангкок',
       summary:
-        'Прохладное сухое утро при 19 °C и местами лёгкий туман, днём солнечно до 31 °C (0 % осадков). По мере ослабления ветра к 31 декабря потеплеет до 32–33 °C, возможны локальные колебания PM2.5.',
-      dayTexts: ['Лёгкий туман, днём 31 °C', 'Сухо и ясно, 32 °C', 'Тёплый ясный канун Нового года'],
+        'Мягкое утро 20 °C с лёгким туманом, днём сухо до 32 °C (0 % дождя). Из-за слабого ветра концентрация PM2.5 в западных районах (Нонгкхэм, Бангпхлат) вновь поднялась до оранжевого уровня.',
+      dayTexts: ['Утренний туман, дымка PM2.5, 32 °C', 'Тёплый ясный канун Нового года', 'Солнечный Новый год, 33 °C'],
     },
     pattaya: {
       regionName: 'Паттайя и Восточное побережье',
       summary:
-        'Солнечный старт фестиваля «Pattaya Countdown 2027»: 31 °C / 20 °C и 0 % дождя. Северо-восточный ветер 20–35 км/ч поднимает прибрежные волны 1–2 м; крупные паромы на Ко Лан ходят по графику, малые суда соблюдают осторожность.',
-      dayTexts: ['Солнечно, СВ 20–35 км/ч', 'Ясно, ветер ослабевает', 'Отличная пляжная погода 31.12'],
+        'Идеальные условия для новогоднего фестиваля: 30 °C / 22 °C, сухо (5 % риска дождя) и чистый морской воздух. Ветер ослабевает — паромы на Ко Лан и концерты на Бич-роуд проходят спокойно.',
+      dayTexts: ['Солнечно и стабильно, чистый воздух', 'Отличная погода 31 декабря', 'Ясный праздничный день 1 января'],
     },
     'koh-samui': {
       regionName: 'Самуи · Пханган · Ко Тао',
       summary:
-        'На суше преимущественно сухо при 30 °C / 24 °C (вероятность дождя 15 %). В открытом заливе северо-восточный муссон сегодня ещё гонит волны 2–3 м (свыше 3 м в грозовых порывах); со среды заметное ослабление.',
-      dayTexts: ['Сухо на острове, залив 2–3 м+', 'Волны спадают, прояснения', 'Спокойнее к новогодней ночи'],
+        'На острове комфортно и преимущественно сухо при 27 °C / 23 °C (15 % шанс дождя). В южной части залива сохраняется остаточная зыбь 1,5–2 м — малым катерам нужна осторожность до новогоднего затишья.',
+      dayTexts: ['Сухо на суше, остаточная зыбь 2 м', 'Спокойнее к новогодней ночи', 'Солнечный старт 2027 года'],
     },
     'koh-chang': {
       regionName: 'Ко Чанг · Ко Куд · Трат',
       summary:
-        'Сухая островная погода (0 % осадков, 30 °C / 21 °C) сопровождает предновогодний наплыв на паромы в Трате. Свежий СВ бриз 20–35 км/ч оставляет западные пляжи защищёнными и прозрачными.',
-      dayTexts: ['Сухо, СВ 20–35 км/ч', 'Солнечно, бриз стихает', 'Ясное новогоднее небо'],
+        'Сухая солнечная погода (0 % дождя, 30 °C / 22 °C) вознаграждает туристов после длинных очередей на паромы в Трате. Бриз ослабевает, оставляя западные пляжи спокойными и прозрачными.',
+      dayTexts: ['Сухо и солнечно, бриз стихает', 'Ясное новогоднее небо у моря', 'Чистый пляжный день 1 января'],
     },
     phuket: {
       regionName: 'Пхукет и Андаманское побережье',
       summary:
-        'Тёплая погода высокого сезона на Андамане: 33 °C / 25 °C, переменная облачность и лишь 15 % риск краткого дождя (главным образом у Краби/Транга). Волны умеренные — 1–2 м.',
-      dayTexts: ['Тепло, переменно, 1–2 м', 'Ясно, слабый риск дождя', 'Солнечный канун Нового года'],
+        'Тёплая погода на Андамане при 31 °C / 26 °C с солнцем и 35 % вероятностью кратких тропических дождей у побережья. Волны 1–1,5 м комфортны для морских прогулок.',
+      dayTexts: ['Тепло, краткий дождь (35 %)', 'Приятный вечер 31.12, дождь 25 %', 'Солнечное 1 января, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Чиангмай и Чианграй',
       summary:
-        'Прохладное утро с лёгким туманом (15 °C в Чиангмае, 13 °C в Чианграе, 4–12 °C на вершинах), днём солнечно и мягче — 31 °C (+1–3 °C). Чистый воздух без смога к «Glow Countdown».',
-      dayTexts: ['Утренний туман, ясно 31 °C', 'Свежий рассвет, много солнца', 'Ясная сухая новогодняя ночь'],
+        'Свежий пик прохладного сезона: 28 °C / 18 °C в долине и зимние 4–10 °C на Дой Интанон. В горах возможен изолированный краткий дождь, утром плотный туман на горных дорогах.',
+      dayTexts: ['Свежее утро, редкий дождь в горах', 'Ясная сухая новогодняя ночь', 'Солнечный Новый год, чистый воздух'],
     },
     isaan: {
       regionName: 'Исан (Корат · Кхонкэн · Удонтхани)',
       summary:
-        'После морозных ночей TMD прогнозирует потепление на +1–3 °C: утром ещё холодно (11 °C в Кхонкэне, 13 °C в Корате, 5–14 °C в горах), днём сухо и безоблачно 28–31 °C. Сохраняется пожароопасность из-за сухости.',
-      dayTexts: ['Холодное утро, сухо и ясно', 'Теплее (+2 °C), безоблачно', 'Свежий ясный канун Нового года'],
+        'После холодных ночей теплеет на +1–3 °C: бодрящее утро (14 °C в Кхонкэне, 15 °C в Корате) сменяется безоблачным сухим днём 29–31 °C — идеальная погода для поездок к родным.',
+      dayTexts: ['Свежее утро (14 °C), безоблачно', 'Сухой ясный канун Нового года', 'Солнечное 1 января, 31 °C'],
     },
   },
   zh: {
     ueberregional: {
       regionName: '全国趋势（TMD）',
       summary:
-        '泰国气象局12月29日预报：来自中国的冷高压开始减弱，泰国中北部气温回升1–3 °C并伴有清晨轻雾（山地仍冷至4–14 °C）。泰国湾今日东北季风依旧强劲，浪高2–3米（雷雨区超3米），小船至周二晚仍须留港；周三起海况趋稳迎跨年。',
-      dayTexts: ['晨雾渐散，泰国湾浪2–3米+', '回暖（+2 °C），风浪趋缓', '跨年天气晴好宜人'],
+        '泰国气象局12月30日预报：泰国中北部冷高压继续减弱回暖1–3 °C，风力转弱带来清晨轻雾及大曼谷地区PM2.5轻度积聚。泰国湾风浪正及时回落至1–2米，迎2027跨年好天气。',
+      dayTexts: ['继续回暖（+2 °C），泰国湾风浪趋缓', '跨年天气晴好宜人', '2027元旦阳光明媚'],
     },
     bangkok: {
       regionName: '大曼谷地区',
       summary:
-        '清晨清凉干燥约19 °C并伴局部轻雾，白天晴朗升至31 °C（降雨概率0%）。随着东北风减弱，至跨年夜午后升至32–33 °C，局部PM2.5数值略有波动。',
-      dayTexts: ['清晨轻雾，白天31 °C', '晴朗干爽，32 °C', '跨年夜温暖晴朗'],
+        '清晨温和20 °C伴轻雾，白天干燥升至32 °C（0%降水）。随着东北风减弱，曼谷西部（农肯、邦帕等区）PM2.5细颗粒物再次升至橙色预警区间。',
+      dayTexts: ['清晨轻雾，PM2.5轻度积聚，32 °C', '跨年夜温暖晴朗', '元旦晴好，33 °C'],
     },
     pattaya: {
       regionName: '芭堤雅与东海岸',
       summary:
-        '“芭堤雅2027跨年倒计时”在晴空下启幕，气温31 / 20 °C、降雨概率0%。东北风20–35公里/小时带来1–2米近岸浪；往返格兰岛的大型渡轮正常运营，小船今日仍需注意外海风浪。',
-      dayTexts: ['晴朗，东北风20–35公里/小时', '晴好，风力逐步减弱', '跨年海滩天气极佳'],
+        '东海岸绝佳跨年天气：30 / 22 °C、干燥少雨（降水概率5%）且空气洁净。东北风明显放缓，格兰岛渡轮与海滩路跨年演唱会顺利开展。',
+      dayTexts: ['晴朗稳定，空气优良', '跨年海滩天气极佳', '元旦明媚晴朗'],
     },
     'koh-samui': {
       regionName: '苏梅岛 · 帕岸岛 · 涛岛',
       summary:
-        '岛上陆地大多干燥温暖，30 / 24 °C（短时阵雨概率15%）。但今日泰国湾外海仍受东北季风影响，浪高2–3米、雷雨阵风超3米并伴近岸涌浪；周三起明显趋稳。',
-      dayTexts: ['岛上干燥，外海浪2–3米+', '风浪回落，多云间晴', '跨年夜海面趋于平静'],
+        '岛上凉爽舒适且以干燥为主，27 / 23 °C（短雨概率15%）。泰国湾南部今日仍有1.5–2米残留涌浪，小船需保持谨慎，跨年夜海况将进一步转稳。',
+      dayTexts: ['岛上干燥，残留涌浪2米', '跨年夜海面趋稳', '2027阳光开局'],
     },
     'koh-chang': {
       regionName: '象岛 · 狗骨岛 · 达叻府',
       summary:
-        '干燥晴朗（0%降水，30 / 21 °C）伴随达叻码头新年车流高峰。20–35公里/小时东北风令白沙滩和卡贝海滩等西岸海湾避风清澈。',
-      dayTexts: ['干燥无雨，东北风20–35公里/小时', '晴朗，风势渐缓', '跨年海岛晴空万里'],
+        '干燥晴空（0%降水，30 / 22 °C）犒劳经历达叻码头长队候船的游客。东北风减弱，白沙滩与卡贝海滩等西岸海湾平静清澈。',
+      dayTexts: ['晴朗无雨，风势趋缓', '跨年海滨晴空万里', '元旦清澈戏水好天气'],
     },
     phuket: {
       regionName: '普吉岛与安达曼海岸',
       summary:
-        '安达曼海旺季暖阳，33 / 25 °C，多云间晴，局部短时阵雨概率仅15%（多集中在甲米/董里方向）。海浪保持在1–2米可控范围。',
-      dayTexts: ['温暖多云，海浪1–2米', '天气晴好，零星阵雨风险', '跨年阳光明媚，海面平稳'],
+        '安达曼海温暖宜人，31 / 26 °C，晴间多云，沿海偶有短时热带阵雨（概率35%）。海浪保持在1–1.5米，适宜出海观光。',
+      dayTexts: ['温暖，沿海短时阵雨（35%）', '跨年宜人，降雨概率25%', '元旦阳光明媚，32 °C'],
     },
     'chiang-mai': {
       regionName: '清迈与清莱',
       summary:
-        '清晨清凉并伴谷地轻雾（清迈15 °C、清莱13 °C、北部山顶4–12 °C），午后晴朗明显回暖至31 °C（+1–3 °C）。空气清澈无雾霾，适合参与“Glow Countdown”。',
-      dayTexts: ['清晨轻雾，晴朗31 °C', '早凉午暖，阳光充足', '跨年夜干爽清澈'],
+        '凉季旺季清冽怡人，谷地28 / 18 °C、因他农山顶低至4–10 °C。北部山地偶有零星短雨，清晨山路有较浓谷雾。',
+      dayTexts: ['早凉清澈，山地零星短雨', '跨年夜干爽晴朗', '元旦晴空，空气洁净'],
     },
     isaan: {
       regionName: '依善（呵叻 · 孔敬 · 乌隆他尼）',
       summary:
-        '经历严寒夜晚后，气象局预计气温回升1–3 °C：清晨依旧寒凉（孔敬11 °C、呵叻13 °C、山地5–14 °C），白天万里无云且干燥28–31 °C，仍需严防干燥火灾。',
-      dayTexts: ['清晨寒冷，晴朗干燥', '回暖（+2 °C），万里无云', '跨年夜清凉干爽'],
+        '寒夜过后气温回升1–3 °C：清晨清凉（孔敬14 °C、呵叻15 °C），白天晴空万里干燥29–31 °C，极利返乡团聚出行。',
+      dayTexts: ['清晨14 °C，晴空万里', '跨年夜清凉干爽', '元旦明媚，31 °C'],
     },
   },
   fr: {
     ueberregional: {
       regionName: 'Tendance nationale (TMD)',
       summary:
-        'Bulletin TMD du 29 déc. : l’anticyclone froid venu de Chine s’atténue (+1–3 °C et brouillard matinal dans le Nord et le Centre ; sommets encore à 4–14 °C). La mousson de nord-est maintient aujourd’hui des vagues de 2–3 m (>3 m sous orage) dans le Golfe avec petits bateaux à quai ; accalmie dès mercredi pour le réveillon.',
-      dayTexts: ['Brume matinale, Golfe 2–3 m+', 'Plus doux (+2 °C), mer calmée', 'Beau temps pour le réveillon'],
+        'Bulletin TMD du 30 déc. : l’anticyclone froid faiblit encore de +1–3 °C dans le Nord et le Centre. Des vents plus calmes favorisent la brume matinale et un regain de PM2.5 à Bangkok. Dans le Golfe, la houle retombe à 1–2 m juste à temps pour la Saint-Sylvestre 2027.',
+      dayTexts: ['Plus doux (+2 °C), Golfe apaisé', 'Beau temps pour le réveillon', 'Jour de l’An ensoleillé'],
     },
     bangkok: {
       regionName: 'Grand Bangkok',
       summary:
-        'Matinée fraîche et sèche à 19 °C avec bancs de brume, puis après-midi ensoleillé jusqu’à 31 °C (0 % de pluie). Avec le fléchissement du vent de nord-est, les maximales atteindront 32–33 °C d’ici la Saint-Sylvestre avec de légères variations de PM2.5.',
-      dayTexts: ['Brume matinale, soleil 31 °C', 'Sec et lumineux, 32 °C', 'Réveillon doux et dégagé'],
+        'Matinée douce à 20 °C avec brume légère, puis journée sèche jusqu’à 32 °C (0 % de pluie). Le fléchissement du vent fait remonter les particules PM2.5 en zone orange dans l’ouest (Nong Khaem, Bang Phlat).',
+      dayTexts: ['Brume matinale, pic PM2.5, 32 °C', 'Réveillon doux et dégagé', '1er janvier ensoleillé, 33 °C'],
     },
     pattaya: {
       regionName: 'Pattaya & Côte Est',
       summary:
-        'Lancement ensoleillé du « Pattaya Countdown 2027 » sous 31 °C / 20 °C et 0 % de pluie. Vent de nord-est de 20–35 km/h et houle côtière de 1–2 m ; les grands ferries pour Koh Larn circulent normalement, prudence au large pour les petits bateaux.',
-      dayTexts: ['Ensoleillé, NE 20–35 km/h', 'Beau temps, vent en baisse', 'Météo idéale pour le 31 déc.'],
+        'Météo idéale pour le compte à rebours : 30 °C / 22 °C, ciel sec (5 % de risque de pluie) et air pur. La brise de nord-est faiblit, facilitant les traversées vers Koh Larn et les concerts de Beach Road.',
+      dayTexts: ['Ensoleillé et stable, air pur', 'Météo parfaite pour le 31 déc.', 'Beau Jour de l’An ensoleillé'],
     },
     'koh-samui': {
       regionName: 'Koh Samui · Phangan · Koh Tao',
       summary:
-        'Temps majoritairement sec à terre (30 °C / 24 °C, 15 % de risque d’averse). Au large du Golfe, la mousson de NE maintient toutefois des vagues de 2–3 m (>3 m sous grains) et une forte houle côtière aujourd’hui avant une nette accalmie mercredi.',
-      dayTexts: ['Sec à terre, Golfe 2–3 m+', 'Houle en baisse, éclaircies', 'Mer plus calme pour le 31'],
+        'Agréable et majoritairement sec à terre (27 °C / 23 °C, 15 % de risque d’averse). Une houle résiduelle de 1,5–2 m persiste aujourd’hui dans le bas du Golfe avant un net apaisement pour la nuit du 31.',
+      dayTexts: ['Sec à terre, houle résiduelle 2 m', 'Mer plus calme pour le 31', 'Début 2027 sous le soleil'],
     },
     'koh-chang': {
       regionName: 'Koh Chang · Koh Kood · Trat',
       summary:
-        'Temps insulaire sec (0 % de pluie, 30 °C / 21 °C) malgré l’affluence record aux embarcadères de Trat. La brise de NE (20–35 km/h) laisse les plages occidentales comme White Sand Beach et Kai Bae bien abritées.',
-      dayTexts: ['Sec, NE 20–35 km/h', 'Ensoleillé, brise adoucie', 'Ciel clair pour le réveillon'],
+        'Soleil et temps sec (0 % pluie, 30 °C / 22 °C) récompensent les voyageurs après les files aux embarcadères de Trat. La brise de NE s’assagit et laisse les plages ouest calmes et limpides.',
+      dayTexts: ['Sec et ensoleillé, brise douce', 'Ciel clair pour le réveillon', 'Baignade idéale le 1er janvier'],
     },
     phuket: {
       regionName: 'Phuket & Côte d’Andaman',
       summary:
-        'Conditions chaudes de haute saison sur la mer d’Andaman à 33 °C / 25 °C, nuages épars et seulement 15 % de risque de courte averse (plutôt vers Krabi/Trang). Houle modérée de 1–2 m.',
-      dayTexts: ['Chaud, éclaircies, 1–2 m', 'Agréable, faible risque pluie', 'Réveillon ensoleillé, mer calme'],
+        'Temps chaud sur la mer d’Andaman à 31 °C / 26 °C avec belles éclaircies et 35 % de risque de brèves averses tropicales côtières. Mer modérée de 1–1,5 m pour les excursions.',
+      dayTexts: ['Chaud, brève averse côtière (35 %)', 'Réveillon agréable, 25 % pluie', '1er janvier ensoleillé, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Chiang Mai & Chiang Rai',
       summary:
-        'Matinée fraîche avec légère brume en vallée (15 °C à Chiang Mai, 13 °C à Chiang Rai, 4–12 °C sur les sommets), puis grand soleil et redoux à 31 °C (+1–3 °C). Air limpide sans smog pour le « Glow Countdown ».',
-      dayTexts: ['Brume matinale, clair 31 °C', 'Aube fraîche, grand soleil', 'Nuit du 31 claire et sèche'],
+        'Pic de saison fraîche très agréable : 28 °C / 18 °C en vallée et 4–10 °C sur le Doi Inthanon. Rares averses isolées en montagne et brouillard dense tôt le matin sur les routes d’altitude.',
+      dayTexts: ['Aube fraîche, averse isolée en mont.', 'Nuit du 31 claire et sèche', '1er janvier ensoleillé, air pur'],
     },
     isaan: {
       regionName: 'Isaan (Korat · Khon Kaen · Udon Thani)',
       summary:
-        'Après des nuits glacées, TMD prévoit +1–3 °C : matinées encore froides (11 °C à Khon Kaen, 13 °C à Korat, 5–14 °C en altitude), suivies d’après-midis secs et sans nuages à 28–31 °C. Vigilance incendie maintenue.',
-      dayTexts: ['Matin froid, sec et clair', 'Plus doux (+2 °C), ciel pur', 'Réveillon frais et dégagé'],
+        'Le thermomètre remonte de +1–3 °C après les nuits froides : matinées vives (14 °C à Khon Kaen, 15 °C à Korat), suivies d’après-midis secs sans nuages à 29–31 °C pour les retours en famille.',
+      dayTexts: ['Matin frais (14 °C), ciel pur', 'Réveillon sec et dégagé', '1er janvier ensoleillé, 31 °C'],
     },
   },
   es: {
     ueberregional: {
       regionName: 'Tendencia nacional (TMD)',
       summary:
-        'Boletín TMD del 29 dic.: el anticiclón frío chino se debilita (+1–3 °C y niebla matinal ligera en el norte y centro; cumbres aún entre 4–14 °C). En el Golfo de Tailandia el monzón del NE mantiene olas de 2–3 m (>3 m con tormentas) y barcas en puerto hoy martes; el mar amaina desde el miércoles para Nochevieja.',
-      dayTexts: ['Niebla matinal, Golfo 2–3 m+', 'Más suave (+2 °C), cede el mar', 'Buen tiempo para Nochevieja'],
+        'Boletín TMD del 30 dic.: el anticiclón frío sigue debilitándose (+1–3 °C) en el norte y centro. Los vientos flojos traen bruma matinal y repunte de PM2.5 en Bangkok. En el Golfo el oleaje baja a 1–2 m justo a tiempo para Nochevieja 2027.',
+      dayTexts: ['Más suave (+2 °C), cede el Golfo', 'Buen tiempo para Nochevieja', 'Año Nuevo 2027 soleado'],
     },
     bangkok: {
       regionName: 'Área Metropolitana de Bangkok',
       summary:
-        'Mañana fresca y seca a 19 °C con bancos de bruma ligera y tarde soleada hasta 31 °C (0 % de lluvia). Al aflojar el viento del NE, las máximas subirán a 32–33 °C en Nochevieja con leves oscilaciones de PM2.5.',
-      dayTexts: ['Bruma matinal, sol 31 °C', 'Seco y luminoso, 32 °C', 'Nochevieja cálida y despejada'],
+        'Mañana templada de 20 °C con bruma ligera y tarde seca de 32 °C (0 % lluvia). Al aflojar el viento del NE, los niveles de PM2.5 regresan a aviso naranja en el oeste capitalino (Nong Khaem, Bang Phlat).',
+      dayTexts: ['Bruma matinal, repunte PM2.5, 32 °C', 'Nochevieja cálida y despejada', 'Año Nuevo soleado, 33 °C'],
     },
     pattaya: {
       regionName: 'Pattaya y Costa Este',
       summary:
-        'Arranque soleado del «Pattaya Countdown 2027» con 31 °C / 20 °C y 0 % de lluvia. Viento del NE de 20–35 km/h y olas costeras de 1–2 m; los ferris grandes a Koh Larn operan con normalidad, mientras las barcas pequeñas mantienen precaución hoy.',
-      dayTexts: ['Soleado, NE 20–35 km/h', 'Claro, el viento amaina', 'Tiempo ideal para el 31 dic.'],
+        'Clima inmejorable para la cuenta atrás: 30 °C / 22 °C, cielos secos (5 % lluvia) y aire limpio. La brisa del NE amaina, facilitando los ferris a Koh Larn y los conciertos de Beach Road.',
+      dayTexts: ['Soleado y estable, aire limpio', 'Tiempo ideal para el 31 dic.', 'Día de Año Nuevo soleado'],
     },
     'koh-samui': {
       regionName: 'Koh Samui · Phangan · Koh Tao',
       summary:
-        'Ambiente mayormente seco en tierra con 30 °C / 24 °C (15 % de probabilidad de chubasco). Mar adentro en el Golfo, el monzón mantiene hoy olas de 2–3 m (>3 m en chubascos) y resaca costera antes de calmarse desde el miércoles.',
-      dayTexts: ['Seco en tierra, Golfo 2–3 m+', 'Baja el oleaje, más claros', 'Mar más calmo en Nochevieja'],
+        'Agradable y mayormente seco en tierra con 27 °C / 23 °C (15 % chubasco). En el bajo Golfo persiste aún mar de fondo residual de 1,5–2 m antes de amainar para Nochevieja.',
+      dayTexts: ['Seco en tierra, resaca de 2 m', 'Mar más calmo en Nochevieja', 'Arranque soleado de 2027'],
     },
     'koh-chang': {
       regionName: 'Koh Chang · Koh Kood · Trat',
       summary:
-        'Tiempo insular seco (0 % lluvia, 30 °C / 21 °C) en plena avalancha festiva en los muelles de Trat. La brisa del NE (20–35 km/h) mantiene protegidas y claras las playas occidentales de White Sand Beach y Kai Bae.',
-      dayTexts: ['Seco, NE 20–35 km/h', 'Soleado, brisa más suave', 'Cielo despejado en Nochevieja'],
+        'Tiempo insular seco y soleado (0 % lluvia, 30 °C / 22 °C) que recompensa las largas colas de ferri en Trat. La brisa cede y deja las bahías occidentales en calma cristalina.',
+      dayTexts: ['Seco y soleado, brisa más suave', 'Cielo despejado en Nochevieja', 'Año Nuevo ideal para la playa'],
     },
     phuket: {
       regionName: 'Phuket y Costa de Andamán',
       summary:
-        'Tiempo cálido de temporada alta en Andamán con 33 °C / 25 °C, nubes dispersas y solo 15 % de riesgo de chubasco aislado (más hacia Krabi/Trang). Oleaje manejable de 1–2 m.',
-      dayTexts: ['Cálido, intervalos, 1–2 m', 'Buen tiempo, leve riesgo lluvia', 'Nochevieja soleada, mar calmo'],
+        'Ambiente cálido en Andamán con 31 °C / 26 °C, intervalos soleados y 35 % de probabilidad de breves chubascos costeros pasajeros. Mar cómodo de 1–1,5 m para excursiones.',
+      dayTexts: ['Cálido, chubasco costero (35 %)', 'Nochevieja agradable, 25 % lluvia', 'Año Nuevo soleado, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Chiang Mai y Chiang Rai',
       summary:
-        'Mañana fresca con bruma ligera en el valle (15 °C en Chiang Mai, 13 °C en Chiang Rai, 4–12 °C en las cumbres) y tarde soleada más templada de 31 °C (+1–3 °C). Aire limpio sin smog para el «Glow Countdown».',
-      dayTexts: ['Bruma matinal, claro 31 °C', 'Alba fresca, mucho sol', 'Nochevieja seca y despejada'],
+        'Aire fresco de temporada alta con 28 °C / 18 °C en el valle y 4–10 °C invernales en Doi Inthanon. Posible chubasco aislado en montaña y niebla densa a primera hora en carreteras serranas.',
+      dayTexts: ['Alba fresca, chubasco en montaña', 'Nochevieja seca y despejada', 'Año Nuevo soleado, aire puro'],
     },
     isaan: {
       regionName: 'Isaan (Korat · Khon Kaen · Udon Thani)',
       summary:
-        'Tras noches heladas, TMD prevé +1–3 °C de subida: amaneceres aún fríos (11 °C en Khon Kaen, 13 °C en Korat, 5–14 °C en sierras) y tardes secas sin nubes de 28–31 °C. Sigue el aviso por aire seco.',
-      dayTexts: ['Mañana fría, seco y claro', 'Más suave (+2 °C), sin nubes', 'Nochevieja fresca y despejada'],
+        'Tras noches muy frías, las temperaturas suben +1–3 °C: mañanas frescas (14 °C en Khon Kaen, 15 °C en Korat) y tardes soleadas y secas de 29–31 °C, ideales para el regreso familiar.',
+      dayTexts: ['Mañana fresca (14 °C), sin nubes', 'Nochevieja seca y despejada', 'Año Nuevo soleado, 31 °C'],
     },
   },
   it: {
     ueberregional: {
       regionName: 'Tendenza nazionale (TMD)',
       summary:
-        'Bollettino TMD del 29 dic.: l’anticiclone freddo dalla Cina si attenua (+1–3 °C con foschia mattutina nel Nord e nel Centro; vette ancora tra 4–14 °C). Nel Golfo di Thailandia il monsone di NE mantiene oggi onde di 2–3 m (oltre 3 m nei temporali) e piccole imbarcazioni in porto; mare più calmo da mercoledì per Capodanno.',
-      dayTexts: ['Foschia al mattino, Golfo 2–3 m+', 'Più mite (+2 °C), mare in calo', 'Bel tempo per San Silvestro'],
+        'Bollettino TMD del 30 dic.: l’anticiclone freddo si attenua ulteriormente (+1–3 °C) su Nord e Centro. Venti più deboli favoriscono foschia mattutina e accumulo di PM2.5 a Bangkok. Nel Golfo il moto ondoso scende a 1–2 m in tempo per Capodanno 2027.',
+      dayTexts: ['Più mite (+2 °C), Golfo in calo', 'Bel tempo per San Silvestro', 'Capodanno 2027 soleggiato'],
     },
     bangkok: {
       regionName: 'Area metropolitana di Bangkok',
       summary:
-        'Mattina fresca e asciutta a 19 °C con foschia leggera a tratti, pomeriggio soleggiato fino a 31 °C (0 % pioggia). Con l’indebolirsi del vento di NE, le massime saliranno a 32–33 °C entro Capodanno con lievi oscillazioni locali di PM2.5.',
-      dayTexts: ['Foschia mattutina, sole 31 °C', 'Asciutto e luminoso, 32 °C', 'San Silvestro caldo e sereno'],
+        'Mattina mite a 20 °C con leggera foschia, pomeriggio asciutto fino a 32 °C (0 % pioggia). Con l’attenuazione del vento, i livelli di PM2.5 tornano in fascia arancione nei quartieri occidentali (Nong Khaem, Bang Phlat).',
+      dayTexts: ['Foschia, picco PM2.5, 32 °C', 'San Silvestro caldo e sereno', 'Primo dell’anno col sole, 33 °C'],
     },
     pattaya: {
       regionName: 'Pattaya e Costa Orientale',
       summary:
-        'Avvio soleggiato per il «Pattaya Countdown 2027» con 31 °C / 20 °C e 0 % di pioggia. Vento di NE a 20–35 km/h e onde costiere di 1–2 m: i grandi traghetti per Koh Larn operano regolarmente, prudenza oggi per le barche piccole.',
-      dayTexts: ['Soleggiato, NE 20–35 km/h', 'Sereno, vento in attenuazione', 'Clima ideale in spiaggia il 31'],
+        'Condizioni ideali per il conto alla rovescia: 30 °C / 22 °C, clima asciutto (5 % pioggia) e aria pulita. La brezza di NE si attenua, favorendo i traghetti per Koh Larn e i concerti su Beach Road.',
+      dayTexts: ['Soleggiato e stabile, aria pulita', 'Clima perfetto per il 31 dic.', 'Capodanno luminoso in spiaggia'],
     },
     'koh-samui': {
       regionName: 'Koh Samui · Phangan · Koh Tao',
       summary:
-        'Tempo perlopiù asciutto a terra con 30 °C / 24 °C (15 % rischio di brevi rovesci). Al largo nel Golfo, tuttavia, il monsone mantiene oggi onde di 2–3 m (oltre 3 m nei rovesci) e risacca costiera prima di un netto miglioramento da mercoledì.',
-      dayTexts: ['Asciutto a terra, Golfo 2–3 m+', 'Moto ondoso in calo, schiarite', 'Mare più calmo per Capodanno'],
+        'Clima gradevole e perlopiù asciutto a terra con 27 °C / 23 °C (15 % rischio rovesci). Nel basso Golfo persiste oggi un’onda lunga residua di 1,5–2 m prima di placarsi per la notte di San Silvestro.',
+      dayTexts: ['Asciutto a terra, onda residua 2 m', 'Mare più calmo per il Countdown', 'Inizio 2027 sotto il sole'],
     },
     'koh-chang': {
       regionName: 'Koh Chang · Koh Kood · Trat',
       summary:
-        'Tempo insulare asciutto (0 % pioggia, 30 °C / 21 °C) durante il picco di Capodanno ai moli di Trat. La brezza di NE (20–35 km/h) lascia riparate e limpide le spiagge occidentali come White Sand Beach e Kai Bae.',
-      dayTexts: ['Asciutto, NE 20–35 km/h', 'Soleggiato, brezza più dolce', 'Cielo limpido a San Silvestro'],
+        'Tempo insulare asciutto e soleggiato (0 % pioggia, 30 °C / 22 °C) che ripaga le lunghe attese ai traghetti di Trat. La brezza cala e lascia le baie occidentali limpide e calme.',
+      dayTexts: ['Asciutto e soleggiato, brezza mite', 'Cielo limpido a San Silvestro', 'Capodanno ideale per il mare'],
     },
     phuket: {
       regionName: 'Phuket e Costa delle Andamane',
       summary:
-        'Clima caldo di alta stagione sul Mare delle Andamane con 33 °C / 25 °C, nubi sparse e solo il 15 % di probabilità di un breve rovescio isolato (più verso Krabi/Trang). Onde contenute su 1–2 m.',
-      dayTexts: ['Caldo, schiarite, onde 1–2 m', 'Bel tempo, basso rischio pioggia', 'Capodanno soleggiato, mare calmo'],
+        'Clima caldo sulle Andamane con 31 °C / 26 °C, ampie schiarite e 35 % di probabilità di brevi rovesci tropicali costieri. Mare gradevole su 1–1,5 m per le escursioni in barca.',
+      dayTexts: ['Caldo, breve rovescio (35 %)', 'San Silvestro piacevole, 25 % pioggia', 'Capodanno soleggiato, 32 °C'],
     },
     'chiang-mai': {
       regionName: 'Chiang Mai e Chiang Rai',
       summary:
-        'Mattina fresca con leggera foschia nelle valli (15 °C a Chiang Mai, 13 °C a Chiang Rai, 4–12 °C sulle cime), pomeriggio soleggiato e più mite a 31 °C (+1–3 °C). Aria limpida e priva di smog per il «Glow Countdown».',
-      dayTexts: ['Foschia al mattino, sereno 31 °C', 'Alba fresca, tanto sole', 'San Silvestro sereno e asciutto'],
+        'Aria frizzante di alta stagione con 28 °C / 18 °C a fondovalle e 4–10 °C invernali sul Doi Inthanon. Possibile isolato rovescio sui rilievi e nebbia fitta all’alba lungo le strade montane.',
+      dayTexts: ['Alba fresca, isolato rovescio mont.', 'San Silvestro sereno e asciutto', 'Capodanno soleggiato, aria pura'],
     },
     isaan: {
       regionName: 'Isaan (Korat · Khon Kaen · Udon Thani)',
       summary:
-        'Dopo notti pungenti, il TMD prevede +1–3 °C: mattine ancora fredde (11 °C a Khon Kaen, 13 °C a Korat, 5–14 °C sui rilievi), seguite da pomeriggi tersi e asciutti tra 28 e 31 °C. Resta alta l’attenzione al rischio incendi per aria secca.',
-      dayTexts: ['Mattino freddo, asciutto e terso', 'Più mite (+2 °C), cielo puro', 'San Silvestro fresco e limpido'],
+        'Dopo notti pungenti, le temperature salgono di +1–3 °C: mattine frizzanti (14 °C a Khon Kaen, 15 °C a Korat) seguite da pomeriggi tersi e asciutti tra 29 e 31 °C per i rientri in famiglia.',
+      dayTexts: ['Mattino fresco (14 °C), cielo puro', 'San Silvestro asciutto e limpido', 'Capodanno soleggiato, 31 °C'],
     },
   },
 };

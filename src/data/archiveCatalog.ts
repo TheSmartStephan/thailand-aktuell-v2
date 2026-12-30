@@ -462,13 +462,123 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 18,
+    slug: 'ausgabe-18',
+    isoDate: '2026-12-30',
+    dateLine: 'Mittwoch, 30. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 18 · Mittwoch, 30. Dezember 2026',
+    leadHeadline: 'Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 18',
+        dateLine: 'Mittwoch, 30. Dezember 2026',
+        leadHeadline: 'Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus',
+        rubricHeadlines: {
+          ueberregional: [
+            'Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus',
+            'Brandschutz-Alarm für Silvester-Hotspots – und ab heute ein Baht Rabatt pro Liter an den Zapfsäulen',
+            'Rund 31,5 Millionen Gäste im Jahr 2026: Thailand visiert für 2027 die Marke von 2,82 Billionen Baht an',
+            'BOI genehmigt 13,6-Milliarden-Baht-Schub für KI-Server – derweil belasten Senats-Klage und Online-Glücksspiel-Ermittlungen',
+            'UNESCO adelt „Chud Thai“ als Kulturerbe – Nida-Umfrage nennt Lebenshaltungskosten als größte Jahressorge',
+          ],
+          bangkok: [
+            'Generalprobe am Chao Phraya: ICONSIAM und Wat Arun rüsten sich für das Mega-Feuerwerk der Superlative',
+            'Zurück im orangenen Bereich: Flauer Nordostwind lässt Feinstaub PM2.5 in Bangkoks Westen spürbar ansteigen',
+            'Sterne gratis über Ekkamai: Renoviertes Bangkok Planetarium öffnet mit freien Shows – und die Rotkreuz-Messe verlängert die Festlaune',
+            'Vollbetrieb an Mo Chit, Krung Thep Aphiwat und Flughäfen: So meistert Bangkok die große Neujahrs-Abreisewelle',
+            'Bangkoks Tankstellen geben den 1-Baht-Rabatt weiter – während Feuerwehr-Prüfer Dachterrassen und Clubs durchleuchten',
+          ],
+          pattaya: [
+            'Pattaya ganz vorn bei thailändischen Urlaubssuchen: Beach Road verwandelt sich für den Countdown in eine Festmeile',
+            'Neues Wahrzeichen im Norden: 390 Meter langer Fischerpier von Naklua eröffnet mit frischem Glanz für Fang und Flanierer',
+            'Mehr Streifen an Beach Road und Jomtien: Polizei reagiert mit sichtbarer Präsenz auf Vorfälle und heikle Ermittlungen',
+            'Saubere Seeluft und 30 Grad Sonne: Pattaya bietet zum Jahreswechsel deutlich klarere Luft als das dunstige Bangkok',
+            'Dichter Kolonnenverkehr auf Motorway 7 – und strenge Schwimmwesten-Kontrollen für die Koh-Larn-Fähren am Bali Hai Pier',
+          ],
+          'koh-samui': [
+            'Verschärfte Buskontrollen auf Highway 41 nach Reisebus-Unfall auf der Zubringerroute nach Koh Samui',
+            'Durchgecheckt bis unter Palmen: Bangkok Airways baut Codeshare-Anbindung für Wintergäste auf Koh Samui weiter aus',
+            'Koh Samui und Koh Phangan unter den Top 10 von Agoda: Volle Resorts und ausverkaufte Galadinner zum Jahreswechsel',
+            'Trockene 27 Grad über der Insel – aber abflauende 1,5- bis 2-Meter-Dünung mahnt kleine Boote noch zur Vorsicht',
+            'Lichterglanz von „Neramit Hat Yai“ bis in den Golf: Südthailands Winterfestivals beflügeln die regionale Urlaubswelle',
+          ],
+          'koh-chang': [
+            '1,5 Kilometer Geduldsprobe vor dem Inselparadies: Lange Fährschlangen am Pier Ao Thammachat in Trat',
+            'Rückstau befeuert Brückendebatte neu: Braucht Koh Chang eine feste Straßenverbindung zum Festland?',
+            'Klare Botschaft aus Trat: Koh Chang, Koh Mak und Koh Kood sind vollständig geöffnet und unberührt von Grenzhinweisen',
+            'Wenn der Stau Appetit macht: Obst-, Kaffee- und Seafood-Stände entlang der Fährzufahrt erleben ein kleines Wirtschaftswunder',
+            'Sonnige 30 Grad und geschützte Westbuchten: Traumwetter belohnt alle geduldigen Ankömmlinge auf Koh Chang',
+          ],
+          phuket: [
+            'Nordische Winterflucht im Nonstop-Takt: SAS-Direktflüge aus Kopenhagen heizen die Hochsaison auf Phuket und in Krabi an',
+            'Silbermedaille hinter Bangkok: Phuket landet bei ausländischen Neujahrs-Unterkunftssuchen landesweit auf Platz zwei',
+            'Internationales Lob für die Nachbarprovinz: UNHCR würdigt Krabi für rasche humanitäre Hilfe und Kampf gegen Menschenhandel',
+            'Engmaschige Kontrollen an der Thepkrasattri Road und am Patong Hill: Polizei zieht am Tag 2 der „Sieben gefährlichen Tage“ an',
+            'Warme 31 Grad und 35 Prozent Schauerrisiko: Tropische Sonne mit kurzen Wolkengrüßen über Phuket',
+          ],
+          'chiang-mai': [
+            'Winterstimmung im Norden: 18 Grad im Tal und vier bis zehn Grad am Doi Inthanon locken tausende Silvestergäste nach Chiang Mai',
+            'Dichter Morgennebel und vereinzelte Bergschauer: Wetterdienst mahnt Fahrer auf Doi Suthep und Samoeng-Loop zur Vorsicht',
+            'Blitzsaubere Dezemberluft als Rückenwind: Chiang Mai schmiedet frühzeitig Anti-Smog- und Waldbrand-Pläne für das Frühjahr',
+            'Großaufgebot auf Superhighway 11 und Bergzufahrten: Nordthailand zieht bei den „Sieben gefährlichen Tagen“ das Kontrollnetz enger',
+            'Lanna-Stolz am Tha-Phae-Tor: Chiang Mais Neujahrsfeiern stellen die frisch gekürte UNESCO-Tracht „Chud Thai“ ins Rampenlicht',
+          ],
+          isaan: [
+            'Vom Ampel-Verkäufer zum Offizier: Wie Korats berühmter „Donut-Junge“ ganz Thailand zum Jahresende rührt',
+            'Großkampftag auf dem Mittraphap Highway: Gegenfahrspuren und kostenlose M6-Abschnitte bändigen den Heimreise-Sturm',
+            'Milde Wende nach der Kältewelle: Klare 14 Grad am Morgen und 29 Grad Nachmittagssonne verzaubern den Isaan',
+            'Sandstein statt Strandliege: Khon Kaens Boulder-Felsen und Öko-Parks erobern neue Fans des langsamen Reisens',
+            'Steinerne Geschichte und ruhige Flussabende: Khmer-Tempelrouten und Mekong-Städtchen gewinnen treue Wintergäste',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 18',
+        dateLine: 'วันพุธที่ 30 ธันวาคม 2569',
+        leadHeadline: 'วันที่ 2 “7 วันอันตราย”: ตำรวจ 40,000 นายตั้งด่านเข้มทั่วไทย คุมแอลกอฮอล์เกิน 50 มก. ไม่มีละเว้นรับคลื่นกลับบ้าน',
+      },
+      en: {
+        issueLabel: 'Issue No. 18',
+        dateLine: 'Wednesday, 30 December 2026',
+        leadHeadline: 'Day 2 of the “Seven Dangerous Days”: 40,000 Police and Zero-Tolerance Checks Guard Thailand’s New Year Exodus',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 18',
+        dateLine: 'Среда, 30 декабря 2026 г.',
+        leadHeadline: 'Второй день «Семи опасных дней»: 40 тысяч полицейских и нулевая терпимость на трассах новогоднего исхода',
+      },
+      zh: {
+        issueLabel: '第 18 期',
+        dateLine: '2026年12月30日 星期三',
+        leadHeadline: '“七天危险期”进入第二天：4万警力全线值守 严查酒驾与超速护航新年返乡潮',
+      },
+      fr: {
+        issueLabel: 'Édition n° 18',
+        dateLine: 'Mercredi 30 décembre 2026',
+        leadHeadline: '2e jour des « Sept Jours Dangereux » : 40 000 policiers et tolérance zéro face au grand exode du Nouvel An',
+      },
+      es: {
+        issueLabel: 'Edición n.º 18',
+        dateLine: 'Miércoles, 30 de diciembre de 2026',
+        leadHeadline: 'Día 2 de los «Siete Días Peligrosos»: 40.000 policías y tolerancia cero ante el éxodo masivo de Año Nuevo',
+      },
+      it: {
+        issueLabel: 'Edizione n. 18',
+        dateLine: 'Mercoledì 30 dicembre 2026',
+        leadHeadline: 'Giorno 2 dei «Sette giorni pericolosi»: 40.000 agenti e tolleranza zero per il grande esodo di Capodanno',
+      },
+    },
+  },
+  {
     issueNumber: 17,
     slug: 'ausgabe-17',
     isoDate: '2026-12-29',
     dateLine: 'Dienstag, 29. Dezember 2026',
     title: 'THAILAND AKTUELL — Ausgabe Nr. 17 · Dienstag, 29. Dezember 2026',
     leadHeadline: 'Start der „Sieben gefährlichen Tage“: Hochalarm auf Thailands Straßen – bis zwei Jahre Haft für Wiederholungs-Alkoholsünder',
-    photoCount: 0,
+    photoCount: 30,
     languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
     localized: {
       de: {

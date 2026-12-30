@@ -175,8 +175,10 @@ const HTTPS_ENFORCE_SCRIPT =
   `<script>(function(){var h=location.hostname;var isLocal=!h||h==='localhost'||h==='127.0.0.1'||/^192\\.168\\.|^10\\./.test(h);if(!isLocal){if(location.protocol==='http:'){location.replace('https://'+location.host+location.pathname+location.search+location.hash);return;}var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);}})();</script>`;
 
 /**
- * Generates an entry `index.html` inside `ausgaben/ausgabe-N/` that forwards straight to
- * `thailand-aktuell-de.html` while offering immediate language links as fallback.
+ * Generates an entry `index.html` inside `ausgaben/ausgabe-N/` that detects the visitor's
+ * requested (`?lang=`) or browser/smartphone language strictly within the 8 supported
+ * app languages (`de`, `th`, `en`, `ru`, `zh`, `fr`, `es`, `it`), falling back to German
+ * (`thailand-aktuell-de.html`) while offering immediate language links as fallback.
  */
 export function buildIssueRedirectHtml(meta: ArchivedIssueMeta): string {
   const target = 'thailand-aktuell-de.html';
@@ -194,10 +196,48 @@ export function buildIssueRedirectHtml(meta: ArchivedIssueMeta): string {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   ${HTTPS_ENFORCE_SCRIPT}
-  <meta http-equiv="refresh" content="0; url=${target}" />
+  <noscript><meta http-equiv="refresh" content="0; url=${target}" /></noscript>
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   <title>${escapeHtml(meta.title)}</title>
-  <script>window.location.replace(${JSON.stringify(target)});</script>
+  <script>
+    (function () {
+      var supportedLangRe = /^(?:de|th|en|ru|zh|fr|es|it)$/;
+      function normalizeSupportedLang(tag) {
+        if (typeof tag !== 'string') return '';
+        var primary = tag.trim().toLowerCase().split(/[-_]/)[0];
+        return supportedLangRe.test(primary) ? primary : '';
+      }
+      function pickBrowserLang() {
+        try {
+          var list = [];
+          if (typeof navigator !== 'undefined') {
+            if (navigator.languages && navigator.languages.length) {
+              for (var i = 0; i < navigator.languages.length; i++) list.push(navigator.languages[i]);
+            }
+            if (navigator.language) list.push(navigator.language);
+            if (navigator.userLanguage) list.push(navigator.userLanguage);
+            if (navigator.browserLanguage) list.push(navigator.browserLanguage);
+          }
+          for (var j = 0; j < list.length; j++) {
+            var matched = normalizeSupportedLang(list[j]);
+            if (matched) return matched;
+          }
+        } catch (e) {}
+        return '';
+      }
+      function pickRequestedLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var explicit = normalizeSupportedLang(params.get('lang') || '');
+          if (explicit) return explicit;
+        } catch (e) {}
+        return pickBrowserLang() || 'de';
+      }
+      var lang = pickRequestedLang();
+      var nextTarget = 'thailand-aktuell-' + lang + '.html';
+      window.location.replace(nextTarget);
+    })();
+  </script>
   <style>
     body { font-family: Georgia, 'Times New Roman', serif; background: #faf6ee; color: #161412; margin: 0; padding: 36px 20px; }
     .card { max-width: 680px; margin: 0 auto; background: #fffdf8; border: 1px solid #d4cab8; border-top: 4px solid #161412; padding: 28px; }
@@ -372,17 +412,22 @@ export function buildArchiveNavLoaderScriptTag(): string {
 
 /**
  * Generates `ausgaben/index.html` which checks `latest.json?t=<timestamp>` with `cache: 'no-store'`
- * before forwarding to the newest archived issue (`ausgabe-N/thailand-aktuell-de.html`).
- * Even if a visitor's browser cached an older `index.html`, the live manifest lookup ensures
- * they immediately land on the latest uploaded edition.
+ * and automatically detects the visitor's preferred browser/smartphone language strictly within
+ * the 8 supported app languages (`de`, `th`, `en`, `ru`, `zh`, `fr`, `es`, `it`), with `?lang=xx`
+ * taking priority and German (`ausgabe-N/thailand-aktuell-de.html`) as clean fallback.
  */
 export function buildLatestIssueRedirectHtml(issues: ArchivedIssueMeta[]): string {
   const latest = issues[0];
   if (!latest) {
     return buildArchiveIndexHtml(issues);
   }
-  const target = `${encodeURIComponent(latest.slug)}/thailand-aktuell-de.html`;
+  const encodedSlug = encodeURIComponent(latest.slug);
+  const target = `${encodedSlug}/thailand-aktuell-de.html`;
   const canonicalUrl = resolvePublicHttpsUrl(target, undefined, SITE_BASE_URL);
+  const langLinks = LANGUAGES.map(
+    (l) =>
+      `<a class="lang-link" href="${encodedSlug}/thailand-aktuell-${l.code}.html">${escapeHtml(l.nativeLabel)}</a>`
+  ).join('\n      ');
 
   return `<!DOCTYPE html>
 <html lang="de">
@@ -398,15 +443,38 @@ export function buildLatestIssueRedirectHtml(issues: ArchivedIssueMeta[]): strin
     (function () {
       var fallbackTarget = ${JSON.stringify(target)};
       var allowedPattern = /^ausgabe-\\d+\\/thailand-aktuell-(?:de|th|en|ru|zh|fr|es|it)\\.html$/;
+      var supportedLangRe = /^(?:de|th|en|ru|zh|fr|es|it)$/;
       var redirected = false;
+      function normalizeSupportedLang(tag) {
+        if (typeof tag !== 'string') return '';
+        var primary = tag.trim().toLowerCase().split(/[-_]/)[0];
+        return supportedLangRe.test(primary) ? primary : '';
+      }
+      function pickBrowserLang() {
+        try {
+          var list = [];
+          if (typeof navigator !== 'undefined') {
+            if (navigator.languages && navigator.languages.length) {
+              for (var i = 0; i < navigator.languages.length; i++) list.push(navigator.languages[i]);
+            }
+            if (navigator.language) list.push(navigator.language);
+            if (navigator.userLanguage) list.push(navigator.userLanguage);
+            if (navigator.browserLanguage) list.push(navigator.browserLanguage);
+          }
+          for (var j = 0; j < list.length; j++) {
+            var matched = normalizeSupportedLang(list[j]);
+            if (matched) return matched;
+          }
+        } catch (e) {}
+        return '';
+      }
       function pickRequestedLang() {
         try {
           var params = new URLSearchParams(window.location.search);
-          var lang = (params.get('lang') || '').toLowerCase();
-          return /^(?:de|th|en|ru|zh|fr|es|it)$/.test(lang) ? lang : 'de';
-        } catch (e) {
-          return 'de';
-        }
+          var explicit = normalizeSupportedLang(params.get('lang') || '');
+          if (explicit) return explicit;
+        } catch (e) {}
+        return pickBrowserLang() || 'de';
       }
       function go(nextTarget) {
         if (redirected) return;
@@ -453,20 +521,26 @@ export function buildLatestIssueRedirectHtml(issues: ArchivedIssueMeta[]): strin
     .card { max-width: 680px; margin: 0 auto; background: #fffdf8; border: 1px solid #d4cab8; border-top: 4px solid #161412; padding: 28px; }
     h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .04em; }
     p { margin: 0 0 18px; color: #544d42; font-size: 15px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .btn { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid #161412; color: #161412; text-decoration: none; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; }
     .btn-primary { background: #161412; color: #fff; }
     .btn:hover { background: #8c1d18; border-color: #8c1d18; color: #fff; }
+    .langs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #e2dacb; }
+    .lang-link { display: inline-flex; align-items: center; padding: 5px 10px; border: 1px solid #cfc6b5; color: #3a342c; text-decoration: none; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; }
+    .lang-link:hover { background: #161412; border-color: #161412; color: #fff; }
   </style>
 </head>
 <body>
   <main class="card">
     <h1>THAILAND AKTUELL — Ausgabe Nr. ${latest.issueNumber}</h1>
-    <p>${escapeHtml(latest.dateLine)} · Weiterleitung zur aktuellen deutschen Ausgabe…</p>
+    <p>${escapeHtml(latest.dateLine)} · Automatische Sprachweiterleitung zur aktuellen Ausgabe…</p>
     <div class="actions">
       <a class="btn btn-primary" href="${target}">Aktuelle Ausgabe (Deutsch) öffnen</a>
       <a class="btn" href="archiv.html">Alle Ausgaben im Archiv</a>
     </div>
+    <nav class="langs" aria-label="Sprachausgaben">
+      ${langLinks}
+    </nav>
   </main>
 </body>
 </html>

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EDITIONS } from '../data/editions/index';
 import {
+  CURRENT_ISSUE_NUMBER,
   CURRENT_ISSUE_SLUG,
   ISSUES_ARCHIVE_DIR,
   LOCAL_VIDEO_BASENAME,
@@ -220,7 +221,16 @@ export function readDiskMediaState(rootDir: string): DiskMediaState {
       );
       if (tickerMatch && tickerMatch[1]) {
         try {
-          breakingTicker = sanitizeBreakingTickerConfig(JSON.parse(tickerMatch[1]));
+          const parsedTicker = sanitizeBreakingTickerConfig(JSON.parse(tickerMatch[1]));
+          const isStalePriorIssueDefaults =
+            parsedTicker.items.length > 0 &&
+            parsedTicker.items.every((item) => {
+              const m = item.id.match(/^brk-(\d+)-/);
+              return m !== null && Number(m[1]) < CURRENT_ISSUE_NUMBER;
+            });
+          if (!isStalePriorIssueDefaults) {
+            breakingTicker = parsedTicker;
+          }
         } catch {
           // Ignore malformed ticker JSON and fall back to defaults
         }

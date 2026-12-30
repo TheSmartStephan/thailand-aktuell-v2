@@ -44,7 +44,7 @@ export interface MarketTrendUiCopy {
 
 /**
  * Authentische Schluss- und Referenzwerte aus den bisher veröffentlichten Ausgaben
- * von THAILAND AKTUELL (Ausgaben Nr. 5 bis Nr. 17, ausgaben/ausgabe-5..17).
+ * von THAILAND AKTUELL (Ausgaben Nr. 5 bis Nr. 18, ausgaben/ausgabe-5..18).
  */
 export const ARCHIVED_MARKET_HISTORY: readonly ArchivedMarketPoint[] = [
   { issueNumber: 5, shortDate: '16.12.', setIndex: 1441.49, eurThb: 36.45, usdThb: 34.01 },
@@ -60,12 +60,13 @@ export const ARCHIVED_MARKET_HISTORY: readonly ArchivedMarketPoint[] = [
   { issueNumber: 15, shortDate: '27.12.', setIndex: 1467.69, eurThb: 36.40, usdThb: 33.97 },
   { issueNumber: 16, shortDate: '28.12.', setIndex: 1466.25, eurThb: 36.34, usdThb: 34.08 },
   { issueNumber: 17, shortDate: '29.12.', setIndex: 1484.52, eurThb: 36.69, usdThb: 34.19 },
+  { issueNumber: 18, shortDate: '30.12.', setIndex: 1487.15, eurThb: 36.05, usdThb: 33.93 },
 ];
 
 export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   de: {
     heading: 'Archiv-Verlauf',
-    subtitle: 'Ausgaben Nr. 5–17 · SET-Index & Baht-Kurse im Zeitverlauf',
+    subtitle: 'Ausgaben Nr. 5–18 · SET-Index & Baht-Kurse im Zeitverlauf',
     issuePrefix: 'Nr.',
     rangeLabel: 'Spanne',
     metricLabels: {
@@ -76,7 +77,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   th: {
     heading: 'แนวโน้มจากคลังฉบับย้อนหลัง',
-    subtitle: 'ฉบับที่ 5–17 · ดัชนี SET และอัตราแลกเปลี่ยนเงินบาท',
+    subtitle: 'ฉบับที่ 5–18 · ดัชนี SET และอัตราแลกเปลี่ยนเงินบาท',
     issuePrefix: 'ฉบับ',
     rangeLabel: 'ช่วงค่า',
     metricLabels: {
@@ -87,7 +88,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   en: {
     heading: 'Archive Trend',
-    subtitle: 'Issues No. 5–17 · SET Index & Baht exchange trajectory',
+    subtitle: 'Issues No. 5–18 · SET Index & Baht exchange trajectory',
     issuePrefix: 'No.',
     rangeLabel: 'Range',
     metricLabels: {
@@ -98,7 +99,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   ru: {
     heading: 'Динамика по архиву',
-    subtitle: 'Выпуски № 5–17 · Индекс SET и курсы бата',
+    subtitle: 'Выпуски № 5–18 · Индекс SET и курсы бата',
     issuePrefix: '№',
     rangeLabel: 'Диапазон',
     metricLabels: {
@@ -109,7 +110,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   zh: {
     heading: '往期走势',
-    subtitle: '第 5–17 期 · SET 指数与泰铢汇率走势',
+    subtitle: '第 5–18 期 · SET 指数与泰铢汇率走势',
     issuePrefix: '第',
     rangeLabel: '区间',
     metricLabels: {
@@ -120,7 +121,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   fr: {
     heading: 'Tendance des archives',
-    subtitle: 'Numéros 5–17 · Indice SET et cours du baht',
+    subtitle: 'Numéros 5–18 · Indice SET et cours du baht',
     issuePrefix: 'N°',
     rangeLabel: 'Écart',
     metricLabels: {
@@ -131,7 +132,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   es: {
     heading: 'Tendencia del archivo',
-    subtitle: 'Ediciones n.º 5–17 · Índice SET y evolución del baht',
+    subtitle: 'Ediciones n.º 5–18 · Índice SET y evolución del baht',
     issuePrefix: 'N.º',
     rangeLabel: 'Rango',
     metricLabels: {
@@ -142,7 +143,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   it: {
     heading: 'Andamento archivio',
-    subtitle: 'Edizioni n. 5–17 · Indice SET e cambio del baht',
+    subtitle: 'Edizioni n. 5–18 · Indice SET e cambio del baht',
     issuePrefix: 'N.',
     rangeLabel: 'Fascia',
     metricLabels: {

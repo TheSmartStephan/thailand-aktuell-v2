@@ -1,0 +1,525 @@
+{
+  "issueNumber": 18,
+  "slug": "ausgabe-18",
+  "isoDate": "2026-12-30",
+  "dateLine": "Mittwoch, 30. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 18 · Mittwoch, 30. Dezember 2026",
+  "leadHeadline": "Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus",
+  "photoCount": 30,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es",
+    "it"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 18",
+      "dateLine": "Mittwoch, 30. Dezember 2026",
+      "leadHeadline": "Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus",
+          "Brandschutz-Alarm für Silvester-Hotspots – und ab heute ein Baht Rabatt pro Liter an den Zapfsäulen",
+          "Rund 31,5 Millionen Gäste im Jahr 2026: Thailand visiert für 2027 die Marke von 2,82 Billionen Baht an",
+          "BOI genehmigt 13,6-Milliarden-Baht-Schub für KI-Server – derweil belasten Senats-Klage und Online-Glücksspiel-Ermittlungen",
+          "UNESCO adelt „Chud Thai“ als Kulturerbe – Nida-Umfrage nennt Lebenshaltungskosten als größte Jahressorge"
+        ],
+        "bangkok": [
+          "Generalprobe am Chao Phraya: ICONSIAM und Wat Arun rüsten sich für das Mega-Feuerwerk der Superlative",
+          "Zurück im orangenen Bereich: Flauer Nordostwind lässt Feinstaub PM2.5 in Bangkoks Westen spürbar ansteigen",
+          "Sterne gratis über Ekkamai: Renoviertes Bangkok Planetarium öffnet mit freien Shows – und die Rotkreuz-Messe verlängert die Festlaune",
+          "Vollbetrieb an Mo Chit, Krung Thep Aphiwat und Flughäfen: So meistert Bangkok die große Neujahrs-Abreisewelle",
+          "Bangkoks Tankstellen geben den 1-Baht-Rabatt weiter – während Feuerwehr-Prüfer Dachterrassen und Clubs durchleuchten"
+        ],
+        "pattaya": [
+          "Pattaya ganz vorn bei thailändischen Urlaubssuchen: Beach Road verwandelt sich für den Countdown in eine Festmeile",
+          "Neues Wahrzeichen im Norden: 390 Meter langer Fischerpier von Naklua eröffnet mit frischem Glanz für Fang und Flanierer",
+          "Mehr Streifen an Beach Road und Jomtien: Polizei reagiert mit sichtbarer Präsenz auf Vorfälle und heikle Ermittlungen",
+          "Saubere Seeluft und 30 Grad Sonne: Pattaya bietet zum Jahreswechsel deutlich klarere Luft als das dunstige Bangkok",
+          "Dichter Kolonnenverkehr auf Motorway 7 – und strenge Schwimmwesten-Kontrollen für die Koh-Larn-Fähren am Bali Hai Pier"
+        ],
+        "koh-samui": [
+          "Verschärfte Buskontrollen auf Highway 41 nach Reisebus-Unfall auf der Zubringerroute nach Koh Samui",
+          "Durchgecheckt bis unter Palmen: Bangkok Airways baut Codeshare-Anbindung für Wintergäste auf Koh Samui weiter aus",
+          "Koh Samui und Koh Phangan unter den Top 10 von Agoda: Volle Resorts und ausverkaufte Galadinner zum Jahreswechsel",
+          "Trockene 27 Grad über der Insel – aber abflauende 1,5- bis 2-Meter-Dünung mahnt kleine Boote noch zur Vorsicht",
+          "Lichterglanz von „Neramit Hat Yai“ bis in den Golf: Südthailands Winterfestivals beflügeln die regionale Urlaubswelle"
+        ],
+        "koh-chang": [
+          "1,5 Kilometer Geduldsprobe vor dem Inselparadies: Lange Fährschlangen am Pier Ao Thammachat in Trat",
+          "Rückstau befeuert Brückendebatte neu: Braucht Koh Chang eine feste Straßenverbindung zum Festland?",
+          "Klare Botschaft aus Trat: Koh Chang, Koh Mak und Koh Kood sind vollständig geöffnet und unberührt von Grenzhinweisen",
+          "Wenn der Stau Appetit macht: Obst-, Kaffee- und Seafood-Stände entlang der Fährzufahrt erleben ein kleines Wirtschaftswunder",
+          "Sonnige 30 Grad und geschützte Westbuchten: Traumwetter belohnt alle geduldigen Ankömmlinge auf Koh Chang"
+        ],
+        "phuket": [
+          "Nordische Winterflucht im Nonstop-Takt: SAS-Direktflüge aus Kopenhagen heizen die Hochsaison auf Phuket und in Krabi an",
+          "Silbermedaille hinter Bangkok: Phuket landet bei ausländischen Neujahrs-Unterkunftssuchen landesweit auf Platz zwei",
+          "Internationales Lob für die Nachbarprovinz: UNHCR würdigt Krabi für rasche humanitäre Hilfe und Kampf gegen Menschenhandel",
+          "Engmaschige Kontrollen an der Thepkrasattri Road und am Patong Hill: Polizei zieht am Tag 2 der „Sieben gefährlichen Tage“ an",
+          "Warme 31 Grad und 35 Prozent Schauerrisiko: Tropische Sonne mit kurzen Wolkengrüßen über Phuket"
+        ],
+        "chiang-mai": [
+          "Winterstimmung im Norden: 18 Grad im Tal und vier bis zehn Grad am Doi Inthanon locken tausende Silvestergäste nach Chiang Mai",
+          "Dichter Morgennebel und vereinzelte Bergschauer: Wetterdienst mahnt Fahrer auf Doi Suthep und Samoeng-Loop zur Vorsicht",
+          "Blitzsaubere Dezemberluft als Rückenwind: Chiang Mai schmiedet frühzeitig Anti-Smog- und Waldbrand-Pläne für das Frühjahr",
+          "Großaufgebot auf Superhighway 11 und Bergzufahrten: Nordthailand zieht bei den „Sieben gefährlichen Tagen“ das Kontrollnetz enger",
+          "Lanna-Stolz am Tha-Phae-Tor: Chiang Mais Neujahrsfeiern stellen die frisch gekürte UNESCO-Tracht „Chud Thai“ ins Rampenlicht"
+        ],
+        "isaan": [
+          "Vom Ampel-Verkäufer zum Offizier: Wie Korats berühmter „Donut-Junge“ ganz Thailand zum Jahresende rührt",
+          "Großkampftag auf dem Mittraphap Highway: Gegenfahrspuren und kostenlose M6-Abschnitte bändigen den Heimreise-Sturm",
+          "Milde Wende nach der Kältewelle: Klare 14 Grad am Morgen und 29 Grad Nachmittagssonne verzaubern den Isaan",
+          "Sandstein statt Strandliege: Khon Kaens Boulder-Felsen und Öko-Parks erobern neue Fans des langsamen Reisens",
+          "Steinerne Geschichte und ruhige Flussabende: Khmer-Tempelrouten und Mekong-Städtchen gewinnen treue Wintergäste"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 18",
+      "dateLine": "วันพุธที่ 30 ธันวาคม 2026",
+      "leadHeadline": "วันที่ 2 “7 วันอันตราย”: ตำรวจ 40,000 นายตั้งด่านเข้มทั่วไทย คุมแอลกอฮอล์เกิน 50 มก. ไม่มีละเว้นรับคลื่นกลับบ้าน",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "วันที่ 2 “7 วันอันตราย”: ตำรวจ 40,000 นายตั้งด่านเข้มทั่วไทย คุมแอลกอฮอล์เกิน 50 มก. ไม่มีละเว้นรับคลื่นกลับบ้าน",
+          "นายกฯ อนุทินสั่งคุมเข้มอัคคีภัยสถานบันเทิงทั่วประเทศ พร้อมข่าวดี ปตท.-บางจาก ลดราคาน้ำมัน 1 บาท/ลิตรเริ่มวันนี้",
+          "ปิดฉากปี 2026 แตะราว 31.5 ล้านคน ไทยตั้งเป้าปี 2027 ดึงต่างชาติ 33 ล้านคน โกยรายได้ 2.82 ล้านล้านบาท",
+          "บีโอไอไฟเขียวเดลต้าลงทุน 1.36 หมื่นล้านผลิตชิ้นส่วนเซิร์ฟเวอร์ AI ขณะที่คดีฮั้ว สว. และเว็บพนัน Shuffle.com ยังร้อนแรง",
+          "ยูเนสโกขึ้นทะเบียน “ชุดไทย” เป็นมรดกโลกทางวัฒนธรรม ด้านนิด้าโพลชี้ค่าครองชีพ-ค่าไฟยังเป็นความกังวลอันดับหนึ่ง"
+        ],
+        "bangkok": [
+          "ซ้อมใหญ่โค้งสุดท้ายริมเจ้าพระยา: ไอคอนสยามและวัดอรุณฯ พร้อมเปิดฉากพลุเคานต์ดาวน์ถ่ายทอดสดทั่วโลก",
+          "ฝุ่น PM2.5 กรุงเทพฯ ขยับแตะระดับสีส้มอีกครั้งหลังลมหนาวอ่อนกำลัง หนองแขม-บางพลัดเกินมาตรฐาน",
+          "ชมดาวฟรีที่เอกมัย: ท้องฟ้าจำลองกรุงเทพโฉมใหม่เปิดฉายรอบพิเศษรับปีใหม่ พร้อมบรรยากาศตลาดการกุศลต่อเนื่อง",
+          "หมอชิต 2 สถานีกลางกรุงเทพอภิวัฒน์ และสนามบินรับศึกหนักวันที่พีคสุดของคลื่นเดินทางกลับบ้าน",
+          "ปั๊มน้ำมันทั่วกรุงลดราคา 1 บาทคึกคัก ขณะที่ทีมดับเพลิง กทม. ปูพรมตรวจรูฟท็อปบาร์และผับดัง"
+        ],
+        "pattaya": [
+          "พัทยาติดโผอันดับต้นๆ ที่เที่ยวปีใหม่คนไทย ถนนเลียบหาดแน่นขนัดรับเทศกาลคอนเสิร์ตส่งท้ายปี",
+          "แลนด์มาร์กใหม่พัทยาเหนือ: เปิดสะพานปลานาเกลือยาว 390 เมตร ผสานวิถีประมงพื้นบ้านกับจุดชมพระอาทิตย์ตก",
+          "เพิ่มกำลังสายตรวจเข้มหาดพัทยาและจอมเทียน รับมือนักท่องเที่ยวล้นเมืองควบคู่เร่งคลี่คลายคดีสำคัญ",
+          "ลมทะเลสะอาดและแดดใส 30 องศา มอบอากาศโล่งสบายกว่ากรุงเทพฯ ให้เวทีเคานต์ดาวน์พัทยา",
+          "มอเตอร์เวย์สาย 7 รถแน่นต่อเนื่อง ส่วนท่าเรือแหลมบาลีฮายคุมเข้มเสื้อชูชีพและจำนวนผู้โดยสารไปเกาะล้าน"
+        ],
+        "koh-samui": [
+          "สุราษฎร์ธานีคุมเข้มรถทัวร์บนทางหลวง 41 หลังอุบัติเหตุรถบัสสองชั้นมุ่งหน้าท่าเรือสมุยเจ็บ 11 ต่างชาติ",
+          "เช็กอินครั้งเดียวถึงใต้ต้นมะพร้าว: โค้ดแชร์บางกอกแอร์เวย์สช่วยให้แขกยุโรปและเอเชียบินสู่สมุยลื่นไหลยิ่งขึ้น",
+          "เกาะสมุยและเกาะพะงันติดท็อป 10 ค้นหาปีใหม่จากอโกด้า รีสอร์ตและดินเนอร์กาลาเต็มยาวรับคืนข้ามปี",
+          "ท้องฟ้าสมุยแห้งสบาย 27 องศา แต่คลื่นอ่าวไทยตอนล่าง 1.5–2 เมตรยังเตือนเรือเล็กใช้ความระมัดระวังอีกหนึ่งวัน",
+          "จากแสงสี “เนรมิตหาดใหญ่” สู่เรือข้ามเกาะ: เทศกาลฤดูหนาวภาคใต้ปลุกคลื่นท่องเที่ยวข้ามแดนคึกคัก"
+        ],
+        "koh-chang": [
+          "คิวรถรอลงเรือเฟอร์รี่ท่าอ่าวธรรมชาติยาวเหยียด 1.5 กิโลเมตร รับคลื่นนักท่องเที่ยวปีใหม่สู่เกาะช้าง",
+          "คิวรถยาวช่วงเทศกาลจุดกระแสดีเบต “สะพานข้ามเกาะช้าง” อีกรอบ ระหว่างเศรษฐกิจสะดวกกับความสงบของอุทยาน",
+          "ตราดย้ำชัดเพื่อความสบายใจ: เกาะช้าง เกาะหมาก และเกาะกูดเปิดรับนักท่องเที่ยวเต็มระบบ ไร้ผลกระทบจากข่าวชายแดน",
+          "วิกฤตรถติดคือโอกาสทอง: ร้านผลไม้ กาแฟเย็น และอาหารทะเลแห้งริมทางไปท่าเรือตราดขายดีเป็นเทน้ำเทท่า",
+          "แดดใส 30 องศาและอ่าวฝั่งตะวันตกเงียบสงบ รางวัลสุดคุ้มสำหรับทุกท่านที่เดินทางถึงเกาะช้าง"
+        ],
+        "phuket": [
+          "เที่ยวบินตรง SAS จากโคเปนเฮเกนปลุกกระแสไฮซีซันนอร์ดิกคึกคักทั่วภูเก็ตและกระบี่",
+          "ภูเก็ตคว้าอันดับ 2 ของประเทศด้านการค้นหาที่พักปีใหม่จากต่างชาติ เป็นรองเพียงกรุงเทพฯ",
+          "จังหวัดเพื่อนบ้าน “กระบี่” ได้รับเสียงชื่นชมจาก UNHCR ด้านการช่วยเหลือมนุษยธรรมและปราบปรามค้ามนุษย์อย่างฉับไว",
+          "ตั้งด่านเข้มถนนเทพกระษัตรีและเขาป่าตองในวันที่ 2 ของ “7 วันอันตราย” พร้อมบริการจอดรถฟรีสนามบินภูเก็ต",
+          "ภูเก็ตอุ่นสบาย 31 องศา แดดจ้าสลับฝนไล่ช้างริมฝั่ง 35% ส่วนทะเล 1–1.5 เมตรออกเรือเที่ยวเกาะได้ตามปกติ"
+        ],
+        "chiang-mai": [
+          "ลมหนาว 18 องศาในเมืองและ 4–10 องศาบนยอดดอยอินทนนท์ ดึงคลื่นนักท่องเที่ยวไทยแน่นเชียงใหม่รับปีใหม่",
+          "หมอกเช้าลงจัดและอาจมีฝนปรอยบนยอดดอย กรมอุตุฯ เตือนผู้ขับขี่ระวังทางโค้งดอยสุเทพและสะเมิง",
+          "อาศัยจังหวะฟ้าใสเดือนธันวาคม: เชียงใหม่เร่งวางแผนสกัดหมอกควันและไฟป่าล่วงหน้ารับฤดูแล้งปี 2027",
+          "คุมเข้มซุปเปอร์ไฮเวย์ 11 และทางขึ้นดอยอินทนนท์วันที่ 2 “7 วันอันตราย” พ่วงจุดตรวจเบรกและกาแฟฟรี",
+          "มนต์เสน่ห์ล้านนาที่ประตูท่าแพ: เคานต์ดาวน์เชียงใหม่ชูความภูมิใจ “ชุดไทย” มรดกโลกยูเนสโก"
+        ],
+        "isaan": [
+          "จากเด็กขายโดนัทกลางสี่แยกสู่ “นายทหารสัญญาบัตร”: เรื่องราวสุดซึ้งจากโคราชเติมพลังใจคนไทยส่งท้ายปี",
+          "ถนนมิตรภาพพีคสุดขีด: ตำรวจทางหลวงเปิดช่องทางพิเศษและมอเตอร์เวย์ M6 ฟรีรับคลื่นกลับบ้านอีสาน",
+          "ลมหนาวอีสานเริ่มอุ่นขึ้น 1–3 องศา เช้าสดชื่น 14 องศาและบ่ายแดดสวย 29 องศาไร้ฝนตลอดเทศกาล",
+          "หินทรายแทนเก้าอี้ชายหาด: แหล่งปีนผาโบลเดอร์และอุทยานขอนแก่นครองใจสายท่องเที่ยวช้าๆ",
+          "เส้นทางปราสาทขอมและเมืองสงบริมโขงมัดใจนักท่องเที่ยวสายวัฒนธรรมให้กลับมาเยือนซ้ำทุกหน้าหนาว"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 18",
+      "dateLine": "Wednesday, 30 December 2026",
+      "leadHeadline": "Day 2 of the “Seven Dangerous Days”: 40,000 Police and Zero-Tolerance Checks Guard Thailand’s New Year Exodus",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Day 2 of the “Seven Dangerous Days”: 40,000 Police and Zero-Tolerance Checks Guard Thailand’s New Year Exodus",
+          "Nationwide Fire-Safety Alert for New Year Venues — and a 1-Baht Fuel Cut Hits Pumps Today",
+          "2026 Finishes Near 31.5 Million Foreign Visitors as Thailand Sets 2.82-Trillion-Baht Target for 2027",
+          "BOI Clears 13.6-Billion-Baht Delta AI-Server Expansion Amid Senate Collusion Petitions and Shuffle.com Cyber Probe",
+          "UNESCO Inscribes “Chud Thai” National Costume as Nida Poll Shows Living Costs Top Year-End Anxieties"
+        ],
+        "bangkok": [
+          "Final Rehearsals Along the Chao Phraya: ICONSIAM and Wat Arun Prepare for a Global Fireworks Showcase",
+          "Bangkok PM2.5 Haze Slips Back Into Orange Alert as Slackening Winds Trap Urban Dust",
+          "Free Stars Over Ekkamai: Renovated Bangkok Planetarium Reopens With Free Shows as Festive Markets Roll On",
+          "Full Throttle at Mo Chit, Krung Thep Aphiwat, and Airports as Bangkok’s Outbound Wave Peaks",
+          "Bangkok Forecourts Roll Out the 1-Baht Fuel Cut as BMA Fire Marshals Sweep Rooftop Bars and Clubs"
+        ],
+        "pattaya": [
+          "Pattaya Tops Thai Holiday Searches as Peak Countdown Crowds Pack Beach Road",
+          "New 390-Metre Naklua Fishing Pier Opens as Coastal Landmark for Working Boats and Sunset Strollers",
+          "Intensified Patrols Along Beach Road and Jomtien as Police Boost Visibility Amid Ongoing Investigation",
+          "Clean Sea Air and Dry 30 °C Sunshine Give Pattaya’s Countdown a Near-Perfect Outdoor Stage",
+          "Motorway 7 Holiday Surge Meets Smooth Seas and Strict Lifejacket Checks at Bali Hai Pier"
+        ],
+        "koh-samui": [
+          "Highway 41 Bus Safety Checks Intensify After Tour Bus Crash on the Koh Samui Feeder Route",
+          "Seamless Island Arrivals: Bangkok Airways Codeshare Integration Streamlines Winter Travel to Koh Samui",
+          "Koh Samui and Koh Phangan Land in Agoda’s Top 10 Year-End Searches as Resorts Hit Peak Occupancy",
+          "Dry 27 °C Skies Over Koh Samui, Yet Subsiding 1.5–2 m Gulf Swell Keeps Small-Craft Caution Active",
+          "From “Neramit Hat Yai” Lights to Gulf Ferries: Southern Winter Festivals Lift Regional Holiday Traffic"
+        ],
+        "koh-chang": [
+          "1.5-Kilometre Holiday Ferry Queues Stretch Back From Ao Thammachat Pier as Drivers Head for Koh Chang",
+          "Holiday Gridlock Rekindles Debate Over Proposed Koh Chang Mainland Bridge",
+          "Official Travel Clarity for Koh Chang, Koh Mak, and Koh Kood: Islands Fully Open and Calm",
+          "Roadside Fruit, Coffee, and Seafood Stalls Boom Along Trat’s 1.5-Kilometre Ferry Approach",
+          "Ideal 30 °C Sunshine and Sheltered West Bays Reward Patient Arrivals on Koh Chang"
+        ],
+        "phuket": [
+          "SAS Non-Stop Copenhagen Flights Fuel a Nordic Peak-Season Boom Across Phuket and Krabi",
+          "Phuket Ranks #2 Nationwide for Inbound New Year Accommodation Searches Behind Only Bangkok",
+          "Neighbouring Krabi Earns UNHCR Praise for Rapid Humanitarian Relief and Anti-Trafficking Action",
+          "Seven Dangerous Days Checkpoints Tighten on Thepkrasattri Road and Patong Hill",
+          "Warm 31 °C Andaman Forecast Brings Bright Beach Intervals With a 35% Passing Shower Chance"
+        ],
+        "chiang-mai": [
+          "Crisp 18 °C Mornings and 4–10 °C Doi Inthanon Frost Draw Peak Domestic Winter Crowds to Chiang Mai",
+          "Dense Morning Hill Fog and Isolated Mountain Showers Call for Extra Care on Doi Suthep and Samoeng Curves",
+          "Spotless December Air Gives Chiang Mai Momentum for Early Anti-Smog and Forest-Fire Planning",
+          "Northern Highway Safety Push Tightens Along Superhighway 11 and Doi Inthanon Approaches",
+          "Lanna Heritage Pride Takes Centre Stage at Tha Phae Gate Countdown Following UNESCO “Chud Thai” Listing"
+        ],
+        "isaan": [
+          "From Traffic-Light Doughnut Boy to Royal Thai Army Officer: Korat’s Viral Inspiration Touches a Nation",
+          "Mittraphap Highway Homecoming Peaks as Reversible Lanes and Free M6 Stretches Absorb Northeast Surge",
+          "Isaan Cold Snap Eases by 1–3 °C: Crisp 14 °C Mornings and Bright 29 °C Afternoons Delight Holiday Villages",
+          "Sandstone Over Sunbeds: Khon Kaen Bouldering and Eco-Parks Win Over Thailand’s Slow-Travel Fans",
+          "Ancient Khmer Temples and Tranquil Mekong Towns Win Loyal Repeat Winter Visitors"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 18",
+      "dateLine": "Среда, 30 декабря 2026",
+      "leadHeadline": "Второй день «Семи опасных дней»: 40 тысяч полицейских и нулевая терпимость на трассах новогоднего исхода",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Второй день «Семи опасных дней»: 40 тысяч полицейских и нулевая терпимость на трассах новогоднего исхода",
+          "Пожарная тревога для новогодних площадок — и снижение цен на топливо на 1 бат за литр с сегодняшнего дня",
+          "Почти 31,5 млн иностранных гостей в 2026 году: Таиланд нацелился на 2,82 трлн батов выручки в 2027-м",
+          "BOI одобрил 13,6 млрд батов на ИИ-серверы Delta, пока дела о Сенате и Shuffle.com держат следствие в напряжении",
+          "ЮНЕСКО внесла костюм «Чут Тхай» в мировое наследие, а опрос Nida назвал стоимость жизни главной тревогой года"
+        ],
+        "bangkok": [
+          "Генеральная репетиция на Чао Прайе: ICONSIAM и Ват Арун готовятся к фейерверку мирового масштаба",
+          "Дымка PM2.5 вновь вышла на оранжевый уровень в Бангкоке из-за ослабления ветров",
+          "Бесплатные звезды в Эккамае: обновленный Планетарий Бангкока открылся с бесплатными сеансами, а ярмарки продлевают праздник",
+          "Максимальная нагрузка в Мо Чите, Крунг Тхеп Апхиват и аэропортах на пике новогоднего исхода",
+          "АЗС Бангкока снизили цены на 1 бат, а пожарные инспекторы проверяют бары на крышах и клубы"
+        ],
+        "pattaya": [
+          "Паттайя вышла в лидеры праздничных запросов тайцев, а Бич-роуд готовится к масштабному отсчету",
+          "Новый 390-метровый рыбацкий пирс в Наклуа открылся как свежая морская достопримечательность",
+          "Усиленные патрули на Бич-роуд и Джомтьене: полиция повышает заметность на фоне расследований",
+          "Чистый морской воздух и сухие +30 °C создают Паттайе идеальную сцену для встречи Нового года",
+          "Плотный поток на трассе M7 и строгая проверка спасжилетов на пирсе Бали Хай для паромов на Ко Лан"
+        ],
+        "koh-samui": [
+          "Усилены проверки автобусов на Highway 41 после аварии туристического лайнера по пути на Самуи",
+          "Багаж сразу до пальм: код-шеринг Bangkok Airways упростил зимние перелеты на Самуи",
+          "Самуи и Пханган вошли в топ-10 новогодних запросов Agoda при полной загрузке отелей",
+          "Сухие +27 °C над Самуи, но затухающая волна 1,5–2 м сохраняет осторожность для малых судов",
+          "От огней «Neramit Hat Yai» до паромов залива: зимние фестивали разогрели региональный туризм Юга"
+        ],
+        "koh-chang": [
+          "Полтора километра ожидания перед раем: праздничные очереди вытянулись к пирсу Ао Тхаммачат",
+          "Новогодние заторы вновь разожгли споры о строительстве моста на Ко Чанг",
+          "Официальное разъяснение из Трата: Ко Чанг, Ко Мак и Ко Куд полностью открыты и спокойны",
+          "Фрукты, ледяной кофе и морепродукты: придорожные лавки Трата переживают бум вдоль очереди к парому",
+          "Солнечные +30 °C и тихие западные бухты награждают терпеливых гостей Ко Чанга"
+        ],
+        "phuket": [
+          "Прямые рейсы SAS из Копенгагена разогрели скандинавский пик сезона на Пхукете и в Краби",
+          "Пхукет занял 2-е место по стране среди зарубежных поисковых запросов жилья на Новый год",
+          "Соседняя провинция Краби получила похвалу УВКБ ООН за быструю гуманитарную помощь и борьбу с торговлей людьми",
+          "Усиленные посты на Тхепкрасаттри-роуд и холме Патонг во второй день «Семи опасных дней»",
+          "Теплые +31 °C на Пхукете и 35 % вероятности коротких прибрежных ливней"
+        ],
+        "chiang-mai": [
+          "Свежие +18 °C в долине и 4–10 °C на Дой Интханоне собрали в Чиангмае пик зимних туристов",
+          "Густой утренний туман и местами горные дожди требуют осторожности на серпантинах Дой Сутхеп и Самоенг",
+          "Безупречный декабрьский воздух: Чиангмай заранее готовит антисмоговый и противопожарный план на весну",
+          "Усиленный контроль на Superhighway 11 и горных подъездах во второй день «Семи опасных дней»",
+          "Гордость Ланны у ворот Тха Пхэ: новогодние торжества Чиангмая чествуют статус ЮНЕСКО для «Чут Тхай»"
+        ],
+        "isaan": [
+          "От продавца пончиков у светофора до офицера Королевской армии: история из Кората растрогала весь Таиланд",
+          "Пик возвращения на Миттрапхап: реверсивные полосы и бесплатные участки M6 сдерживают поток в Исан",
+          "Холодная волна смягчается на 1–3 °C: бодрые +14 °C утром и солнечные +29 °C днем радуют Исан",
+          "Песчаник вместо шезлонгов: боулдеринг и эко-парки Кхонкэна завоевывают поклонников медленного отдыха",
+          "Кхмерские храмы и тихие города Меконга привлекают все больше постоянных зимних гостей"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第18期",
+      "dateLine": "2026年12月30日 星期三",
+      "leadHeadline": "“七天危险期”进入第二天：4万警力全线值守 严查酒驾与超速护航新年返乡潮",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "“七天危险期”进入第二天：4万警力全线值守 严查酒驾与超速护航新年返乡潮",
+          "总理阿努廷下令全国娱乐场所进入消防最高警戒 油价今起普降每升1泰铢",
+          "2026年入境游客预计近3150万人次 泰国瞄准2027年3300万游客与2.82万亿泰铢收入",
+          "BOI批准台达电136亿泰铢AI服务器扩产 参议院涉串通案与网络赌博调查同步推进",
+          "传统服饰“泰装”成功入选联合国非遗 Nida民调显示生活成本居新年焦虑首位"
+        ],
+        "bangkok": [
+          "湄南河跨年终极彩排：ICONSIAM与郑王庙蓄势待发 打造面向全球的烟花盛宴",
+          "风力减弱致曼谷PM2.5重返橙色警戒 农肯与邦帕拉区细颗粒物抬头",
+          "伊卡迈免费观星：翻新后的曼谷天文馆节日免费开放 慈善市集延续红十字会温情",
+          "莫奇客运站、阿皮瓦中央车站与双机场迎来最高峰 曼谷全面疏导新年返乡潮",
+          "曼谷加油站今起直降1泰铢 市政消防队同步突击检查高空酒吧与热门夜店"
+        ],
+        "pattaya": [
+          "芭堤雅登顶泰国新年热搜榜 海滨路化身大型跨年音乐嘉年华",
+          "北芭堤雅新地标：390米纳歌渔人码头正式启用 兼顾渔业交易与海湾落日漫步",
+          "海滨路与中天海滩夜间巡逻升级 警方提升见警率并推进相关调查",
+          "洁净海风配30度暖阳 芭堤雅跨年空气远比轻霾曼谷清爽宜人",
+          "7号高速节假日车流滚滚 巴厘海码头严查格兰岛渡轮救生衣与载客数"
+        ],
+        "koh-samui": [
+          "赴苏梅岛旅游大巴在41号公路侧滑致11名外籍游客送医 素叻他尼全面加严长途客车安全核查",
+          "行李直挂棕榈岛：曼谷航空深化代码共享 让冬季直抵苏梅岛更加丝滑",
+          "苏梅岛与帕岸岛双双入选Agoda岁末热搜前十 度假村与跨年晚宴一房难求",
+          "苏梅岛上空干爽27度 泰国湾1.5至2米余浪仍提醒小型游船谨慎航行",
+          "从“梦幻合艾”灯光秀到海湾渡轮：泰南冬日节庆点燃跨国岁末游热潮"
+        ],
+        "koh-chang": [
+          "通往海岛的耐心考验：达叻府奥塔玛差渡轮码头节假日车龙延伸至1.5公里",
+          "节日排长龙再燃象岛跨海大桥之争：便捷经济与原生态岛屿如何取舍？",
+          "达叻官方明确澄清：象岛、玛岛与阁骨岛全面开放且秩序井然",
+          "堵车催生美食街：达叻渡轮引道1.5公里沿线水果、咖啡与海产摊迎来销售旺季",
+          "30度明媚冬阳与平静西岸海湾 慷慨犒劳每一位耐心登上象岛的旅人"
+        ],
+        "phuket": [
+          "北欧航空哥本哈根直飞航线火热 助推普吉与甲米迎来北欧冬季消费高峰",
+          "仅次于曼谷：普吉岛位居泰国境外游客新年住宿热搜全国第二",
+          "邻府甲米获联合国难民署赞扬：快速人道救援与打击人口贩运树立安达曼典范",
+          "“七天危险期”次日普吉收紧特帕萨迪路与芭东山检查 机场同步提供节日免费停车",
+          "普吉维持31度热带暖阳 伴35%短暂阵雨概率与1至1.5米平稳海况"
+        ],
+        "chiang-mai": [
+          "城区18度清爽晨风与因他农山4至10度寒霜 吸引泰国民众潮水般涌入清迈跨年",
+          "清晨山谷浓雾叠加局部山雨 气象厅提醒素贴山与沙蒙环线驾驶务必减速",
+          "借十二月无瑕蓝天抢先布局：清迈提前锁定2027春季防霾与林火管控方案",
+          "“七天危险期”次日泰北收紧11号超级高速与上山路口安检 免费查刹车赠热咖啡",
+          "塔佩门绽放兰纳风华：清迈跨年庆典倾情致敬入选联合国非遗的“泰装”"
+        ],
+        "isaan": [
+          "从路口卖甜甜圈的男孩到泰国皇家陆军军官：呵叻励志传奇温暖整个王国",
+          "友谊公路迎来返乡最高峰 潮汐借道与免费M6高速合力疏导东北大潮",
+          "依善寒潮小幅回暖1至3度：清晨14度清冽与午后29度晴暖共迎佳节",
+          "弃沙滩椅选砂岩壁：孔敬抱石攀岩与生态国家公园赢得慢旅行爱好者青睐",
+          "高棉古寺路线与静谧湄公河小镇圈粉无数 冬季文化回头客稳步增长"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 18",
+      "dateLine": "Mercredi 30 décembre 2026",
+      "leadHeadline": "2e jour des « Sept Jours Dangereux » : 40 000 policiers et tolérance zéro face au grand exode du Nouvel An",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "2e jour des « Sept Jours Dangereux » : 40 000 policiers et tolérance zéro face au grand exode du Nouvel An",
+          "Alerte incendie nationale avant le réveillon — et baisse d’un baht par litre à la pompe dès aujourd’hui",
+          "Près de 31,5 millions de visiteurs en 2026 : la Thaïlande vise 33 millions d’entrées et 2 820 milliards de bahts en 2027",
+          "Le BOI valide 13,6 milliards de bahts pour les serveurs IA de Delta, tandis que le Sénat et Shuffle.com occupent les enquêteurs",
+          "L’UNESCO inscrit le costume « Chud Thai » au patrimoine mondial — le sondage Nida place le coût de la vie en tête des inquiétudes"
+        ],
+        "bangkok": [
+          "Répétitions finales sur le Chao Phraya : ICONSIAM et Wat Arun peaufinent un feu d’artifice planétaire",
+          "Les particules fines PM2.5 repassent en alerte orange à Bangkok sous l’effet de vents plus faibles",
+          "Étoiles gratuites à Ekkamai : le Planétarium rénové rouvre ses portes tandis que les foires festives jouent les prolongations",
+          "Pic d’affluence à Mo Chit, Krung Thep Aphiwat et dans les aéroports face au grand départ du Nouvel An",
+          "Carburant allégé d’un baht dans les stations de Bangkok — pendant que les pompiers inspectent bars en rooftop et clubs"
+        ],
+        "pattaya": [
+          "Pattaya au sommet des recherches thaïlandaises : Beach Road fait le plein pour un réveillon géant",
+          "Nouveau repère au nord de la baie : la jetée de pêche de Naklua, longue de 390 mètres, ouvre au public",
+          "Patrouilles renforcées sur Beach Road et Jomtien face aux foules et aux enquêtes en cours",
+          "Air marin limpide et 30 °C au soleil : Pattaya offre un décor idéal loin de la brume bangkokoise",
+          "Affluence continue sur la Motorway 7 et contrôles stricts des gilets de sauvetage à Bali Hai pour Koh Larn"
+        ],
+        "koh-samui": [
+          "Contrôles durcis sur les bus de la Highway 41 après une sortie de route sur l’axe menant à Koh Samui",
+          "Bagages enregistrés jusqu’aux palmiers : les partages de codes de Bangkok Airways fluidifient les arrivées à Koh Samui",
+          "Koh Samui et Koh Phangan dans le top 10 d’Agoda : resorts complets et dîners de gala à guichets fermés",
+          "Ciel sec à 27 °C sur Koh Samui, mais une houle de 1,5 à 2 m appelle encore les petits bateaux à la prudence",
+          "Des illuminations « Neramit Hat Yai » aux ferries du golfe : les festivals d’hiver dopent le tourisme du Sud"
+        ],
+        "koh-chang": [
+          "1,5 kilomètre d’attente avant le paradis : longues files de voitures à l’embarcadère d’Ao Thammachat",
+          "Les bouchons des fêtes relancent le débat sur le projet de pont reliant Koh Chang au continent",
+          "Message limpide de Trat : Koh Chang, Koh Mak et Koh Kood sont totalement ouverts et paisibles",
+          "Fruits tropicaux, café glacé et spécialités marines : les stands routiers de Trat prospèrent le long de la file des ferries",
+          "Soleil radieux à 30 °C et baies abritées à l’ouest : un temps de carte postale récompense les arrivants à Koh Chang"
+        ],
+        "phuket": [
+          "Les vols directs SAS depuis Copenhague dopent la haute saison nordique à Phuket et Krabi",
+          "Phuket décroche la 2e place nationale des recherches étrangères d’hébergement pour le Nouvel An",
+          "La province voisine de Krabi saluée par le HCR pour son action humanitaire rapide et sa lutte contre la traite",
+          "Contrôles serrés sur Thepkrasattri Road et Patong Hill au 2e jour des « Sept Jours Dangereux »",
+          "Chaleur tropicale à 31 °C sur Phuket avec 35 % de risque d’averses côtières passagères"
+        ],
+        "chiang-mai": [
+          "Matins vifs à 18 °C et givre entre 4 et 10 °C au Doi Inthanon : Chiang Mai fait le plein d’amateurs d’hiver",
+          "Brouillard matinal dense et averses isolées en altitude : prudence recommandée vers Doi Suthep et Samoeng",
+          "Air limpide en décembre : Chiang Mai verrouille tôt ses plans anti-smog et anti-feux de forêt pour le printemps",
+          "Dispositif renforcé sur la Superhighway 11 et les accès montagneux au 2e jour des « Sept Jours Dangereux »",
+          "Fierté Lanna à la porte Tha Phae : le réveillon de Chiang Mai célèbre l’inscription du « Chud Thai » à l’UNESCO"
+        ],
+        "isaan": [
+          "De vendeur de beignets au feu rouge à officier de l’Armée royale : l’histoire virale de Korat émeut toute la Thaïlande",
+          "Grand rush sur la Mittraphap Highway : voies réversibles et tronçons gratuits de la M6 canalisent le retour au pays",
+          "La vague de froid s’adoucit d’un à trois degrés : 14 °C vivifiants à l’aube et 29 °C radieux enchantent l’Isaan",
+          "Le grès plutôt que les transats : l’escalade de bloc et les éco-parcs de Khon Kaen séduisent les adeptes du voyage lent",
+          "Sanctuaires khmers et villes paisibles du Mékong fidélisent les voyageurs culturels d’hiver"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 18",
+      "dateLine": "Miércoles, 30 de diciembre de 2026",
+      "leadHeadline": "Día 2 de los «Siete Días Peligrosos»: 40.000 policías y tolerancia cero ante el éxodo masivo de Año Nuevo",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Día 2 de los «Siete Días Peligrosos»: 40.000 policías y tolerancia cero ante el éxodo masivo de Año Nuevo",
+          "Alerta máxima contra incendios para Nochevieja y rebaja de un baht por litro en gasolineras desde hoy",
+          "2026 roza los 31,5 millones de turistas extranjeros y Tailandia apunta a 2,82 billones de bahts en 2027",
+          "El BOI aprueba 13.600 millones de bahts para servidores IA de Delta mientras el Senado y Shuffle.com agitan los tribunales",
+          "La UNESCO reconoce el traje «Chud Thai» como patrimonio mundial mientras la encuesta Nida señala el coste de la vida como principal preocupación"
+        ],
+        "bangkok": [
+          "Ensayos finales sobre el Chao Phraya: ICONSIAM y Wat Arun ultiman un espectáculo pirotécnico de alcance mundial",
+          "La neblina PM2.5 regresa al nivel naranja en Bangkok al aflojar los vientos del noreste",
+          "Estrellas gratis en Ekkamai: el renovado Planetario de Bangkok reabre con funciones gratuitas mientras siguen las ferias festivas",
+          "Máxima actividad en Mo Chit, Krung Thep Aphiwat y aeropuertos en el pico del éxodo de Año Nuevo",
+          "Las gasolineras de Bangkok aplican el descuento de un baht mientras los bomberos inspeccionan azoteas y clubes"
+        ],
+        "pattaya": [
+          "Pattaya encabeza las búsquedas vacacionales tailandesas y llena Beach Road para la cuenta atrás",
+          "Inaugurado el nuevo muelle pesquero de 390 metros en Naklua como flamante icono costero",
+          "Más patrullas en Beach Road y Jomtien ante la afluencia festiva y las investigaciones abiertas",
+          "Aire marino limpio y 30 °C de sol regalan a Pattaya un escenario inmejorable para Nochevieja",
+          "Fuerte flujo en la Motorway 7 y estrictos controles de chalecos en Bali Hai para los ferries a Koh Larn"
+        ],
+        "koh-samui": [
+          "Refuerzan controles de autobuses en la Highway 41 tras el accidente de un autocar turístico rumbo a Koh Samui",
+          "Equipaje directo hasta las palmeras: los acuerdos de código compartido de Bangkok Airways agilizan la llegada a Koh Samui",
+          "Koh Samui y Koh Phangan entran en el top 10 de búsquedas de Agoda con resorts y cenas de gala al completo",
+          "Cielo seco de 27 °C sobre Koh Samui, pero un oleaje en descenso de 1,5 a 2 m aconseja prudencia a embarcaciones pequeñas",
+          "De las luces de «Neramit Hat Yai» a los ferries del golfo: los festivales de invierno impulsan el turismo del Sur"
+        ],
+        "koh-chang": [
+          "1,5 kilómetros de cola festiva ante el embarcadero Ao Thammachat para cruzar a Koh Chang",
+          "Los atascos festivos reavivan el debate sobre el proyectado puente entre Koh Chang y el continente",
+          "Claridad oficial desde Trat: Koh Chang, Koh Mak y Koh Kood operan con total normalidad y calma",
+          "Frutas, café y marisco seco florecen a lo largo de la cola de 1,5 kilómetros hacia el ferry de Trat",
+          "Sol espléndido de 30 °C y bahías occidentales en calma premian a quienes llegan a Koh Chang"
+        ],
+        "phuket": [
+          "Los vuelos directos de SAS desde Copenhague impulsan el auge nórdico en Phuket y Krabi",
+          "Phuket logra el 2.º puesto nacional en búsquedas extranjeras de alojamiento para Año Nuevo",
+          "La vecina Krabi recibe elogios del ACNUR por su rápida respuesta humanitaria y lucha contra la trata",
+          "Controles más estrictos en Thepkrasattri Road y Patong Hill durante el día 2 de los «Siete Días Peligrosos»",
+          "Cálidos 31 °C sobre Phuket con un 35 % de probabilidad de chubascos costeros pasajeros"
+        ],
+        "chiang-mai": [
+          "Mañanas frescas de 18 °C y escarcha de 4 a 10 °C en Doi Inthanon atraen multitudes de invierno a Chiang Mai",
+          "Niebla matinal densa y chubascos aislados en cumbres exigen cautela en Doi Suthep y el circuito de Samoeng",
+          "Aire impecable en diciembre impulsa la planificación temprana contra el smog y los incendios forestales en Chiang Mai",
+          "Refuerzo de seguridad vial en la Superhighway 11 y accesos a Doi Inthanon en el día 2 de los «Siete Días Peligrosos»",
+          "Orgullo Lanna en la Puerta Tha Phae: el Año Nuevo de Chiang Mai celebra el sello UNESCO del «Chud Thai»"
+        ],
+        "isaan": [
+          "De vendedor de dónuts en un semáforo a oficial del Ejército Real: la historia de Korat conmueve a Tailandia",
+          "Jornada punta en la Mittraphap Highway: carriles reversibles y tramos gratuitos de la M6 canalizan el retorno",
+          "La ola fría sube entre 1 y 3 °C: mañanas frescas de 14 °C y tardes soleadas de 29 °C encantan a Isaan",
+          "Arenisca en lugar de tumbonas: el búlder y los ecoparques de Khon Kaen conquistan a los viajeros tranquilos",
+          "Rutas de templos jemeres y pueblos del Mekong fidelizan a visitantes culturales cada invierno"
+        ]
+      }
+    },
+    "it": {
+      "issueLabel": "Edizione n. 18",
+      "dateLine": "Mercoledì 30 dicembre 2026",
+      "leadHeadline": "Giorno 2 dei «Sette giorni pericolosi»: 40.000 agenti e tolleranza zero per il grande esodo di Capodanno",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Giorno 2 dei «Sette giorni pericolosi»: 40.000 agenti e tolleranza zero per il grande esodo di Capodanno",
+          "Allerta antincendio nazionale per San Silvestro — e da oggi sconto di un baht al litro alle pompe di benzina",
+          "Il 2026 chiude vicino a 31,5 milioni di arrivi stranieri: per il 2027 la Thailandia punta a 2.820 miliardi di baht",
+          "Il BOI approva 13,6 miliardi di baht per i server IA di Delta, mentre inchieste su Senato e Shuffle.com agitano la cronaca",
+          "L’UNESCO iscrive il costume «Chud Thai» nel patrimonio mondiale — il sondaggio Nida indica il carovita come prima ansia"
+        ],
+        "bangkok": [
+          "Prove generali sul Chao Phraya: ICONSIAM e Wat Arun preparano uno spettacolo pirotecnico planetario",
+          "Torna la foschia PM2.5 in fascia arancione a Bangkok con il calo dei venti da nord-est",
+          "Stelle gratis a Ekkamai: riapre il rinnovato Planetario di Bangkok mentre proseguono i mercatini solidali",
+          "Picco dell’esodo a Mo Chit, Krung Thep Aphiwat e negli aeroporti alla vigilia di San Silvestro",
+          "Taglio di un baht alle stazioni di servizio di Bangkok mentre i vigili del fuoco controllano rooftop e locali"
+        ],
+        "pattaya": [
+          "Pattaya guida le ricerche festivi dei thailandesi mentre la folla riempie Beach Road per il grande countdown",
+          "Inaugurato il nuovo molo dei pescatori di 390 metri a Naklua, nuova cartolina marittima del nord di Pattaya",
+          "Pattuglie intensificate tra Beach Road e Jomtien di fronte alle folle e alle indagini in corso",
+          "Aria marina pulita e 30 °C di sole offrono al Capodanno di Pattaya un palcoscenico invidiabile",
+          "Flusso intenso sulla Motorway 7 e controlli rigorosi sui giubbotti al molo Bali Hai per Koh Larn"
+        ],
+        "koh-samui": [
+          "Controlli rafforzati sui bus della Highway 41 dopo l’uscita di strada di un pullman diretto a Koh Samui",
+          "Bagagli diretti fin sotto le palme: i codeshare di Bangkok Airways rendono più fluidi gli arrivi a Koh Samui",
+          "Koh Samui e Koh Phangan nella top 10 di Agoda: resort al completo e cenoni di gala esauriti",
+          "Cielo asciutto a 27 °C su Koh Samui, ma un’onda residua di 1,5–2 m invita le barche piccole a un ultimo giorno di cautela",
+          "Dalle luci di «Neramit Hat Yai» ai traghetti del golfo: i festival invernali accendono il turismo del Sud"
+        ],
+        "koh-chang": [
+          "Un chilometro e mezzo di coda verso il paradiso: lunghe file di auto al molo Ao Thammachat per Koh Chang",
+          "Le code delle feste riaccendono il dibattito sul progetto di ponte tra Koh Chang e la terraferma",
+          "Chiarezza ufficiale da Trat: Koh Chang, Koh Mak e Koh Kood sono pienamente aperte e tranquille",
+          "Frutta tropicale, caffè e pesce essiccato fanno affari d’oro lungo il chilometro e mezzo di fila a Trat",
+          "Sole splendido a 30 °C e baie occidentali riparate premiano chi sbarca su Koh Chang"
+        ],
+        "phuket": [
+          "I voli diretti SAS da Copenaghen alimentano il boom invernale nordico tra Phuket e Krabi",
+          "Phuket conquista il 2° posto nazionale nelle ricerche estere di alloggi per Capodanno",
+          "La vicina Krabi elogiata dall’UNHCR per la rapida azione umanitaria e il contrasto alla tratta",
+          "Posti di blocco serrati su Thepkrasattri Road e Patong Hill nel giorno 2 dei «Sette giorni pericolosi»",
+          "Caldi 31 °C su Phuket con 35 % di probabilità di brevi rovesci costieri di passaggio"
+        ],
+        "chiang-mai": [
+          "Mattine frizzanti a 18 °C e brina fra 4 e 10 °C sul Doi Inthanon richiamano folle invernali a Chiang Mai",
+          "Fitta nebbia mattutina e isolati piovaschi in quota richiedono prudenza su Doi Suthep e anello di Samoeng",
+          "Aria cristallina a dicembre: Chiang Mai gioca d’anticipo sui piani anti-smog e antincendio per la primavera",
+          "Rafforzati i controlli sulla Superhighway 11 e sugli accessi alpini nel giorno 2 dei «Sette giorni pericolosi»",
+          "Orgoglio Lanna a Porta Tha Phae: il Capodanno di Chiang Mai celebra il «Chud Thai» patrimonio UNESCO"
+        ],
+        "isaan": [
+          "Da venditore di ciambelle al semaforo a ufficiale dell’Esercito Reale: la storia di Korat commuove la Thailandia",
+          "Giornata clou sulla Mittraphap Highway: corsie reversibili e tratti gratuiti della M6 governano il rientro a casa",
+          "L’ondata fredda si attenua di 1–3 °C: mattine limpide a 14 °C e pomeriggi a 29 °C incantano l’Isaan",
+          "Arenaria al posto dei lettini: bouldering ed eco-parchi di Khon Kaen conquistano gli amanti del viaggio lento",
+          "Santuari khmer e borghi sul Mekong conquistano sempre più ospiti culturali d’inverno"
+        ]
+      }
+    }
+  }
+}
