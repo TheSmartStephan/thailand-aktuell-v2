@@ -18,6 +18,7 @@ import {
   formatTrendNumber,
   formatTrendPct,
 } from '../utils/marketHistory';
+import { MarketSevenDayCharts } from './MarketSevenDayCharts';
 
 interface MarketsWidgetProps {
   ui: EditionUI;
@@ -301,6 +302,7 @@ export function MarketsWidget({ ui, activeLang }: MarketsWidgetProps) {
         </div>
       </div>
 
+      <MarketSevenDayCharts activeLang={activeLang} />
       <ArchiveMarketTrends activeLang={activeLang} />
     </aside>
   );

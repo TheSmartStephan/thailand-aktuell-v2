@@ -210,9 +210,18 @@ import {
 import {
   ARCHIVED_MARKET_HISTORY,
   MARKET_TREND_LABELS,
+  SEVEN_DAY_ALL_SYMBOLS,
+  SEVEN_DAY_CHART_LABELS,
+  SEVEN_DAY_CURRENCY_SYMBOLS,
+  SEVEN_DAY_INDEX_SYMBOLS,
+  SEVEN_DAY_MARKET_HISTORY,
   buildMarketTrendSeries,
+  buildSevenDayChartGeometry,
+  buildSevenDayMarketSeries,
   buildSparklineGeometry,
   parseMarketNumeric,
+  renderStaticSevenDayDetailSvg,
+  renderStaticSevenDayMiniSvg,
   renderStaticSparklineSvg,
 } from './marketHistory';
 import {
@@ -4014,5 +4023,92 @@ test('homepage automatic browser/smartphone language redirect supports strictly 
   assert.equal(runIssueRedirect({ languages: ['sv-SE'], language: 'sv-SE' }), 'thailand-aktuell-de.html');
   assert.equal(runIssueRedirect({ search: '?lang=en', languages: ['de-DE'], language: 'de-DE' }), 'thailand-aktuell-en.html');
 });
+
+test('historical 7-day market charts cover both SET indices and all 6 major currencies with accurate math, SVG geometry, and 1:1 static HTML parity across all 8 languages', () => {
+  // 1. Verified 7-day history structure (Issues 12–18, 24.12.–30.12.2026)
+  assert.equal(SEVEN_DAY_MARKET_HISTORY.length, 7);
+  assert.equal(SEVEN_DAY_MARKET_HISTORY[0].shortDate, '24.12.');
+  assert.equal(SEVEN_DAY_MARKET_HISTORY[6].shortDate, '30.12.');
+  assert.deepEqual([...SEVEN_DAY_INDEX_SYMBOLS], ['SET', 'SET50']);
+  assert.deepEqual([...SEVEN_DAY_CURRENCY_SYMBOLS], ['EUR/THB', 'USD/THB', 'CHF/THB', 'GBP/THB', 'CNY/THB', 'RUB/THB']);
+  assert.equal(SEVEN_DAY_ALL_SYMBOLS.length, 8);
+
+  const seriesList = buildSevenDayMarketSeries(THAI_MARKET_DATA);
+  assert.equal(seriesList.length, 8);
+
+  // Verify SET & SET50 positive 7-day trajectories and live Issue 18 alignment
+  const setSeries = seriesList.find((s) => s.symbol === 'SET');
+  const set50Series = seriesList.find((s) => s.symbol === 'SET50');
+  const eurSeries = seriesList.find((s) => s.symbol === 'EUR/THB');
+  const rubSeries = seriesList.find((s) => s.symbol === 'RUB/THB');
+  assert.ok(setSeries && set50Series && eurSeries && rubSeries);
+
+  assert.equal(setSeries.latestValue, 1487.15);
+  assert.equal(setSeries.firstValue, 1459.25);
+  assert.equal(setSeries.direction, 'up');
+  assert.equal(setSeries.points[0].prevDiff, null);
+  assert.ok(setSeries.points[6].prevDiff !== null && Math.abs(setSeries.points[6].prevDiff - 2.63) < 0.01);
+
+  assert.equal(set50Series.latestValue, 1010.2);
+  assert.equal(set50Series.direction, 'up');
+
+  assert.equal(eurSeries.latestValue, 36.05);
+  assert.equal(eurSeries.maxValue, 36.69);
+  assert.equal(eurSeries.minValue, 36.05);
+  assert.equal(eurSeries.direction, 'down');
+
+  // Verify deterministic SVG geometry and zero external URLs for all 8 instruments
+  for (const s of seriesList) {
+    assert.equal(s.points.length, 7, `${s.symbol}: expected 7 daily points`);
+    assert.ok(s.minValue <= s.avgValue && s.avgValue <= s.maxValue, `${s.symbol}: avg must lie within [min, max]`);
+    const geom = buildSevenDayChartGeometry(s, 'de');
+    assert.equal(geom.points.length, 7);
+    assert.equal(geom.gridLines.length, 3);
+    assert.equal(geom.polylinePoints.split(' ').length, 7);
+
+    const miniSvg = renderStaticSevenDayMiniSvg(s);
+    assert.match(miniSvg, /^<svg\b[^>]+viewBox="0 0 72 22"/);
+    assert.doesNotMatch(miniSvg, /https?:\/\//i);
+
+    const detailSvg = renderStaticSevenDayDetailSvg(s, 'de', 5);
+    assert.match(detailSvg, /^<svg\b[^>]+viewBox="0 0 540 188"/);
+    assert.equal((detailSvg.match(/data-m7-day-node="/g) ?? []).length, 7);
+    assert.doesNotMatch(detailSvg, /https?:\/\//i);
+  }
+
+  // 2. All 8 languages localized & all 8 static HTML editions render 1:1 interactive 7-day charts
+  const rootDir = path.resolve(import.meta.dirname, '../..');
+  for (const lang of LANGUAGES) {
+    const labels = SEVEN_DAY_CHART_LABELS[lang.code];
+    assert.ok(labels.heading.length > 3, `${lang.code}: missing 7-day chart heading`);
+    assert.ok(labels.indicesFilterLabel.length > 2, `${lang.code}: missing indicesFilterLabel`);
+    assert.ok(labels.currenciesFilterLabel.length > 2, `${lang.code}: missing currenciesFilterLabel`);
+    for (const sym of SEVEN_DAY_ALL_SYMBOLS) {
+      assert.ok(labels.symbolLabels[sym].length > 2, `${lang.code}/${sym}: missing symbol label`);
+    }
+
+    const html = fs.readFileSync(
+      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      'utf8'
+    );
+    assert.match(html, /data-market-7day-charts="true"/, `${lang.code}: missing 7-day market charts section`);
+    assert.ok(html.includes(labels.heading), `${lang.code}: missing localized 7-day heading`);
+    assert.equal(
+      (html.match(/data-m7-symbol="[^"]+"/g) ?? []).length,
+      8,
+      `${lang.code}: expected 8 instrument selector rows (2 SET indices + 6 currencies)`
+    );
+    assert.equal(
+      (html.match(/data-m7-day="\d+"/g) ?? []).length,
+      7,
+      `${lang.code}: expected 7 daily selector buttons`
+    );
+    assert.match(html, /initSevenDayMarketCharts\(\);/, `${lang.code}: missing initSevenDayMarketCharts call`);
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => new vm.Script(m[1]), `${lang.code}: inline script syntax error`);
+    }
+  }
+});
+
 
 

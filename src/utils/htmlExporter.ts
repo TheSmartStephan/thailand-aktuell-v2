@@ -54,9 +54,15 @@ import { FRONT_DIGEST_LABELS, extractFrontPageDigest } from './frontPageDigest';
 import { extractFrontPageCityForecasts } from './frontWeatherForecast';
 import {
   MARKET_TREND_LABELS,
+  SEVEN_DAY_CHART_LABELS,
   buildMarketTrendSeries,
+  buildSevenDayChartGeometry,
+  buildSevenDayMarketSeries,
+  formatSignedTrendAbs,
   formatTrendNumber,
   formatTrendPct,
+  renderStaticSevenDayDetailSvg,
+  renderStaticSevenDayMiniSvg,
   renderStaticSparklineSvg,
 } from './marketHistory';
 import {
@@ -452,6 +458,219 @@ export function buildStandaloneEditionHtml(
         </div>
       </div>`;
 
+  const sevenDayLabels = SEVEN_DAY_CHART_LABELS[edition.lang];
+  const sevenDaySeries = buildSevenDayMarketSeries(THAI_MARKET_DATA);
+  const defaultSevenDay = sevenDaySeries[0];
+  const defaultSevenDayLastIdx = defaultSevenDay.points.length - 1;
+  const defaultSevenDayLastPt = defaultSevenDay.points[defaultSevenDayLastIdx];
+  const defaultSevenDaySuffix = defaultSevenDay.unit ? ` ${defaultSevenDay.unit}` : '';
+  const defaultSevenDayArrow =
+    defaultSevenDay.direction === 'up' ? '▲' : defaultSevenDay.direction === 'down' ? '▼' : '–';
+  const defaultSevenDayDeltaClass =
+    defaultSevenDay.direction === 'up'
+      ? 'delta-up'
+      : defaultSevenDay.direction === 'down'
+      ? 'delta-down'
+      : 'meta-mono';
+
+  const sevenDayClientPayload = sevenDaySeries.map((s) => {
+    const g = buildSevenDayChartGeometry(s, edition.lang, 540, 188);
+    const suffix = s.unit ? ` ${s.unit}` : '';
+    return {
+      symbol: s.symbol,
+      name: sevenDayLabels.symbolLabels[s.symbol],
+      category: s.category,
+      direction: s.direction,
+      arrow: s.direction === 'up' ? '▲' : s.direction === 'down' ? '▼' : '–',
+      highStr: `${formatTrendNumber(s.maxValue, s.decimals, edition.lang)}${suffix}`,
+      lowStr: `${formatTrendNumber(s.minValue, s.decimals, edition.lang)}${suffix}`,
+      avgStr: `${formatTrendNumber(s.avgValue, s.decimals, edition.lang)}${suffix}`,
+      sevenDayDeltaStr: `${formatSignedTrendAbs(s.absChange, s.decimals, edition.lang, s.unit)} (${formatTrendPct(s.pctChange, edition.lang)})`,
+      geom: {
+        width: g.width,
+        height: g.height,
+        baselineY: g.baselineY,
+        plotLeft: g.plotLeft,
+        plotRight: g.plotRight,
+        polylinePoints: g.polylinePoints,
+        areaPoints: g.areaPoints,
+        gridLines: g.gridLines.map((gl) => ({ y: gl.y, label: gl.label })),
+        points: g.points.map((pt) => ({ x: pt.x, y: pt.y, shortDate: pt.shortDate })),
+      },
+      points: s.points.map((pt) => ({
+        shortDate: pt.shortDate,
+        valueStr: `${formatTrendNumber(pt.value, s.decimals, edition.lang)}${suffix}`,
+        compactVal: formatTrendNumber(pt.value, s.decimals, edition.lang),
+        dayDirection: pt.dayDirection,
+        dayArrow: pt.dayDirection === 'up' ? '▲' : pt.dayDirection === 'down' ? '▼' : '–',
+        dayDeltaStr:
+          pt.prevDiff !== null && pt.prevPct !== null
+            ? `${formatSignedTrendAbs(pt.prevDiff, s.decimals, edition.lang, s.unit)} (${formatTrendPct(pt.prevPct, edition.lang)})`
+            : null,
+      })),
+    };
+  });
+
+  const renderSevenDayGroupRows = (category: 'indices' | 'currencies', groupLabel: string) => {
+    const items = sevenDaySeries.filter((s) => s.category === category);
+    return `
+      <div class="m7-group" data-m7-group="${category}">
+        <div class="m7-group-head">
+          <span>${escapeHtml(groupLabel)}</span>
+          <span class="meta-mono">${escapeHtml(sevenDayLabels.sevenDayChangeLabel)}</span>
+        </div>
+        ${items
+          .map((s) => {
+            const isSel = s.symbol === defaultSevenDay.symbol;
+            const slug = s.symbol.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const suffix = s.unit ? ` ${s.unit}` : '';
+            const arrow = s.direction === 'up' ? '▲' : s.direction === 'down' ? '▼' : '–';
+            const dClass =
+              s.direction === 'up' ? 'delta-up' : s.direction === 'down' ? 'delta-down' : 'meta-mono';
+            return `
+        <button type="button" class="m7-row${isSel ? ' is-selected' : ''}" data-m7-symbol="${escapeHtml(
+              s.symbol
+            )}" data-m7-category="${s.category}" data-testid="m7-row-${slug}" aria-pressed="${
+              isSel ? 'true' : 'false'
+            }">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">${escapeHtml(s.symbol)}</span>
+            <span class="m7-row-name">${escapeHtml(sevenDayLabels.symbolLabels[s.symbol])}</span>
+          </span>
+          ${renderStaticSevenDayMiniSvg(s)}
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">${escapeHtml(
+              formatTrendNumber(s.latestValue, s.decimals, edition.lang)
+            )}${escapeHtml(suffix)}</strong>
+            <span class="m7-row-pct ${dClass}">${arrow} ${escapeHtml(
+              formatTrendPct(s.pctChange, edition.lang)
+            )}</span>
+          </span>
+        </button>`;
+          })
+          .join('')}
+      </div>`;
+  };
+
+  const sevenDayChartsHtml = `
+      <section class="m7-section" data-market-7day-charts="true" data-testid="markets-7day-charts" aria-label="${escapeHtml(
+        sevenDayLabels.heading
+      )}">
+        <div class="m7-head">
+          <div>
+            <h4 class="m7-heading">${escapeHtml(sevenDayLabels.heading)}</h4>
+            <p class="m7-sub">${escapeHtml(sevenDayLabels.subtitle)}</p>
+          </div>
+          <div class="m7-filters no-print" role="group" aria-label="${escapeHtml(sevenDayLabels.heading)}">
+            <button type="button" class="m7-filter-btn is-active" data-m7-filter="all" aria-pressed="true">${escapeHtml(
+              sevenDayLabels.allFilterLabel
+            )}</button>
+            <button type="button" class="m7-filter-btn" data-m7-filter="indices" aria-pressed="false">${escapeHtml(
+              sevenDayLabels.indicesFilterLabel
+            )}</button>
+            <button type="button" class="m7-filter-btn" data-m7-filter="currencies" aria-pressed="false">${escapeHtml(
+              sevenDayLabels.currenciesFilterLabel
+            )}</button>
+          </div>
+        </div>
+
+        <div class="m7-grid">
+          <div class="m7-detail-card" data-testid="m7-detail-card">
+            <div>
+              <div class="m7-detail-top">
+                <div class="m7-detail-meta">
+                  <div class="m7-detail-title">
+                    <span class="m7-detail-sym" data-m7-detail-sym="true">${escapeHtml(defaultSevenDay.symbol)}</span>
+                    <span class="m7-detail-name" data-m7-detail-name="true">${escapeHtml(
+                      sevenDayLabels.symbolLabels[defaultSevenDay.symbol]
+                    )}</span>
+                  </div>
+                  <div class="m7-detail-kpis">
+                    <span>${escapeHtml(sevenDayLabels.highLabel)}: <strong data-m7-high="true">${escapeHtml(
+                      formatTrendNumber(defaultSevenDay.maxValue, defaultSevenDay.decimals, edition.lang)
+                    )}${escapeHtml(defaultSevenDaySuffix)}</strong></span>
+                    <span aria-hidden="true">·</span>
+                    <span>${escapeHtml(sevenDayLabels.lowLabel)}: <strong data-m7-low="true">${escapeHtml(
+                      formatTrendNumber(defaultSevenDay.minValue, defaultSevenDay.decimals, edition.lang)
+                    )}${escapeHtml(defaultSevenDaySuffix)}</strong></span>
+                    <span aria-hidden="true">·</span>
+                    <span>${escapeHtml(sevenDayLabels.avgLabel)}: <strong data-m7-avg="true">${escapeHtml(
+                      formatTrendNumber(defaultSevenDay.avgValue, defaultSevenDay.decimals, edition.lang)
+                    )}${escapeHtml(defaultSevenDaySuffix)}</strong></span>
+                  </div>
+                </div>
+                <div class="m7-detail-readout">
+                  <div class="m7-active-val" data-m7-active-val="true">${escapeHtml(
+                    formatTrendNumber(defaultSevenDayLastPt.value, defaultSevenDay.decimals, edition.lang)
+                  )}${escapeHtml(defaultSevenDaySuffix)}</div>
+                  <div class="m7-delta-line">
+                    <span data-m7-active-date="true">${escapeHtml(defaultSevenDayLastPt.shortDate)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="${defaultSevenDayDeltaClass}" data-m7-7day-delta="true">${defaultSevenDayArrow} ${escapeHtml(
+                      formatSignedTrendAbs(
+                        defaultSevenDay.absChange,
+                        defaultSevenDay.decimals,
+                        edition.lang,
+                        defaultSevenDay.unit
+                      )
+                    )} (${escapeHtml(formatTrendPct(defaultSevenDay.pctChange, edition.lang))})</span>
+                  </div>
+                  <div class="m7-day-delta-line" data-m7-day-delta="true">${
+                    defaultSevenDayLastPt.prevDiff !== null && defaultSevenDayLastPt.prevPct !== null
+                      ? `${escapeHtml(sevenDayLabels.dayChangeLabel)}: <span class="${
+                          defaultSevenDayLastPt.dayDirection === 'up'
+                            ? 'delta-up'
+                            : defaultSevenDayLastPt.dayDirection === 'down'
+                            ? 'delta-down'
+                            : 'meta-mono'
+                        }">${
+                          defaultSevenDayLastPt.dayDirection === 'up'
+                            ? '▲'
+                            : defaultSevenDayLastPt.dayDirection === 'down'
+                            ? '▼'
+                            : '–'
+                        } ${escapeHtml(
+                          formatSignedTrendAbs(
+                            defaultSevenDayLastPt.prevDiff,
+                            defaultSevenDay.decimals,
+                            edition.lang,
+                            defaultSevenDay.unit
+                          )
+                        )} (${escapeHtml(formatTrendPct(defaultSevenDayLastPt.prevPct, edition.lang))})</span>`
+                      : `${escapeHtml(sevenDayLabels.dayStartLabel)} · ${escapeHtml(defaultSevenDayLastPt.shortDate)}`
+                  }</div>
+                </div>
+              </div>
+
+              <div class="m7-svg-wrap" data-m7-svg-host="true">
+                ${renderStaticSevenDayDetailSvg(defaultSevenDay, edition.lang, defaultSevenDayLastIdx)}
+              </div>
+            </div>
+
+            <div class="m7-day-strip" data-m7-day-strip="true">
+              ${defaultSevenDay.points
+                .map(
+                  (pt, idx) => `
+              <button type="button" class="m7-day-btn${idx === defaultSevenDayLastIdx ? ' is-active' : ''}" data-m7-day="${idx}" aria-pressed="${
+                    idx === defaultSevenDayLastIdx ? 'true' : 'false'
+                  }">
+                <span class="m7-day-btn-date">${escapeHtml(pt.shortDate)}</span>
+                <span class="m7-day-btn-val">${escapeHtml(
+                  formatTrendNumber(pt.value, defaultSevenDay.decimals, edition.lang)
+                )}</span>
+              </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="m7-matrix" data-m7-matrix="true">
+            ${renderSevenDayGroupRows('indices', sevenDayLabels.indicesGroupLabel)}
+            ${renderSevenDayGroupRows('currencies', sevenDayLabels.currenciesGroupLabel)}
+          </div>
+        </div>
+      </section>`;
+
   const marketsHtml = `
     <aside class="markets-banner" aria-label="${escapeHtml(ui.marketsHeading)}">
       <div class="markets-head">
@@ -503,6 +722,7 @@ export function buildStandaloneEditionHtml(
           <p class="markets-note">${escapeHtml(ui.marketsSubheading)}</p>
         </div>
       </div>
+      ${sevenDayChartsHtml}
       ${marketTrendsHtml}
     </aside>`;
 
@@ -1861,6 +2081,60 @@ ${hreflangLinksHtml}
     .mkt-spark-flat { color:var(--muted); }
     .mkt-spark-area { fill:currentColor; opacity:.11; }
     .mkt-trend-foot { display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-section { margin-top:18px; padding-top:14px; border-top:1px solid var(--ink); }
+    .m7-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:12px; }
+    .m7-heading { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin:0; border:0 !important; padding:0 !important; }
+    .m7-sub { margin:3px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
+    .m7-filters { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); padding:2px; gap:2px; }
+    .m7-filter-btn { border:0; background:transparent; color:var(--muted); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:5px 10px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s; }
+    .m7-filter-btn:hover { background:var(--tint); color:var(--ink); }
+    .m7-filter-btn.is-active { background:var(--ink); color:var(--paper); }
+    .m7-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:14px; align-items:stretch; }
+    .m7-detail-card { background:var(--paper); border:1px solid var(--rule); padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+    .m7-detail-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 14px; padding-bottom:10px; border-bottom:1px solid var(--rule); }
+    .m7-detail-meta { min-width:0; }
+    .m7-detail-title { display:flex; align-items:baseline; gap:8px; }
+    .m7-detail-sym { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--accent); }
+    .m7-detail-name { font-family:'Source Serif 4',Georgia,serif; font-size:15px; font-weight:700; color:var(--ink); }
+    .m7-detail-kpis { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 8px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-detail-kpis strong { color:var(--ink); font-weight:600; }
+    .m7-detail-readout { text-align:right; flex-shrink:0; }
+    .m7-active-val { font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+    .m7-delta-line { margin-top:3px; display:flex; align-items:center; justify-content:flex-end; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-day-delta-line { margin-top:2px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-svg-wrap { margin:12px 0; }
+    .m7-detail-svg { display:block; width:100%; height:auto; overflow:visible; }
+    .m7-grid-line { stroke:var(--muted); stroke-opacity:.28; stroke-dasharray:3 3; stroke-width:1; }
+    .m7-baseline { stroke:var(--muted); stroke-opacity:.45; stroke-width:1; }
+    .m7-guide-line { stroke:var(--muted); stroke-opacity:.5; stroke-dasharray:2 2; stroke-width:1; }
+    .m7-axis-y { fill:var(--muted); font-size:10px; font-family:'IBM Plex Mono',monospace; }
+    .m7-axis-x { fill:var(--muted); font-size:10px; font-family:'IBM Plex Mono',monospace; font-weight:500; }
+    .m7-axis-x.is-active { fill:var(--ink); font-weight:700; }
+    .m7-day-node { cursor:pointer; }
+    .m7-day-strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; padding-top:8px; border-top:1px solid var(--rule); }
+    .m7-day-btn { border:1px solid transparent; background:var(--tint); color:var(--ink); padding:5px 3px; text-align:center; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-width:0; transition:background .15s,border-color .15s; }
+    .m7-day-btn:hover { border-color:var(--rule); }
+    .m7-day-btn.is-active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .m7-day-btn-date { font-family:'IBM Plex Mono',monospace; font-size:9.5px; opacity:.82; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-day-btn-val { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-matrix { background:var(--paper); border:1px solid var(--rule); display:flex; flex-direction:column; min-width:0; }
+    .m7-group[hidden] { display:none !important; }
+    .m7-group-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; background:var(--tint); border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+    .m7-group + .m7-group .m7-group-head { border-top:1px solid var(--rule); }
+    .m7-row { width:100%; border:0; border-bottom:1px solid var(--rule); background:transparent; color:var(--ink); padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; cursor:pointer; transition:background .15s; }
+    .m7-row:last-child { border-bottom:0; }
+    .m7-row:hover { background:var(--tint); }
+    .m7-row.is-selected { background:var(--tint); box-shadow:inset 0 -2px 0 var(--accent); }
+    .m7-row-id { display:flex; align-items:baseline; gap:6px; min-width:0; flex:1; }
+    .m7-row-sym { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--ink); flex-shrink:0; }
+    .m7-row.is-selected .m7-row-sym { color:var(--accent); }
+    .m7-row-name { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-mini-svg { flex-shrink:0; display:block; overflow:visible; }
+    .m7-row-nums { text-align:right; flex-shrink:0; width:80px; display:flex; flex-direction:column; align-items:flex-end; }
+    .m7-row-val { font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+    .m7-row-pct { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2; margin-top:2px; white-space:nowrap; }
+    @media (max-width: 980px) { .m7-grid { grid-template-columns:1fr; } }
+    @media (max-width: 600px) { .m7-detail-readout { text-align:left; } .m7-delta-line { justify-content:flex-start; } .m7-day-strip { display:flex; overflow-x:auto; gap:4px; padding-bottom:2px; } .m7-day-btn { min-width:64px; flex:0 0 auto; padding:5px 4px; } }
     .media-satire-row { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:stretch; margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
     .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
     .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
@@ -4023,6 +4297,221 @@ ${consentBannerAndModalHtml}
         update();
       }
 
+      var SEVEN_DAY_CHART_DATA = ${JSON.stringify(sevenDayClientPayload).replace(/</g, '\\u003c')};
+      var SEVEN_DAY_UI = ${JSON.stringify({
+        dayChangeLabel: sevenDayLabels.dayChangeLabel,
+        dayStartLabel: sevenDayLabels.dayStartLabel,
+      }).replace(/</g, '\\u003c')};
+
+      function initSevenDayMarketCharts() {
+        var section = document.querySelector('[data-market-7day-charts="true"]');
+        if (!section || !Array.isArray(SEVEN_DAY_CHART_DATA) || SEVEN_DAY_CHART_DATA.length === 0) return;
+
+        var filterBtns = Array.prototype.slice.call(section.querySelectorAll('[data-m7-filter]'));
+        var groups = Array.prototype.slice.call(section.querySelectorAll('[data-m7-group]'));
+        var rowBtns = Array.prototype.slice.call(section.querySelectorAll('[data-m7-symbol]'));
+        var symEl = section.querySelector('[data-m7-detail-sym="true"]');
+        var nameEl = section.querySelector('[data-m7-detail-name="true"]');
+        var highEl = section.querySelector('[data-m7-high="true"]');
+        var lowEl = section.querySelector('[data-m7-low="true"]');
+        var avgEl = section.querySelector('[data-m7-avg="true"]');
+        var activeValEl = section.querySelector('[data-m7-active-val="true"]');
+        var activeDateEl = section.querySelector('[data-m7-active-date="true"]');
+        var sevenDeltaEl = section.querySelector('[data-m7-7day-delta="true"]');
+        var dayDeltaEl = section.querySelector('[data-m7-day-delta="true"]');
+        var svgHost = section.querySelector('[data-m7-svg-host="true"]');
+        var dayStrip = section.querySelector('[data-m7-day-strip="true"]');
+
+        var activeFilter = 'all';
+        var activeSymbol = SEVEN_DAY_CHART_DATA[0].symbol;
+        var activeDayIdx = SEVEN_DAY_CHART_DATA[0].points.length - 1;
+
+        function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function dirClass(dir) {
+          return dir === 'up' ? 'delta-up' : dir === 'down' ? 'delta-down' : 'meta-mono';
+        }
+
+        function sparkClass(dir) {
+          return dir === 'up' ? 'mkt-spark-up' : dir === 'down' ? 'mkt-spark-down' : 'mkt-spark-flat';
+        }
+
+        function findSeries(sym) {
+          for (var i = 0; i < SEVEN_DAY_CHART_DATA.length; i++) {
+            if (SEVEN_DAY_CHART_DATA[i].symbol === sym) return SEVEN_DAY_CHART_DATA[i];
+          }
+          return SEVEN_DAY_CHART_DATA[0];
+        }
+
+        function buildSvg(series, dayIdx) {
+          var g = series.geom;
+          var activePt = g.points[dayIdx] || g.points[g.points.length - 1];
+          var grid = '';
+          for (var i = 0; i < g.gridLines.length; i++) {
+            var gl = g.gridLines[i];
+            grid +=
+              '<line x1="' + g.plotLeft + '" y1="' + gl.y + '" x2="' + g.plotRight + '" y2="' + gl.y + '" class="m7-grid-line" />' +
+              '<text x="' + (g.plotRight + 6) + '" y="' + (gl.y + 3.5).toFixed(1) + '" class="m7-axis-y">' + esc(gl.label) + '</text>';
+          }
+          var nodes = '';
+          var xLabels = '';
+          for (var j = 0; j < g.points.length; j++) {
+            var pt = g.points[j];
+            var isAct = j === dayIdx;
+            nodes +=
+              '<g class="m7-day-node' + (isAct ? ' is-active' : '') + '" data-m7-day-node="' + j + '">' +
+              '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="11" fill="transparent" />' +
+              (isAct ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="6.5" fill="currentColor" opacity="0.18" />' : '') +
+              '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + (isAct ? '4.2' : '2.8') + '" fill="' + (isAct ? 'currentColor' : 'var(--paper)') + '" stroke="currentColor" stroke-width="' + (isAct ? '1.6' : '1.8') + '" />' +
+              '</g>';
+            xLabels +=
+              '<text x="' + pt.x + '" y="' + (g.height - 8) + '" text-anchor="middle" class="m7-axis-x' + (isAct ? ' is-active' : '') + '">' + esc(pt.shortDate) + '</text>';
+          }
+          var guide = activePt
+            ? '<line x1="' + activePt.x + '" y1="14" x2="' + activePt.x + '" y2="' + g.baselineY + '" class="m7-guide-line" />'
+            : '';
+          return (
+            '<svg viewBox="0 0 ' + g.width + ' ' + g.height + '" class="m7-detail-svg ' + sparkClass(series.direction) + '" role="img" aria-label="' + esc(series.symbol) + ' 7-day chart">' +
+            grid +
+            '<line x1="' + g.plotLeft + '" y1="' + g.baselineY + '" x2="' + g.plotRight + '" y2="' + g.baselineY + '" class="m7-baseline" />' +
+            guide +
+            '<polygon points="' + g.areaPoints + '" class="mkt-spark-area" />' +
+            '<polyline points="' + g.polylinePoints + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />' +
+            nodes +
+            xLabels +
+            '</svg>'
+          );
+        }
+
+        function render() {
+          var series = findSeries(activeSymbol);
+          if (activeDayIdx < 0 || activeDayIdx >= series.points.length) {
+            activeDayIdx = series.points.length - 1;
+          }
+          var pt = series.points[activeDayIdx];
+
+          if (symEl) symEl.textContent = series.symbol;
+          if (nameEl) nameEl.textContent = series.name;
+          if (highEl) highEl.textContent = series.highStr;
+          if (lowEl) lowEl.textContent = series.lowStr;
+          if (avgEl) avgEl.textContent = series.avgStr;
+          if (activeValEl) activeValEl.textContent = pt.valueStr;
+          if (activeDateEl) activeDateEl.textContent = pt.shortDate;
+          if (sevenDeltaEl) {
+            sevenDeltaEl.className = dirClass(series.direction);
+            sevenDeltaEl.textContent = series.arrow + ' ' + series.sevenDayDeltaStr;
+          }
+          if (dayDeltaEl) {
+            if (pt.dayDeltaStr) {
+              dayDeltaEl.innerHTML =
+                esc(SEVEN_DAY_UI.dayChangeLabel) +
+                ': <span class="' + dirClass(pt.dayDirection) + '">' +
+                esc(pt.dayArrow + ' ' + pt.dayDeltaStr) +
+                '</span>';
+            } else {
+              dayDeltaEl.textContent = SEVEN_DAY_UI.dayStartLabel + ' · ' + pt.shortDate;
+            }
+          }
+          if (svgHost) {
+            svgHost.innerHTML = buildSvg(series, activeDayIdx);
+            var nodeEls = svgHost.querySelectorAll('[data-m7-day-node]');
+            for (var n = 0; n < nodeEls.length; n++) {
+              (function (el) {
+                var idx = parseInt(el.getAttribute('data-m7-day-node') || '0', 10);
+                el.addEventListener('click', function () {
+                  activeDayIdx = idx;
+                  render();
+                });
+                el.addEventListener('mouseenter', function () {
+                  if (activeDayIdx !== idx) {
+                    activeDayIdx = idx;
+                    render();
+                  }
+                });
+              })(nodeEls[n]);
+            }
+          }
+          if (dayStrip) {
+            var btnsHtml = '';
+            for (var d = 0; d < series.points.length; d++) {
+              var dp = series.points[d];
+              var isAct = d === activeDayIdx;
+              btnsHtml +=
+                '<button type="button" class="m7-day-btn' + (isAct ? ' is-active' : '') + '" data-m7-day="' + d + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+                '<span class="m7-day-btn-date">' + esc(dp.shortDate) + '</span>' +
+                '<span class="m7-day-btn-val">' + esc(dp.compactVal) + '</span>' +
+                '</button>';
+            }
+            dayStrip.innerHTML = btnsHtml;
+            var dayBtnEls = dayStrip.querySelectorAll('[data-m7-day]');
+            for (var k = 0; k < dayBtnEls.length; k++) {
+              (function (btn) {
+                var idx = parseInt(btn.getAttribute('data-m7-day') || '0', 10);
+                btn.addEventListener('click', function () {
+                  activeDayIdx = idx;
+                  render();
+                });
+              })(dayBtnEls[k]);
+            }
+          }
+
+          for (var r = 0; r < rowBtns.length; r++) {
+            var isSel = rowBtns[r].getAttribute('data-m7-symbol') === series.symbol;
+            rowBtns[r].classList.toggle('is-selected', isSel);
+            rowBtns[r].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          }
+          for (var gIdx = 0; gIdx < groups.length; gIdx++) {
+            var cat = groups[gIdx].getAttribute('data-m7-group');
+            groups[gIdx].hidden = activeFilter !== 'all' && cat !== activeFilter;
+          }
+          for (var f = 0; f < filterBtns.length; f++) {
+            var isActF = filterBtns[f].getAttribute('data-m7-filter') === activeFilter;
+            filterBtns[f].classList.toggle('is-active', isActF);
+            filterBtns[f].setAttribute('aria-pressed', isActF ? 'true' : 'false');
+          }
+        }
+
+        for (var fIdx = 0; fIdx < filterBtns.length; fIdx++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              activeFilter = btn.getAttribute('data-m7-filter') || 'all';
+              if (activeFilter !== 'all') {
+                var curr = findSeries(activeSymbol);
+                if (curr.category !== activeFilter) {
+                  for (var s = 0; s < SEVEN_DAY_CHART_DATA.length; s++) {
+                    if (SEVEN_DAY_CHART_DATA[s].category === activeFilter) {
+                      activeSymbol = SEVEN_DAY_CHART_DATA[s].symbol;
+                      break;
+                    }
+                  }
+                }
+              }
+              render();
+            });
+          })(filterBtns[fIdx]);
+        }
+
+        for (var rIdx = 0; rIdx < rowBtns.length; rIdx++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var sym = btn.getAttribute('data-m7-symbol');
+              if (sym) {
+                activeSymbol = sym;
+                render();
+              }
+            });
+          })(rowBtns[rIdx]);
+        }
+
+        render();
+      }
+
       function initThailandMap() {
         var drawer = document.querySelector('[data-thailand-map-drawer="true"]');
         if (!drawer || !THAILAND_MAP_DATA || !Array.isArray(THAILAND_MAP_DATA.regions)) return;
@@ -5065,6 +5554,7 @@ ${consentBannerAndModalHtml}
       initFocusReader();
       initReadingPreferences();
       initBahtConverter();
+      initSevenDayMarketCharts();
       initThailandMap();
     })();
   </script>${

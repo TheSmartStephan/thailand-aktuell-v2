@@ -546,6 +546,60 @@
     .mkt-spark-flat { color:var(--muted); }
     .mkt-spark-area { fill:currentColor; opacity:.11; }
     .mkt-trend-foot { display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-section { margin-top:18px; padding-top:14px; border-top:1px solid var(--ink); }
+    .m7-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:12px; }
+    .m7-heading { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin:0; border:0 !important; padding:0 !important; }
+    .m7-sub { margin:3px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
+    .m7-filters { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); padding:2px; gap:2px; }
+    .m7-filter-btn { border:0; background:transparent; color:var(--muted); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:5px 10px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s; }
+    .m7-filter-btn:hover { background:var(--tint); color:var(--ink); }
+    .m7-filter-btn.is-active { background:var(--ink); color:var(--paper); }
+    .m7-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:14px; align-items:stretch; }
+    .m7-detail-card { background:var(--paper); border:1px solid var(--rule); padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+    .m7-detail-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 14px; padding-bottom:10px; border-bottom:1px solid var(--rule); }
+    .m7-detail-meta { min-width:0; }
+    .m7-detail-title { display:flex; align-items:baseline; gap:8px; }
+    .m7-detail-sym { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; color:var(--accent); }
+    .m7-detail-name { font-family:'Source Serif 4',Georgia,serif; font-size:15px; font-weight:700; color:var(--ink); }
+    .m7-detail-kpis { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 8px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-detail-kpis strong { color:var(--ink); font-weight:600; }
+    .m7-detail-readout { text-align:right; flex-shrink:0; }
+    .m7-active-val { font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+    .m7-delta-line { margin-top:3px; display:flex; align-items:center; justify-content:flex-end; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-day-delta-line { margin-top:2px; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .m7-svg-wrap { margin:12px 0; }
+    .m7-detail-svg { display:block; width:100%; height:auto; overflow:visible; }
+    .m7-grid-line { stroke:var(--muted); stroke-opacity:.28; stroke-dasharray:3 3; stroke-width:1; }
+    .m7-baseline { stroke:var(--muted); stroke-opacity:.45; stroke-width:1; }
+    .m7-guide-line { stroke:var(--muted); stroke-opacity:.5; stroke-dasharray:2 2; stroke-width:1; }
+    .m7-axis-y { fill:var(--muted); font-size:10px; font-family:'IBM Plex Mono',monospace; }
+    .m7-axis-x { fill:var(--muted); font-size:10px; font-family:'IBM Plex Mono',monospace; font-weight:500; }
+    .m7-axis-x.is-active { fill:var(--ink); font-weight:700; }
+    .m7-day-node { cursor:pointer; }
+    .m7-day-strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; padding-top:8px; border-top:1px solid var(--rule); }
+    .m7-day-btn { border:1px solid transparent; background:var(--tint); color:var(--ink); padding:5px 3px; text-align:center; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-width:0; transition:background .15s,border-color .15s; }
+    .m7-day-btn:hover { border-color:var(--rule); }
+    .m7-day-btn.is-active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .m7-day-btn-date { font-family:'IBM Plex Mono',monospace; font-size:9.5px; opacity:.82; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-day-btn-val { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-matrix { background:var(--paper); border:1px solid var(--rule); display:flex; flex-direction:column; min-width:0; }
+    .m7-group[hidden] { display:none !important; }
+    .m7-group-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; background:var(--tint); border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+    .m7-group + .m7-group .m7-group-head { border-top:1px solid var(--rule); }
+    .m7-row { width:100%; border:0; border-bottom:1px solid var(--rule); background:transparent; color:var(--ink); padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; cursor:pointer; transition:background .15s; }
+    .m7-row:last-child { border-bottom:0; }
+    .m7-row:hover { background:var(--tint); }
+    .m7-row.is-selected { background:var(--tint); box-shadow:inset 0 -2px 0 var(--accent); }
+    .m7-row-id { display:flex; align-items:baseline; gap:6px; min-width:0; flex:1; }
+    .m7-row-sym { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--ink); flex-shrink:0; }
+    .m7-row.is-selected .m7-row-sym { color:var(--accent); }
+    .m7-row-name { font-family:'Source Serif 4',Georgia,serif; font-size:11.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .m7-mini-svg { flex-shrink:0; display:block; overflow:visible; }
+    .m7-row-nums { text-align:right; flex-shrink:0; width:80px; display:flex; flex-direction:column; align-items:flex-end; }
+    .m7-row-val { font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+    .m7-row-pct { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2; margin-top:2px; white-space:nowrap; }
+    @media (max-width: 980px) { .m7-grid { grid-template-columns:1fr; } }
+    @media (max-width: 600px) { .m7-detail-readout { text-align:left; } .m7-delta-line { justify-content:flex-start; } .m7-day-strip { display:flex; overflow-x:auto; gap:4px; padding-bottom:2px; } .m7-day-btn { min-width:64px; flex:0 0 auto; padding:5px 4px; } }
     .media-satire-row { display:grid; grid-template-columns:2fr 1fr; gap:24px; align-items:stretch; margin-top:24px; padding-top:24px; border-top:1px solid var(--rule); }
     .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
     .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
@@ -1958,6 +2012,268 @@
           <p class="markets-note">Ориентиры Бангкок · 30.12.2026 (SET, BOT, GTA, EPPO)</p>
         </div>
       </div>
+      
+      <section class="m7-section" data-market-7day-charts="true" data-testid="markets-7day-charts" aria-label="Исторические графики за 7 дней">
+        <div class="m7-head">
+          <div>
+            <h4 class="m7-heading">Исторические графики за 7 дней</h4>
+            <p class="m7-sub">24–30 дек. 2026 · Индексы SET и основные валюты по дням</p>
+          </div>
+          <div class="m7-filters no-print" role="group" aria-label="Исторические графики за 7 дней">
+            <button type="button" class="m7-filter-btn is-active" data-m7-filter="all" aria-pressed="true">Все (8)</button>
+            <button type="button" class="m7-filter-btn" data-m7-filter="indices" aria-pressed="false">Индексы SET</button>
+            <button type="button" class="m7-filter-btn" data-m7-filter="currencies" aria-pressed="false">Основные валюты</button>
+          </div>
+        </div>
+
+        <div class="m7-grid">
+          <div class="m7-detail-card" data-testid="m7-detail-card">
+            <div>
+              <div class="m7-detail-top">
+                <div class="m7-detail-meta">
+                  <div class="m7-detail-title">
+                    <span class="m7-detail-sym" data-m7-detail-sym="true">SET</span>
+                    <span class="m7-detail-name" data-m7-detail-name="true">Индекс SET Бангкок</span>
+                  </div>
+                  <div class="m7-detail-kpis">
+                    <span>Макс. 7д: <strong data-m7-high="true">1 487,15</strong></span>
+                    <span aria-hidden="true">·</span>
+                    <span>Мин. 7д: <strong data-m7-low="true">1 459,25</strong></span>
+                    <span aria-hidden="true">·</span>
+                    <span>Средн. 7д: <strong data-m7-avg="true">1 470,99</strong></span>
+                  </div>
+                </div>
+                <div class="m7-detail-readout">
+                  <div class="m7-active-val" data-m7-active-val="true">1 487,15</div>
+                  <div class="m7-delta-line">
+                    <span data-m7-active-date="true">30.12.</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="delta-up" data-m7-7day-delta="true">▲ +27,90 (+1,91 %)</span>
+                  </div>
+                  <div class="m7-day-delta-line" data-m7-day-delta="true">К пред. дню: <span class="delta-up">▲ +2,63 (+0,18 %)</span></div>
+                </div>
+              </div>
+
+              <div class="m7-svg-wrap" data-m7-svg-host="true">
+                <svg viewBox="0 0 540 188" class="m7-detail-svg mkt-spark-up" role="img" aria-label="SET 7-day chart">
+    
+    <line x1="18" y1="33.3" x2="468" y2="33.3" class="m7-grid-line" />
+    <text x="474" y="36.8" class="m7-axis-y">1 487,15</text>
+    <line x1="18" y1="88" x2="468" y2="88" class="m7-grid-line" />
+    <text x="474" y="91.5" class="m7-axis-y">1 473,20</text>
+    <line x1="18" y1="142.7" x2="468" y2="142.7" class="m7-grid-line" />
+    <text x="474" y="146.2" class="m7-axis-y">1 459,25</text>
+    <line x1="18" y1="158" x2="468" y2="158" class="m7-baseline" />
+    <line x1="468" y1="14" x2="468" y2="158" class="m7-guide-line" />
+    <polygon points="18,158 18,142.7 93,122.6 168,109.6 243,109.6 318,115.2 393,43.6 468,33.3 468,158" class="mkt-spark-area" />
+    <polyline points="18,142.7 93,122.6 168,109.6 243,109.6 318,115.2 393,43.6 468,33.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <g class="m7-day-node" data-m7-day-node="0">
+      <circle cx="18" cy="142.7" r="11" fill="transparent" />
+      
+      <circle cx="18" cy="142.7" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node" data-m7-day-node="1">
+      <circle cx="93" cy="122.6" r="11" fill="transparent" />
+      
+      <circle cx="93" cy="122.6" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node" data-m7-day-node="2">
+      <circle cx="168" cy="109.6" r="11" fill="transparent" />
+      
+      <circle cx="168" cy="109.6" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node" data-m7-day-node="3">
+      <circle cx="243" cy="109.6" r="11" fill="transparent" />
+      
+      <circle cx="243" cy="109.6" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node" data-m7-day-node="4">
+      <circle cx="318" cy="115.2" r="11" fill="transparent" />
+      
+      <circle cx="318" cy="115.2" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node" data-m7-day-node="5">
+      <circle cx="393" cy="43.6" r="11" fill="transparent" />
+      
+      <circle cx="393" cy="43.6" r="2.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" />
+    </g><g class="m7-day-node is-active" data-m7-day-node="6">
+      <circle cx="468" cy="33.3" r="11" fill="transparent" />
+      <circle cx="468" cy="33.3" r="6.5" fill="currentColor" opacity="0.16" />
+      <circle cx="468" cy="33.3" r="4.2" fill="currentColor" stroke="currentColor" stroke-width="1.6" />
+    </g>
+    <text x="18" y="180" text-anchor="middle" class="m7-axis-x">24.12.</text><text x="93" y="180" text-anchor="middle" class="m7-axis-x">25.12.</text><text x="168" y="180" text-anchor="middle" class="m7-axis-x">26.12.</text><text x="243" y="180" text-anchor="middle" class="m7-axis-x">27.12.</text><text x="318" y="180" text-anchor="middle" class="m7-axis-x">28.12.</text><text x="393" y="180" text-anchor="middle" class="m7-axis-x">29.12.</text><text x="468" y="180" text-anchor="middle" class="m7-axis-x is-active">30.12.</text>
+  </svg>
+              </div>
+            </div>
+
+            <div class="m7-day-strip" data-m7-day-strip="true">
+              
+              <button type="button" class="m7-day-btn" data-m7-day="0" aria-pressed="false">
+                <span class="m7-day-btn-date">24.12.</span>
+                <span class="m7-day-btn-val">1 459,25</span>
+              </button>
+              <button type="button" class="m7-day-btn" data-m7-day="1" aria-pressed="false">
+                <span class="m7-day-btn-date">25.12.</span>
+                <span class="m7-day-btn-val">1 464,37</span>
+              </button>
+              <button type="button" class="m7-day-btn" data-m7-day="2" aria-pressed="false">
+                <span class="m7-day-btn-date">26.12.</span>
+                <span class="m7-day-btn-val">1 467,69</span>
+              </button>
+              <button type="button" class="m7-day-btn" data-m7-day="3" aria-pressed="false">
+                <span class="m7-day-btn-date">27.12.</span>
+                <span class="m7-day-btn-val">1 467,69</span>
+              </button>
+              <button type="button" class="m7-day-btn" data-m7-day="4" aria-pressed="false">
+                <span class="m7-day-btn-date">28.12.</span>
+                <span class="m7-day-btn-val">1 466,25</span>
+              </button>
+              <button type="button" class="m7-day-btn" data-m7-day="5" aria-pressed="false">
+                <span class="m7-day-btn-date">29.12.</span>
+                <span class="m7-day-btn-val">1 484,52</span>
+              </button>
+              <button type="button" class="m7-day-btn is-active" data-m7-day="6" aria-pressed="true">
+                <span class="m7-day-btn-date">30.12.</span>
+                <span class="m7-day-btn-val">1 487,15</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="m7-matrix" data-m7-matrix="true">
+            
+      <div class="m7-group" data-m7-group="indices">
+        <div class="m7-group-head">
+          <span>Индексы SET Бангкок</span>
+          <span class="meta-mono">За 7 дней</span>
+        </div>
+        
+        <button type="button" class="m7-row is-selected" data-m7-symbol="SET" data-m7-category="indices" data-testid="m7-row-set" aria-pressed="true">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">SET</span>
+            <span class="m7-row-name">Индекс SET Бангкок</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-up" role="img" aria-hidden="true">
+    <polygon points="3,20 3,19 14,16.1 25,14.2 36,14.2 47,15 58,4.5 69,3 69,20" class="mkt-spark-area" />
+    <polyline points="3,19 14,16.1 25,14.2 36,14.2 47,15 58,4.5 69,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="3" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">1 487,15</strong>
+            <span class="m7-row-pct delta-up">▲ +1,91 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="SET50" data-m7-category="indices" data-testid="m7-row-set50" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">SET50</span>
+            <span class="m7-row-name">SET50 Голубые фишки</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-up" role="img" aria-hidden="true">
+    <polygon points="3,20 3,19 14,15.7 25,14 36,14 47,15.1 58,4.8 69,3 69,20" class="mkt-spark-area" />
+    <polyline points="3,19 14,15.7 25,14 36,14 47,15.1 58,4.8 69,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="3" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">1 010,20</strong>
+            <span class="m7-row-pct delta-up">▲ +1,62 %</span>
+          </span>
+        </button>
+      </div>
+            
+      <div class="m7-group" data-m7-group="currencies">
+        <div class="m7-group-head">
+          <span>Основные валюты к бату</span>
+          <span class="meta-mono">За 7 дней</span>
+        </div>
+        
+        <button type="button" class="m7-row" data-m7-symbol="EUR/THB" data-m7-category="currencies" data-testid="m7-row-eur-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">EUR/THB</span>
+            <span class="m7-row-name">Евро / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-down" role="img" aria-hidden="true">
+    <polygon points="3,20 3,11.5 14,10 25,9.2 36,10.2 47,11.7 58,3 69,19 69,20" class="mkt-spark-area" />
+    <polyline points="3,11.5 14,10 25,9.2 36,10.2 47,11.7 58,3 69,19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="19" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">36,05 ฿</strong>
+            <span class="m7-row-pct delta-down">▼ −0,83 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="USD/THB" data-m7-category="currencies" data-testid="m7-row-usd-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">USD/THB</span>
+            <span class="m7-row-name">Доллар США / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-down" role="img" aria-hidden="true">
+    <polygon points="3,20 3,14.1 14,17.2 25,9.8 36,16.5 47,9.8 58,3 69,19 69,20" class="mkt-spark-area" />
+    <polyline points="3,14.1 14,17.2 25,9.8 36,16.5 47,9.8 58,3 69,19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="19" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">33,93 ฿</strong>
+            <span class="m7-row-pct delta-down">▼ −0,24 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="CHF/THB" data-m7-category="currencies" data-testid="m7-row-chf-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">CHF/THB</span>
+            <span class="m7-row-name">Швейцарский франк / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-down" role="img" aria-hidden="true">
+    <polygon points="3,20 3,8.2 14,11.5 25,3 36,8.2 47,3 58,5.8 69,19 69,20" class="mkt-spark-area" />
+    <polyline points="3,8.2 14,11.5 25,3 36,8.2 47,3 58,5.8 69,19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="19" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">39,12 ฿</strong>
+            <span class="m7-row-pct delta-down">▼ −0,58 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="GBP/THB" data-m7-category="currencies" data-testid="m7-row-gbp-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">GBP/THB</span>
+            <span class="m7-row-name">Британский фунт / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-down" role="img" aria-hidden="true">
+    <polygon points="3,20 3,8.6 14,7.3 25,8.6 36,3 47,4.7 58,3.4 69,19 69,20" class="mkt-spark-area" />
+    <polyline points="3,8.6 14,7.3 25,8.6 36,3 47,4.7 58,3.4 69,19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="19" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">43,18 ฿</strong>
+            <span class="m7-row-pct delta-down">▼ −0,55 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="CNY/THB" data-m7-category="currencies" data-testid="m7-row-cny-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">CNY/THB</span>
+            <span class="m7-row-name">Китайский юань / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-flat" role="img" aria-hidden="true">
+    <polygon points="3,20 3,15 14,15 25,11 36,19 47,7 58,3 69,15 69,20" class="mkt-spark-area" />
+    <polyline points="3,15 14,15 25,11 36,19 47,7 58,3 69,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="15" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">5,08 ฿</strong>
+            <span class="m7-row-pct meta-mono">– 0,00 %</span>
+          </span>
+        </button>
+        <button type="button" class="m7-row" data-m7-symbol="RUB/THB" data-m7-category="currencies" data-testid="m7-row-rub-thb" aria-pressed="false">
+          <span class="m7-row-id">
+            <span class="m7-row-sym">RUB/THB</span>
+            <span class="m7-row-name">Российский рубль / бат</span>
+          </span>
+          <svg viewBox="0 0 72 22" width="72" height="22" class="m7-mini-svg mkt-spark-up" role="img" aria-hidden="true">
+    <polygon points="3,20 3,19 14,19 25,3 36,19 47,3 58,3 69,3 69,20" class="mkt-spark-area" />
+    <polyline points="3,19 14,19 25,3 36,19 47,3 58,3 69,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="69" cy="3" r="2.2" fill="currentColor" />
+  </svg>
+          <span class="m7-row-nums">
+            <strong class="m7-row-val">0,42 ฿</strong>
+            <span class="m7-row-pct delta-up">▲ +2,44 %</span>
+          </span>
+        </button>
+      </div>
+          </div>
+        </div>
+      </section>
       
       <div class="mkt-trends" data-testid="markets-archive-trends" data-markets-archive-trends="true">
         <div class="mkt-trends-head">
@@ -7205,6 +7521,218 @@
         update();
       }
 
+      var SEVEN_DAY_CHART_DATA = [{"symbol":"SET","name":"Индекс SET Бангкок","category":"indices","direction":"up","arrow":"▲","highStr":"1 487,15","lowStr":"1 459,25","avgStr":"1 470,99","sevenDayDeltaStr":"+27,90 (+1,91 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,142.7 93,122.6 168,109.6 243,109.6 318,115.2 393,43.6 468,33.3","areaPoints":"18,158 18,142.7 93,122.6 168,109.6 243,109.6 318,115.2 393,43.6 468,33.3 468,158","gridLines":[{"y":33.3,"label":"1 487,15"},{"y":88,"label":"1 473,20"},{"y":142.7,"label":"1 459,25"}],"points":[{"x":18,"y":142.7,"shortDate":"24.12."},{"x":93,"y":122.6,"shortDate":"25.12."},{"x":168,"y":109.6,"shortDate":"26.12."},{"x":243,"y":109.6,"shortDate":"27.12."},{"x":318,"y":115.2,"shortDate":"28.12."},{"x":393,"y":43.6,"shortDate":"29.12."},{"x":468,"y":33.3,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"1 459,25","compactVal":"1 459,25","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"1 464,37","compactVal":"1 464,37","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+5,12 (+0,35 %)"},{"shortDate":"26.12.","valueStr":"1 467,69","compactVal":"1 467,69","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+3,32 (+0,23 %)"},{"shortDate":"27.12.","valueStr":"1 467,69","compactVal":"1 467,69","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 (0,00 %)"},{"shortDate":"28.12.","valueStr":"1 466,25","compactVal":"1 466,25","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−1,44 (−0,10 %)"},{"shortDate":"29.12.","valueStr":"1 484,52","compactVal":"1 484,52","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+18,27 (+1,25 %)"},{"shortDate":"30.12.","valueStr":"1 487,15","compactVal":"1 487,15","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+2,63 (+0,18 %)"}]},{"symbol":"SET50","name":"SET50 Голубые фишки","category":"indices","direction":"up","arrow":"▲","highStr":"1 010,20","lowStr":"994,10","avgStr":"1 000,92","sevenDayDeltaStr":"+16,10 (+1,62 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,142.7 93,120.3 168,108.4 243,108.4 318,115.9 393,45.4 468,33.3","areaPoints":"18,158 18,142.7 93,120.3 168,108.4 243,108.4 318,115.9 393,45.4 468,33.3 468,158","gridLines":[{"y":33.3,"label":"1 010,20"},{"y":88,"label":"1 002,15"},{"y":142.7,"label":"994,10"}],"points":[{"x":18,"y":142.7,"shortDate":"24.12."},{"x":93,"y":120.3,"shortDate":"25.12."},{"x":168,"y":108.4,"shortDate":"26.12."},{"x":243,"y":108.4,"shortDate":"27.12."},{"x":318,"y":115.9,"shortDate":"28.12."},{"x":393,"y":45.4,"shortDate":"29.12."},{"x":468,"y":33.3,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"994,10","compactVal":"994,10","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"997,40","compactVal":"997,40","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+3,30 (+0,33 %)"},{"shortDate":"26.12.","valueStr":"999,15","compactVal":"999,15","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+1,75 (+0,18 %)"},{"shortDate":"27.12.","valueStr":"999,15","compactVal":"999,15","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 (0,00 %)"},{"shortDate":"28.12.","valueStr":"998,04","compactVal":"998,04","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−1,11 (−0,11 %)"},{"shortDate":"29.12.","valueStr":"1 008,42","compactVal":"1 008,42","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+10,38 (+1,04 %)"},{"shortDate":"30.12.","valueStr":"1 010,20","compactVal":"1 010,20","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+1,78 (+0,18 %)"}]},{"symbol":"EUR/THB","name":"Евро / бат","category":"currencies","direction":"down","arrow":"▼","highStr":"36,69 ฿","lowStr":"36,05 ฿","avgStr":"36,38 ฿","sevenDayDeltaStr":"−0,30 ฿ (−0,83 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,91.4 93,81.2 168,76 243,82.9 318,93.1 393,33.3 468,142.7","areaPoints":"18,158 18,91.4 93,81.2 168,76 243,82.9 318,93.1 393,33.3 468,142.7 468,158","gridLines":[{"y":33.3,"label":"36,69 ฿"},{"y":88,"label":"36,37 ฿"},{"y":142.7,"label":"36,05 ฿"}],"points":[{"x":18,"y":91.4,"shortDate":"24.12."},{"x":93,"y":81.2,"shortDate":"25.12."},{"x":168,"y":76,"shortDate":"26.12."},{"x":243,"y":82.9,"shortDate":"27.12."},{"x":318,"y":93.1,"shortDate":"28.12."},{"x":393,"y":33.3,"shortDate":"29.12."},{"x":468,"y":142.7,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"36,35 ฿","compactVal":"36,35","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"36,41 ฿","compactVal":"36,41","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,06 ฿ (+0,17 %)"},{"shortDate":"26.12.","valueStr":"36,44 ฿","compactVal":"36,44","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,03 ฿ (+0,08 %)"},{"shortDate":"27.12.","valueStr":"36,40 ฿","compactVal":"36,40","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,04 ฿ (−0,11 %)"},{"shortDate":"28.12.","valueStr":"36,34 ฿","compactVal":"36,34","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,06 ฿ (−0,16 %)"},{"shortDate":"29.12.","valueStr":"36,69 ฿","compactVal":"36,69","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,35 ฿ (+0,96 %)"},{"shortDate":"30.12.","valueStr":"36,05 ฿","compactVal":"36,05","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,64 ฿ (−1,74 %)"}]},{"symbol":"USD/THB","name":"Доллар США / бат","category":"currencies","direction":"down","arrow":"▼","highStr":"34,19 ฿","lowStr":"33,93 ฿","avgStr":"34,03 ฿","sevenDayDeltaStr":"−0,08 ฿ (−0,24 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,109 93,130.1 168,79.6 243,125.9 318,79.6 393,33.3 468,142.7","areaPoints":"18,158 18,109 93,130.1 168,79.6 243,125.9 318,79.6 393,33.3 468,142.7 468,158","gridLines":[{"y":33.3,"label":"34,19 ฿"},{"y":88,"label":"34,06 ฿"},{"y":142.7,"label":"33,93 ฿"}],"points":[{"x":18,"y":109,"shortDate":"24.12."},{"x":93,"y":130.1,"shortDate":"25.12."},{"x":168,"y":79.6,"shortDate":"26.12."},{"x":243,"y":125.9,"shortDate":"27.12."},{"x":318,"y":79.6,"shortDate":"28.12."},{"x":393,"y":33.3,"shortDate":"29.12."},{"x":468,"y":142.7,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"34,01 ฿","compactVal":"34,01","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"33,96 ฿","compactVal":"33,96","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,05 ฿ (−0,15 %)"},{"shortDate":"26.12.","valueStr":"34,08 ฿","compactVal":"34,08","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,12 ฿ (+0,35 %)"},{"shortDate":"27.12.","valueStr":"33,97 ฿","compactVal":"33,97","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,11 ฿ (−0,32 %)"},{"shortDate":"28.12.","valueStr":"34,08 ฿","compactVal":"34,08","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,11 ฿ (+0,32 %)"},{"shortDate":"29.12.","valueStr":"34,19 ฿","compactVal":"34,19","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,11 ฿ (+0,32 %)"},{"shortDate":"30.12.","valueStr":"33,93 ฿","compactVal":"33,93","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,26 ฿ (−0,76 %)"}]},{"symbol":"CHF/THB","name":"Швейцарский франк / бат","category":"currencies","direction":"down","arrow":"▼","highStr":"39,46 ฿","lowStr":"39,12 ฿","avgStr":"39,35 ฿","sevenDayDeltaStr":"−0,23 ฿ (−0,58 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,68.7 93,91.2 168,33.3 243,68.7 318,33.3 393,52.6 468,142.7","areaPoints":"18,158 18,68.7 93,91.2 168,33.3 243,68.7 318,33.3 393,52.6 468,142.7 468,158","gridLines":[{"y":33.3,"label":"39,46 ฿"},{"y":88,"label":"39,29 ฿"},{"y":142.7,"label":"39,12 ฿"}],"points":[{"x":18,"y":68.7,"shortDate":"24.12."},{"x":93,"y":91.2,"shortDate":"25.12."},{"x":168,"y":33.3,"shortDate":"26.12."},{"x":243,"y":68.7,"shortDate":"27.12."},{"x":318,"y":33.3,"shortDate":"28.12."},{"x":393,"y":52.6,"shortDate":"29.12."},{"x":468,"y":142.7,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"39,35 ฿","compactVal":"39,35","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"39,28 ฿","compactVal":"39,28","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,07 ฿ (−0,18 %)"},{"shortDate":"26.12.","valueStr":"39,46 ฿","compactVal":"39,46","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,18 ฿ (+0,46 %)"},{"shortDate":"27.12.","valueStr":"39,35 ฿","compactVal":"39,35","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,11 ฿ (−0,28 %)"},{"shortDate":"28.12.","valueStr":"39,46 ฿","compactVal":"39,46","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,11 ฿ (+0,28 %)"},{"shortDate":"29.12.","valueStr":"39,40 ฿","compactVal":"39,40","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,06 ฿ (−0,15 %)"},{"shortDate":"30.12.","valueStr":"39,12 ฿","compactVal":"39,12","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,28 ฿ (−0,71 %)"}]},{"symbol":"GBP/THB","name":"Британский фунт / бат","category":"currencies","direction":"down","arrow":"▼","highStr":"43,55 ฿","lowStr":"43,18 ฿","avgStr":"43,44 ฿","sevenDayDeltaStr":"−0,24 ฿ (−0,55 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,71.7 93,62.9 168,71.7 243,33.3 318,45.1 393,36.3 468,142.7","areaPoints":"18,158 18,71.7 93,62.9 168,71.7 243,33.3 318,45.1 393,36.3 468,142.7 468,158","gridLines":[{"y":33.3,"label":"43,55 ฿"},{"y":88,"label":"43,36 ฿"},{"y":142.7,"label":"43,18 ฿"}],"points":[{"x":18,"y":71.7,"shortDate":"24.12."},{"x":93,"y":62.9,"shortDate":"25.12."},{"x":168,"y":71.7,"shortDate":"26.12."},{"x":243,"y":33.3,"shortDate":"27.12."},{"x":318,"y":45.1,"shortDate":"28.12."},{"x":393,"y":36.3,"shortDate":"29.12."},{"x":468,"y":142.7,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"43,42 ฿","compactVal":"43,42","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"43,45 ฿","compactVal":"43,45","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,03 ฿ (+0,07 %)"},{"shortDate":"26.12.","valueStr":"43,42 ฿","compactVal":"43,42","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,03 ฿ (−0,07 %)"},{"shortDate":"27.12.","valueStr":"43,55 ฿","compactVal":"43,55","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,13 ฿ (+0,30 %)"},{"shortDate":"28.12.","valueStr":"43,51 ฿","compactVal":"43,51","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,04 ฿ (−0,09 %)"},{"shortDate":"29.12.","valueStr":"43,54 ฿","compactVal":"43,54","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,03 ฿ (+0,07 %)"},{"shortDate":"30.12.","valueStr":"43,18 ฿","compactVal":"43,18","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,36 ฿ (−0,83 %)"}]},{"symbol":"CNY/THB","name":"Китайский юань / бат","category":"currencies","direction":"flat","arrow":"–","highStr":"5,11 ฿","lowStr":"5,07 ฿","avgStr":"5,09 ฿","sevenDayDeltaStr":"0,00 ฿ (0,00 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,115.3 93,115.3 168,88 243,142.7 318,60.7 393,33.3 468,115.3","areaPoints":"18,158 18,115.3 93,115.3 168,88 243,142.7 318,60.7 393,33.3 468,115.3 468,158","gridLines":[{"y":33.3,"label":"5,11 ฿"},{"y":88,"label":"5,09 ฿"},{"y":142.7,"label":"5,07 ฿"}],"points":[{"x":18,"y":115.3,"shortDate":"24.12."},{"x":93,"y":115.3,"shortDate":"25.12."},{"x":168,"y":88,"shortDate":"26.12."},{"x":243,"y":142.7,"shortDate":"27.12."},{"x":318,"y":60.7,"shortDate":"28.12."},{"x":393,"y":33.3,"shortDate":"29.12."},{"x":468,"y":115.3,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"5,08 ฿","compactVal":"5,08","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"5,08 ฿","compactVal":"5,08","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 ฿ (0,00 %)"},{"shortDate":"26.12.","valueStr":"5,09 ฿","compactVal":"5,09","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,01 ฿ (+0,20 %)"},{"shortDate":"27.12.","valueStr":"5,07 ฿","compactVal":"5,07","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,02 ฿ (−0,39 %)"},{"shortDate":"28.12.","valueStr":"5,10 ฿","compactVal":"5,10","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,03 ฿ (+0,59 %)"},{"shortDate":"29.12.","valueStr":"5,11 ฿","compactVal":"5,11","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,01 ฿ (+0,20 %)"},{"shortDate":"30.12.","valueStr":"5,08 ฿","compactVal":"5,08","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,03 ฿ (−0,59 %)"}]},{"symbol":"RUB/THB","name":"Российский рубль / бат","category":"currencies","direction":"up","arrow":"▲","highStr":"0,42 ฿","lowStr":"0,41 ฿","avgStr":"0,42 ฿","sevenDayDeltaStr":"+0,01 ฿ (+2,44 %)","geom":{"width":540,"height":188,"baselineY":158,"plotLeft":18,"plotRight":468,"polylinePoints":"18,142.7 93,142.7 168,33.3 243,142.7 318,33.3 393,33.3 468,33.3","areaPoints":"18,158 18,142.7 93,142.7 168,33.3 243,142.7 318,33.3 393,33.3 468,33.3 468,158","gridLines":[{"y":33.3,"label":"0,42 ฿"},{"y":88,"label":"0,42 ฿"},{"y":142.7,"label":"0,41 ฿"}],"points":[{"x":18,"y":142.7,"shortDate":"24.12."},{"x":93,"y":142.7,"shortDate":"25.12."},{"x":168,"y":33.3,"shortDate":"26.12."},{"x":243,"y":142.7,"shortDate":"27.12."},{"x":318,"y":33.3,"shortDate":"28.12."},{"x":393,"y":33.3,"shortDate":"29.12."},{"x":468,"y":33.3,"shortDate":"30.12."}]},"points":[{"shortDate":"24.12.","valueStr":"0,41 ฿","compactVal":"0,41","dayDirection":"flat","dayArrow":"–","dayDeltaStr":null},{"shortDate":"25.12.","valueStr":"0,41 ฿","compactVal":"0,41","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 ฿ (0,00 %)"},{"shortDate":"26.12.","valueStr":"0,42 ฿","compactVal":"0,42","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,01 ฿ (+2,44 %)"},{"shortDate":"27.12.","valueStr":"0,41 ฿","compactVal":"0,41","dayDirection":"down","dayArrow":"▼","dayDeltaStr":"−0,01 ฿ (−2,38 %)"},{"shortDate":"28.12.","valueStr":"0,42 ฿","compactVal":"0,42","dayDirection":"up","dayArrow":"▲","dayDeltaStr":"+0,01 ฿ (+2,44 %)"},{"shortDate":"29.12.","valueStr":"0,42 ฿","compactVal":"0,42","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 ฿ (0,00 %)"},{"shortDate":"30.12.","valueStr":"0,42 ฿","compactVal":"0,42","dayDirection":"flat","dayArrow":"–","dayDeltaStr":"0,00 ฿ (0,00 %)"}]}];
+      var SEVEN_DAY_UI = {"dayChangeLabel":"К пред. дню","dayStartLabel":"Начало"};
+
+      function initSevenDayMarketCharts() {
+        var section = document.querySelector('[data-market-7day-charts="true"]');
+        if (!section || !Array.isArray(SEVEN_DAY_CHART_DATA) || SEVEN_DAY_CHART_DATA.length === 0) return;
+
+        var filterBtns = Array.prototype.slice.call(section.querySelectorAll('[data-m7-filter]'));
+        var groups = Array.prototype.slice.call(section.querySelectorAll('[data-m7-group]'));
+        var rowBtns = Array.prototype.slice.call(section.querySelectorAll('[data-m7-symbol]'));
+        var symEl = section.querySelector('[data-m7-detail-sym="true"]');
+        var nameEl = section.querySelector('[data-m7-detail-name="true"]');
+        var highEl = section.querySelector('[data-m7-high="true"]');
+        var lowEl = section.querySelector('[data-m7-low="true"]');
+        var avgEl = section.querySelector('[data-m7-avg="true"]');
+        var activeValEl = section.querySelector('[data-m7-active-val="true"]');
+        var activeDateEl = section.querySelector('[data-m7-active-date="true"]');
+        var sevenDeltaEl = section.querySelector('[data-m7-7day-delta="true"]');
+        var dayDeltaEl = section.querySelector('[data-m7-day-delta="true"]');
+        var svgHost = section.querySelector('[data-m7-svg-host="true"]');
+        var dayStrip = section.querySelector('[data-m7-day-strip="true"]');
+
+        var activeFilter = 'all';
+        var activeSymbol = SEVEN_DAY_CHART_DATA[0].symbol;
+        var activeDayIdx = SEVEN_DAY_CHART_DATA[0].points.length - 1;
+
+        function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function dirClass(dir) {
+          return dir === 'up' ? 'delta-up' : dir === 'down' ? 'delta-down' : 'meta-mono';
+        }
+
+        function sparkClass(dir) {
+          return dir === 'up' ? 'mkt-spark-up' : dir === 'down' ? 'mkt-spark-down' : 'mkt-spark-flat';
+        }
+
+        function findSeries(sym) {
+          for (var i = 0; i < SEVEN_DAY_CHART_DATA.length; i++) {
+            if (SEVEN_DAY_CHART_DATA[i].symbol === sym) return SEVEN_DAY_CHART_DATA[i];
+          }
+          return SEVEN_DAY_CHART_DATA[0];
+        }
+
+        function buildSvg(series, dayIdx) {
+          var g = series.geom;
+          var activePt = g.points[dayIdx] || g.points[g.points.length - 1];
+          var grid = '';
+          for (var i = 0; i < g.gridLines.length; i++) {
+            var gl = g.gridLines[i];
+            grid +=
+              '<line x1="' + g.plotLeft + '" y1="' + gl.y + '" x2="' + g.plotRight + '" y2="' + gl.y + '" class="m7-grid-line" />' +
+              '<text x="' + (g.plotRight + 6) + '" y="' + (gl.y + 3.5).toFixed(1) + '" class="m7-axis-y">' + esc(gl.label) + '</text>';
+          }
+          var nodes = '';
+          var xLabels = '';
+          for (var j = 0; j < g.points.length; j++) {
+            var pt = g.points[j];
+            var isAct = j === dayIdx;
+            nodes +=
+              '<g class="m7-day-node' + (isAct ? ' is-active' : '') + '" data-m7-day-node="' + j + '">' +
+              '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="11" fill="transparent" />' +
+              (isAct ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="6.5" fill="currentColor" opacity="0.18" />' : '') +
+              '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + (isAct ? '4.2' : '2.8') + '" fill="' + (isAct ? 'currentColor' : 'var(--paper)') + '" stroke="currentColor" stroke-width="' + (isAct ? '1.6' : '1.8') + '" />' +
+              '</g>';
+            xLabels +=
+              '<text x="' + pt.x + '" y="' + (g.height - 8) + '" text-anchor="middle" class="m7-axis-x' + (isAct ? ' is-active' : '') + '">' + esc(pt.shortDate) + '</text>';
+          }
+          var guide = activePt
+            ? '<line x1="' + activePt.x + '" y1="14" x2="' + activePt.x + '" y2="' + g.baselineY + '" class="m7-guide-line" />'
+            : '';
+          return (
+            '<svg viewBox="0 0 ' + g.width + ' ' + g.height + '" class="m7-detail-svg ' + sparkClass(series.direction) + '" role="img" aria-label="' + esc(series.symbol) + ' 7-day chart">' +
+            grid +
+            '<line x1="' + g.plotLeft + '" y1="' + g.baselineY + '" x2="' + g.plotRight + '" y2="' + g.baselineY + '" class="m7-baseline" />' +
+            guide +
+            '<polygon points="' + g.areaPoints + '" class="mkt-spark-area" />' +
+            '<polyline points="' + g.polylinePoints + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />' +
+            nodes +
+            xLabels +
+            '</svg>'
+          );
+        }
+
+        function render() {
+          var series = findSeries(activeSymbol);
+          if (activeDayIdx < 0 || activeDayIdx >= series.points.length) {
+            activeDayIdx = series.points.length - 1;
+          }
+          var pt = series.points[activeDayIdx];
+
+          if (symEl) symEl.textContent = series.symbol;
+          if (nameEl) nameEl.textContent = series.name;
+          if (highEl) highEl.textContent = series.highStr;
+          if (lowEl) lowEl.textContent = series.lowStr;
+          if (avgEl) avgEl.textContent = series.avgStr;
+          if (activeValEl) activeValEl.textContent = pt.valueStr;
+          if (activeDateEl) activeDateEl.textContent = pt.shortDate;
+          if (sevenDeltaEl) {
+            sevenDeltaEl.className = dirClass(series.direction);
+            sevenDeltaEl.textContent = series.arrow + ' ' + series.sevenDayDeltaStr;
+          }
+          if (dayDeltaEl) {
+            if (pt.dayDeltaStr) {
+              dayDeltaEl.innerHTML =
+                esc(SEVEN_DAY_UI.dayChangeLabel) +
+                ': <span class="' + dirClass(pt.dayDirection) + '">' +
+                esc(pt.dayArrow + ' ' + pt.dayDeltaStr) +
+                '</span>';
+            } else {
+              dayDeltaEl.textContent = SEVEN_DAY_UI.dayStartLabel + ' · ' + pt.shortDate;
+            }
+          }
+          if (svgHost) {
+            svgHost.innerHTML = buildSvg(series, activeDayIdx);
+            var nodeEls = svgHost.querySelectorAll('[data-m7-day-node]');
+            for (var n = 0; n < nodeEls.length; n++) {
+              (function (el) {
+                var idx = parseInt(el.getAttribute('data-m7-day-node') || '0', 10);
+                el.addEventListener('click', function () {
+                  activeDayIdx = idx;
+                  render();
+                });
+                el.addEventListener('mouseenter', function () {
+                  if (activeDayIdx !== idx) {
+                    activeDayIdx = idx;
+                    render();
+                  }
+                });
+              })(nodeEls[n]);
+            }
+          }
+          if (dayStrip) {
+            var btnsHtml = '';
+            for (var d = 0; d < series.points.length; d++) {
+              var dp = series.points[d];
+              var isAct = d === activeDayIdx;
+              btnsHtml +=
+                '<button type="button" class="m7-day-btn' + (isAct ? ' is-active' : '') + '" data-m7-day="' + d + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+                '<span class="m7-day-btn-date">' + esc(dp.shortDate) + '</span>' +
+                '<span class="m7-day-btn-val">' + esc(dp.compactVal) + '</span>' +
+                '</button>';
+            }
+            dayStrip.innerHTML = btnsHtml;
+            var dayBtnEls = dayStrip.querySelectorAll('[data-m7-day]');
+            for (var k = 0; k < dayBtnEls.length; k++) {
+              (function (btn) {
+                var idx = parseInt(btn.getAttribute('data-m7-day') || '0', 10);
+                btn.addEventListener('click', function () {
+                  activeDayIdx = idx;
+                  render();
+                });
+              })(dayBtnEls[k]);
+            }
+          }
+
+          for (var r = 0; r < rowBtns.length; r++) {
+            var isSel = rowBtns[r].getAttribute('data-m7-symbol') === series.symbol;
+            rowBtns[r].classList.toggle('is-selected', isSel);
+            rowBtns[r].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          }
+          for (var gIdx = 0; gIdx < groups.length; gIdx++) {
+            var cat = groups[gIdx].getAttribute('data-m7-group');
+            groups[gIdx].hidden = activeFilter !== 'all' && cat !== activeFilter;
+          }
+          for (var f = 0; f < filterBtns.length; f++) {
+            var isActF = filterBtns[f].getAttribute('data-m7-filter') === activeFilter;
+            filterBtns[f].classList.toggle('is-active', isActF);
+            filterBtns[f].setAttribute('aria-pressed', isActF ? 'true' : 'false');
+          }
+        }
+
+        for (var fIdx = 0; fIdx < filterBtns.length; fIdx++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              activeFilter = btn.getAttribute('data-m7-filter') || 'all';
+              if (activeFilter !== 'all') {
+                var curr = findSeries(activeSymbol);
+                if (curr.category !== activeFilter) {
+                  for (var s = 0; s < SEVEN_DAY_CHART_DATA.length; s++) {
+                    if (SEVEN_DAY_CHART_DATA[s].category === activeFilter) {
+                      activeSymbol = SEVEN_DAY_CHART_DATA[s].symbol;
+                      break;
+                    }
+                  }
+                }
+              }
+              render();
+            });
+          })(filterBtns[fIdx]);
+        }
+
+        for (var rIdx = 0; rIdx < rowBtns.length; rIdx++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var sym = btn.getAttribute('data-m7-symbol');
+              if (sym) {
+                activeSymbol = sym;
+                render();
+              }
+            });
+          })(rowBtns[rIdx]);
+        }
+
+        render();
+      }
+
       function initThailandMap() {
         var drawer = document.querySelector('[data-thailand-map-drawer="true"]');
         if (!drawer || !THAILAND_MAP_DATA || !Array.isArray(THAILAND_MAP_DATA.regions)) return;
@@ -8247,6 +8775,7 @@
       initFocusReader();
       initReadingPreferences();
       initBahtConverter();
+      initSevenDayMarketCharts();
       initThailandMap();
     })();
   </script>
