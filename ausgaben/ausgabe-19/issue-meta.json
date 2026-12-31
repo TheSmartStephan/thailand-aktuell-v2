@@ -1,0 +1,525 @@
+{
+  "issueNumber": 19,
+  "slug": "ausgabe-19",
+  "isoDate": "2026-12-31",
+  "dateLine": "Donnerstag, 31. Dezember 2026",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 19 · Donnerstag, 31. Dezember 2026",
+  "leadHeadline": "Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt",
+  "photoCount": 29,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es",
+    "it"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 19",
+      "dateLine": "Donnerstag, 31. Dezember 2026",
+      "leadHeadline": "Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt",
+          "Countdown 2027 im ganzen Land: Längere Öffnungszeiten bis zum Morgengrauen und gratis in alle Nationalmuseen",
+          "Zweite Bahnbrücke über den Mekong: Thailand, Laos und China treiben den Schienenkorridor Nong Khai–Vientiane voran",
+          "61 Gleisklammern für Drogen gestohlen, US-Druck auf Scam-Netze – und Gold stürzt zum Börsen-Jahresschluss ab",
+          "Erst dunstig-warmer Silvesterabend, dann der Kälte-Hammer: TMD kündigt ab 2. Januar bis zu vier Grad Temperatursturz an"
+        ],
+        "bangkok": [
+          "Roter Smog-Alarm am Silvestermorgen: Alle 50 Bezirke Bangkoks über PM2,5-Grenzwert – Pathum Wan klettert auf 75,3 µg/m³",
+          "Nachtschicht auf Schienen und Rädern: BTS, MRT, Red Line, Airport Rail Link und 74 BMTA-Buslinien fahren bis nach 2 Uhr",
+          "Vier Mega-Bühnen für eine Metropole: CentralwOrld, ICONSIAM auf CNN, One-Bangkok-Premiere mit TEN und 1.000 Drohnen am Wat Arun",
+          "Zwischen Phra Sumen Fort und Song Wat Road: Wie Bangkoks Altstadt den Titel „World’s Best City 2026“ stilvoll feiert",
+          "Großrazzien gegen ausländische Scam-Syndikate und weiträumige Sperrungen rund um Ratchaprasong zum Jahreswechsel"
+        ],
+        "pattaya": [
+          "Großes Finale für „Pattaya Countdown 2027“: Eigener Feuerwerks-Ponton vor dem Strand und Star-Aufgebot bis Mitternacht",
+          "Bis zu 600 Streetfood-Stände säumen die Beach Road – doch für wilde Händler und private Drohnen gilt heute striktes Verbot",
+          "Bester Beifahrer an der Ostküste: Pattayas kleiner „Kleinkind-Navigator“ im Bolt-Taxi erobert die sozialen Netzwerke",
+          "Über 300 Polizisten und Einsatzkräfte im Silvester-Einsatz: Strenge Präsenz an Walking Street, South Pier und Beach Road",
+          "Postkarten-Silvester an der Ostküste: Trockene 32 Grad Sonne und spiegelglatte See für alle Koh-Larn-Fähren"
+        ],
+        "koh-samui": [
+          "Tödlicher Motorrad-Zusammenstoß in Bo Phut überschattet den Silvester-Ansturm auf Koh Samui",
+          "Nach Doppeldecker-Bus-Schreck in Surat Thani: Über ein Dutzend Verletzte lösen scharfe Kontrollen auf der Samui-Zubringerroute aus",
+          "Vollbelegung am Chaweng Beach: ARKbar, Club Seen und Strandresorts melden ausverkaufte Countdown-Partys zum Jahreswechsel",
+          "Smaragdgrüne Rückkehr: Nationalpark Mu Ko Ang Thong wieder für Ausflügler offen – und Samui plant den 12-Milliarden-Kreuzfahrtterminal",
+          "Rechtzeitig zu Mitternacht beruhigt sich der Golf: 1 bis 1,5 Meter Dünung heute – aber ab 2. Januar wieder lokale Schauer im Blick"
+        ],
+        "koh-chang": [
+          "Nur drei von fünf Fähren im Einsatz: 1,5 Kilometer Blechschlange am Pier Ao Thammachat – Polizei schickt Drängler ans Ende zurück",
+          "Über 90 Prozent Auslastung auf Koh Chang: Europäer entdecken den Dreiklang aus Koh Chang, Koh Mak und Koh Kood",
+          "Rekord-Andrang am Laem Sok Pier: Bis zu 3.000 Passagiere täglich strömen auf ausgebuchten Katamaranen nach Koh Kood und Koh Mak",
+          "Hafenamt Trat zieht Sicherheits-Kontrollen an: Pflicht-Check für Schwimmwesten, Passagierlisten und pünktliche Transfer-Puffer",
+          "Trockene 31 Grad und spiegelglatte Westbuchten: Koh Chang belohnt geduldige Urlauber mit perfektem Silvester-Strandwetter"
+        ],
+        "phuket": [
+          "Gestrichener Mahan-Air-Flug löst diplomatisches Tauziehen zwischen USA, Iran und Thailand rund um Phuket aus",
+          "Inselweiter Countdown 2027: Sino-portugiesischer Glanz in Phukets Altstadt und „Golden Light & Sound“ am Bangla Square",
+          "Widersprüchliche Unfall-Bilanzen auf Phuket: Provinz-Komitee meldet null Vorfälle, während MCOT verletzte Rollerfahrer in Patong zeigt",
+          "Nach früheren Club-Bränden in Patong: Prüfer kontrollieren Notausgänge, Elektrik und Pyrotechnik in Phukets Ausgehmeilen",
+          "Agoda-Spitzenreiter im Tropenglück: Phuket startet mit 32 Grad, ruhiger Andamanensee und Rekordnachfrage ins Jahr 2027"
+        ],
+        "chiang-mai": [
+          "250.000 Gäste, 96 Prozent Auslastung und zwei Milliarden Baht: Chiang Mai erlebt einen rauschenden Silvester-Boom",
+          "Schwere Reisebusse von Berggipfeln verbannt: Nationalparkamt setzt an Doi Inthanon und Doi Suthep auf lokale Songthaews",
+          "Ein-Milliarden-Baht-Betrüger in Chiang Mai geschnappt: Flüchtiger Chinese lebte mit Vanuatu-Pass im Norden untergetaucht",
+          "Lautlos durch die Kulturstadt: Neue 15,8 Kilometer lange Elektro-Tram „Chiang Mai Tram by Lannatique“ startet in die Ferienwoche",
+          "Frische 17 Grad am Morgen, 6 Grad auf den Gipfeln – und ab 2. Januar drückt die nächste Kältewelle noch einmal vier Grad nach unten"
+        ],
+        "isaan": [
+          "Isan Poll 2026 der Universität Khon Kaen: Premier Anutin ist „Politiker des Jahres“ – und Weltstar „Lisa“ bleibt der größte Stolz der Region",
+          "Spardisziplin der Extraklasse: Familienvater in Korat knackt sein riesiges Paul-Frank-Sparschwein – und zählt über 1,22 Millionen Baht",
+          "Virales KI-Fake-Video vom M6-Stau entlarvt – während Korat an vier freien Bühnen feiert und von „The Mall“ bald Abschied nimmt",
+          "Festnahme am Mekong-Korridor: Grenzpolizei fasst chinesischen Dreifachmord-Verdächtigen in Nong Khai",
+          "Erst 32 Grad Silvester-Sonne, dann minus vier Grad Temperatursturz: Isaan wappnet sich für den Kälte-Hammer ab 2. Januar"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 19",
+      "dateLine": "วันพฤหัสบดีที่ 31 ธันวาคม 2026",
+      "leadHeadline": "สรุป 2 วัน “7 วันอันตราย” เกิดอุบัติเหตุ 341 ครั้ง เสียชีวิต 60 ราย — ลดลงจากปีก่อน แต่มอเตอร์ไซค์ยังครองแชมป์เสี่ยงสูง",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "สรุป 2 วัน “7 วันอันตราย” เกิดอุบัติเหตุ 341 ครั้ง เสียชีวิต 60 ราย — ลดลงจากปีก่อน แต่มอเตอร์ไซค์ยังครองแชมป์เสี่ยงสูง",
+          "ฉลองข้ามปีได้ถึงรุ่งสาง — พร้อมข่าวดีกรมศิลปากรเปิดเข้าพิพิธภัณฑ์และอุทยานประวัติศาสตร์ทั่วไทยฟรี 2 วันเต็ม",
+          "ไทย-ลาว-จีน เร่งเครื่องแผนสะพานรถไฟข้ามแม่น้ำโขงแห่งที่ 2 หนองคาย–เวียงจันทน์ ทลายคอขวดรางเดี่ยว",
+          "รวบโจรขโมยหมุดยึดรางรถไฟ 61 ตัวที่ฉะเชิงเทราแลกเงินซื้อยา — ด้านทองคำไทยร่วงแรง 3.66% ส่งท้ายปี",
+          "ส่งท้ายปีอุ่นมีฝุ่นหมอกบาง ก่อนมวลอากาศเย็นรอบใหม่จากจีนดันอุณหภูมิลดฮวบ 2–4 องศาเริ่ม 2 มกราคม"
+        ],
+        "bangkok": [
+          "เช้าส่งท้ายปีใต้ฝุ่นสีเทา: PM2.5 เกินมาตรฐานครบทั้ง 50 เขต กทม. ปทุมวันพุ่งโซนสีแดง 75.3 มคก./ลบ.ม.",
+          "BTS–MRT–สายสีแดง–แอร์พอร์ตลิงก์ ขยายเวลาวิ่งเลยตี 2 รถไฟฟ้าขบวนสุดท้ายออกจากสยาม 02:45 น.",
+          "4 มหาเวทีเคานต์ดาวน์สะเทือนกรุง: เซ็นทรัลเวิลด์ ไอคอนสยามออก CNN เปิดตัว One Bangkok และโดรน 1,000 ลำวัดอรุณฯ",
+          "ย่านรัตนโกสินทร์ยามค่ำและถนนทรงวาดคึกคัก รับมงกุฎ “เมืองที่ดีที่สุดในโลก 2026” ของกรุงเทพฯ",
+          "ตำรวจบุกทลายรังสแกมเมอร์ต่างชาติในกรุง พร้อมปิดถนนรอบราชประสงค์-ปทุมวัน-เจริญนครตั้งแต่บ่าย"
+        ],
+        "pattaya": [
+          "โค้งสุดท้าย Pattaya Countdown 2027: แพพลุกลางอ่าว ทัพศิลปิน YOUNGOHM–F.HERO–NuNew และเวทีหาดเกาะล้าน",
+          "400–600 ร้านสตรีตฟู้ดชุมชนเรียงรายริมหาดพัทยา เมืองสั่งกวาดล้างหาบเร่เถื่อนและห้ามบินโดรนส่วนตัวเด็ดขาด",
+          "โคไพลอตจิ๋วแห่งพัทยา: คลิปไวรัล “หนูน้อยบอกทาง” บนรถ Bolt เรียกทั้งรอยยิ้มและเสียงถกเรื่องคาร์ซีต",
+          "ระดมกำลังกว่า 300 นายคุมเข้มวอล์กกิ้งสตรีต แหลมบาลีฮาย และจอมเทียน ควบคู่ตรวจใบอนุญาตสถานบันเทิง",
+          "แดดสวยฟ้าใส 32°C คลื่นอ่าวพัทยาต่ำกว่า 1 เมตร เรือข้ามเกาะล้านวิ่งฉลุยรับคืนส่งท้ายปี"
+        ],
+        "koh-samui": [
+          "สลดบ่อผุด: จักรยานยนต์ชนประสานงาดับ 2 ศพ ชายไทยวัย 31 ปีและนักท่องเที่ยวแคนาดา — ตำรวจคุมเข้มหมวกกันน็อกทั่วเกาะ",
+          "รถทัวร์สองชั้นมุ่งหน้าสมุยพลิกคว่ำไถลไกล 50 เมตรที่สุราษฎร์ฯ นักท่องเที่ยวเจ็บกว่าสิบราย สั่งตรวจเบรกสาย 41 เข้ม",
+          "หาดเฉวงเต็มพิกัด! ปาร์ตี้ ARKbar และ Club Seen ขายบัตรเกลี้ยง ดันยอดจองโรงแรมสมุยพุ่งเกือบ 100%",
+          "อุทยานฯ หมู่เกาะอ่างทองเปิดรับนักท่องเที่ยวอีกครั้ง ขณะที่สมุยเดินหน้าแผนท่าเรือสำราญ 1.217 หมื่นล้านบาท",
+          "คลื่นอ่าวไทยสงบลงเหลือ 1–1.5 เมตร ทันคืนพลุฟ้าโปร่ง 30°C ก่อนเฝ้าระวังฝนประปรายรอบใหม่ 2 มกราคม"
+        ],
+        "koh-chang": [
+          "คิวรถลงเฟอร์รีอ่าวธรรมชาติยาวเหยียด 1.5 กม. หลังเรือ 2 ใน 5 ลำซ่อมบำรุง — ตำรวจตราดไล่พวกแซงคิวกลับท้ายแถว",
+          "ยอดจองที่พักเกาะช้างพุ่งทะลุ 90% นักท่องเที่ยวยุโรปฮิตเทรนด์เที่ยวควบ 3 เกาะ ช้าง–หมาก–กูด",
+          "ท่าเรือแหลมศอกรับคลื่นนักเดินทางวันละ 2,000–3,000 คน คาตามารันมุ่งหน้าเกาะกูด–เกาะหมากเต็มทุกเที่ยว",
+          "เจ้าท่าตราดคุมเข้มบัญชีผู้โดยสาร-เสื้อชูชีพทุกท่าเรือ เตือนนักเดินทางเผื่อเวลาต่อเครื่องบินอย่างน้อย 2 ชั่วโมง",
+          "แดดสวย 31°C และอ่าวตะวันตกสงบนิ่ง มอบรางวัลสุดคุ้มให้ผู้มาเยือนเกาะช้างในคืนข้ามปี"
+        ],
+        "phuket": [
+          "เครื่องบิน Mahan Air ถูกสั่งงดบินที่ภูเก็ต ผู้โดยสารเกือบ 300 คนตกค้าง จุดชนวนดราม่าการทูต สหรัฐฯ–อิหร่าน–ไทย",
+          "จากแยกชาร์เตอร์เมืองเก่าสู่บางลาสแควร์ป่าตอง: ภูเก็ตจุดพลุเคานต์ดาวน์พร้อมกัน 5 โซนทั่วเกาะ",
+          "สถิติเป็นศูนย์หรือยังเจ็บจริง? ตัวเลข “7 วันอันตราย” ภูเก็ตขัดแย้งสื่อจุดประเด็นหมวกกันน็อกและขับเร็ว",
+          "คุมเข้มหลังเหตุเพลิงไหม้: ลุยตรวจทางหนีไฟผับบาร์ป่าตอง กะตะ กะรน สั่งห้ามจุดพลุในอาคารเด็ดขาด",
+          "ภูเก็ตครองแชมป์จุดหมายค้นหาปีใหม่ของ Agoda รับแดดสวย 32°C และทะเลอันดามันสงบใส"
+        ],
+        "chiang-mai": [
+          "เชียงใหม่คึกคักสุดขีด! นักท่องเที่ยว 250,000 คน ดันห้องพักเต็ม 96% เงินสะพัด 2 พันล้านบาทรับปีใหม่",
+          "กรมอุทยานฯ ห้ามรถบัสขนาดใหญ่ขึ้นดอยอินทนนท์–ดอยสุเทพ–ดอยคำ–อ่างขาง ให้เปลี่ยนถ่ายรถสองแถวแดงท้องถิ่น",
+          "ตม. เชียงใหม่บุกรวบผู้ต้องหาจีนคดีระดมทุนเถื่อนพันล้าน หลบหนีเข้าไทยทางเมียนมาด้วยพาสปอร์ตวานูอาตู",
+          "ล่องชมเมืองเก่าแบบไร้มลพิษ: รถรางไฟฟ้า “Chiang Mai Tram by Lannatique” เชื่อม 15 จุดท่องเที่ยววัฒนธรรม",
+          "เช้านี้ตัวเมืองเย็น 17°C ยอดดอยหนาว 6–14°C เตรียมรับลมหนาวรอบใหม่ลดฮวบอีก 3–4 องศา 2 มกราคม"
+        ],
+        "isaan": [
+          "อีสานโพล มข. 2026 ยก “อนุทิน” นักการเมืองแห่งปี ขณะที่ “ลิซ่า ลลิษา” ครองแชมป์บุคคลแห่งความภาคภูมิใจของชาวอีสาน",
+          "พ่อชาวโคราชทุบกระปุกลิง Paul Frank ยักษ์ที่หยอดทุกวันตลอดปี 2026 — นับเงินออมเพื่อลูกทะลุ 1.22 ล้านบาท!",
+          "นักตรวจสอบข่าวแฉคลิปไวรัล “หิมะตกบนมอเตอร์เวย์ M6” เป็นภาพ AI ปลอม — ส่วนโคราชจัดจริง 4 เวทีเคานต์ดาวน์ฟรี",
+          "ตม. และตำรวจชายแดนรวบผู้ต้องหาจีนคดีฆ่า 3 ศพในพื้นที่หนองคาย คุมเข้มด่านโขงรับแผนสะพานรถไฟใหม่",
+          "เคานต์ดาวน์แดดสวย 32°C ก่อนลมหนาวรอบใหม่กดอุณหภูมิโคราช–ขอนแก่น–เลย ร่วง 2–4 องศาเริ่ม 2 มกราคม"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 19",
+      "dateLine": "Thursday, 31 December 2026",
+      "leadHeadline": "Two-Day “Seven Dangerous Days” Toll: 341 Crashes and 60 Deaths — Down Year-on-Year, Yet Motorcycles Remain Deadly",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Two-Day “Seven Dangerous Days” Toll: 341 Crashes and 60 Deaths — Down Year-on-Year, Yet Motorcycles Remain Deadly",
+          "Party Until Dawn — and Free Entry to Every National Museum and Historical Park Across Thailand",
+          "Second Mekong Railway Bridge Between Nong Khai and Vientiane Gains Diplomatic Momentum",
+          "Track-Spike Thief Arrested in Chachoengsao as Gold Tumbles 3.66 Percent on Year-End Trading",
+          "Warm, Hazy Countdown Tonight — Before a Fresh Chinese Cold Front Drops Temperatures Up to 4 °C From 2 January"
+        ],
+        "bangkok": [
+          "New Year’s Eve Under a Grey Veil: All 50 Bangkok Districts Exceed PM2.5 Limits With Pathum Wan in the Red Zone",
+          "BTS, MRT and Airport Rail Link Run Past 02:00 AM — Final Skytrain Connections Leave Siam at 02:45 AM",
+          "Four Mega-Countdowns Light Up Bangkok: CentralwOrld, ICONSIAM on CNN, One Bangkok Debut and 1,000 Drones at Wat Arun",
+          "Rattanakosin by Night and Song Wat’s Creative Boom Celebrate Bangkok’s Crown as World’s Best City 2026",
+          "Police Dismantle Foreign Cyber-Scam Cells in Bangkok as Extensive Countdown Road Closures Lock Down Downtown"
+        ],
+        "pattaya": [
+          "Pattaya Countdown 2027 Grand Finale: Offshore Fireworks Barge, Hip-Hop Stars and Koh Larn Beach Stage",
+          "Up to 600 Licensed Food Stalls Line Beach Road as City Enforces Strict Bans on Rogue Hawkers and Private Drones",
+          "Pattaya’s Smallest Co-Pilot: Viral Bolt Taxi “Toddler Navigator” Melts Hearts and Sparks Safety Debate",
+          "More Than 300 Officers Secure Walking Street, Beach Road and Bali Hai Pier Alongside Venue Sweeps",
+          "Picture-Perfect 32 °C Sunshine and Sub-1-Metre Seas Keep Koh Larn Ferries Running Like Clockwork"
+        ],
+        "koh-samui": [
+          "Fatal Head-On Motorbike Collision in Bo Phut Claims Lives of Thai Rider and Canadian Tourist",
+          "Samui-Bound Double-Decker Tour Bus Overturns in Surat Thani, Injuring Over a Dozen Holidaymakers",
+          "Chaweng Beach Hits Full Capacity: Sold-Out Beach Clubs and Midnight Fireworks Power Samui’s Peak Season",
+          "Mu Ko Ang Thong Marine Park Reopens to Excursion Boats While Samui Advances 12.17-Billion-Baht Cruise Terminal",
+          "Gulf Swell Calms to 1–1.5 Metres Just in Time for Dry 30 °C Midnight Fireworks — Rain Watch Returns 2 January"
+        ],
+        "koh-chang": [
+          "1.5-Kilometre Car Queue at Ao Thammachat Pier as Two of Five Koh Chang Ferries Enter Maintenance",
+          "Over 90 Percent Occupancy Across Koh Chang as European Travellers Embrace Three-Island Hopping",
+          "Laem Sok Pier Handles Up to 3,000 Passengers a Day as Koh Kood and Koh Mak Catamarans Sail Full",
+          "Trat Marine Office Tightens Pier Manifest Checks and Urges Two-Hour Buffers for Flight Connections",
+          "Dry 31 °C Sunshine and Calm Western Bays Reward Patient Travellers With Dream New Year’s Eve Conditions"
+        ],
+        "phuket": [
+          "Grounded Mahan Air Flight in Phuket Strands Nearly 300 Passengers and Sparks US–Iran–Thailand Diplomatic Row",
+          "From Old Town’s Chartered Bank to Patong’s Bangla Square: Phuket Lights Up Five Coastal Countdown Zones",
+          "Zero Crashes or Hidden Injuries? Clashing Phuket Tallies Highlight Stubborn Speeding and Helmet Gaps",
+          "Post-Fire Safety Sweeps Hit Clubs Across Patong, Kata and Karon With Strict Indoor Pyrotechnics Ban",
+          "Phuket Tops Agoda’s Year-End Travel Search Charts Under Sunny 32 °C Skies and Calm Andaman Waters"
+        ],
+        "chiang-mai": [
+          "250,000 Visitors, 96 Percent Occupancy and a 2-Billion-Baht Windfall Crown Chiang Mai’s New Year Rush",
+          "National Parks Ban Heavy Tour Buses From Doi Inthanon and Doi Suthep — Red Songthaews Take Over the Climbs",
+          "Immigration Police Arrest Chinese Fugitive Wanted in 1-Billion-Baht Fraud Living Quietly on a Vanuatu Passport",
+          "Quiet Glide Through Lanna Heritage: Electric “Chiang Mai Tram by Lannatique” Links 15 Cultural Stops",
+          "Crisp 17 °C Valley Mornings and 6 °C Peaks Ahead of a Fresh 3–4 °C Cold Snap Starting 2 January"
+        ],
+        "isaan": [
+          "Khon Kaen University’s Isan Poll 2026 Names Anutin “Politician of the Year” and Honours Global Icon Lisa",
+          "Korat Father Cracks Open Giant Paul Frank Piggy Bank After Saving Daily All Year — Counting Over 1.22 Million Baht",
+          "Fact-Checkers Debunk AI-Fake “Frozen M6 Motorway” Clip as Korat Hosts Four Free Countdown Stages",
+          "Border Police Arrest Chinese Triple-Murder Fugitive in Nong Khai Mekong Corridor Amid High Holiday Patrols",
+          "Sunny 32 °C Countdown Evening Before Sharp 2–4 °C Cold Snap Sweeps Korat, Khon Kaen and Loei From 2 January"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 19",
+      "dateLine": "Четверг, 31 декабря 2026",
+      "leadHeadline": "Итоги двух дней «Семи опасных дней»: 341 ДТП и 60 погибших — ниже прошлогоднего, но мотоциклы по-прежнему в зоне риска",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Итоги двух дней «Семи опасных дней»: 341 ДТП и 60 погибших — ниже прошлогоднего, но мотоциклы по-прежнему в зоне риска",
+          "Ночная жизнь до рассвета — и бесплатный вход во все национальные музеи и исторические парки Таиланда",
+          "Второй железнодорожный мост через Меконг между Нонгкхаем и Вьентьяном набирает дипломатический ход",
+          "В Чаченгсао задержали вора 61 железнодорожного крепежа, а тайское золото рухнуло на 3,66 % в финале года",
+          "Теплый и дымный Новый год сегодня — а со 2 января свежий фронт из Китая остудит Таиланд на 2–4 °C"
+        ],
+        "bangkok": [
+          "Канун Нового года под серой вуалью: во всех 50 районах Бангкока превышен порог PM2.5, Патхумван в красной зоне",
+          "BTS, MRT и Airport Rail Link работают после 02:00 — последние пересадочные поезда BTS уйдут со «Сиама» в 02:45",
+          "Четыре мега-шоу Бангкока: CentralwOrld, ICONSIAM в прямом эфире CNN, дебют One Bangkok и 1 000 дронов у Ват Аруна",
+          "Ночной Раттанакосин и творческий бум улицы Сонгват отмечают титул Бангкока «Лучший город мира 2026»",
+          "Полиция накрыла иностранные ячейки кибермошенников в Бангкоке на фоне масштабного перекрытия центра"
+        ],
+        "pattaya": [
+          "Гранд-финал Pattaya Countdown 2027: морская баржа фейерверков, хип-хоп звезды и пляжная сцена на Ко Лане",
+          "До 600 лицензированных фуд-лотков вдоль Бич-роуд на фоне жесткого запрета нелегальных торговцев и частных дронов",
+          "Самый маленький штурман Паттайи: вирусный «малыш-навигатор» в такси Bolt растрогал сеть и вызвал спор о детских креслах",
+          "Более 300 полицейских и инспекторов охраняют Уокинг-стрит, пирс Бали Хай и Джомтьен с проверками клубов",
+          "Открыточные 32 °C и волны ниже метра: паромы на Ко Лан идут точно по расписанию"
+        ],
+        "koh-samui": [
+          "Лобовое столкновение мотоциклов в Бопхуте унесло жизни тайца и туриста из Канады — полиция усиливает проверки",
+          "Двухэтажный туристический автобус на пути к Самуи перевернулся в Сураттхани: ранены более дюжины отдыхающих",
+          "Чавенг на пределе вместимости: аншлаг в ARKbar и Club Seen и почти стопроцентная загрузка отелей Самуи",
+          "Морской парк Анг Тхонг вновь открыт для экскурсий, пока Самуи готовит проект круизного терминала за 12,17 млрд батов",
+          "Волнение в заливе стихло до 1–1,5 метра аккурат к сухому салюту при 30 °C — со 2 января вероятны короткие дожди"
+        ],
+        "koh-chang": [
+          "Очередь машин длиной 1,5 км у причала Ао Тхаммачат: 2 из 5 паромов на Ко Чанг ушли на внеплановый ремонт",
+          "Загрузка отелей Ко Чанга превысила 90 %: европейские туристы выбирают маршруты сразу по трем островам",
+          "Пирс Лэм Сок принимает 2 000–3 000 пассажиров в день: катамараны на Ко Куд и Ко Мак идут со 100 % загрузкой",
+          "Морское управление Трата усилило контроль списков пассажиров и советует закладывать +2 часа к авиарейсам",
+          "Солнечные 31 °C и зеркально тихие западные бухты дарят гостям Ко Чанга идеальный новогодний вечер"
+        ],
+        "phuket": [
+          "Задержанный на Пхукете рейс Mahan Air оставил почти 300 пассажиров и вызвал дипломатический спор США, Ирана и Таиланда",
+          "От Старого города до Бангла-сквер в Патонге: Пхукет зажигает сразу пять новогодних площадок",
+          "Ноль аварий или скрытые травмы? Противоречивые сводки Пхукета вновь указали на скорость и отсутствие шлемов",
+          "Инспекции после пожаров охватили клубы Патонга, Каты и Карона под жестким запретом пиротехники в помещениях",
+          "Пхукет возглавил новогодний рейтинг запросов Agoda под солнечными 32 °C и спокойным Андаманским морем"
+        ],
+        "chiang-mai": [
+          "250 000 туристов, 96 % загрузки отелей и 2 млрд батов выручки увенчали новогодний аншлаг в Чиангмае",
+          "Национальные парки запретили большие туристические автобусы на Дой Интханон и Дой Сутхеп — на подъемы вышли красные сонгтео",
+          "Иммиграционная полиция задержала в Чиангмае беглеца из Китая с паспортом Вануату по делу об афере на 1 млрд батов",
+          "Тихое путешествие по Старому городу: электротрамвай «Chiang Mai Tram by Lannatique» соединил 15 культурных остановок",
+          "Бодрые 17 °C в долине и 6 °C на вершинах: со 2 января Север ждет новая волна холода на 3–4 градуса ниже"
+        ],
+        "isaan": [
+          "Isan Poll 2026 Университета Кхонкэна назвал премьера Анутина «Политиком года», а Лису из Бурирама — главной гордостью региона",
+          "Отец из Кората вскрыл гигантскую копилку Paul Frank после года ежедневных взносов — внутри оказалось свыше 1,22 млн батов",
+          "Фактчекеры разоблачили ИИ-фейк о «снежном пикнике на трассе M6», пока Корат зажигает четыре бесплатные новогодние сцены",
+          "Пограничная и иммиграционная полиция задержала в Нонгкхае беглеца из Китая по делу о тройном убийстве",
+          "Солнечные 32 °C в канун Нового года — а со 2 января резкий фронт остудит Корат, Кхонкэн и горы Лёй на 2–4 °C"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第19期",
+      "dateLine": "2026年12月31日 星期四",
+      "leadHeadline": "“七天危险期”前两日累计341起事故60人遇难 虽同比下降但摩托车仍占七成风险",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "“七天危险期”前两日累计341起事故60人遇难 虽同比下降但摩托车仍占七成风险",
+          "旅游区狂欢延至黎明 全国国立博物馆与历史公园12月31日至1月1日免费开放",
+          "泰老中加速推进廊开—万象第二座湄公河铁路桥 破解单轨跨境瓶颈",
+          "北柳府男子盗拆61枚在用铁轨扣件换毒资被捕 岁末泰金重挫3.66%",
+          "今晚暖干微霾迎跨年 1月2日起新一股中国冷空气令泰北与依善骤降2至4度"
+        ],
+        "bangkok": [
+          "灰霾下的跨年夜：曼谷全部50区PM2.5超标 巴吞旺飙至75.3微克红色警戒",
+          "BTS、MRT与机场快线延运过凌晨2时 轻轨暹罗站末班衔接列车02:45发车",
+          "曼谷四大跨年巨献齐发：尚泰世界、暹罗天地登CNN直播、One Bangkok首秀与郑王庙千架无人机",
+          "夜游拉达那哥欣与嵩越路创意热潮 映照曼谷“2026全球最佳城市”桂冠",
+          "曼谷警方端掉外籍网络诈骗窝点 下午起拉差帕颂与河畔实施大规模封路"
+        ],
+        "pattaya": [
+          "芭堤雅2027跨年迎终极高潮：海上烟花驳船、说唱天团与格兰岛海滩舞台齐燃今夜",
+          "400至600家持证社区美食摊沿滨海路排开 严打无证摊贩并全面禁飞私人无人机",
+          "芭堤雅最小“副驾”：Bolt网约车“萌娃导航员”视频走红 暖化全网亦引发儿童安全座椅讨论",
+          "逾300警力与行政人员驻守步行街、南芭堤雅码头及中天海滩 同步突查娱乐场所牌照",
+          "32°C晴朗微风配不足1米平缓海浪 巴厘海码头前往格兰岛渡轮准点畅行"
+        ],
+        "koh-samui": [
+          "苏梅岛波普发生致命摩托车对撞 31岁泰国骑手与54岁加拿大游客双双身亡",
+          "开往苏梅岛的双层旅游大巴在素叻他尼侧翻滑行50米 逾十名度假客受伤",
+          "查汶海滩全线满员：ARKbar与Club Seen跨年门票售罄 酒店入住逼近100%",
+          "安通国家海洋公园季后重开迎浮潜客 苏梅同步推进121.7亿泰铢邮轮码头蓝图",
+          "泰国湾风浪回落至1–1.5米 干爽30°C护航苏梅午夜烟花 1月2日起留心局地阵雨"
+        ],
+        "koh-chang": [
+          "象岛五艘汽车渡轮两艘临时检修 阿奥塔马查码头排起1.5公里车龙 交警严惩加塞",
+          "象岛酒店入住率突破90% 欧洲避寒客热衷“象岛—麦岛—狗骨岛”三岛跳岛游",
+          "蓝索码头日均客流飙至2000至3000人 前往狗骨岛与麦岛高速双体船班班满载",
+          "达叻海事厅严查各码头乘客名单与救生衣 建议乘机旅客预留2小时额外缓冲",
+          "31°C干爽艳阳配静谧西岸海湾 耐心候船的象岛游客收获梦幻跨年夜"
+        ],
+        "phuket": [
+          "马汉航空普吉—德黑兰航班停飞致近300人滞留 引发美伊泰三方外交口水战",
+          "从老城渣打银行路口到芭东邦古拉广场：普吉全岛五大海滨与古城舞台同庆新年",
+          "“零事故”还是伤情未计？普吉“七天危险期”数据打架 凸显超速与不戴头盔顽疾",
+          "火灾警示后普吉突查芭东、卡塔与卡伦夜店 严令禁止室内燃放任何烟火冷焰",
+          "普吉登顶Agoda岁末全球旅游搜索榜 32°C晴空与平缓安达曼海相映生辉"
+        ],
+        "chiang-mai": [
+          "25万游客、96%入住率与20亿泰铢消费引爆清迈跨年 国际航班较11月猛增近60班",
+          "国家公园厅禁止大型旅游巴士驶上茵他侬山与素贴山 游客统一换乘本地红双条车",
+          "移民警察清迈抓获涉10亿泰铢非法集资案中国逃犯 曾持瓦努阿图护照经缅甸潜入",
+          "零排放漫游兰纳古城：纯电动“Chiang Mai Tram by Lannatique”串联15处文化地标",
+          "清迈谷地晨温17°C山顶低至6°C 1月2日起新一轮冷空气再降3至4度"
+        ],
+        "isaan": [
+          "孔敬大学2026依善民调：总理阿努廷获评“年度政治人物” 武里南女儿Lisa蝉联家乡头号骄傲",
+          "呵叻父亲坚持每日存钱整整一年 砸开巨型Paul Frank存钱罐清点出逾122万泰铢！",
+          "事实核查戳穿“M6高速积雪野餐”AI假视频 呵叻今晚四大免费跨年舞台实景开唱",
+          "边防与移民警方在廊开湄公河走廊抓获涉三命案中国逃犯 筑牢节日期间口岸防线",
+          "跨年夜32°C晴朗舒适 1月2日起强冷锋令呵叻、孔敬与黎府高地骤降2至4度"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 19",
+      "dateLine": "Jeudi 31 décembre 2026",
+      "leadHeadline": "Bilan à 48h des « Sept Jours Dangereux » : 341 accidents et 60 décès — en recul sur un an, mais les motos paient encore le prix fort",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Bilan à 48h des « Sept Jours Dangereux » : 341 accidents et 60 décès — en recul sur un an, mais les motos paient encore le prix fort",
+          "Nuit blanche jusqu’à l’aube — et entrée gratuite dans tous les musées nationaux et parcs historiques du pays",
+          "Le deuxième pont ferroviaire sur le Mékong entre Nong Khai et Vientiane accélère sur le plan diplomatique",
+          "Un voleur de 61 attaches ferroviaires arrêté à Chachoengsao pendant que l’or thaïlandais chute de 3,66 %",
+          "Réveillon doux et brumeux ce soir — avant qu’un front froid chinois ne fasse perdre 2 à 4 °C dès le 2 janvier"
+        ],
+        "bangkok": [
+          "Saint-Sylvestre sous un voile gris : les 50 districts de Bangkok dépassent le seuil PM2,5, Pathum Wan en zone rouge",
+          "BTS, MRT et Airport Rail Link roulent après 2h du matin — ultimes correspondances Skytrain à Siam à 02h45",
+          "Quatre méga-réveillons embrasent Bangkok : CentralwOrld, ICONSIAM sur CNN, baptême de One Bangkok et 1 000 drones à Wat Arun",
+          "Rattanakosin nocturne et essor créatif de Song Wat célèbrent le titre de « Meilleure ville du monde 2026 »",
+          "La police démantèle des cellules étrangères de cyber-arnaques à Bangkok alors que le centre se ferme aux voitures"
+        ],
+        "pattaya": [
+          "Pattaya Countdown 2027 à son apogée : barge pyrotechnique en mer, stars hip-hop et scène balnéaire à Koh Larn",
+          "Jusqu’à 600 stands culinaires agréés sur Beach Road sur fond d’interdiction stricte des vendeurs sauvages et des drones privés",
+          "Le plus petit copilote de Pattaya : un « bambin navigateur » en taxi Bolt émeut la toile et relance le débat des sièges enfants",
+          "Plus de 300 agents sécurisent Walking Street, Bali Hai Pier et Jomtien avec des contrôles de licences nocturnes",
+          "Soleil radieux à 32 °C et mer sous le mètre : les ferries vers Koh Larn tournent comme une horloge"
+        ],
+        "koh-samui": [
+          "Collision frontale mortelle à Bo Phut : un motard thaïlandais et un touriste canadien perdent la vie",
+          "Un autocar à impériale en route vers Samui se renverse à Surat Thani : plus d’une douzaine de vacanciers blessés",
+          "Chaweng affiche complet : soirées à guichets fermés à l’ARKbar et au Club Seen au sommet de la haute saison",
+          "Le parc marin de Mu Ko Ang Thong rouvre aux excursions pendant que Samui prépare son terminal de croisière à 12,17 milliards",
+          "La houle retombe à 1–1,5 mètre juste à temps pour des feux au sec sous 30 °C — averses possibles dès le 2 janvier"
+        ],
+        "koh-chang": [
+          "File de voitures de 1,5 km à Ao Thammachat : deux des cinq ferries de Koh Chang en maintenance imprévue",
+          "Plus de 90 % d’occupation à Koh Chang grâce à l’essor des séjours européens combinant trois îles",
+          "Laem Sok voit défiler 2 000 à 3 000 passagers par jour : les catamarans vers Koh Kood et Koh Mak naviguent pleins",
+          "Le bureau maritime de Trat renforce les contrôles de manifestes et conseille 2 heures de marge avant tout vol",
+          "Soleil sec à 31 °C et baies occidentales d’huile récompensent les voyageurs patients pour la Saint-Sylvestre"
+        ],
+        "phuket": [
+          "Un vol Mahan Air cloué au sol à Phuket bloque près de 300 passagers et déclenche une crise États-Unis–Iran–Thaïlande",
+          "De la vieille ville à Bangla Square à Patong : Phuket illumine cinq zones festives pour saluer 2027",
+          "Zéro accident ou blessés hors tableau ? Des bilans contradictoires rappellent les dangers du scooter à Phuket",
+          "Vague d’inspections dans les clubs de Patong, Kata et Karon et tolérance zéro sur la pyrotechnie intérieure",
+          "Phuket en tête des recherches de fin d’année sur Agoda sous un soleil de 32 °C et une mer d’Andaman calme"
+        ],
+        "chiang-mai": [
+          "250 000 visiteurs, 96 % d’occupation et 2 milliards de bahts de retombées couronnent le Nouvel An à Chiang Mai",
+          "Les parcs nationaux interdisent les gros autocars sur Doi Inthanon et Doi Suthep au profit des songthaews rouges",
+          "Un fugitif chinois recherché pour une fraude d’un milliard de bahts arrêté à Chiang Mai avec un passeport du Vanuatu",
+          "Balade silencieuse dans la vieille ville : le tram électrique « Chiang Mai Tram by Lannatique » relie 15 sites culturels",
+          "Matins vivifiants à 17 °C en vallée et 6 °C sur les crêtes avant un refroidissement de 3 à 4 °C dès le 2 janvier"
+        ],
+        "isaan": [
+          "L’Isan Poll 2026 de l’Université de Khon Kaen sacre Anutin « Politicien de l’année » et célèbre l’icône Lisa",
+          "Un père de Korat ouvre sa tirelire géante Paul Frank après un an d’épargne quotidienne : plus de 1,22 million de bahts !",
+          "Les vérificateurs démontent une fausse vidéo IA d’autoroute M6 enneigée pendant que Korat anime quatre scènes gratuites",
+          "La police frontalière arrête à Nong Khai un fugitif chinois recherché pour un triple meurtre",
+          "Réveillon ensoleillé à 32 °C avant une chute brutale de 2 à 4 °C sur Korat, Khon Kaen et les monts de Loei dès le 2 janvier"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 19",
+      "dateLine": "Jueves, 31 de diciembre de 2026",
+      "leadHeadline": "Balance de 48 horas de los «Siete Días Peligrosos»: 341 accidentes y 60 muertos — menos que hace un año, pero las motos siguen en riesgo",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Balance de 48 horas de los «Siete Días Peligrosos»: 341 accidentes y 60 muertos — menos que hace un año, pero las motos siguen en riesgo",
+          "Ocio nocturno hasta el amanecer — y entrada gratuita a todos los museos nacionales y parques históricos de Tailandia",
+          "El segundo puente ferroviario del Mekong entre Nong Khai y Vientián cobra nuevo impulso diplomático",
+          "Detenido en Chachoengsao por robar 61 fijaciones de vías férreas mientras el oro tailandés cae un 3,66 %",
+          "Nochevieja cálida y con bruma antes de que un frente frío chino baje las temperaturas hasta 4 °C desde el 2 de enero"
+        ],
+        "bangkok": [
+          "Nochevieja bajo velo gris: los 50 distritos de Bangkok superan el límite de PM2,5 y Pathum Wan entra en zona roja",
+          "BTS, MRT y Airport Rail Link operan pasada la 02:00 — últimos enlaces del Skytrain salen de Siam a las 02:45",
+          "Cuatro megaeventos iluminan Bangkok: CentralwOrld, ICONSIAM en directo por CNN, estreno de One Bangkok y 1.000 drones en Wat Arun",
+          "Rattanakosin nocturno y el auge creativo de Song Wat celebran a Bangkok como Mejor Ciudad del Mundo 2026",
+          "La policía desmantela células extranjeras de ciberestafa en Bangkok en medio de amplios cortes de tráfico en el centro"
+        ],
+        "pattaya": [
+          "Gran final de Pattaya Countdown 2027: barcaza de fuegos en la bahía, estrellas urbanas y escenario playero en Koh Larn",
+          "Hasta 600 puestos locales autorizados en Beach Road frente a la prohibición tajante de ambulantes ilegales y drones privados",
+          "El copiloto más pequeño de Pattaya: un «bebé navegador» en taxi Bolt enternece las redes y abre debate sobre sillitas",
+          "Más de 300 agentes custodian Walking Street, el muelle Bali Hai y Jomtien junto a inspecciones de licencias",
+          "Sol de postal a 32 °C y oleaje menor de un metro mantienen puntuales los ferries hacia Koh Larn"
+        ],
+        "koh-samui": [
+          "Choque frontal de motos en Bo Phut deja dos muertos: un conductor tailandés y un turista canadiense",
+          "Vuelca en Surat Thani un autobús turístico de dos pisos rumbo a Samui y deja más de una docena de heridos",
+          "Chaweng roza el lleno absoluto: entradas agotadas en ARKbar y Club Seen y ocupación récord en temporada alta",
+          "Reabre el parque marino Mu Ko Ang Thong mientras Samui impulsa su futuro terminal de cruceros de 12.170 millones de bahts",
+          "El oleaje del Golfo baja a 1–1,5 metros a tiempo para unos fuegos secos a 30 °C — vigilancia de lluvias desde el 2 de enero"
+        ],
+        "koh-chang": [
+          "Cola de coches de 1,5 km en el muelle de Ao Thammachat tras entrar en mantenimiento dos de los cinco ferries",
+          "Más del 90 % de ocupación en Koh Chang impulsada por europeos que combinan tres islas en un mismo viaje",
+          "El muelle de Laem Sok mueve entre 2.000 y 3.000 pasajeros diarios con catamaranes llenos hacia Koh Kood y Koh Mak",
+          "La Autoridad Marítima de Trat refuerza controles de pasaje y aconseja añadir dos horas de margen para vuelos",
+          "Sol seco de 31 °C y bahías occidentales en calma premian a quienes eligieron Koh Chang para Nochevieja"
+        ],
+        "phuket": [
+          "Un vuelo inmovilizado de Mahan Air en Phuket deja varados a casi 300 pasajeros y desata un choque diplomático EE. UU.–Irán–Tailandia",
+          "Del casco antiguo a Bangla Square en Patong: Phuket enciende cinco zonas de cuenta atrás por toda la isla",
+          "¿Cero accidentes o heridos fuera de lista? Cifras contradictorias en Phuket reavivan el debate del casco y la velocidad",
+          "Inspecciones tras alertas de incendio barren clubes de Patong, Kata y Karon con veto total a la pirotecnia interior",
+          "Phuket lidera las búsquedas de fin de año en Agoda bajo 32 °C soleados y un mar de Andamán en calma"
+        ],
+        "chiang-mai": [
+          "250.000 visitantes, 96 % de ocupación y 2.000 millones de bahts coronan el fin de año en Chiang Mai",
+          "Parques Nacionales prohíbe grandes autobuses en Doi Inthanon y Doi Suthep — los songthaews rojos toman las cuestas",
+          "Inmigración detiene en Chiang Mai a un fugitivo chino buscado por fraude de 1.000 millones con pasaporte de Vanuatu",
+          "Recorrido silencioso por la herencia Lanna: el tranvía eléctrico «Chiang Mai Tram by Lannatique» enlaza 15 paradas",
+          "Mañanas frescas de 17 °C en el valle y 6 °C en cumbres antes de una nueva bajada de 3–4 °C desde el 2 de enero"
+        ],
+        "isaan": [
+          "El Isan Poll 2026 de la Universidad de Khon Kaen nombra a Anutin «Político del Año» y corona a Lisa como gran orgullo regional",
+          "Un padre de Korat abre su hucha gigante de Paul Frank tras ahorrar cada día del año y cuenta más de 1,22 millones de bahts",
+          "Verificadores desmienten un vídeo falso de IA sobre la autopista M6 nevada mientras Korat celebra cuatro escenarios gratuitos",
+          "La policía fronteriza arresta en Nong Khai a un fugitivo chino buscado por un triple asesinato",
+          "Nochevieja soleada de 32 °C antes de un descenso brusco de 2–4 °C en Korat, Khon Kaen y Loei a partir del 2 de enero"
+        ]
+      }
+    },
+    "it": {
+      "issueLabel": "Edizione n. 19",
+      "dateLine": "Giovedì 31 dicembre 2026",
+      "leadHeadline": "Bilancio di 48 ore dei «Sette giorni pericolosi»: 341 incidenti e 60 vittime — in calo sull’anno scorso, ma le moto restano ad alto rischio",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Bilancio di 48 ore dei «Sette giorni pericolosi»: 341 incidenti e 60 vittime — in calo sull’anno scorso, ma le moto restano ad alto rischio",
+          "Locali aperti fino all’alba — e ingresso gratuito in tutti i musei nazionali e parchi storici della Thailandia",
+          "Il secondo ponte ferroviario sul Mekong tra Nong Khai e Vientiane guadagna slancio diplomatico",
+          "Arrestato a Chachoengsao per furto di 61 fissaggi ferroviari mentre l’oro thailandese crolla del 3,66 %",
+          "San Silvestro caldo e fosco stasera — prima di un nuovo fronte freddo cinese che taglierà fino a 4 °C dal 2 gennaio"
+        ],
+        "bangkok": [
+          "Vigilia sotto un velo grigio: tutti i 50 distretti di Bangkok superano i limiti PM2,5, Pathum Wan in zona rossa",
+          "BTS, MRT e Airport Rail Link attivi oltre le 02:00 — ultimi collegamenti Skytrain in partenza da Siam alle 02:45",
+          "Quattro mega-show accendono Bangkok: CentralwOrld, ICONSIAM in diretta CNN, debutto One Bangkok e 1.000 droni a Wat Arun",
+          "Rattanakosin di notte e la rinascita creativa di Song Wat celebrano Bangkok «Miglior Città del Mondo 2026»",
+          "La polizia smantella cellule straniere di truffe online a Bangkok mentre il centro chiude al traffico dal pomeriggio"
+        ],
+        "pattaya": [
+          "Gran finale di Pattaya Countdown 2027: chiatta pirotecnica in baia, star hip-hop e palco sulla spiaggia di Koh Larn",
+          "Fino a 600 chioschi autorizzati su Beach Road tra tolleranza zero per ambulanti abusivi e divieto di droni privati",
+          "Il copilota più piccolo di Pattaya: il «bimbo navigatore» su un taxi Bolt commuove il web e riapre il dibattito sui seggiolini",
+          "Oltre 300 agenti presidiano Walking Street, il molo Bali Hai e Jomtien insieme ai controlli nei locali notturni",
+          "Sole da cartolina a 32 °C e onde sotto il metro tengono puntuali i traghetti verso Koh Larn"
+        ],
+        "koh-samui": [
+          "Scontro frontale tra moto a Bo Phut: muoiono un centauro thailandese e un turista canadese",
+          "Bus turistico a due piani diretto a Samui si ribalta a Surat Thani: oltre una dozzina di vacanzieri feriti",
+          "Chaweng al completo: serate sold-out all’ARKbar e al Club Seen con gli hotel dell’isola vicini al 100 %",
+          "Riapre il parco marino Mu Ko Ang Thong mentre Samui porta avanti il terminal crociere da 12,17 miliardi di baht",
+          "Onda del Golfo in calo a 1–1,5 metri giusto in tempo per i fuochi asciutti a 30 °C — rovesci possibili dal 2 gennaio"
+        ],
+        "koh-chang": [
+          "Coda di auto di 1,5 km al molo di Ao Thammachat con due dei cinque traghetti di Koh Chang in manutenzione",
+          "Oltre il 90 % di occupazione a Koh Chang grazie agli europei che scelgono il tour delle tre isole",
+          "Il molo di Laem Sok registra 2.000–3.000 passeggeri al giorno con catamarani pieni per Koh Kood e Koh Mak",
+          "La Capitaneria di Trat intensifica i controlli sui manifesti passeggeri e consiglia 2 ore di margine per i voli",
+          "Sole asciutto a 31 °C e baie occidentali calme premiano i viaggiatori pazienti nella notte di San Silvestro"
+        ],
+        "phuket": [
+          "Volo Mahan Air bloccato a Phuket lascia a terra quasi 300 passeggeri e accende un caso diplomatico USA–Iran–Thailandia",
+          "Dalla Città Vecchia a Bangla Square a Patong: Phuket accende cinque grandi zone di festa su tutta l’isola",
+          "Zero incidenti o feriti fuori registro? Dati contrastanti a Phuket riaccendono il tema casco e velocità",
+          "Ispezioni antincendio nei club di Patong, Kata e Karon con divieto assoluto di pirotecnica al chiuso",
+          "Phuket prima nelle ricerche di fine anno su Agoda sotto 32 °C di sole e Mare delle Andamane calmo"
+        ],
+        "chiang-mai": [
+          "250.000 visitatori, 96 % di occupazione e 2 miliardi di baht coronano il Capodanno a Chiang Mai",
+          "I Parchi Nazionali vietano i grandi pullman su Doi Inthanon e Doi Suthep — salgono gli agili songthaew rossi",
+          "Arrestato a Chiang Mai un latitante cinese ricercato per frode da 1 miliardo con passaporto di Vanuatu",
+          "Giro silenzioso nella città vecchia: il tram elettrico «Chiang Mai Tram by Lannatique» collega 15 tappe culturali",
+          "Mattine frizzanti a 17 °C in valle e 6 °C in vetta prima di un nuovo calo di 3–4 °C dal 2 gennaio"
+        ],
+        "isaan": [
+          "L’Isan Poll 2026 dell’Università di Khon Kaen nomina Anutin «Politico dell’anno» e incorona l’icona Lisa",
+          "Papà di Korat apre il salvadanaio gigante Paul Frank dopo un anno di risparmi quotidiani: oltre 1,22 milioni di baht",
+          "Smontato il falso video IA della «neve sull’autostrada M6» mentre Korat accende quattro palchi gratuiti di Capodanno",
+          "La polizia di frontiera arresta a Nong Khai un latitante cinese ricercato per triplice omicidio",
+          "San Silvestro soleggiato a 32 °C prima di un calo secco di 2–4 °C su Korat, Khon Kaen e monti di Loei dal 2 gennaio"
+        ]
+      }
+    }
+  }
+}

@@ -319,14 +319,14 @@ test('all 8 language editions exist with strict 8-rubric structure and 5 article
       assert.equal(rubric.weather.days.length, 3, `${lang.code}/${rubric.id} should have 3-day weather`);
     }
     assert.equal(edition.rubrics[0].includeVideoPlaceholder, true);
-    assert.match(edition.ui.issueLine, /18/, `${lang.code} issueLine must reference Issue No. 18`);
+    assert.match(edition.ui.issueLine, /19/, `${lang.code} issueLine must reference Issue No. 19`);
     assert.match(
       edition.ui.editorInChiefLine,
       /Stephan Schmidt/,
       `${lang.code} editorInChiefLine must credit Stephan Schmidt`
     );
-    assert.match(edition.ui.dateLine, /30/, `${lang.code} dateLine must reference December 30`);
-    assert.match(edition.metaTitle, /30/, `${lang.code} metaTitle must reference December 30`);
+    assert.match(edition.ui.dateLine, /31/, `${lang.code} dateLine must reference December 31`);
+    assert.match(edition.metaTitle, /31/, `${lang.code} metaTitle must reference December 31`);
     assert.match(
       edition.ui.impressumAiNotice,
       /Die Beiträge auf dieser Seite werden mithilfe künstlicher Intelligenz erstellt und vor der Veröffentlichung redaktionell geprüft\./
@@ -598,11 +598,12 @@ test('issueArchive stores each issue in ausgaben/ausgabe-N without overwriting p
   assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/archiv.html')), 'Missing /ausgaben/archiv.html');
   const realArchiveIndex = fs.readFileSync(path.join(rootDir, 'ausgaben/index.html'), 'utf8');
   assert.match(realArchiveIndex, /<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" \/>/);
-  assert.match(realArchiveIndex, /<noscript><meta http-equiv="refresh" content="0; url=ausgabe-18\/thailand-aktuell-de\.html" \/><\/noscript>/);
-  assert.match(realArchiveIndex, /var fallbackTarget = "ausgabe-18\/thailand-aktuell-de\.html";/);
+  assert.match(realArchiveIndex, /<noscript><meta http-equiv="refresh" content="0; url=ausgabe-19\/thailand-aktuell-de\.html" \/><\/noscript>/);
+  assert.match(realArchiveIndex, /var fallbackTarget = "ausgabe-19\/thailand-aktuell-de\.html";/);
   assert.match(realArchiveIndex, /latest\.json\?t=/);
   assert.match(realArchiveIndex, /cache:\s*'no-store'/);
   const realArchiveList = fs.readFileSync(path.join(rootDir, 'ausgaben/archiv.html'), 'utf8');
+  assert.match(realArchiveList, /Ausgabe Nr\. 19/);
   assert.match(realArchiveList, /Ausgabe Nr\. 18/);
   assert.match(realArchiveList, /Ausgabe Nr\. 17/);
   assert.match(realArchiveList, /Ausgabe Nr\. 16/);
@@ -617,6 +618,7 @@ test('issueArchive stores each issue in ausgaben/ausgabe-N without overwriting p
   assert.match(realArchiveList, /Ausgabe Nr\. 7/);
   assert.match(realArchiveList, /Ausgabe Nr\. 6/);
   assert.match(realArchiveList, /Ausgabe Nr\. 5/);
+  assert.ok(realArchiveList.indexOf('Ausgabe Nr. 19') < realArchiveList.indexOf('Ausgabe Nr. 18'));
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 18') < realArchiveList.indexOf('Ausgabe Nr. 17'));
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 17') < realArchiveList.indexOf('Ausgabe Nr. 16'));
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 16') < realArchiveList.indexOf('Ausgabe Nr. 15'));
@@ -630,10 +632,21 @@ test('issueArchive stores each issue in ausgaben/ausgabe-N without overwriting p
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 8') < realArchiveList.indexOf('Ausgabe Nr. 7'));
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 7') < realArchiveList.indexOf('Ausgabe Nr. 6'));
   assert.ok(realArchiveList.indexOf('Ausgabe Nr. 6') < realArchiveList.indexOf('Ausgabe Nr. 5'));
-  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/index.html')), 'Missing /ausgaben/ausgabe-18/index.html');
-  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/shared-media.js')), 'Missing /ausgaben/ausgabe-18/shared-media.js');
-  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/img/cartoon.jpg')), 'Missing /ausgaben/ausgabe-18/img/cartoon.jpg');
-  // Preserve Issue 17 through Issue 5 archives completely untouched
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-19/index.html')), 'Missing /ausgaben/ausgabe-19/index.html');
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-19/shared-media.js')), 'Missing /ausgaben/ausgabe-19/shared-media.js');
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-19/img/cartoon.jpg')), 'Missing /ausgaben/ausgabe-19/img/cartoon.jpg');
+  // Preserve Issue 18 through Issue 5 archives completely untouched
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/issue-meta.json')), 'Missing preserved /ausgaben/ausgabe-18/issue-meta.json');
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/shared-media.js')), 'Missing preserved /ausgaben/ausgabe-18/shared-media.js');
+  assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/img/cartoon.jpg')), 'Missing preserved /ausgaben/ausgabe-18/img/cartoon.jpg');
+  const issue18Photos = fs
+    .readdirSync(path.join(rootDir, 'ausgaben/ausgabe-18/img'))
+    .filter((f) => f.startsWith('photo_'));
+  assert.equal(issue18Photos.length, 30, 'Issue 18 archived photos must remain untouched (30 files)');
+  assert.ok(
+    fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/img/video_ueberregional.mp4')),
+    'Issue 18 archived video_ueberregional.mp4 must remain untouched'
+  );
   assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-17/issue-meta.json')), 'Missing preserved /ausgaben/ausgabe-17/issue-meta.json');
   assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-17/shared-media.js')), 'Missing preserved /ausgaben/ausgabe-17/shared-media.js');
   assert.ok(fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-17/img/cartoon.jpg')), 'Missing preserved /ausgaben/ausgabe-17/img/cartoon.jpg');
@@ -763,6 +776,14 @@ test('issueArchive stores each issue in ausgaben/ausgabe-N without overwriting p
   assert.equal(issue5Photos.length, 10, 'Issue 5 archived photos must remain untouched (10 files)');
   const legacy7Langs = LANGUAGES.filter((l) => l.code !== 'it');
   for (const lang of LANGUAGES) {
+    assert.ok(
+      fs.existsSync(path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`)),
+      `Missing Issue 19 archived HTML for ${lang.code}`
+    );
+    assert.ok(
+      fs.existsSync(path.join(rootDir, `ausgaben/ausgabe-19/img/flag-${lang.code}.svg`)),
+      `Missing Issue 19 archived flag for ${lang.code}`
+    );
     assert.ok(
       fs.existsSync(path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`)),
       `Missing Issue 18 archived HTML for ${lang.code}`
@@ -903,25 +924,25 @@ test('issueArchive stores each issue in ausgaben/ausgabe-N without overwriting p
 });
 
 test('multilingual published issues archive links work across SPA, root static, and archived contexts', () => {
-  assert.equal(resolveIssueHref('ausgabe-5', 'en', 'archive-issue', 'ausgabe-18'), '../ausgabe-5/thailand-aktuell-en.html');
-  assert.equal(resolveIssueHref('ausgabe-17', 'en', 'archive-issue', 'ausgabe-18'), '../ausgabe-17/thailand-aktuell-en.html');
-  assert.equal(resolveIssueHref('ausgabe-18', 'en', 'archive-issue', 'ausgabe-18'), 'thailand-aktuell-en.html');
-  assert.equal(resolveIssueHref('ausgabe-17', 'th', 'root-static', 'ausgabe-18'), 'ausgaben/ausgabe-17/thailand-aktuell-th.html');
-  assert.equal(resolveIssueHref('ausgabe-18', 'th', 'root-static', 'ausgabe-18'), 'thailand-aktuell-th.html');
-  assert.equal(resolveIssueHref('ausgabe-17', 'ru', 'spa', 'ausgabe-18'), '/ausgaben/ausgabe-17/thailand-aktuell-ru.html');
-  assert.equal(resolveIssueHref('ausgabe-18', 'ru', 'spa', 'ausgabe-18'), '/ru.html');
+  assert.equal(resolveIssueHref('ausgabe-5', 'en', 'archive-issue', 'ausgabe-19'), '../ausgabe-5/thailand-aktuell-en.html');
+  assert.equal(resolveIssueHref('ausgabe-18', 'en', 'archive-issue', 'ausgabe-19'), '../ausgabe-18/thailand-aktuell-en.html');
+  assert.equal(resolveIssueHref('ausgabe-19', 'en', 'archive-issue', 'ausgabe-19'), 'thailand-aktuell-en.html');
+  assert.equal(resolveIssueHref('ausgabe-18', 'th', 'root-static', 'ausgabe-19'), 'ausgaben/ausgabe-18/thailand-aktuell-th.html');
+  assert.equal(resolveIssueHref('ausgabe-19', 'th', 'root-static', 'ausgabe-19'), 'thailand-aktuell-th.html');
+  assert.equal(resolveIssueHref('ausgabe-18', 'ru', 'spa', 'ausgabe-19'), '/ausgaben/ausgabe-18/thailand-aktuell-ru.html');
+  assert.equal(resolveIssueHref('ausgabe-19', 'ru', 'spa', 'ausgabe-19'), '/ru.html');
   assert.equal(resolveArchiveOverviewHref('archive-issue'), '../archiv.html');
   assert.equal(resolveArchiveOverviewHref('root-static'), 'ausgaben/archiv.html');
   assert.equal(resolveArchiveOverviewHref('spa'), '/ausgaben/archiv.html');
 
   const rootDir = path.resolve(import.meta.dirname, '../..');
   const discovered = listArchivedIssues(rootDir);
-  assert.ok(discovered.length >= 14, 'Expected at least Issue 18 through Issue 5 in ausgaben/');
+  assert.ok(discovered.length >= 15, 'Expected at least Issue 19 through Issue 5 in ausgaben/');
 
   const legacy7Langs = LANGUAGES.filter((l) => l.code !== 'it');
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     const archivIdx = html.indexOf('<section id="archiv"');
@@ -933,6 +954,10 @@ test('multilingual published issues archive links work across SPA, root static, 
     assert.ok(
       html.includes(ARCHIVE_LABELS[lang.code].heading),
       `${lang.code}: Missing localized archive heading`
+    );
+    assert.ok(
+      html.includes(`href="../ausgabe-18/thailand-aktuell-${lang.code}.html"`),
+      `${lang.code}: Missing relative link to Issue 18 (${lang.code})`
     );
     assert.ok(
       html.includes(`href="../ausgabe-17/thailand-aktuell-${lang.code}.html"`),
@@ -962,14 +987,14 @@ test('multilingual published issues archive links work across SPA, root static, 
     assert.doesNotMatch(
       html,
       /photo-placeholder|video-placeholder|prompt-box|Nano Banana|Platzhalter/i,
-      `Live archived Issue 18 (${lang.code}) must have zero photo/video placeholders or Nano Banana prompts`
+      `Live archived Issue 19 (${lang.code}) must have zero photo/video placeholders or Nano Banana prompts`
     );
     const expectedDiskPhotoCount = Object.keys(readDiskMediaState(rootDir).staticImages).length;
     const livePhotoMatches = html.match(/src="img\/photo_[a-z0-9_]+\.(?:jpg|png|webp)"/g) ?? [];
     assert.equal(
       livePhotoMatches.length,
       expectedDiskPhotoCount,
-      `Live archived Issue 18 (${lang.code}) should embed all ${expectedDiskPhotoCount} persisted disk photos`
+      `Live archived Issue 19 (${lang.code}) should embed all ${expectedDiskPhotoCount} persisted disk photos`
     );
     const privacyIdx = html.indexOf('<section id="datenschutz"');
     assert.ok(
@@ -1177,10 +1202,10 @@ test('local video upload validates magic bytes, preserves existing photos, embed
     assert.equal(saved.clientImages.photo_nat_cremation, '/img/photo_nat_cremation.jpg');
     assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg')));
     assert.ok(fs.existsSync(path.join(tmpDir, 'img/video_ueberregional.mp4')));
-    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/video_ueberregional.mp4')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/video_ueberregional.mp4')));
 
     // Static HTML embeds <video src="img/video_ueberregional.mp4"> directly without third-party consent gate
-    const deHtml = fs.readFileSync(path.join(tmpDir, 'ausgaben/ausgabe-18/thailand-aktuell-de.html'), 'utf8');
+    const deHtml = fs.readFileSync(path.join(tmpDir, 'ausgaben/ausgabe-19/thailand-aktuell-de.html'), 'utf8');
     assert.match(deHtml, /<video src="img\/video_ueberregional\.mp4" controls playsinline preload="metadata"><\/video>/);
     assert.doesNotMatch(deHtml, /class="video-consent-gate"/);
     assert.match(deHtml, /src="img\/photo_nat_cremation\.jpg"/);
@@ -1212,7 +1237,7 @@ test('local video upload validates magic bytes, preserves existing photos, embed
     const cleared = syncMediaToDisk(tmpDir, { videoUrl: null });
     assert.equal(cleared.videoUrl, '');
     assert.equal(fs.existsSync(path.join(tmpDir, 'img/video_ueberregional.mp4')), false);
-    assert.equal(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/video_ueberregional.mp4')), false);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/video_ueberregional.mp4')), false);
     assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg')));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -1255,8 +1280,8 @@ test('HTTPS enforcement upgrades insecure http:// media URLs and enforces HTTPS 
   const pagesToCheck = [
     'ausgaben/index.html',
     'ausgaben/archiv.html',
-    'ausgaben/ausgabe-18/index.html',
-    ...LANGUAGES.map((l) => `ausgaben/ausgabe-18/thailand-aktuell-${l.code}.html`),
+    'ausgaben/ausgabe-19/index.html',
+    ...LANGUAGES.map((l) => `ausgaben/ausgabe-19/thailand-aktuell-${l.code}.html`),
   ];
   for (const relPath of pagesToCheck) {
     const content = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
@@ -1267,6 +1292,7 @@ test('HTTPS enforcement upgrades insecure http:// media URLs and enforces HTTPS 
 });
 
 test('archive search and date/rubric filter narrows issues accurately and renders live controls in static HTML and archiv.html', () => {
+  assert.equal(parseIssueIsoDate('Donnerstag, 31. Dezember 2026'), '2026-12-31');
   assert.equal(parseIssueIsoDate('Mittwoch, 30. Dezember 2026'), '2026-12-30');
   assert.equal(parseIssueIsoDate('Dienstag, 29. Dezember 2026'), '2026-12-29');
   assert.equal(parseIssueIsoDate('Montag, 28. Dezember 2026'), '2026-12-28');
@@ -1282,18 +1308,18 @@ test('archive search and date/rubric filter narrows issues accurately and render
   assert.equal(parseIssueIsoDate('17.12.2026'), '2026-12-17');
   assert.equal(parseIssueIsoDate('Wednesday, 16 December 2026'), '2026-12-16');
 
-  // Unfiltered returns all 14 issues with no expanded article matches
+  // Unfiltered returns all 15 issues with no expanded article matches
   const all = filterPublishedIssues(PUBLISHED_ISSUES_FALLBACK, 'de', {});
-  assert.equal(all.length, 14);
+  assert.equal(all.length, 15);
   assert.equal(all[0].matchedArticles.length, 0);
 
   // Date filter returns only Issue 6 (2026-12-17)
   const byDate = filterPublishedIssues(PUBLISHED_ISSUES_FALLBACK, 'de', { isoDate: '2026-12-17' });
   assert.deepEqual(byDate.map((m) => m.issue.slug), ['ausgabe-6']);
 
-  // Rubric filter returns all 14 issues and expands Phuket headlines per issue
+  // Rubric filter returns all 15 issues and expands Phuket headlines per issue
   const byRubric = filterPublishedIssues(PUBLISHED_ISSUES_FALLBACK, 'de', { rubric: 'phuket' });
-  assert.equal(byRubric.length, 14);
+  assert.equal(byRubric.length, 15);
   assert.ok(byRubric.every((m) => m.matchedArticles.length >= 3 && m.matchedArticles.every((a) => a.rubricId === 'phuket')));
 
   // Combined rubric + keyword filter narrows strictly to Issue 6 Phuket Dugong story
@@ -1326,7 +1352,7 @@ test('archive search and date/rubric filter narrows issues accurately and render
 
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-archive-search="true"/, `${lang.code}: Missing archive search input`);
@@ -1335,7 +1361,7 @@ test('archive search and date/rubric filter narrows issues accurately and render
     for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
       assert.doesNotThrow(
         () => new vm.Script(m[1]),
-        `${lang.code}: Inline script syntax error in ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`
+        `${lang.code}: Inline script syntax error in ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`
       );
     }
   }
@@ -1343,9 +1369,9 @@ test('archive search and date/rubric filter narrows issues accurately and render
 
 test('archived issues and archiv.html provide language-preserving return links to the current issue across all 8 languages', () => {
   // Pure URL helpers preserve exact language across all hosting contexts
-  assert.equal(resolveLatestIssueHref('ausgabe-18', 'en', 'archive-issue'), '../ausgabe-18/thailand-aktuell-en.html');
-  assert.equal(resolveLatestIssueHref('ausgabe-18', 'th', 'archive-overview'), 'ausgabe-18/thailand-aktuell-th.html');
-  assert.equal(resolveLatestIssueHref('ausgabe-18', 'fr', 'spa'), '/fr.html');
+  assert.equal(resolveLatestIssueHref('ausgabe-19', 'en', 'archive-issue'), '../ausgabe-19/thailand-aktuell-en.html');
+  assert.equal(resolveLatestIssueHref('ausgabe-19', 'th', 'archive-overview'), 'ausgabe-19/thailand-aktuell-th.html');
+  assert.equal(resolveLatestIssueHref('ausgabe-19', 'fr', 'spa'), '/fr.html');
   assert.equal(resolveArchiveOverviewHref('archive-issue', 'en'), '../archiv.html?lang=en');
   assert.equal(resolveArchiveOverviewHref('spa', 'ru'), '/ausgaben/archiv.html?lang=ru');
 
@@ -1356,7 +1382,7 @@ test('archived issues and archiv.html provide language-preserving return links t
   assert.doesNotThrow(() => new vm.Script(archiveNavJs), 'Syntax error in ausgaben/archive-nav.js');
   for (const lang of LANGUAGES) {
     assert.ok(
-      archiveNavJs.includes(`../ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      archiveNavJs.includes(`../ausgabe-19/thailand-aktuell-${lang.code}.html`),
       `archive-nav.js missing return link for ${lang.code}`
     );
     assert.ok(
@@ -1365,7 +1391,7 @@ test('archived issues and archiv.html provide language-preserving return links t
     );
   }
 
-  // Older issues (ausgabe-5..ausgabe-16) in their original 7 languages have visible top + footer return bars pointing to ausgabe-18 in the SAME language
+  // Older issues (ausgabe-5..ausgabe-16) in their original 7 languages have visible top + footer return bars pointing to ausgabe-19 in the SAME language
   const legacy7Langs = LANGUAGES.filter((l) => l.code !== 'it');
   for (const oldSlug of ['ausgabe-5', 'ausgabe-6', 'ausgabe-7', 'ausgabe-8', 'ausgabe-9', 'ausgabe-10', 'ausgabe-11', 'ausgabe-12', 'ausgabe-13', 'ausgabe-14', 'ausgabe-15', 'ausgabe-16']) {
     for (const lang of legacy7Langs) {
@@ -1374,8 +1400,8 @@ test('archived issues and archiv.html provide language-preserving return links t
       assert.match(html, /data-archive-return-bar="top"/, `${oldSlug}/${lang.code}: Missing top archive return bar`);
       assert.match(html, /data-archive-return-bar="footer"/, `${oldSlug}/${lang.code}: Missing footer archive return bar`);
       assert.ok(
-        html.includes(`href="../ausgabe-18/thailand-aktuell-${lang.code}.html"`),
-        `${oldSlug}/${lang.code}: Missing same-language link back to current Issue 18`
+        html.includes(`href="../ausgabe-19/thailand-aktuell-${lang.code}.html"`),
+        `${oldSlug}/${lang.code}: Missing same-language link back to current Issue 19`
       );
       assert.ok(
         html.includes(`href="../archiv.html?lang=${lang.code}"`),
@@ -1388,34 +1414,36 @@ test('archived issues and archiv.html provide language-preserving return links t
     }
   }
 
-  // Archived Issue 17 (all 8 languages incl. Italian) has visible top + footer return bars pointing to ausgabe-18
-  for (const lang of LANGUAGES) {
-    const html17 = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-17/thailand-aktuell-${lang.code}.html`),
-      'utf8'
-    );
-    assert.match(html17, /data-archive-return-bar="top"/, `ausgabe-17/${lang.code}: Missing top archive return bar`);
-    assert.match(html17, /data-archive-return-bar="footer"/, `ausgabe-17/${lang.code}: Missing footer archive return bar`);
-    assert.ok(
-      html17.includes(`href="../ausgabe-18/thailand-aktuell-${lang.code}.html"`),
-      `ausgabe-17/${lang.code}: Missing same-language link back to current Issue 18`
-    );
+  // Archived Issue 17 & 18 (all 8 languages incl. Italian) have visible top + footer return bars pointing to ausgabe-19
+  for (const recentSlug of ['ausgabe-17', 'ausgabe-18']) {
+    for (const lang of LANGUAGES) {
+      const htmlOld = fs.readFileSync(
+        path.join(rootDir, `ausgaben/${recentSlug}/thailand-aktuell-${lang.code}.html`),
+        'utf8'
+      );
+      assert.match(htmlOld, /data-archive-return-bar="top"/, `${recentSlug}/${lang.code}: Missing top archive return bar`);
+      assert.match(htmlOld, /data-archive-return-bar="footer"/, `${recentSlug}/${lang.code}: Missing footer archive return bar`);
+      assert.ok(
+        htmlOld.includes(`href="../ausgabe-19/thailand-aktuell-${lang.code}.html"`),
+        `${recentSlug}/${lang.code}: Missing same-language link back to current Issue 19`
+      );
+    }
   }
 
-  // Current issue (ausgabe-18) includes future-proof hidden return bar + cache-busted archive-nav.js so it auto-activates when Issue 19 arrives
+  // Current issue (ausgabe-19) includes future-proof hidden return bar + cache-busted archive-nav.js so it auto-activates when Issue 20 arrives
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
-    assert.match(html, /data-archive-return-bar="top"[^>]*hidden/, `ausgabe-18/${lang.code}: Return bar must be hidden while current`);
+    assert.match(html, /data-archive-return-bar="top"[^>]*hidden/, `ausgabe-19/${lang.code}: Return bar must be hidden while current`);
     assert.ok(
       html.includes('data-archive-nav-loader="true"') && html.includes("'../archive-nav.js?t='"),
-      `ausgabe-18/${lang.code}: Missing cache-busted archive-nav.js loader`
+      `ausgabe-19/${lang.code}: Missing cache-busted archive-nav.js loader`
     );
     assert.ok(
       html.includes(`href="../archiv.html?lang=${lang.code}"`),
-      `ausgabe-18/${lang.code}: Archive overview link must preserve language`
+      `ausgabe-19/${lang.code}: Archive overview link must preserve language`
     );
   }
 
@@ -1463,13 +1491,13 @@ test('reader tools (search, reading time, share links, floating nav) and SEO fee
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(sitemap, /<loc>https:\/\/trindo\.de\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/trindo\.de\/archiv\.html<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/trindo\.de\/ausgabe-18\/thailand-aktuell-de\.html<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/trindo\.de\/ausgabe-19\/thailand-aktuell-de\.html<\/loc>/);
   assert.match(sitemap, /hreflang="x-default"/);
   for (const lang of LANGUAGES) {
     assert.match(sitemap, new RegExp(`<loc>https://trindo\\.de/feed-${lang.code}\\.xml</loc>`));
   }
 
-  const deRss = buildRssFeedXml(EDITIONS.de, { issueSlug: 'ausgabe-18', isoDate: '2026-12-30' });
+  const deRss = buildRssFeedXml(EDITIONS.de, { issueSlug: 'ausgabe-19', isoDate: '2026-12-31' });
   assert.match(deRss, /<rss version="2\.0" xmlns:atom="http:\/\/www\.w3\.org\/2005\/Atom">/);
   assert.match(deRss, /<atom:link href="https:\/\/trindo\.de\/feed-de\.xml" rel="self" type="application\/rss\+xml" \/>/);
   assert.equal((deRss.match(/<item>/g) ?? []).length, 40, 'RSS feed must include all 40 articles');
@@ -1481,6 +1509,7 @@ test('reader tools (search, reading time, share links, floating nav) and SEO fee
   assert.match(diskRobots, /Sitemap: https:\/\/trindo\.de\/sitemap\.xml/);
 
   const diskSitemap = fs.readFileSync(path.join(rootDir, 'ausgaben/sitemap.xml'), 'utf8');
+  assert.match(diskSitemap, /<loc>https:\/\/trindo\.de\/ausgabe-19\/thailand-aktuell-de\.html<\/loc>/);
   assert.match(diskSitemap, /<loc>https:\/\/trindo\.de\/ausgabe-18\/thailand-aktuell-de\.html<\/loc>/);
   assert.match(diskSitemap, /<loc>https:\/\/trindo\.de\/ausgabe-17\/thailand-aktuell-de\.html<\/loc>/);
   assert.match(diskSitemap, /<loc>https:\/\/trindo\.de\/ausgabe-16\/thailand-aktuell-de\.html<\/loc>/);
@@ -1505,12 +1534,12 @@ test('reader tools (search, reading time, share links, floating nav) and SEO fee
     );
     assert.match(
       feedXml,
-      new RegExp(`<link>https://trindo\\.de/ausgabe-18/${ARTICLE_PAGES_DIR}/[a-z0-9-]+-${lang.code}\\.html</link>`),
+      new RegExp(`<link>https://trindo\\.de/ausgabe-19/${ARTICLE_PAGES_DIR}/[a-z0-9-]+-${lang.code}\\.html</link>`),
       `ausgaben/feed-${lang.code}.xml missing HTTPS standalone article links`
     );
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(
@@ -1817,8 +1846,8 @@ test('reading preferences (font size + Paper/Sepia/Dark theme) and Baht currency
     rates.map((r) => r.code),
     ['EUR', 'USD', 'CHF', 'GBP', 'CNY', 'RUB']
   );
-  assert.equal(rates.find((r) => r.code === 'EUR')?.thbPerUnit, 36.05);
-  assert.equal(rates.find((r) => r.code === 'USD')?.thbPerUnit, 33.93);
+  assert.equal(rates.find((r) => r.code === 'EUR')?.thbPerUnit, 35.98);
+  assert.equal(rates.find((r) => r.code === 'USD')?.thbPerUnit, 34.01);
 
   assert.equal(parseUserAmount('100'), 100);
   assert.equal(parseUserAmount('125,50'), 125.5);
@@ -1830,10 +1859,10 @@ test('reading preferences (font size + Paper/Sepia/Dark theme) and Baht currency
 
   const eurToThb = convertBahtAmount(100, 'EUR', 'to-thb', rates, 'de');
   assert.ok(eurToThb);
-  assert.equal(Number(eurToThb.outputAmount.toFixed(2)), 3605);
-  assert.match(eurToThb.formattedOutput, /3\.605,00 ฿/);
+  assert.equal(Number(eurToThb.outputAmount.toFixed(2)), 3598);
+  assert.match(eurToThb.formattedOutput, /3\.598,00 ฿/);
 
-  const thbToUsd = convertBahtAmount(3393, 'USD', 'from-thb', rates, 'en');
+  const thbToUsd = convertBahtAmount(3401, 'USD', 'from-thb', rates, 'en');
   assert.ok(thbToUsd);
   assert.equal(Number(thbToUsd.outputAmount.toFixed(2)), 100);
   assert.equal(thbToUsd.formattedOutput, '100.00 USD');
@@ -1848,7 +1877,7 @@ test('reading preferences (font size + Paper/Sepia/Dark theme) and Baht currency
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-reading-size-btn="-1"/, `${lang.code}: Missing A- font button`);
@@ -1950,18 +1979,18 @@ test('anti-cache manifest (latest.json), redirect entrypoints, archive-nav self-
   const latestJsonPath = path.join(rootDir, 'ausgaben/latest.json');
   assert.ok(fs.existsSync(latestJsonPath), 'Missing ausgaben/latest.json');
   const manifest = JSON.parse(fs.readFileSync(latestJsonPath, 'utf8'));
-  assert.equal(manifest.issueNumber, 18);
-  assert.equal(manifest.slug, 'ausgabe-18');
-  assert.equal(manifest.defaultTarget, 'ausgabe-18/thailand-aktuell-de.html');
+  assert.equal(manifest.issueNumber, 19);
+  assert.equal(manifest.slug, 'ausgabe-19');
+  assert.equal(manifest.defaultTarget, 'ausgabe-19/thailand-aktuell-de.html');
   for (const lang of LANGUAGES) {
     assert.equal(
       manifest.targets[lang.code],
-      `ausgabe-18/thailand-aktuell-${lang.code}.html`,
+      `ausgabe-19/thailand-aktuell-${lang.code}.html`,
       `latest.json missing target for ${lang.code}`
     );
     assert.equal(
       manifest.byLang[lang.code]?.href,
-      `../ausgabe-18/thailand-aktuell-${lang.code}.html`,
+      `../ausgabe-19/thailand-aktuell-${lang.code}.html`,
       `latest.json missing byLang href for ${lang.code}`
     );
     assert.equal(
@@ -2057,7 +2086,7 @@ test('interactive Thailand map renders accurate regions, pins, weather, and head
 
     // 3. Static HTML parity in all 8 editions
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-masthead-map-toggle="true"/, `${lang.code}: Missing masthead map toggle`);
@@ -2237,7 +2266,7 @@ test('25. 60-Second Daily Briefing & continuous audio queue work across app logi
   for (const lang of LANGUAGES) {
     const labels = BRIEFING_UI_LABELS[lang.code];
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-briefing-drawer-toggle="true"/, `${lang.code}: Missing briefing toolbar toggle`);
@@ -2348,7 +2377,7 @@ test('Focus Reader mode and reading progress logic work across all 7 languages a
   for (const lang of LANGUAGES) {
     const labels = FOCUS_READER_UI_LABELS[lang.code];
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-focus-progress-btn="true"/, `${lang.code}: Missing toolbar focus progress button`);
@@ -2431,9 +2460,9 @@ test('27. Hybrid standalone article pages (280 files) and Nano Banana 3 prompts 
     assert.ok(ui.nextArticleLabel.length > 0, `${lang.code}: missing nextArticleLabel`);
   }
 
-  // 4. All 320 standalone article HTML files exist on disk in ausgaben/ausgabe-18/artikel/
-  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-18', ARTICLE_PAGES_DIR);
-  assert.ok(fs.existsSync(articleDir), 'Missing ausgaben/ausgabe-18/artikel/ directory');
+  // 4. All 320 standalone article HTML files exist on disk in ausgaben/ausgabe-19/artikel/
+  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-19', ARTICLE_PAGES_DIR);
+  assert.ok(fs.existsSync(articleDir), 'Missing ausgaben/ausgabe-19/artikel/ directory');
   const diskFiles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.html'));
   assert.equal(diskFiles.length, 320, `Expected 320 standalone article HTML files, found ${diskFiles.length}`);
 
@@ -2448,7 +2477,7 @@ test('27. Hybrid standalone article pages (280 files) and Nano Banana 3 prompts 
       const filePath = path.join(articleDir, filename);
       assert.ok(fs.existsSync(filePath), `Missing standalone article file ${filename}`);
       const html = fs.readFileSync(filePath, 'utf8');
-      const expectedCanonical = getArticlePublicHttpsUrl(articleId, lang.code, 'ausgabe-18');
+      const expectedCanonical = getArticlePublicHttpsUrl(articleId, lang.code, 'ausgabe-19');
 
       assert.ok(
         html.includes(`<link rel="canonical" href="${expectedCanonical}" />`),
@@ -2467,7 +2496,7 @@ test('27. Hybrid standalone article pages (280 files) and Nano Banana 3 prompts 
       // All 8 hreflang links + x-default point to the exact same article in each language
       assert.match(getArticleBaseSlug(articleId, deItem.article.headline), /^[a-z0-9-]+$/);
       for (const altLang of LANGUAGES) {
-        const altUrl = getArticlePublicHttpsUrl(articleId, altLang.code, 'ausgabe-18');
+        const altUrl = getArticlePublicHttpsUrl(articleId, altLang.code, 'ausgabe-19');
         assert.ok(
           html.includes(`<link rel="alternate" hreflang="${altLang.htmlLang}" href="${altUrl}" />`),
           `${filename}: Missing hreflang="${altLang.htmlLang}" alternate`
@@ -2475,7 +2504,7 @@ test('27. Hybrid standalone article pages (280 files) and Nano Banana 3 prompts 
       }
       assert.ok(
         html.includes(
-          `<link rel="alternate" hreflang="x-default" href="${getArticlePublicHttpsUrl(articleId, 'de', 'ausgabe-18')}" />`
+          `<link rel="alternate" hreflang="x-default" href="${getArticlePublicHttpsUrl(articleId, 'de', 'ausgabe-19')}" />`
         ),
         `${filename}: Missing hreflang="x-default"`
       );
@@ -2502,14 +2531,14 @@ test('27. Hybrid standalone article pages (280 files) and Nano Banana 3 prompts 
   const diskSitemap = fs.readFileSync(path.join(rootDir, 'ausgaben/sitemap.xml'), 'utf8');
   const firstArticleId = flattenedDe[0].article.id;
   for (const lang of LANGUAGES) {
-    const locUrl = getArticlePublicHttpsUrl(firstArticleId, lang.code, 'ausgabe-18');
+    const locUrl = getArticlePublicHttpsUrl(firstArticleId, lang.code, 'ausgabe-19');
     assert.ok(diskSitemap.includes(`<loc>${locUrl}</loc>`), `ausgaben/sitemap.xml missing standalone article URL ${locUrl}`);
   }
 
   // 7. Full edition HTML links cleanly to all 40 standalone article pages
   for (const lang of LANGUAGES) {
     const editionHtml = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.equal(
@@ -2547,9 +2576,9 @@ test('28. Zero third-party connections on initial load: fonts are self-hosted lo
   const filesToAudit = [
     path.join(rootDir, 'index.html'),
     path.join(rootDir, 'ausgaben/archiv.html'),
-    ...LANGUAGES.map((l) => path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${l.code}.html`)),
+    ...LANGUAGES.map((l) => path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${l.code}.html`)),
   ];
-  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-18', ARTICLE_PAGES_DIR);
+  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-19', ARTICLE_PAGES_DIR);
   const sampleArticles = fs
     .readdirSync(articleDir)
     .filter((f) => f.endsWith('.html'))
@@ -2631,8 +2660,8 @@ test('29. PWA offline assets, Thailand Service Box, Daily Quiz, Subscribe/RSS Bo
     [deQuestions[0].id]: deQuestions[0].correctIndex,
     [deQuestions[1].id]: (deQuestions[1].correctIndex + 1) % 3,
   };
-  saveQuizAnswers('ausgabe-18', sampleAnswers, mockStorage);
-  const loaded = loadQuizAnswers('ausgabe-18', mockStorage);
+  saveQuizAnswers('ausgabe-19', sampleAnswers, mockStorage);
+  const loaded = loadQuizAnswers('ausgabe-19', mockStorage);
   assert.deepEqual(loaded, sampleAnswers);
   const graded = gradeQuizAnswers(deQuestions, loaded);
   assert.equal(graded.total, 5);
@@ -2672,12 +2701,12 @@ test('29. PWA offline assets, Thailand Service Box, Daily Quiz, Subscribe/RSS Bo
   }
 
   // 5. All 7 static editions and sample standalone article pages render all new sections cleanly with zero third-party script tags
-  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-18', ARTICLE_PAGES_DIR);
+  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-19', ARTICLE_PAGES_DIR);
   const sampleArticleFiles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.html')).slice(0, 7);
   const targets = [
     ...LANGUAGES.map((l) => ({
       label: `edition-${l.code}`,
-      html: fs.readFileSync(path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${l.code}.html`), 'utf8'),
+      html: fs.readFileSync(path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${l.code}.html`), 'utf8'),
       expectedManifest: 'href="../manifest.webmanifest"',
     })),
     ...sampleArticleFiles.map((f) => ({
@@ -2734,7 +2763,7 @@ test('THAILAND AKTUELL logo emblem & illustrated 4-platform PWA installation ass
   const expectedPngPaths = [
     'public/img/logo-emblem.png',
     'img/logo-emblem.png',
-    'ausgaben/ausgabe-18/img/logo-emblem.png',
+    'ausgaben/ausgabe-19/img/logo-emblem.png',
     'public/favicon.png',
     'ausgaben/favicon.png',
   ];
@@ -2750,12 +2779,12 @@ test('THAILAND AKTUELL logo emblem & illustrated 4-platform PWA installation ass
   }
 
   // 4. All 8 static editions & sample standalone article pages render the masthead emblem and 4-platform illustrated wizard
-  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-18', ARTICLE_PAGES_DIR);
+  const articleDir = path.join(rootDir, 'ausgaben/ausgabe-19', ARTICLE_PAGES_DIR);
   const sampleArticleFiles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.html')).slice(0, 7);
   const pages = [
     ...LANGUAGES.map((l) => ({
       label: `edition-${l.code}`,
-      html: fs.readFileSync(path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${l.code}.html`), 'utf8'),
+      html: fs.readFileSync(path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${l.code}.html`), 'utf8'),
       expectedLogo: 'img/logo-emblem.png',
       expectedFavicon: 'href="../favicon.png"',
     })),
@@ -2779,13 +2808,13 @@ test('THAILAND AKTUELL logo emblem & illustrated 4-platform PWA installation ass
   }
 });
 
-test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photos from ausgaben/ausgabe-18/img when root /img is missing them on CI, while explicit deletion removes both', () => {
+test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photos from ausgaben/ausgabe-19/img when root /img is missing them on CI, while explicit deletion removes both', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thailand-aktuell-ci-recovery-'));
   const validJpegDataUrl =
     'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
 
   try {
-    // 1. Save two photos into root /img/ and mirror into ausgaben/ausgabe-18/img/
+    // 1. Save two photos into root /img/ and mirror into ausgaben/ausgabe-19/img/
     syncMediaToDisk(tmpDir, {
       images: {
         photo_nat_cremation: validJpegDataUrl,
@@ -2793,10 +2822,10 @@ test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photo
       },
     });
     assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg')));
-    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/photo_nat_cremation.jpg')));
-    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/photo_bkk_3.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/photo_bkk_3.jpg')));
 
-    // 2. Simulate GitHub Actions checkout where root /img/photo_*.jpg was omitted while ausgaben/ausgabe-18/img/ has them
+    // 2. Simulate GitHub Actions checkout where root /img/photo_*.jpg was omitted while ausgaben/ausgabe-19/img/ has them
     fs.unlinkSync(path.join(tmpDir, 'img/photo_nat_cremation.jpg'));
     fs.unlinkSync(path.join(tmpDir, 'img/photo_bkk_3.jpg'));
 
@@ -2808,16 +2837,16 @@ test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photo
     assert.ok(fs.existsSync(path.join(tmpDir, 'img/photo_bkk_3.jpg')));
 
     syncCurrentIssueArchive(tmpDir, recovered.staticImages, recovered.videoUrl);
-    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/photo_nat_cremation.jpg')));
-    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/photo_bkk_3.jpg')));
-    const deHtml = fs.readFileSync(path.join(tmpDir, 'ausgaben/ausgabe-18/thailand-aktuell-de.html'), 'utf8');
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/photo_nat_cremation.jpg')));
+    assert.ok(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/photo_bkk_3.jpg')));
+    const deHtml = fs.readFileSync(path.join(tmpDir, 'ausgaben/ausgabe-19/thailand-aktuell-de.html'), 'utf8');
     assert.match(deHtml, /src="img\/photo_nat_cremation\.jpg"/);
     assert.match(deHtml, /src="img\/photo_bkk_3\.jpg"/);
 
-    // 4. Explicit deletion via editor MUST remove from BOTH /img/ and ausgaben/ausgabe-18/img/ and not resurrect
+    // 4. Explicit deletion via editor MUST remove from BOTH /img/ and ausgaben/ausgabe-19/img/ and not resurrect
     syncMediaToDisk(tmpDir, { images: { photo_bkk_3: null } });
     assert.equal(fs.existsSync(path.join(tmpDir, 'img/photo_bkk_3.jpg')), false);
-    assert.equal(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-18/img/photo_bkk_3.jpg')), false);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'ausgaben/ausgabe-19/img/photo_bkk_3.jpg')), false);
     const afterDelete = readDiskMediaState(tmpDir);
     assert.equal(afterDelete.staticImages.photo_bkk_3, undefined);
     assert.equal(afterDelete.staticImages.photo_nat_cremation, 'img/photo_nat_cremation.jpg');
@@ -2826,12 +2855,12 @@ test('readDiskMediaState and syncCurrentIssueArchive recover current-issue photo
   }
 });
 
-test('archival market trend sparklines parse live figures and build valid zero-external SVGs across Ausgaben Nr. 5–18', () => {
-  assert.equal(ARCHIVED_MARKET_HISTORY.length, 14);
+test('archival market trend sparklines parse live figures and build valid zero-external SVGs across Ausgaben Nr. 5–19', () => {
+  assert.equal(ARCHIVED_MARKET_HISTORY.length, 15);
   assert.equal(ARCHIVED_MARKET_HISTORY[0].issueNumber, 5);
-  assert.equal(ARCHIVED_MARKET_HISTORY[ARCHIVED_MARKET_HISTORY.length - 1].issueNumber, 18);
-  assert.equal(parseMarketNumeric('1.487,15'), 1487.15);
-  assert.equal(parseMarketNumeric('36,05 ฿'), 36.05);
+  assert.equal(ARCHIVED_MARKET_HISTORY[ARCHIVED_MARKET_HISTORY.length - 1].issueNumber, 19);
+  assert.equal(parseMarketNumeric('1.487,13'), 1487.13);
+  assert.equal(parseMarketNumeric('35,98 ฿'), 35.98);
   assert.equal(parseMarketNumeric('invalid'), null);
 
   const series = buildMarketTrendSeries(THAI_MARKET_DATA);
@@ -2840,13 +2869,13 @@ test('archival market trend sparklines parse live figures and build valid zero-e
     ['SET', 'EUR/THB', 'USD/THB']
   );
   const setSeries = series[0];
-  assert.equal(setSeries.points.length, 14);
+  assert.equal(setSeries.points.length, 15);
   assert.equal(setSeries.direction, 'up');
-  assert.ok(setSeries.pctChange > 1.5, 'SET index should show positive archival trend from Issue 5 to 18');
+  assert.ok(setSeries.pctChange > 1.5, 'SET index should show positive archival trend from Issue 5 to 19');
 
   for (const s of series) {
     const geom = buildSparklineGeometry(s.points.map((p) => p.value));
-    assert.ok(geom.polylinePoints.split(' ').length === 14);
+    assert.ok(geom.polylinePoints.split(' ').length === 15);
     const svg = renderStaticSparklineSvg(s);
     assert.match(svg, /^<svg\b[^>]+viewBox="0 0 220 42"/);
     assert.match(svg, /<polyline\b/);
@@ -2917,7 +2946,7 @@ test('front-page top-5 digest, archival market sparklines, and interactive visa 
     assert.ok(FRONT_DIGEST_LABELS[lang.code].heading.length > 3);
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-front-page-digest="true"/, `${lang.code}: missing front-page digest`);
@@ -3116,7 +3145,7 @@ test('Mein Thailand filter, 3-tab Service Desk, Budget Calculator, and Thai Phra
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     // Mein Thailand static parity
@@ -3221,7 +3250,7 @@ test('interactive Embassy & Consulate directory filters accurately by country, c
     }
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-service-tab="embassies"/, `${lang.code}: missing embassies service tab`);
@@ -3243,7 +3272,7 @@ test('interactive Satellite Cloud Imagery & Live Severe Weather Alerts cover all
   );
   assert.equal(SATELLITE_LAYERS.length, 3);
   assert.equal(SATELLITE_TIME_FRAMES.length, 6);
-  assert.equal(getDefaultSelectedHubId(), 'koh-samui');
+  assert.equal(getDefaultSelectedHubId(), 'bangkok');
   assert.equal(WEATHER_RADAR_HUBS.find((h) => h.id === 'chiang-mai')?.defaultWaveM, null);
   assert.equal(WEATHER_RADAR_HUBS.find((h) => h.id === 'isaan')?.defaultWaveM, null);
 
@@ -3268,7 +3297,7 @@ test('interactive Satellite Cloud Imagery & Live Severe Weather Alerts cover all
   // Summary counts
   const counts = summarizeAlertCounts(WEATHER_RADAR_HUBS.map((h) => h.defaultSeverity));
   assert.equal(counts.warnings + counts.advisories + counts.calm, 7);
-  assert.ok(counts.warnings >= 1, 'Expected at least 1 active TMD warning (Koh Samui)');
+  assert.ok(counts.warnings >= 1, 'Expected at least 1 active TMD warning (Bangkok PM2.5 red zone)');
 
   // 6-frame cloud displacement moves cloud decks southwestward across frames
   const frame0 = computeCloudCellsForFrame(0, 'clouds');
@@ -3303,7 +3332,7 @@ test('interactive Satellite Cloud Imagery & Live Severe Weather Alerts cover all
     assert.ok(liveCopy.title.length > 5 && liveCopy.safetyTip.length > 10);
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-weather-satellite="true"/, `${lang.code}: missing satellite weather panel`);
@@ -3317,11 +3346,11 @@ test('interactive Satellite Cloud Imagery & Live Severe Weather Alerts cover all
   }
 });
 
-test('all 8 editions reflect verified live TMD weather (30 Dec 2026) with exact cross-language numeric parity and current-hour rain lookup', () => {
+test('all 8 editions reflect verified live TMD weather (31 Dec 2026) with exact cross-language numeric parity and current-hour rain lookup', () => {
   assert.equal(
     extractCurrentHourRainPct(
-      '2026-12-30T18:45',
-      ['2026-12-30T00:00', '2026-12-30T17:00', '2026-12-30T18:00', '2026-12-30T19:00'],
+      '2026-12-31T18:45',
+      ['2026-12-31T00:00', '2026-12-31T17:00', '2026-12-31T18:00', '2026-12-31T19:00'],
       [85, 20, 12, 5],
       0,
       50
@@ -3335,11 +3364,12 @@ test('all 8 editions reflect verified live TMD weather (30 Dec 2026) with exact 
   const bangkokHub = WEATHER_RADAR_HUBS.find((h) => h.id === 'bangkok');
   assert.equal(samuiHub?.defaultRainMm, 0);
   assert.equal(samuiHub?.defaultRainPct, 15);
-  assert.equal(samuiHub?.defaultSeverity, 'warning');
-  assert.equal(chiangMaiHub?.defaultTempC, 28);
-  assert.equal(chiangMaiHub?.defaultRainPct, 10);
-  assert.equal(bangkokHub?.defaultTempC, 32);
-  assert.equal(bangkokHub?.defaultRainPct, 0);
+  assert.equal(samuiHub?.defaultSeverity, 'advisory');
+  assert.equal(chiangMaiHub?.defaultTempC, 30);
+  assert.equal(chiangMaiHub?.defaultRainPct, 5);
+  assert.equal(bangkokHub?.defaultTempC, 33);
+  assert.equal(bangkokHub?.defaultRainPct, 5);
+  assert.equal(bangkokHub?.defaultSeverity, 'warning');
 
   const deFront = EDITIONS.de.frontWeatherCities;
   const deRubrics = EDITIONS.de.rubrics;
@@ -3360,8 +3390,8 @@ test('all 8 editions reflect verified live TMD weather (30 Dec 2026) with exact 
       }
     }
     assert.ok(
-      WEATHER_SATELLITE_LABELS[lang.code].sourceEditorialLabel.includes('30'),
-      `${lang.code}: editorial source label must reference 30 Dec 2026 TMD Weather Bulletin`
+      WEATHER_SATELLITE_LABELS[lang.code].sourceEditorialLabel.includes('31'),
+      `${lang.code}: editorial source label must reference 31 Dec 2026 TMD Weather Bulletin`
     );
   }
 });
@@ -3375,23 +3405,23 @@ test('hourly rain-radar and wind-speed preview for Bangkok and Pattaya computes 
   assert.equal(DEFAULT_HOURLY_FORECASTS.pattaya.length, 12);
   assert.equal(DEFAULT_HOURLY_FORECASTS.bangkok[0].hourLabel, '16:00');
   assert.equal(DEFAULT_HOURLY_FORECASTS.pattaya[10].hourLabel, '02:00');
-  assert.equal(DEFAULT_HOURLY_FORECASTS.pattaya[0].gustKmh, 24);
+  assert.equal(DEFAULT_HOURLY_FORECASTS.pattaya[0].gustKmh, 21);
 
   // Summary metrics match verified Bangkok and Pattaya series
   const bkkSummary = summarizeHourlySeries(DEFAULT_HOURLY_FORECASTS.bangkok);
   assert.equal(bkkSummary.maxRainPct, 0);
   assert.equal(bkkSummary.totalRainMm, 0);
-  assert.equal(bkkSummary.maxWindKmh, 8);
-  assert.equal(bkkSummary.maxGustKmh, 15);
-  assert.equal(bkkSummary.minTempC, 20);
-  assert.equal(bkkSummary.maxTempC, 32);
+  assert.equal(bkkSummary.maxWindKmh, 7);
+  assert.equal(bkkSummary.maxGustKmh, 13);
+  assert.equal(bkkSummary.minTempC, 22);
+  assert.equal(bkkSummary.maxTempC, 33);
 
   const ptySummary = summarizeHourlySeries(DEFAULT_HOURLY_FORECASTS.pattaya);
   assert.equal(ptySummary.maxRainPct, 5);
-  assert.equal(ptySummary.maxWindKmh, 15);
-  assert.equal(ptySummary.maxGustKmh, 24);
-  assert.equal(ptySummary.minTempC, 22);
-  assert.equal(ptySummary.maxTempC, 30);
+  assert.equal(ptySummary.maxWindKmh, 13);
+  assert.equal(ptySummary.maxGustKmh, 21);
+  assert.equal(ptySummary.minTempC, 23);
+  assert.equal(ptySummary.maxTempC, 32);
 
   // Rain & wind tier classifiers + localized compass formatting
   assert.equal(classifyRainRadarTier(0, 0), 'dry');
@@ -3446,7 +3476,7 @@ test('hourly rain-radar and wind-speed preview for Bangkok and Pattaya computes 
   assert.match(liveUrls.forecastUrl, /hourly=[^&]*wind_gusts_10m/);
   assert.match(liveUrls.forecastUrl, /hourly=[^&]*wind_direction_10m/);
 
-  // 8-language copy & 1:1 static HTML parity in ausgaben/ausgabe-18/
+  // 8-language copy & 1:1 static HTML parity in ausgaben/ausgabe-19/
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     const labels = HOURLY_PREVIEW_LABELS[lang.code];
@@ -3455,7 +3485,7 @@ test('hourly rain-radar and wind-speed preview for Bangkok and Pattaya computes 
     assert.ok(labels.cityNames.bangkok.length >= 2 && labels.cityNames.pattaya.length >= 2);
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-hourly-preview="true"/, `${lang.code}: missing hourly preview wrapper`);
@@ -3631,12 +3661,12 @@ test('Breaking news ticker merges editorial breaking updates with acute TMD weat
   });
   assert.match(hiddenHtml, /data-breaking-ticker="true"[^>]+hidden/);
 
-  // 6. All 8 generated static HTML editions in ausgaben/ausgabe-18/ include breaking ticker above masthead
+  // 6. All 8 generated static HTML editions in ausgaben/ausgabe-19/ include breaking ticker above masthead
   //    AND every single ticker item href must resolve to a real DOM element id in the same document!
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     const tickerIdx = html.indexOf('data-breaking-ticker="true"');
@@ -3676,8 +3706,12 @@ test('Italian (it) is a first-class 8th language across routing, flags, RSS, sit
   assert.ok(fs.existsSync(path.join(rootDir, 'img/flag-it.svg')), 'Missing /img/flag-it.svg');
   assert.ok(fs.existsSync(path.join(rootDir, 'thailand-aktuell-it.html')), 'Missing root thailand-aktuell-it.html');
   assert.ok(
+    fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-19/thailand-aktuell-it.html')),
+    'Missing archived ausgaben/ausgabe-19/thailand-aktuell-it.html'
+  );
+  assert.ok(
     fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-18/thailand-aktuell-it.html')),
-    'Missing archived ausgaben/ausgabe-18/thailand-aktuell-it.html'
+    'Preserved ausgaben/ausgabe-18/thailand-aktuell-it.html must remain intact'
   );
   assert.ok(
     fs.existsSync(path.join(rootDir, 'ausgaben/ausgabe-17/thailand-aktuell-it.html')),
@@ -3690,25 +3724,25 @@ test('Italian (it) is a first-class 8th language across routing, flags, RSS, sit
     'Older archived Issue 16 must remain untouched without retroactively adding it.html'
   );
 
-  const itHtml = fs.readFileSync(path.join(rootDir, 'ausgaben/ausgabe-18/thailand-aktuell-it.html'), 'utf8');
+  const itHtml = fs.readFileSync(path.join(rootDir, 'ausgaben/ausgabe-19/thailand-aktuell-it.html'), 'utf8');
   assert.match(itHtml, /<html lang="it"/);
-  assert.match(itHtml, /Edizione n\. 18/);
+  assert.match(itHtml, /Edizione n\. 19/);
   assert.match(itHtml, /THAILANDIA NAZIONALE/);
   assert.match(itHtml, /img\/flag-it\.svg/);
   assert.match(itHtml, /Sette giorni pericolosi/);
-  assert.doesNotMatch(itHtml, /DDPM auf Hochalarm/);
+  assert.doesNotMatch(itHtml, /Zwei Tage „Sieben gefährliche Tage“/);
 
   const itFeed = fs.readFileSync(path.join(rootDir, 'ausgaben/feed-it.xml'), 'utf8');
   assert.match(itFeed, /<language>it<\/language>/);
   assert.match(itFeed, /thailand-aktuell-it\.html/);
 
   const sitemap = fs.readFileSync(path.join(rootDir, 'ausgaben/sitemap.xml'), 'utf8');
-  assert.match(sitemap, /hreflang="it" href="https:\/\/trindo\.de\/ausgabe-18\/thailand-aktuell-it\.html"/);
+  assert.match(sitemap, /hreflang="it" href="https:\/\/trindo\.de\/ausgabe-19\/thailand-aktuell-it\.html"/);
   assert.match(sitemap, /<loc>https:\/\/trindo\.de\/feed-it\.xml<\/loc>/);
 
   const latest = JSON.parse(fs.readFileSync(path.join(rootDir, 'ausgaben/latest.json'), 'utf8'));
-  assert.equal(latest.targets.it, 'ausgabe-18/thailand-aktuell-it.html');
-  assert.equal(latest.byLang.it?.href, '../ausgabe-18/thailand-aktuell-it.html');
+  assert.equal(latest.targets.it, 'ausgabe-19/thailand-aktuell-it.html');
+  assert.equal(latest.byLang.it?.href, '../ausgabe-19/thailand-aktuell-it.html');
 });
 
 test('Thai Zodiac Daily Horoscope resolves all 12 Pi Naksat years, persists choice, and renders 1:1 across all 8 static editions', () => {
@@ -3776,14 +3810,14 @@ test('Thai Zodiac Daily Horoscope resolves all 12 Pi Naksat years, persists choi
   mem.setItem(THAI_ZODIAC_STORAGE_KEY, 'not-a-sign');
   assert.equal(loadSavedZodiacSign(mem), DEFAULT_ZODIAC_SIGN);
 
-  // 4. All 8 generated Issue 18 static HTML editions include the 6th Horoscope tab, 12 signs & valid script
+  // 4. All 8 generated Issue 19 static HTML editions include the 6th Horoscope tab, 12 signs & valid script
   const rootDir = path.resolve(import.meta.dirname, '../..');
   for (const lang of LANGUAGES) {
     assert.ok(SERVICE_DESK_TAB_LABELS[lang.code].horoscopeTab.length > 0);
     assert.ok(THAI_HOROSCOPE_UI_LABELS[lang.code].heading.length > 0);
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-service-tab="horoscope"/, `${lang.code}: missing horoscope service desk tab`);
@@ -3970,29 +4004,29 @@ test('homepage automatic browser/smartphone language redirect supports strictly 
 
   assert.equal(
     await runLatestRedirect({ languages: ['fr-CH', 'de-DE'], language: 'fr-CH' }),
-    'ausgabe-18/thailand-aktuell-fr.html'
+    'ausgabe-19/thailand-aktuell-fr.html'
   );
   assert.equal(
     await runLatestRedirect({ languages: ['ja-JP', 'ru-RU'], language: 'ja-JP' }),
-    'ausgabe-18/thailand-aktuell-ru.html'
+    'ausgabe-19/thailand-aktuell-ru.html'
   );
   assert.equal(
     await runLatestRedirect({ languages: ['nl-NL', 'pt-BR'], language: 'nl-NL' }),
-    'ausgabe-18/thailand-aktuell-de.html'
+    'ausgabe-19/thailand-aktuell-de.html'
   );
   assert.equal(
     await runLatestRedirect({ search: '?lang=es', languages: ['en-US'], language: 'en-US' }),
-    'ausgabe-18/thailand-aktuell-es.html'
+    'ausgabe-19/thailand-aktuell-es.html'
   );
   assert.equal(
     await runLatestRedirect({ search: '?lang=de', languages: ['it-IT'], language: 'it-IT' }),
-    'ausgabe-18/thailand-aktuell-de.html'
+    'ausgabe-19/thailand-aktuell-de.html'
   );
 
-  // 7. Execute actual generated ausgaben/ausgabe-18/index.html redirect script in a VM sandbox
-  const issueIndexHtml = fs.readFileSync(path.join(rootDir, 'ausgaben/ausgabe-18/index.html'), 'utf8');
+  // 7. Execute actual generated ausgaben/ausgabe-19/index.html redirect script in a VM sandbox
+  const issueIndexHtml = fs.readFileSync(path.join(rootDir, 'ausgaben/ausgabe-19/index.html'), 'utf8');
   const issueScripts = [...issueIndexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.ok(issueScripts.length >= 2, 'ausgaben/ausgabe-18/index.html must contain HTTPS guard and redirect script');
+  assert.ok(issueScripts.length >= 2, 'ausgaben/ausgabe-19/index.html must contain HTTPS guard and redirect script');
   const issueRedirectCode = issueScripts[issueScripts.length - 1][1];
 
   const runIssueRedirect = (opts: {
@@ -4025,10 +4059,10 @@ test('homepage automatic browser/smartphone language redirect supports strictly 
 });
 
 test('historical 7-day market charts cover both SET indices and all 6 major currencies with accurate math, SVG geometry, and 1:1 static HTML parity across all 8 languages', () => {
-  // 1. Verified 7-day history structure (Issues 12–18, 24.12.–30.12.2026)
+  // 1. Verified 7-day history structure (Issues 13–19, 25.12.–31.12.2026)
   assert.equal(SEVEN_DAY_MARKET_HISTORY.length, 7);
-  assert.equal(SEVEN_DAY_MARKET_HISTORY[0].shortDate, '24.12.');
-  assert.equal(SEVEN_DAY_MARKET_HISTORY[6].shortDate, '30.12.');
+  assert.equal(SEVEN_DAY_MARKET_HISTORY[0].shortDate, '25.12.');
+  assert.equal(SEVEN_DAY_MARKET_HISTORY[6].shortDate, '31.12.');
   assert.deepEqual([...SEVEN_DAY_INDEX_SYMBOLS], ['SET', 'SET50']);
   assert.deepEqual([...SEVEN_DAY_CURRENCY_SYMBOLS], ['EUR/THB', 'USD/THB', 'CHF/THB', 'GBP/THB', 'CNY/THB', 'RUB/THB']);
   assert.equal(SEVEN_DAY_ALL_SYMBOLS.length, 8);
@@ -4036,25 +4070,25 @@ test('historical 7-day market charts cover both SET indices and all 6 major curr
   const seriesList = buildSevenDayMarketSeries(THAI_MARKET_DATA);
   assert.equal(seriesList.length, 8);
 
-  // Verify SET & SET50 positive 7-day trajectories and live Issue 18 alignment
+  // Verify SET & SET50 positive 7-day trajectories and live Issue 19 alignment
   const setSeries = seriesList.find((s) => s.symbol === 'SET');
   const set50Series = seriesList.find((s) => s.symbol === 'SET50');
   const eurSeries = seriesList.find((s) => s.symbol === 'EUR/THB');
   const rubSeries = seriesList.find((s) => s.symbol === 'RUB/THB');
   assert.ok(setSeries && set50Series && eurSeries && rubSeries);
 
-  assert.equal(setSeries.latestValue, 1487.15);
-  assert.equal(setSeries.firstValue, 1459.25);
+  assert.equal(setSeries.latestValue, 1487.13);
+  assert.equal(setSeries.firstValue, 1464.37);
   assert.equal(setSeries.direction, 'up');
   assert.equal(setSeries.points[0].prevDiff, null);
-  assert.ok(setSeries.points[6].prevDiff !== null && Math.abs(setSeries.points[6].prevDiff - 2.63) < 0.01);
+  assert.ok(setSeries.points[6].prevDiff !== null && Math.abs(setSeries.points[6].prevDiff - (-0.02)) < 0.01);
 
-  assert.equal(set50Series.latestValue, 1010.2);
+  assert.equal(set50Series.latestValue, 1009);
   assert.equal(set50Series.direction, 'up');
 
-  assert.equal(eurSeries.latestValue, 36.05);
+  assert.equal(eurSeries.latestValue, 35.98);
   assert.equal(eurSeries.maxValue, 36.69);
-  assert.equal(eurSeries.minValue, 36.05);
+  assert.equal(eurSeries.minValue, 35.98);
   assert.equal(eurSeries.direction, 'down');
 
   // Verify deterministic SVG geometry and zero external URLs for all 8 instruments
@@ -4088,7 +4122,7 @@ test('historical 7-day market charts cover both SET indices and all 6 major curr
     }
 
     const html = fs.readFileSync(
-      path.join(rootDir, `ausgaben/ausgabe-18/thailand-aktuell-${lang.code}.html`),
+      path.join(rootDir, `ausgaben/ausgabe-19/thailand-aktuell-${lang.code}.html`),
       'utf8'
     );
     assert.match(html, /data-market-7day-charts="true"/, `${lang.code}: missing 7-day market charts section`);

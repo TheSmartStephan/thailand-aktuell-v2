@@ -462,13 +462,123 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 19,
+    slug: 'ausgabe-19',
+    isoDate: '2026-12-31',
+    dateLine: 'Donnerstag, 31. Dezember 2026',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 19 · Donnerstag, 31. Dezember 2026',
+    leadHeadline: 'Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt',
+    photoCount: 29,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 19',
+        dateLine: 'Donnerstag, 31. Dezember 2026',
+        leadHeadline: 'Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt',
+        rubricHeadlines: {
+          ueberregional: [
+            'Zwei Tage „Sieben gefährliche Tage“: 341 Unfälle und 60 Tote – weniger als im Vorjahr, doch Zweiräder bleiben Brennpunkt',
+            'Countdown 2027 im ganzen Land: Längere Öffnungszeiten bis zum Morgengrauen und gratis in alle Nationalmuseen',
+            'Zweite Bahnbrücke über den Mekong: Thailand, Laos und China treiben den Schienenkorridor Nong Khai–Vientiane voran',
+            '61 Gleisklammern für Drogen gestohlen, US-Druck auf Scam-Netze – und Gold stürzt zum Börsen-Jahresschluss ab',
+            'Erst dunstig-warmer Silvesterabend, dann der Kälte-Hammer: TMD kündigt ab 2. Januar bis zu vier Grad Temperatursturz an',
+          ],
+          bangkok: [
+            'Roter Smog-Alarm am Silvestermorgen: Alle 50 Bezirke Bangkoks über PM2,5-Grenzwert – Pathum Wan klettert auf 75,3 µg/m³',
+            'Nachtschicht auf Schienen und Rädern: BTS, MRT, Red Line, Airport Rail Link und 74 BMTA-Buslinien fahren bis nach 2 Uhr',
+            'Vier Mega-Bühnen für eine Metropole: CentralwOrld, ICONSIAM auf CNN, One-Bangkok-Premiere mit TEN und 1.000 Drohnen am Wat Arun',
+            'Zwischen Phra Sumen Fort und Song Wat Road: Wie Bangkoks Altstadt den Titel „World’s Best City 2026“ stilvoll feiert',
+            'Großrazzien gegen ausländische Scam-Syndikate und weiträumige Sperrungen rund um Ratchaprasong zum Jahreswechsel',
+          ],
+          pattaya: [
+            'Großes Finale für „Pattaya Countdown 2027“: Eigener Feuerwerks-Ponton vor dem Strand und Star-Aufgebot bis Mitternacht',
+            'Bis zu 600 Streetfood-Stände säumen die Beach Road – doch für wilde Händler und private Drohnen gilt heute striktes Verbot',
+            'Bester Beifahrer an der Ostküste: Pattayas kleiner „Kleinkind-Navigator“ im Bolt-Taxi erobert die sozialen Netzwerke',
+            'Über 300 Polizisten und Einsatzkräfte im Silvester-Einsatz: Strenge Präsenz an Walking Street, South Pier und Beach Road',
+            'Postkarten-Silvester an der Ostküste: Trockene 32 Grad Sonne und spiegelglatte See für alle Koh-Larn-Fähren',
+          ],
+          'koh-samui': [
+            'Tödlicher Motorrad-Zusammenstoß in Bo Phut überschattet den Silvester-Ansturm auf Koh Samui',
+            'Nach Doppeldecker-Bus-Schreck in Surat Thani: Über ein Dutzend Verletzte lösen scharfe Kontrollen auf der Samui-Zubringerroute aus',
+            'Vollbelegung am Chaweng Beach: ARKbar, Club Seen und Strandresorts melden ausverkaufte Countdown-Partys zum Jahreswechsel',
+            'Smaragdgrüne Rückkehr: Nationalpark Mu Ko Ang Thong wieder für Ausflügler offen – und Samui plant den 12-Milliarden-Kreuzfahrtterminal',
+            'Rechtzeitig zu Mitternacht beruhigt sich der Golf: 1 bis 1,5 Meter Dünung heute – aber ab 2. Januar wieder lokale Schauer im Blick',
+          ],
+          'koh-chang': [
+            'Nur drei von fünf Fähren im Einsatz: 1,5 Kilometer Blechschlange am Pier Ao Thammachat – Polizei schickt Drängler ans Ende zurück',
+            'Über 90 Prozent Auslastung auf Koh Chang: Europäer entdecken den Dreiklang aus Koh Chang, Koh Mak und Koh Kood',
+            'Rekord-Andrang am Laem Sok Pier: Bis zu 3.000 Passagiere täglich strömen auf ausgebuchten Katamaranen nach Koh Kood und Koh Mak',
+            'Hafenamt Trat zieht Sicherheits-Kontrollen an: Pflicht-Check für Schwimmwesten, Passagierlisten und pünktliche Transfer-Puffer',
+            'Trockene 31 Grad und spiegelglatte Westbuchten: Koh Chang belohnt geduldige Urlauber mit perfektem Silvester-Strandwetter',
+          ],
+          phuket: [
+            'Gestrichener Mahan-Air-Flug löst diplomatisches Tauziehen zwischen USA, Iran und Thailand rund um Phuket aus',
+            'Inselweiter Countdown 2027: Sino-portugiesischer Glanz in Phukets Altstadt und „Golden Light & Sound“ am Bangla Square',
+            'Widersprüchliche Unfall-Bilanzen auf Phuket: Provinz-Komitee meldet null Vorfälle, während MCOT verletzte Rollerfahrer in Patong zeigt',
+            'Nach früheren Club-Bränden in Patong: Prüfer kontrollieren Notausgänge, Elektrik und Pyrotechnik in Phukets Ausgehmeilen',
+            'Agoda-Spitzenreiter im Tropenglück: Phuket startet mit 32 Grad, ruhiger Andamanensee und Rekordnachfrage ins Jahr 2027',
+          ],
+          'chiang-mai': [
+            '250.000 Gäste, 96 Prozent Auslastung und zwei Milliarden Baht: Chiang Mai erlebt einen rauschenden Silvester-Boom',
+            'Schwere Reisebusse von Berggipfeln verbannt: Nationalparkamt setzt an Doi Inthanon und Doi Suthep auf lokale Songthaews',
+            'Ein-Milliarden-Baht-Betrüger in Chiang Mai geschnappt: Flüchtiger Chinese lebte mit Vanuatu-Pass im Norden untergetaucht',
+            'Lautlos durch die Kulturstadt: Neue 15,8 Kilometer lange Elektro-Tram „Chiang Mai Tram by Lannatique“ startet in die Ferienwoche',
+            'Frische 17 Grad am Morgen, 6 Grad auf den Gipfeln – und ab 2. Januar drückt die nächste Kältewelle noch einmal vier Grad nach unten',
+          ],
+          isaan: [
+            'Isan Poll 2026 der Universität Khon Kaen: Premier Anutin ist „Politiker des Jahres“ – und Weltstar „Lisa“ bleibt der größte Stolz der Region',
+            'Spardisziplin der Extraklasse: Familienvater in Korat knackt sein riesiges Paul-Frank-Sparschwein – und zählt über 1,22 Millionen Baht',
+            'Virales KI-Fake-Video vom M6-Stau entlarvt – während Korat an vier freien Bühnen feiert und von „The Mall“ bald Abschied nimmt',
+            'Festnahme am Mekong-Korridor: Grenzpolizei fasst chinesischen Dreifachmord-Verdächtigen in Nong Khai',
+            'Erst 32 Grad Silvester-Sonne, dann minus vier Grad Temperatursturz: Isaan wappnet sich für den Kälte-Hammer ab 2. Januar',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 19',
+        dateLine: 'วันพฤหัสบดีที่ 31 ธันวาคม 2569',
+        leadHeadline: 'สรุป 2 วัน “7 วันอันตราย” เกิดอุบัติเหตุ 341 ครั้ง เสียชีวิต 60 ราย — ลดลงจากปีก่อน แต่มอเตอร์ไซค์ยังครองแชมป์เสี่ยงสูง',
+      },
+      en: {
+        issueLabel: 'Issue No. 19',
+        dateLine: 'Thursday, 31 December 2026',
+        leadHeadline: 'Two-Day “Seven Dangerous Days” Toll: 341 Crashes and 60 Deaths — Down Year-on-Year, Yet Motorcycles Remain Deadly',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 19',
+        dateLine: 'Четверг, 31 декабря 2026 г.',
+        leadHeadline: 'Итоги двух дней «Семи опасных дней»: 341 ДТП и 60 погибших — ниже прошлогоднего, но мотоциклы по-прежнему в зоне риска',
+      },
+      zh: {
+        issueLabel: '第 19 期',
+        dateLine: '2026年12月31日 星期四',
+        leadHeadline: '“七天危险期”前两日累计341起事故60人遇难 虽同比下降但摩托车仍占七成风险',
+      },
+      fr: {
+        issueLabel: 'Édition n° 19',
+        dateLine: 'Jeudi 31 décembre 2026',
+        leadHeadline: 'Bilan à 48h des « Sept Jours Dangereux » : 341 accidents et 60 décès — en recul sur un an, mais les motos paient encore le prix fort',
+      },
+      es: {
+        issueLabel: 'Edición n.º 19',
+        dateLine: 'Jueves, 31 de diciembre de 2026',
+        leadHeadline: 'Balance de 48 horas de los «Siete Días Peligrosos»: 341 accidentes y 60 muertos — menos que hace un año, pero las motos siguen en riesgo',
+      },
+      it: {
+        issueLabel: 'Edizione n. 19',
+        dateLine: 'Giovedì 31 dicembre 2026',
+        leadHeadline: 'Bilancio di 48 ore dei «Sette giorni pericolosi»: 341 incidenti e 60 vittime — in calo sull’anno scorso, ma le moto restano ad alto rischio',
+      },
+    },
+  },
+  {
     issueNumber: 18,
     slug: 'ausgabe-18',
     isoDate: '2026-12-30',
     dateLine: 'Mittwoch, 30. Dezember 2026',
     title: 'THAILAND AKTUELL — Ausgabe Nr. 18 · Mittwoch, 30. Dezember 2026',
     leadHeadline: 'Tag 2 der „Sieben gefährlichen Tage“: 40.000 Polizisten und Null-Toleranz-Kontrollen beim Neujahrs-Exodus',
-    photoCount: 0,
+    photoCount: 30,
     languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
     localized: {
       de: {

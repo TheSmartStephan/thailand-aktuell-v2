@@ -47,7 +47,7 @@ const LOCALE_MAP: Record<LangCode, string> = {
   it: 'it-IT',
 };
 
-export const DEFAULT_VISA_REFERENCE_DATE = '2026-12-30';
+export const DEFAULT_VISA_REFERENCE_DATE = '2026-12-31';
 
 export const VISA_CALC_LABELS: Record<LangCode, VisaCalcUiCopy> = {
   de: {

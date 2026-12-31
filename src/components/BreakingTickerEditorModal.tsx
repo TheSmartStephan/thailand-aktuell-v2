@@ -408,7 +408,7 @@ export function BreakingTickerEditorModal({
                 onClick={() => {
                   onUpdateConfig(
                     getDefaultBreakingTickerConfig(),
-                    'Standard-Eilmeldungen der Ausgabe Nr. 18 wiederhergestellt.'
+                    'Standard-Eilmeldungen der Ausgabe Nr. 19 wiederhergestellt.'
                   );
                 }}
                 data-testid="ticker-reset-defaults"
