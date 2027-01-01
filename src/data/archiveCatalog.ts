@@ -462,6 +462,116 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 20,
+    slug: 'ausgabe-20',
+    isoDate: '2027-01-01',
+    dateLine: 'Freitag, 1. Januar 2027',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 20 · Freitag, 1. Januar 2027',
+    leadHeadline: 'Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027',
+    photoCount: 29,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 20',
+        dateLine: 'Freitag, 1. Januar 2027',
+        leadHeadline: 'Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027',
+        rubricHeadlines: {
+          ueberregional: [
+            'Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027',
+            'Drei Tage „Sieben gefährliche Tage“: 532 Unfälle und 109 Tote – Silvesternacht treibt Bilanz nach oben',
+            'Neujahrs-Gesetze in Kraft: Bis 35 Prozent Steuer auf E-Auto-Importe, Cannabis-Exportportal und teurerer Sprit',
+            'Freier Eintritt zum Neujahrsfest: Zehntausende strömen gratis in Nationalmuseen, Geschichts- und Nationalparks',
+            'Heute noch 34 Grad und Dunst – doch ab morgen drückt die China-Kältefront die Temperaturen um bis zu 4 Grad',
+          ],
+          bangkok: [
+            '„The Golden Dawn“ über dem Wat Arun: 1.000 Drohnen und sieben Minuten Feuerwerk verzaubern den Chao Phraya',
+            '1.400 Meter Klebreis-Feuerwerk am ICONSIAM: Glamour-Konzert am Flussufer spült Millionen in die Kassen',
+            '„Times Square of Asia“ im Konfetti-Regen: Hunderttausende feiern an CentralwOrld und One Bangkok',
+            'Nachtschicht ohne Panne: Verlängerte BTS- und MRT-Züge bringen Silvestergäste sicher bis nach 2 Uhr heim',
+            'Neujahrsmorgen noch im Feinstaub-Dunst: Bangkok wartet sehnsüchtig auf die frische Brise vom 2. Januar',
+          ],
+          pattaya: [
+            'Tausende an der Beach Road: „MONOMAX Pattaya Countdown 2027“ krönt drei Festtage mit Feuerwerks-Rausch',
+            'Neujahrs-Ansturm am Bali Hai Pier: Tausende setzen unter enger Sicherheitsaufsicht nach Koh Larn über',
+            'Null Nachsicht bei Alkohol am Steuer: Polizei Chonburi verstärkt Neujahrs-Kontrollen rund um Walking Street und Sukhumvit',
+            'Fast jedes Bett belegt: Pattayas und Jomtiens Hotels starten mit kräftigem Schwung ins neue Jahr 2027',
+            'Sonnige 33 Grad und spiegelruhige Bucht: Perfektes Neujahrs-Strandwetter vor der frischen Brise am 2. Januar',
+          ],
+          'koh-samui': [
+            'Nach kräftigen Regengüssen: Behörden mahnen Rollerfahrer auf tief gelegenen Straßen in Bo Phut zur Vorsicht',
+            'Bessere Stege und flüssigere Abläufe: Nathon und Bangrak bereiten Pier-Modernisierung für den Januar vor',
+            'Hangvillen mit Meerblick heiß begehrt: Koh Samuis Luxusimmobilien-Markt zieht kraftvoll ins Jahr 2027',
+            'Flughafen im Hochbetrieb, Chaweng im Festglanz: Koh Samui startet mit Rückenwind ins erste Quartal 2027',
+            'Heute noch 31 Grad und freundliche Sonne – ab morgen ziehen wieder Monsunschauer über Koh Samui',
+          ],
+          'koh-chang': [
+            'Fähren im Dauerbetrieb: Ao Thammachat baut Neujahrs-Spitze ab und rüstet sich für die Rückreisewelle',
+            'Kein Pardon für Drängler: Autobahnpolizei Trat schickt Spurwechsler konsequent ans Ende der Fährschlange zurück',
+            'Katamarane im Takt: Volle Boote ab Laem Sok und Bang Bao Richtung Koh Kood und Koh Mak',
+            'Öko-Resorts und White Sand Beach ausgebucht: Europäische Winterflüchtlinge entdecken Koh Changs grüne Seite',
+            'Strahlende 31 Grad in den Westbuchten – draußen Richtung Koh Kood weht abends eine frischere Brise',
+          ],
+          phuket: [
+            'Tödlicher Feuerwerks-Fehlzünder am Karon Beach überschattet Phukets Start ins Jahr 2027',
+            'Sino-portugiesischer Glanz und Patong-Bühnen: Phuket empfängt 2027 mit Konzerten und voller Kasse',
+            'Dauerbetrieb auf dem Rollfeld: Phuket International Airport meistert Neujahrs-Spitze mit Zusatzpersonal',
+            'Nachspiel nach gestrichenem Mahan-Air-Flug: Behörden prüfen Umbuchungen und Luftfahrt-Protokolle auf Phuket',
+            'Strahlende 33 Grad und ruhige Andamanensee – vor leichten Wochenendwolken und aktiven Helmkontrollen',
+          ],
+          'chiang-mai': [
+            '250.000 Gäste und zwei Milliarden Baht: Chiang Mai feiert einen rauschenden Winter-Triumph ins Jahr 2027',
+            'Sonnenaufgang über dem Nebelmeer: Tausende am Doi Inthanon – Reisebus-Verbot hält Bergstraßen sicher',
+            'Winterblüten und Hochland-Orchideen: Chiang Mai Botanic Festival lockt naturbegeisterte Familien ins Grüne',
+            'Röstereien, Werkstätten und Design-Studios: Chiang Mais Kreativwirtschaft startet mit Volldampf in 2027',
+            'Heute noch 16 Grad am Morgen und 31 Grad Sonne – ab morgen bringt die Kältefront minus zwei bis vier Grad',
+          ],
+          isaan: [
+            'Milliarden-Schub für Buriram: Sportbehörde SAT verteidigt staatliche MotoGP-Förderung bis ins Jahr 2031',
+            'Zwölf Nächte Feststimmung in Korat: Mor Lam, Lichterglanz und Straßenküchen rund um das Ya-Mo-Denkmal',
+            'Freie Fahrt über dem Lam-Takhong-Stausee: Mautfreie M6-Autobahn entschärft den Neujahrsverkehr im Isaan',
+            'Schwung auf den Märkten: Einzelhandel in Korat, Khon Kaen und Udon Thani blickt stabil ins erste Quartal 2027',
+            'Isaan zuerst im Kälte-Griff: Auf sonnige 32 Grad heute folgen ab 2. Januar Nächte um 12 Grad und Gipfelkälte',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 20',
+        dateLine: 'วันศุกร์ที่ 1 มกราคม 2570',
+        leadHeadline: 'นายกฯ อนุทินชูแผน “Quick Big Win” รับศักราช 2027 ชวนคนไทยสามัคคีพร้อมรับบทเจ้าภาพประชุม IMF–เวิลด์แบงก์',
+      },
+      en: {
+        issueLabel: 'Issue No. 20',
+        dateLine: 'Friday, 1 January 2027',
+        leadHeadline: 'PM Anutin Rallies Thailand Around “Quick Big Win” Revival Ahead of 2027 IMF & World Bank Meetings',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 20',
+        dateLine: 'Пятница, 1 января 2027 г.',
+        leadHeadline: 'Премьер Анутин делает ставку на стратегию «Quick Big Win» в преддверии сессии МВФ и Всемирного банка в Бангкоке',
+      },
+      zh: {
+        issueLabel: '第 20 期',
+        dateLine: '2027年1月1日 星期五',
+        leadHeadline: '阿努廷新年致辞力推“Quick Big Win”经济复苏 为泰国主办2027年IMF与世行年会凝聚共识',
+      },
+      fr: {
+        issueLabel: 'Édition n° 20',
+        dateLine: 'Vendredi 1er janvier 2027',
+        leadHeadline: 'Le Premier ministre Anutin mise sur son plan « Quick Big Win » avant d’accueillir les assemblées du FMI et de la Banque mondiale en 2027',
+      },
+      es: {
+        issueLabel: 'Edición n.º 20',
+        dateLine: 'Viernes, 1 de enero de 2027',
+        leadHeadline: 'El primer ministro Anutin impulsa su plan «Quick Big Win» mientras Tailandia prepara las reuniones del FMI y el Banco Mundial de 2027',
+      },
+      it: {
+        issueLabel: 'Edizione n. 20',
+        dateLine: 'Venerdì 1° gennaio 2027',
+        leadHeadline: 'Il premier Anutin rilancia il piano «Quick Big Win» mentre la Thailandia si prepara alle assemblee FMI e Banca Mondiale del 2027',
+      },
+    },
+  },
+  {
     issueNumber: 19,
     slug: 'ausgabe-19',
     isoDate: '2026-12-31',

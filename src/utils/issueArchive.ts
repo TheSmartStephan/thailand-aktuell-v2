@@ -987,7 +987,7 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
 
   const topFlagsHtml = LANGUAGES.map(
     (l) =>
-      `<a class="top-lang-btn${l.code === 'de' ? ' is-active' : ''}" href="?lang=${l.code}" data-archive-ui-lang="${l.code}" hreflang="${l.htmlLang}"><img src="${flagBaseDir}/flag-${l.code}.svg" alt="" width="16" height="11" /><span>${escapeHtml(l.nativeLabel)}</span></a>`
+      `<a class="top-lang-btn${l.code === 'de' ? ' is-active' : ''}" href="?lang=${l.code}" data-archive-ui-lang="${l.code}" data-flag-src="${flagBaseDir}/flag-${l.code}.svg" data-native-label="${escapeHtml(l.nativeLabel)}" hreflang="${l.htmlLang}"><span class="top-lang-main"><img src="${flagBaseDir}/flag-${l.code}.svg" alt="" width="18" height="12" /><span>${escapeHtml(l.nativeLabel)}</span></span><span class="top-lang-check" aria-hidden="true">✓</span></a>`
   ).join('\n          ');
 
   const rowsHtml = issues
@@ -1035,10 +1035,21 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
     body { margin: 0; background: #faf6ee; color: #161412; font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; }
     .sheet { max-width: 980px; margin: 28px auto; background: #fffdf8; border: 1px solid #d4cab8; padding: 26px 32px 36px; }
     .top-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #d4cab8; font-family: system-ui, sans-serif; }
-    .top-lang-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .top-lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid transparent; color: #5c5448; text-decoration: none; font-size: 12px; font-weight: 500; }
+    .lang-dropdown { position: relative; display: inline-block; }
+    .lang-dropdown-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #d4cab8; background: #fffdf8; color: #161412; cursor: pointer; transition: background .15s, border-color .15s; }
+    .lang-dropdown-btn:hover, .lang-dropdown-btn[aria-expanded="true"] { background: #f3efe6; border-color: #8c1d18; }
+    .lang-dropdown-btn img { display: block; width: 20px; height: 14px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+    .lang-dropdown-chevron { width: 12px; height: 12px; color: #5c5448; flex-shrink: 0; transition: transform .15s ease, color .15s ease; }
+    .lang-dropdown-btn[aria-expanded="true"] .lang-dropdown-chevron { transform: rotate(180deg); color: #8c1d18; }
+    .lang-dropdown-menu { position: absolute; top: calc(100% + 5px); left: 0; z-index: 60; min-width: 184px; padding: 4px 0; border: 1px solid #161412; background: #fffdf8; box-shadow: 0 10px 24px rgba(22,20,18,.18); }
+    .lang-dropdown-menu[hidden] { display: none !important; }
+    .top-lang-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; border-left: 2px solid transparent; color: #5c5448; text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .top-lang-main { display: inline-flex; align-items: center; gap: 8px; }
+    .top-lang-main img { display: block; width: 18px; height: 12px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
     .top-lang-btn:hover { background: #f3efe6; color: #161412; }
-    .top-lang-btn.is-active { border-color: #8c1d18; background: #f3efe6; color: #161412; font-weight: 700; box-shadow: inset 0 -2px 0 #8c1d18; }
+    .top-lang-btn.is-active { border-left-color: #8c1d18; background: #f3efe6; color: #161412; font-weight: 700; }
+    .top-lang-check { display: none; color: #8c1d18; font-size: 12px; font-weight: 700; }
+    .top-lang-btn.is-active .top-lang-check { display: inline; }
     .back-current-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #8c1d18; color: #fffdf8; text-decoration: none; font-size: 12px; font-weight: 700; border: 1px solid #8c1d18; white-space: nowrap; }
     .back-current-btn:hover { background: #6e161b; }
     header { text-align: center; border-bottom: 3px double #161412; padding-bottom: 18px; margin-bottom: 22px; }
@@ -1082,8 +1093,14 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
 <body>
   <div class="sheet">
     <nav class="top-nav" aria-label="Archiv-Navigation">
-      <div class="top-lang-row">
-        ${topFlagsHtml}
+      <div class="lang-dropdown" data-lang-dropdown="true">
+        <button type="button" class="lang-dropdown-btn" data-lang-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false" aria-controls="archive-lang-menu" aria-label="Sprachausgabe wählen: Deutsch" title="Sprachausgabe wählen: Deutsch">
+          <img src="${flagBaseDir}/flag-de.svg" alt="" width="20" height="14" data-archive-lang-trigger-flag="true" />
+          <svg class="lang-dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-dropdown-menu" id="archive-lang-menu" data-lang-dropdown-menu="true" hidden>
+          ${topFlagsHtml}
+        </div>
       </div>
       <a class="back-current-btn" data-archive-back-current="true" href="${escapeHtml(resolveLatestIssueHref(latestSlug, 'de', 'archive-overview'))}">← ${escapeHtml(deLabels.backToCurrentIssueLabel(latestNum))}</a>
     </nav>
@@ -1156,11 +1173,24 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
         var ui = UI_BY_LANG[activeLang];
         document.documentElement.setAttribute('lang', activeLang);
 
+        var triggerFlag = document.querySelector('[data-archive-lang-trigger-flag="true"]');
+        var triggerBtn = document.querySelector('[data-lang-dropdown-toggle="true"]');
         document.querySelectorAll('[data-archive-ui-lang]').forEach(function (a) {
           var isCur = a.getAttribute('data-archive-ui-lang') === activeLang;
           a.classList.toggle('is-active', isCur);
-          if (isCur) a.setAttribute('aria-current', 'page');
-          else a.removeAttribute('aria-current');
+          if (isCur) {
+            a.setAttribute('aria-current', 'page');
+            if (triggerFlag && a.getAttribute('data-flag-src')) {
+              triggerFlag.setAttribute('src', a.getAttribute('data-flag-src'));
+            }
+            if (triggerBtn && a.getAttribute('data-native-label')) {
+              var lbl = a.getAttribute('data-native-label');
+              triggerBtn.setAttribute('aria-label', lbl);
+              triggerBtn.setAttribute('title', lbl);
+            }
+          } else {
+            a.removeAttribute('aria-current');
+          }
         });
 
         if (backCurrentBtn) {
@@ -1334,6 +1364,28 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
         }
       }
 
+      var archiveLangWrap = document.querySelector('[data-lang-dropdown="true"]');
+      var archiveLangToggle = archiveLangWrap && archiveLangWrap.querySelector('[data-lang-dropdown-toggle="true"]');
+      var archiveLangMenu = archiveLangWrap && archiveLangWrap.querySelector('[data-lang-dropdown-menu="true"]');
+      function closeArchiveLangMenu() {
+        if (archiveLangToggle) archiveLangToggle.setAttribute('aria-expanded', 'false');
+        if (archiveLangMenu) archiveLangMenu.hidden = true;
+      }
+      if (archiveLangToggle && archiveLangMenu) {
+        archiveLangToggle.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var nextOpen = archiveLangMenu.hidden;
+          archiveLangMenu.hidden = !nextOpen;
+          archiveLangToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (ev) {
+          if (archiveLangWrap && !archiveLangWrap.contains(ev.target)) closeArchiveLangMenu();
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') closeArchiveLangMenu();
+        });
+      }
+
       document.querySelectorAll('[data-archive-ui-lang]').forEach(function (a) {
         a.addEventListener('click', function (ev) {
           ev.preventDefault();
@@ -1344,6 +1396,7 @@ export function buildArchiveIndexHtml(issues: ArchivedIssueMeta[]): string {
             window.history.replaceState(null, '', url.pathname + url.search + url.hash);
           } catch (e) {}
           applyLanguage(nextLang);
+          closeArchiveLangMenu();
         });
       });
 

@@ -50,7 +50,7 @@
     * { box-sizing:border-box; }
     html, body { overflow-x:clip; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4','Noto Serif Thai','Noto Serif SC',Georgia,serif; line-height:1.65; transition:background-color .2s,color .2s; }
-    html[data-reading-theme="dark"] .print-btn, html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
+    html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
     html[data-reading-theme="dark"] .edition-search-bar { background:var(--tint); }
     html[data-reading-theme="dark"] .speech-btn, html[data-reading-theme="dark"] .speech-stop-btn, html[data-reading-theme="dark"] .share-copy-btn, html[data-reading-theme="dark"] .article-share-bar a, html[data-reading-theme="dark"] .cartoon-box figcaption { color:var(--ink); }
     html[data-reading-theme="dark"] .speech-btn { background:var(--tint); border-color:var(--rule); }
@@ -66,14 +66,21 @@
     html[data-reading-size="xl"] .pullquote, html[data-reading-size="xl"] .focus-pullquote { font-size:22px; }
     .page { max-width:1360px; margin:0 auto; padding:16px 24px 48px; }
     .flag-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:12px; }
-    .flag-list { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .flag-link { display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--muted); padding:4px 8px; border:1px solid transparent; transition:background .15s,border-color .15s; }
+    .lang-dropdown { position:relative; display:inline-block; }
+    .lang-dropdown-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); cursor:pointer; transition:background .15s,border-color .15s; }
+    .lang-dropdown-btn:hover, .lang-dropdown-btn[aria-expanded="true"] { background:var(--tint); border-color:var(--accent); }
+    .lang-dropdown-chevron { width:12px; height:12px; color:var(--muted); flex-shrink:0; transition:transform .15s ease,color .15s ease; }
+    .lang-dropdown-btn[aria-expanded="true"] .lang-dropdown-chevron { transform:rotate(180deg); color:var(--accent); }
+    .lang-dropdown-menu { position:absolute; top:calc(100% + 5px); left:0; z-index:60; min-width:184px; padding:4px 0; border:1px solid var(--ink); background:var(--paper); box-shadow:0 10px 24px rgba(22,20,18,.18); }
+    .lang-dropdown-menu[hidden] { display:none !important; }
+    .flag-link { display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--muted); padding:7px 12px; border-left:2px solid transparent; transition:background .15s,color .15s; white-space:nowrap; }
+    .flag-link-main { display:inline-flex; align-items:center; gap:8px; }
     .flag-link:hover { background:var(--tint); color:var(--ink); }
-    .flag-link.is-active { border-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+    .flag-link.is-active { border-left-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; }
+    .flag-check { color:var(--accent); font-size:12px; font-weight:700; line-height:1; }
     .flag-img { width:18px; height:12px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); flex-shrink:0; }
+    .flag-img-trigger { width:20px; height:14px; }
     .bar-actions { display:flex; align-items:center; gap:8px; }
-    .print-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; background:var(--accent); color:var(--paper); border:0; padding:6px 12px; cursor:pointer; }
-    .print-btn:hover { background:#6E161B; }
     .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:var(--tint); border:1px solid var(--rule); border-left:4px solid var(--accent); font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:var(--ink); }
     .archive-return-bar[hidden] { display:none !important; }
     .archive-return-bar.is-footer-return { margin:28px 0 0; }
@@ -604,17 +611,15 @@
     .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
     .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
     .video-slot, .cartoon-box { margin:0; height:100%; display:flex; flex-direction:column; padding:16px 18px; border:1px solid var(--ink); background:var(--tint); }
-    .video-head, .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
-    .video-head .box-kicker, .cartoon-head .box-kicker { margin:0; }
+    .video-slot { justify-content:center; }
+    .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .cartoon-head .box-kicker { margin:0; }
     .cartoon-box h3 { font-family:'Playfair Display',serif; font-size:19px; line-height:1.25; margin:0 0 12px; }
     .cartoon-frame { margin:auto 0; border:1px solid var(--ink); background:var(--paper); overflow:hidden; }
     .cartoon-frame img { width:100%; height:auto; display:block; }
     .cartoon-box figcaption { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; font-size:12px; color:#3A352E; line-height:1.5; }
     .video-live iframe, .video-live video { width:100%; aspect-ratio:16/9; border:1px solid var(--ink); display:block; }
     
-    .video-meta { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; }
-    .video-meta strong { display:block; font-family:'Playfair Display',serif; font-size:17px; line-height:1.25; color:var(--ink); }
-    .video-meta p { margin:4px 0 0; font-style:italic; font-size:12px; color:var(--muted); }
     .box-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
     .archive-section { margin-top:44px; padding-top:24px; border-top:3px solid var(--ink); break-inside:avoid; }
     .archive-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:12px; margin-bottom:18px; border-bottom:1px solid var(--ink); }
@@ -1409,19 +1414,35 @@
     }
   
   </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:START -->
+<style data-archive-return-style="true">
+    .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:#EFECE3; border:1px solid #CBC4B6; border-left:4px solid #8B1E24; font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:#161412; }
+    .archive-return-bar[hidden] { display:none !important; }
+    .archive-return-bar.is-footer-return { margin:28px 0 0; }
+    .archive-return-info { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-badge { display:inline-block; padding:2px 7px; background:#8B1E24; color:#F8F5EE; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .archive-return-meta { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:#524B42; }
+    .archive-return-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .archive-return-primary { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#8B1E24; color:#F8F5EE; text-decoration:none; font-weight:700; font-size:12px; border:1px solid #8B1E24; transition:background .15s; }
+    .archive-return-primary:hover { background:#6E161B; color:#F8F5EE; }
+    .archive-return-secondary { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; background:#F8F5EE; color:#161412; text-decoration:none; font-weight:600; font-size:12px; border:1px solid #161412; transition:background .15s,color .15s; }
+    .archive-return-secondary:hover { background:#161412; color:#F8F5EE; }
+    @media print { .archive-return-bar { display:none !important; } }
+  </style>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-STYLE:END -->
 </head>
 <body id="top" data-active-lang="ru">
   <div class="page">
     
-    <section class="breaking-ticker-bar no-print" data-breaking-ticker="true" data-testid="breaking-news-ticker" role="region" aria-label="Срочные новости и штормовые предупреждения" style="--ta-ticker-duration:44s">
+    <section class="breaking-ticker-bar no-print" data-breaking-ticker="true" data-testid="breaking-news-ticker" role="region" aria-label="Срочные новости и штормовые предупреждения" style="--ta-ticker-duration:44s" hidden>
       <div class="breaking-ticker-badge">
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Срочно</span>
       </div>
       <div class="breaking-ticker-viewport">
         <div class="breaking-ticker-track" data-breaking-ticker-track="true">
-          <div class="breaking-ticker-group"><a class="breaking-ticker-item" href="#article-bkk-1" title="Перейти к статье" data-ticker-item-id="brk-19-pm25-bkk"><span class="breaking-ticker-tag">Молния</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">07:00 ICT</span><span class="breaking-ticker-text">Смог утром 31 декабря: во всех 50 районах Бангкока превышен порог PM2.5 (среднее 58,6 мкг/м³, Патхумван — 75,3 мкг/м³); власти советуют маски N95 на празднике</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Открыть погодную студию в сервисе" data-ticker-item-id="wx-auto-bangkok"><span class="breaking-ticker-tag">Погода</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 31.12.</span><span class="breaking-ticker-text">Бангкок: Тревога PM2.5: все 50 районов выше нормы (ср. 58,6 · Патхумван 75,3 мкг/м³)</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Открыть погодную студию в сервисе" data-ticker-item-id="wx-auto-koh-samui"><span class="breaking-ticker-tag">Погода</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 31.12.</span><span class="breaking-ticker-text">Ко Самуи: Зыбь в заливе стихла (1–1,5 м) к 31.12 · со 2 января снова дожди</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#article-nat-1" title="Перейти к статье" data-ticker-item-id="brk-19-seven-days"><span class="breaking-ticker-tag">Молния</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">09:15 ICT</span><span class="breaking-ticker-text">Итоги 2 дней «Семи опасных дней» (29–30 дек.): 341 ДТП, 333 раненых, 60 погибших — BTS, MRT и 74 автобуса Бангкока продлены до 02:45</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#article-phuket-1" title="Перейти к статье" data-ticker-item-id="brk-19-phuket-mahan"><span class="breaking-ticker-tag">Обновл.</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">10:30 ICT</span><span class="breaking-ticker-text">Дипломатический спор на Пхукете: отмена рейса Mahan Air в Тегеран оставила почти 300 пассажиров на острове между давлением США и требованиями Ирана</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span></div>
-          <div class="breaking-ticker-group" data-ticker-clone="true" aria-hidden="true"><a class="breaking-ticker-item" href="#article-bkk-1" title="Перейти к статье" data-ticker-item-id="brk-19-pm25-bkk"><span class="breaking-ticker-tag">Молния</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">07:00 ICT</span><span class="breaking-ticker-text">Смог утром 31 декабря: во всех 50 районах Бангкока превышен порог PM2.5 (среднее 58,6 мкг/м³, Патхумван — 75,3 мкг/м³); власти советуют маски N95 на празднике</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Открыть погодную студию в сервисе" data-ticker-item-id="wx-auto-bangkok"><span class="breaking-ticker-tag">Погода</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 31.12.</span><span class="breaking-ticker-text">Бангкок: Тревога PM2.5: все 50 районов выше нормы (ср. 58,6 · Патхумван 75,3 мкг/м³)</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item is-weather" href="#servicebox" data-open-service-tab="weather" title="Открыть погодную студию в сервисе" data-ticker-item-id="wx-auto-koh-samui"><span class="breaking-ticker-tag">Погода</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">TMD 31.12.</span><span class="breaking-ticker-text">Ко Самуи: Зыбь в заливе стихла (1–1,5 м) к 31.12 · со 2 января снова дожди</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#article-nat-1" title="Перейти к статье" data-ticker-item-id="brk-19-seven-days"><span class="breaking-ticker-tag">Молния</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">09:15 ICT</span><span class="breaking-ticker-text">Итоги 2 дней «Семи опасных дней» (29–30 дек.): 341 ДТП, 333 раненых, 60 погибших — BTS, MRT и 74 автобуса Бангкока продлены до 02:45</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span><a class="breaking-ticker-item" href="#article-phuket-1" title="Перейти к статье" data-ticker-item-id="brk-19-phuket-mahan"><span class="breaking-ticker-tag">Обновл.</span><span class="breaking-ticker-sep" aria-hidden="true">·</span><span class="breaking-ticker-time">10:30 ICT</span><span class="breaking-ticker-text">Дипломатический спор на Пхукете: отмена рейса Mahan Air в Тегеран оставила почти 300 пассажиров на острове между давлением США и требованиями Ирана</span></a><span class="breaking-ticker-sep" aria-hidden="true">///</span></div>
+          <div class="breaking-ticker-group"></div>
+          <div class="breaking-ticker-group" data-ticker-clone="true" aria-hidden="true"></div>
         </div>
       </div>
       <div class="breaking-ticker-controls">
@@ -1431,37 +1452,42 @@
         </button>
       </div>
     </section>
-    <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
+    <!-- FLAGGENAUSWAHL (DROP-DOWN): Zum manuellen Anpassen der aktiven Sprache einfach class="is-active", Trigger-Flagge und data-active-lang anpassen -->
     <nav class="flag-bar" aria-label="Выбрать язык выпуска">
-      <div class="flag-list">
-        <a href="thailand-aktuell-de.html" data-lang="de" hreflang="de" class="flag-link"><img src="img/flag-de.svg" alt="" class="flag-img" width="18" height="12" /><span>Deutsch</span></a>
-        <a href="thailand-aktuell-th.html" data-lang="th" hreflang="th" class="flag-link"><img src="img/flag-th.svg" alt="" class="flag-img" width="18" height="12" /><span>ไทย</span></a>
-        <a href="thailand-aktuell-en.html" data-lang="en" hreflang="en" class="flag-link"><img src="img/flag-en.svg" alt="" class="flag-img" width="18" height="12" /><span>English</span></a>
-        <a href="thailand-aktuell-ru.html" data-lang="ru" hreflang="ru" class="flag-link is-active" aria-current="page"><img src="img/flag-ru.svg" alt="" class="flag-img" width="18" height="12" /><span>Русский</span></a>
-        <a href="thailand-aktuell-zh.html" data-lang="zh" hreflang="zh-CN" class="flag-link"><img src="img/flag-zh.svg" alt="" class="flag-img" width="18" height="12" /><span>中文</span></a>
-        <a href="thailand-aktuell-fr.html" data-lang="fr" hreflang="fr" class="flag-link"><img src="img/flag-fr.svg" alt="" class="flag-img" width="18" height="12" /><span>Français</span></a>
-        <a href="thailand-aktuell-es.html" data-lang="es" hreflang="es" class="flag-link"><img src="img/flag-es.svg" alt="" class="flag-img" width="18" height="12" /><span>Español</span></a>
-        <a href="thailand-aktuell-it.html" data-lang="it" hreflang="it" class="flag-link"><img src="img/flag-it.svg" alt="" class="flag-img" width="18" height="12" /><span>Italiano</span></a>
+      <div class="lang-dropdown" data-lang-dropdown="true">
+        <button type="button" class="lang-dropdown-btn" data-lang-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false" aria-controls="static-lang-menu" aria-label="Выбрать язык выпуска: Русский" title="Выбрать язык выпуска: Русский">
+          <img src="img/flag-ru.svg" alt="" class="flag-img flag-img-trigger" width="20" height="14" />
+          <svg class="lang-dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-dropdown-menu" id="static-lang-menu" data-lang-dropdown-menu="true" hidden>
+          <a href="thailand-aktuell-de.html" data-lang="de" hreflang="de" class="flag-link"><span class="flag-link-main"><img src="img/flag-de.svg" alt="" class="flag-img" width="18" height="12" /><span>Deutsch</span></span></a>
+          <a href="thailand-aktuell-th.html" data-lang="th" hreflang="th" class="flag-link"><span class="flag-link-main"><img src="img/flag-th.svg" alt="" class="flag-img" width="18" height="12" /><span>ไทย</span></span></a>
+          <a href="thailand-aktuell-en.html" data-lang="en" hreflang="en" class="flag-link"><span class="flag-link-main"><img src="img/flag-en.svg" alt="" class="flag-img" width="18" height="12" /><span>English</span></span></a>
+          <a href="thailand-aktuell-ru.html" data-lang="ru" hreflang="ru" class="flag-link is-active" aria-current="page"><span class="flag-link-main"><img src="img/flag-ru.svg" alt="" class="flag-img" width="18" height="12" /><span>Русский</span></span><span class="flag-check" aria-hidden="true">✓</span></a>
+          <a href="thailand-aktuell-zh.html" data-lang="zh" hreflang="zh-CN" class="flag-link"><span class="flag-link-main"><img src="img/flag-zh.svg" alt="" class="flag-img" width="18" height="12" /><span>中文</span></span></a>
+          <a href="thailand-aktuell-fr.html" data-lang="fr" hreflang="fr" class="flag-link"><span class="flag-link-main"><img src="img/flag-fr.svg" alt="" class="flag-img" width="18" height="12" /><span>Français</span></span></a>
+          <a href="thailand-aktuell-es.html" data-lang="es" hreflang="es" class="flag-link"><span class="flag-link-main"><img src="img/flag-es.svg" alt="" class="flag-img" width="18" height="12" /><span>Español</span></span></a>
+          <a href="thailand-aktuell-it.html" data-lang="it" hreflang="it" class="flag-link"><span class="flag-link-main"><img src="img/flag-it.svg" alt="" class="flag-img" width="18" height="12" /><span>Italiano</span></span></a>
+        </div>
       </div>
       <div class="bar-actions">
         <span class="meta-mono">Четверг, 31 декабря 2026 · Бангкок / Ганновер</span>
         <button type="button" id="ta-pwa-install-btn" data-testid="pwa-install-button" class="ta-pwa-btn no-print" title="Открытые выпуски и статьи сохраняются локально и доступны без интернета.">Офлайн-приложение</button>
-        <button type="button" class="print-btn no-print" onclick="window.print()">Печать / PDF</button>
       </div>
     </nav>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:START -->
-    <div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-19" data-issue-number="19" data-lang="ru" role="region" aria-label="Архивный выпуск" hidden>
+<div class="archive-return-bar no-print" data-archive-return-bar="top" data-issue-slug="ausgabe-19" data-issue-number="19" data-lang="ru" role="region" aria-label="Архивный выпуск">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Архивный выпуск</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Выпуск № 19 · Год 1 · Четверг, 31 декабря 2026 · Бангкок / Ганновер</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Выпуск № 19 · Четверг, 31 декабря 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-19/thailand-aktuell-ru.html">← К текущему выпуску (№ 19)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-20/thailand-aktuell-ru.html">← К текущему выпуску (№ 20)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=ru">Все выпуски</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-BAR:END -->
 
     <header class="masthead">
       <div class="masthead-meta">
@@ -2476,14 +2502,8 @@
           
           <div class="media-satire-row">
             
-          <section class="video-slot" data-video-slot="true">
-            <div class="video-head">
-              <div class="box-kicker">Видеорепортаж редакции</div>
-            </div>
+          <section class="video-slot" data-video-slot="true" aria-label="Видеорепортаж редакции">
             <div class="video-live"><video src="img/video_ueberregional.mp4" controls playsinline preload="metadata"></video></div>
-            <div class="video-meta">
-              <p>Видеодайджест кануна Нового года: итоги двух дней «Семи опасных дней», смог PM2.5 во всех 50 районах Бангкока, дипломатический спор вокруг Mahan Air на Пхукете и копилка на 1,22 млн батов из Кората.</p>
-            </div>
           </section>
             
     <figure class="cartoon-box">
@@ -5808,17 +5828,17 @@
     </section>
 
     <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:START -->
-    <div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-19" data-issue-number="19" data-lang="ru" role="region" aria-label="Архивный выпуск" hidden>
+<div class="archive-return-bar is-footer-return no-print" data-archive-return-bar="footer" data-issue-slug="ausgabe-19" data-issue-number="19" data-lang="ru" role="region" aria-label="Архивный выпуск">
       <div class="archive-return-info">
         <span class="archive-return-badge" data-archive-return-badge="true">Архивный выпуск</span>
-        <span class="archive-return-meta" data-archive-return-meta="true">Выпуск № 19 · Год 1 · Четверг, 31 декабря 2026 · Бангкок / Ганновер</span>
+        <span class="archive-return-meta" data-archive-return-meta="true">Выпуск № 19 · Четверг, 31 декабря 2026</span>
       </div>
       <div class="archive-return-actions">
-        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-19/thailand-aktuell-ru.html">← К текущему выпуску (№ 19)</a>
+        <a class="archive-return-primary" data-archive-return-current="true" href="../ausgabe-20/thailand-aktuell-ru.html">← К текущему выпуску (№ 20)</a>
         <a class="archive-return-secondary" data-archive-return-overview="true" href="../archiv.html?lang=ru">Все выпуски</a>
       </div>
     </div>
-    <!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-FOOTER:END -->
 
     <footer id="impressum">
       <div class="impressum-head">
@@ -6213,9 +6233,34 @@
         
       }
 
+      function closeLangDropdowns() {
+        document.querySelectorAll('[data-lang-dropdown="true"]').forEach(function (wrap) {
+          var btn = wrap.querySelector('[data-lang-dropdown-toggle="true"]');
+          var menu = wrap.querySelector('[data-lang-dropdown-menu="true"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (menu) menu.hidden = true;
+        });
+      }
+
       document.addEventListener('click', function (e) {
         var target = e.target;
         if (!target || !target.closest) return;
+        var langToggle = target.closest('[data-lang-dropdown-toggle="true"]');
+        if (langToggle) {
+          e.preventDefault();
+          var wrap = langToggle.closest('[data-lang-dropdown="true"]');
+          var menu = wrap && wrap.querySelector('[data-lang-dropdown-menu="true"]');
+          var isOpen = Boolean(menu && !menu.hidden);
+          closeLangDropdowns();
+          if (menu && !isOpen) {
+            menu.hidden = false;
+            langToggle.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        if (!target.closest('[data-lang-dropdown="true"]')) {
+          closeLangDropdowns();
+        }
         var openBtn = target.closest('[data-open-consent]');
         if (openBtn) {
           e.preventDefault();
@@ -6257,6 +6302,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeLangDropdowns();
           var modal = document.querySelector('[data-consent-modal]');
           if (modal && modal.style.display === 'flex') {
             closeConsentModal();
@@ -8823,8 +8869,8 @@
     })();
   </script>
   <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:START -->
-  <script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
-  <!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
+<script data-archive-nav-loader="true">(function(){var s=document.createElement('script');s.src=window.location.protocol==='file:'?'../archive-nav.js':'../archive-nav.js?t='+Date.now();s.defer=true;(document.head||document.body).appendChild(s);})();</script>
+<!-- THAILAND-AKTUELL-ARCHIVE-NAV-SCRIPT:END -->
   
   <div id="ta-pwa-modal" class="ta-pwa-modal no-print" role="dialog" aria-modal="true" aria-labelledby="ta-pwa-modal-title" data-testid="pwa-install-modal" hidden>
     <div class="ta-pwa-dialog">

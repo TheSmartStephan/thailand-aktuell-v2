@@ -1,0 +1,525 @@
+{
+  "issueNumber": 20,
+  "slug": "ausgabe-20",
+  "isoDate": "2027-01-01",
+  "dateLine": "Freitag, 1. Januar 2027",
+  "title": "THAILAND AKTUELL — Ausgabe Nr. 20 · Freitag, 1. Januar 2027",
+  "leadHeadline": "Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027",
+  "photoCount": 29,
+  "languages": [
+    "de",
+    "th",
+    "en",
+    "ru",
+    "zh",
+    "fr",
+    "es",
+    "it"
+  ],
+  "localized": {
+    "de": {
+      "issueLabel": "Ausgabe Nr. 20",
+      "dateLine": "Freitag, 1. Januar 2027",
+      "leadHeadline": "Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Premier Anutin schwört Thailand auf „Quick Big Win“ ein – und blickt auf das Weltbank-Gipfeljahr 2027",
+          "Drei Tage „Sieben gefährliche Tage“: 532 Unfälle und 109 Tote – Silvesternacht treibt Bilanz nach oben",
+          "Neujahrs-Gesetze in Kraft: Bis 35 Prozent Steuer auf E-Auto-Importe, Cannabis-Exportportal und teurerer Sprit",
+          "Freier Eintritt zum Neujahrsfest: Zehntausende strömen gratis in Nationalmuseen, Geschichts- und Nationalparks",
+          "Heute noch 34 Grad und Dunst – doch ab morgen drückt die China-Kältefront die Temperaturen um bis zu 4 Grad"
+        ],
+        "bangkok": [
+          "„The Golden Dawn“ über dem Wat Arun: 1.000 Drohnen und sieben Minuten Feuerwerk verzaubern den Chao Phraya",
+          "1.400 Meter Klebreis-Feuerwerk am ICONSIAM: Glamour-Konzert am Flussufer spült Millionen in die Kassen",
+          "„Times Square of Asia“ im Konfetti-Regen: Hunderttausende feiern an CentralwOrld und One Bangkok",
+          "Nachtschicht ohne Panne: Verlängerte BTS- und MRT-Züge bringen Silvestergäste sicher bis nach 2 Uhr heim",
+          "Neujahrsmorgen noch im Feinstaub-Dunst: Bangkok wartet sehnsüchtig auf die frische Brise vom 2. Januar"
+        ],
+        "pattaya": [
+          "Tausende an der Beach Road: „MONOMAX Pattaya Countdown 2027“ krönt drei Festtage mit Feuerwerks-Rausch",
+          "Neujahrs-Ansturm am Bali Hai Pier: Tausende setzen unter enger Sicherheitsaufsicht nach Koh Larn über",
+          "Null Nachsicht bei Alkohol am Steuer: Polizei Chonburi verstärkt Neujahrs-Kontrollen rund um Walking Street und Sukhumvit",
+          "Fast jedes Bett belegt: Pattayas und Jomtiens Hotels starten mit kräftigem Schwung ins neue Jahr 2027",
+          "Sonnige 33 Grad und spiegelruhige Bucht: Perfektes Neujahrs-Strandwetter vor der frischen Brise am 2. Januar"
+        ],
+        "koh-samui": [
+          "Nach kräftigen Regengüssen: Behörden mahnen Rollerfahrer auf tief gelegenen Straßen in Bo Phut zur Vorsicht",
+          "Bessere Stege und flüssigere Abläufe: Nathon und Bangrak bereiten Pier-Modernisierung für den Januar vor",
+          "Hangvillen mit Meerblick heiß begehrt: Koh Samuis Luxusimmobilien-Markt zieht kraftvoll ins Jahr 2027",
+          "Flughafen im Hochbetrieb, Chaweng im Festglanz: Koh Samui startet mit Rückenwind ins erste Quartal 2027",
+          "Heute noch 31 Grad und freundliche Sonne – ab morgen ziehen wieder Monsunschauer über Koh Samui"
+        ],
+        "koh-chang": [
+          "Fähren im Dauerbetrieb: Ao Thammachat baut Neujahrs-Spitze ab und rüstet sich für die Rückreisewelle",
+          "Kein Pardon für Drängler: Autobahnpolizei Trat schickt Spurwechsler konsequent ans Ende der Fährschlange zurück",
+          "Katamarane im Takt: Volle Boote ab Laem Sok und Bang Bao Richtung Koh Kood und Koh Mak",
+          "Öko-Resorts und White Sand Beach ausgebucht: Europäische Winterflüchtlinge entdecken Koh Changs grüne Seite",
+          "Strahlende 31 Grad in den Westbuchten – draußen Richtung Koh Kood weht abends eine frischere Brise"
+        ],
+        "phuket": [
+          "Tödlicher Feuerwerks-Fehlzünder am Karon Beach überschattet Phukets Start ins Jahr 2027",
+          "Sino-portugiesischer Glanz und Patong-Bühnen: Phuket empfängt 2027 mit Konzerten und voller Kasse",
+          "Dauerbetrieb auf dem Rollfeld: Phuket International Airport meistert Neujahrs-Spitze mit Zusatzpersonal",
+          "Nachspiel nach gestrichenem Mahan-Air-Flug: Behörden prüfen Umbuchungen und Luftfahrt-Protokolle auf Phuket",
+          "Strahlende 33 Grad und ruhige Andamanensee – vor leichten Wochenendwolken und aktiven Helmkontrollen"
+        ],
+        "chiang-mai": [
+          "250.000 Gäste und zwei Milliarden Baht: Chiang Mai feiert einen rauschenden Winter-Triumph ins Jahr 2027",
+          "Sonnenaufgang über dem Nebelmeer: Tausende am Doi Inthanon – Reisebus-Verbot hält Bergstraßen sicher",
+          "Winterblüten und Hochland-Orchideen: Chiang Mai Botanic Festival lockt naturbegeisterte Familien ins Grüne",
+          "Röstereien, Werkstätten und Design-Studios: Chiang Mais Kreativwirtschaft startet mit Volldampf in 2027",
+          "Heute noch 16 Grad am Morgen und 31 Grad Sonne – ab morgen bringt die Kältefront minus zwei bis vier Grad"
+        ],
+        "isaan": [
+          "Milliarden-Schub für Buriram: Sportbehörde SAT verteidigt staatliche MotoGP-Förderung bis ins Jahr 2031",
+          "Zwölf Nächte Feststimmung in Korat: Mor Lam, Lichterglanz und Straßenküchen rund um das Ya-Mo-Denkmal",
+          "Freie Fahrt über dem Lam-Takhong-Stausee: Mautfreie M6-Autobahn entschärft den Neujahrsverkehr im Isaan",
+          "Schwung auf den Märkten: Einzelhandel in Korat, Khon Kaen und Udon Thani blickt stabil ins erste Quartal 2027",
+          "Isaan zuerst im Kälte-Griff: Auf sonnige 32 Grad heute folgen ab 2. Januar Nächte um 12 Grad und Gipfelkälte"
+        ]
+      }
+    },
+    "th": {
+      "issueLabel": "ฉบับที่ 20",
+      "dateLine": "วันศุกร์ที่ 1 มกราคม 2027",
+      "leadHeadline": "นายกฯ อนุทินชูแผน “Quick Big Win” รับศักราช 2027 ชวนคนไทยสามัคคีพร้อมรับบทเจ้าภาพประชุม IMF–เวิลด์แบงก์",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "นายกฯ อนุทินชูแผน “Quick Big Win” รับศักราช 2027 ชวนคนไทยสามัคคีพร้อมรับบทเจ้าภาพประชุม IMF–เวิลด์แบงก์",
+          "สรุป 3 วัน “7 วันอันตราย” เกิดอุบัติเหตุ 532 ครั้ง เสียชีวิต 109 ราย — คืนข้ามปีพุ่งแรง ตำรวจคุมเข้มคลื่นเดินทางกลับ",
+          "ดีเดย์ 1 มกราคม 2027: ภาษีรถ EV นำเข้าขยับสูงสุด 35% เปิดพอร์ทัลส่งออกกัญชาแพทย์ และน้ำมันขึ้นทันที 1 บาท/ลิตร",
+          "ของขวัญปีใหม่เข้าฟรีทั่วไทย: ประชาชนแห่เที่ยวพิพิธภัณฑ์แห่งชาติ อุทยานประวัติศาสตร์ และอุทยานแห่งชาติคึกคัก",
+          "วันนี้ยังร้อนอบอ้าว 34 องศาและมีหมอกฝุ่น — พรุ่งนี้เตรียมรับลมหนาวจากจีน 2–5 ม.ค. อุณหภูมิฮวบ 2–4 องศา"
+        ],
+        "bangkok": [
+          "“The Golden Dawn” ตระการตาเหนือวัดอรุณ: โดรน 1,000 ลำและพลุ 7 นาทีส่งกรุงเทพฯ สู่ปี 2027",
+          "ไอคอนสยามจัดพลุรักษ์โลกจากข้าวเหนียวไทยยาว 1,400 เมตร พร้อมคอนเสิร์ตศิลปินดังปลุกเม็ดเงินสะพัด",
+          "“ไทม์สแควร์แห่งเอเชีย” กระหึ่มรับปี 2027: คนนับแสนแน่นเซ็นทรัลเวิลด์และวันแบงค็อกภายใต้ระบบคุมฝูงชนเข้ม",
+          "ระบบรางสอบผ่านฉลุย: BTS–MRT ขยายเวลาวิ่งเลยตีสอง ผนึก 74 สายรถเมล์ ขสมก. พาคนกลับบ้านไร้เหตุร้าย",
+          "ฝุ่น PM2.5 ยังคลุมกรุงรับเช้าวันปีใหม่ — กทม. แนะใส่หน้ากาก N95 รอลมหนาวพรุ่งนี้พัดฟ้าโปร่ง"
+        ],
+        "pattaya": [
+          "ปิดฉากสุดกระหึ่ม “MONOMAX Pattaya Countdown 2027”: คนแน่นถนนเลียบหาดชมพลุกลางอ่าวพัทยา",
+          "ท่าเรือแหลมบาลีฮายคึกคักรับวันปีใหม่: นักท่องเที่ยวนับพันลงเรือข้ามเกาะล้านภายใต้การดูแลเข้มงวด",
+          "ตำรวจชลบุรีตั้งด่านเข้มวันปีใหม่: ตรวจแอลกอฮอล์-หมวกกันน็อกรอบวอล์กกิ้งสตรีตและสุขุมวิทตลอด 7 วันอันตราย",
+          "โรงแรมพัทยา–จอมเทียนยอดจองเกือบเต็ม 100% รับศักราชใหม่ 2027 หนุนธุรกิจร้านอาหารและสวนน้ำคึกคัก",
+          "แดดสวย 33 องศา อ่าวสงบ ฝนแทบเป็นศูนย์ — วันปีใหม่สมบูรณ์แบบก่อนลมเย็นพัดสบายพรุ่งนี้"
+        ],
+        "koh-samui": [
+          "เตือนผู้ขับขี่ระวังพื้นที่ลุ่มต่ำย่านบ่อผุดหลังฝนตกหนัก — เทศบาลเร่งลอกท่อรับมือฝนรอบใหม่ 2–3 ม.ค.",
+          "เตรียมปรับโฉมท่าเรือหน้าทอน–บางรักรับคลื่นนักท่องเที่ยวมกราคม เพิ่มความปลอดภัยทางเดินขึ้นลงเรือ",
+          "วิลล่าหรูบนเนินเขาวิวทะเลมาแรง: ตลาดอสังหาฯ เกาะสมุยพุ่งนำภาคใต้รับปี 2027",
+          "สนามบินสวนสมุยและหาดเฉวงเปิดไตรมาส 1 ปี 2027 สุดคึกคัก เที่ยวบินแน่นรับนักท่องเที่ยวหน้าหนาว",
+          "วันปีใหม่ฟ้าโปร่งสลับเมฆ 31 องศา ฝนน้อย 20% — ก่อนฝนอ่าวไทยหวนคืน 2–3 มกราคม"
+        ],
+        "koh-chang": [
+          "เฟอร์รี่อ่าวธรรมชาติวิ่งวนไม่หยุดคลายคิวพีคปีใหม่ — เตรียมแผนรับคลื่นรถเดินทางกลับ 2–4 มกราคม",
+          "ไม่มีข้อยกเว้นให้คนมักง่าย: ตำรวจทางหลวงตราดสกัดรถแซงคิวหน้าท่าเรือแหลมงอบ ส่งวนกลับท้ายแถวทันที",
+          "คาตามารันแหลมศอก–บางเบ้าเต็มทุกรอบมุ่งสู่เกาะกูดและเกาะหมาก ภายใต้การตรวจชูชีพเข้มจากเจ้าท่าตราด",
+          "อีโค-รีสอร์ตและหาดทรายขาวเต็มเกือบ 100%: นักท่องเที่ยวยุโรปหลงรักความเขียวสงบของเกาะช้าง",
+          "อ่าวตะวันตกแดดใส 31 องศา น้ำสงบเล่นสนุก — แต่น่านน้ำเปิดไปเกาะกูดมีลมกระโชกบ้างก่อนอากาศเย็นลงพรุ่งนี้"
+        ],
+        "phuket": [
+          "เหตุพลุเคานต์ดาวน์ขัดข้องที่หาดกะรน ดับ 1 สาหัส 1 — ตำรวจและจังหวัดภูเก็ตสั่งสอบด่วนมาตรการดอกไม้ไฟริมหาด",
+          "ย่านเมืองเก่าชิโน-โปรตุกีสและป่าตองฉลองรับปี 2027 สุดคึกคัก เติมรายได้โรงแรมร้านอาหารพุ่งแรง",
+          "สนามบินนานาชาติภูเก็ตเดินเครื่องเต็มสูบรับคลื่นบินปีใหม่ เพิ่มช่อง ตม. และทีมกระเป๋าระบายผู้โดยสารคล่อง",
+          "ตามต่อปมยกเลิกเที่ยวบิน Mahan Air ภูเก็ต–เตหะราน: หน่วยงานการบินและท่องเที่ยวทบทวนแผนดูแลผู้โดยสารและระเบียบสากล",
+          "แดดอันดามันสดใส 33 องศา ทะเลเรียบรับวันปีใหม่ — ก่อนเมฆฝนบางตาช่วงสุดสัปดาห์และด่านตรวจหมวกกันน็อกเข้ม"
+        ],
+        "chiang-mai": [
+          "นักท่องเที่ยว 250,000 คน เงินสะพัด 2 พันล้านบาท: เชียงใหม่ฉลองชัยฤดูหนาวรับศักราช 2027 สุดอลังการ",
+          "ชมแสงแรกปี 2027 เหนือทะเลหมอกดอยอินทนนท์ — กฎห้ามรถบัสใหญ่ขึ้นยอดดอยช่วยให้ถนนภูเขาปลอดภัยไร้เหตุ",
+          "เทศกาลพฤกษศาสตร์เชียงใหม่และสวนดอกไม้เมืองหนาวดึงครอบครัวรักธรรมชาติแน่นแม่ริม",
+          "โรงคั่วกาแฟและสตูดิโองานคราฟต์ล้านนาเดินเครื่องเต็มกำลังรับปี 2027 หนุนย่านนิมมาน–วัดเกตคึกคัก",
+          "เช้าเย็น 16 องศา บ่ายแดดใส 31 องศา — พรุ่งนี้เตรียมรับคลื่นความเย็นชุดใหม่ดิ่งลงอีก 2–4 องศา"
+        ],
+        "isaan": [
+          "กกท. ออกโรงป้องงบหนุน MotoGP บุรีรัมย์ยาวถึงปี 2031 ชี้เม็ดเงินท่องเที่ยว–โรงแรม–เอสเอ็มอีอีสานคุ้มเกินงบ",
+          "โคราชจัดเต็มงานปีใหม่ 12 คืนรอบลานย่าโม–ศาลากลาง: หมอลำ คอนเสิร์ต และสตรีตฟู้ดแน่นเมืองรับปี 2027",
+          "มอเตอร์เวย์ M6 วิ่งฟรีตลอด 24 ชม. เลาะอ่างลำตะคองช่วยคลายรถติดขาไป — ตำรวจเตรียมแผนรับขากลับ 2–4 ม.ค.",
+          "หอการค้าโคราช–ขอนแก่น–อุดรฯ มองกำลังซื้อต้นปี 2027 ทรงตัวดี รับอานิสงส์เงินสะพัดปีใหม่และการค้าลุ่มน้ำโขง",
+          "อีสานรับลมหนาวด่านแรก 2–5 ม.ค.: หลังแดดอุ่น 32 องศาวันนี้ กลางคืนเตรียมดิ่งแตะ 12 องศาและยอดภูกระดึงเลขตัวเดียว"
+        ]
+      }
+    },
+    "en": {
+      "issueLabel": "Issue No. 20",
+      "dateLine": "Friday, 1 January 2027",
+      "leadHeadline": "PM Anutin Rallies Thailand Around “Quick Big Win” Revival Ahead of 2027 IMF & World Bank Meetings",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "PM Anutin Rallies Thailand Around “Quick Big Win” Revival Ahead of 2027 IMF & World Bank Meetings",
+          "Three Days of “Seven Dangerous Days”: 532 Crashes and 109 Dead as New Year’s Eve Spikes Highway Toll",
+          "New Rules Take Effect Jan 1: Up to 35% Tax on Imported EVs, Medical Cannabis Portal & Higher Fuel Prices",
+          "Free Entry Nationwide: Tens of Thousands Flock to National Museums, Historical Parks & National Parks",
+          "Hazy 34 °C Today, Then a 2–4 °C Plunge: TMD Warns of Jan 2–5 Chinese Cold Front Across Upper Thailand"
+        ],
+        "bangkok": [
+          "“The Golden Dawn” Lights Up Wat Arun: 1,000 Synchronized Drones & 7-Minute Fireworks Welcome 2027",
+          "ICONSIAM’s 1,400-Meter Sticky-Rice Eco Fireworks & Star Concerts Spark Riverside Spending Boom",
+          "“Times Square of Asia” Roars Into 2027: Massive Crowds Pack CentralwOrld & One Bangkok",
+          "Smooth Extended-Hours BTS & MRT Service Carries Revelers Home Past 2 AM With Zero Major Incidents",
+          "New Year Morning PM2.5 Haze Lingers Over Bangkok — Relief Arrives With Tomorrow’s Cold Winds"
+        ],
+        "pattaya": [
+          "MONOMAX Pattaya Countdown 2027 Finale Packs Beach Road With Roaring Concerts & Bay Fireworks",
+          "Bali Hai Pier & Koh Larn New Year’s Day Rush Managed Under Tight Marine & Police Watch",
+          "Chonburi Police Step Up New Year Sobriety & Helmet Checks Around Walking Street and Sukhumvit",
+          "Near-Capacity Hotels & Hospitality Boom Lift Pattaya and Jomtien Entering January 2027",
+          "Sunny 33 °C Holiday Skies & Calm Bay Welcome Swimmers Before Tomorrow’s Refreshing Breeze"
+        ],
+        "koh-samui": [
+          "Motorist Caution Urged on Low-Lying Bo Phut Stretches After Heavy Rain Spells",
+          "Nathon & Bangrak Prepare Phased Ferry Pier Upgrades for High-Season January Traffic",
+          "Hillside Luxury Villas Lead Koh Samui’s Surging 2027 Coastal Property Market",
+          "Samui’s Open-Air Airport & Chaweng Ring In a Buoyant Q1 2027 Opening",
+          "Partly Sunny 31 °C New Year’s Day Before Monsoon Showers Return Jan 2–3"
+        ],
+        "koh-chang": [
+          "Continuous Ferry Rotations Clear Holiday Peak at Ao Thammachat Ahead of Jan 2–4 Return Wave",
+          "No Cutting In Line: Trat Highway Police Send Pier Queue-Jumpers Straight to the Back",
+          "Laem Sok & Bang Bao Catamarans Pack Out for Koh Kood and Koh Mak Under Strict Safety Checks",
+          "Eco-Resorts & White Sand Beach Hit Peak New Year Occupancy as Europeans Seek Green Calm",
+          "Sunny 31 °C West Bays Delight Swimmers While Outer Passages Catch a Brisker Breeze"
+        ],
+        "phuket": [
+          "Fatal Midnight Firework Malfunction at Karon Beach Mars Phuket’s Welcome to 2027",
+          "Old Town Heritage Glow & Packed Patong Stages Deliver a High-Spending Holiday Week",
+          "Phuket International Airport Handles Peak New Year Surge With Extra Immigration & Baggage Crews",
+          "Aftermath of Grounded Mahan Air Flight Prompts Aviation & Compliance Review in Phuket",
+          "Radiant 33 °C Andaman Sunshine & Calm Seas Greet Jan 1 Before Light Weekend Clouds"
+        ],
+        "chiang-mai": [
+          "250,000 Visitors & 2 Billion Baht Deliver a Blockbuster New Year Windfall for Chiang Mai",
+          "Doi Inthanon Sunrise Crowds Bundle Up as Tour-Bus Ban Keeps Mountain Roads Safer",
+          "Chiang Mai Botanic Festival & Winter Flower Terraces Delight Eco-Minded Families",
+          "Lanna Creative Cafés, Roasteries & Design Studios Enter 2027 on a High Note",
+          "Crisp 16 °C Dawn & Sunny 31 °C Afternoon Today — Ahead of a Sharp 2–4 °C Plunge Tomorrow"
+        ],
+        "isaan": [
+          "SAT Defends Buriram MotoGP State Funding Through 2031, Citing Huge Isaan Tourism Dividends",
+          "Korat’s 12-Night New Year Fair Illuminates Thao Suranari Plaza With Mor Lam & Street Food",
+          "Toll-Free M6 Motorway Along Lam Takhong Eases Isaan Holiday Flow Ahead of Return Rush",
+          "Isaan Retailers & Local Markets Eye Steady Q1 2027 Momentum on Holiday Spend & Mekong Trade",
+          "Isaan First to Feel Jan 2–5 Cold Front: 12 °C Nights & Single-Digit Chills Atop Phu Kradueng"
+        ]
+      }
+    },
+    "ru": {
+      "issueLabel": "Выпуск № 20",
+      "dateLine": "Пятница, 1 января 2027",
+      "leadHeadline": "Премьер Анутин делает ставку на стратегию «Quick Big Win» в преддверии сессии МВФ и Всемирного банка в Бангкоке",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Премьер Анутин делает ставку на стратегию «Quick Big Win» в преддверии сессии МВФ и Всемирного банка в Бангкоке",
+          "Три дня «Семи опасных дней»: 532 аварии и 109 погибших после пика нарушений в новогоднюю ночь",
+          "С 1 января 2027: до 35% акциза на часть импортных электромобилей, обновление SET50 и скачок цен на топливо на 1 бат",
+          "Бесплатный вход в национальные музеи, древние столицы и нацпарки собирает десятки тысяч семей по всему Таиланду",
+          "TMD предупреждает о холодном фронте со 2 по 5 января: север и Исан остынут на 2–4 °C, а Бангкок наконец избавится от смога"
+        ],
+        "bangkok": [
+          "«Золотой рассвет» над Ват Аруном: 1 000 синхронных дронов и 7-минутный салют открыли 2027 год",
+          "ICONSIAM выстрелил на 1 400 метров: эко-фейерверки из клейкого риса и звезды T-pop разогнали выручку на берегу",
+          "Ратчапрасонг и One Bangkok выдержали наплыв сотен тысяч: «Таймс-сквер Азии» встретил рассвет в чистоте",
+          "BTS, MRT и 74 ночных маршрута BMTA развезли новогодний Бангкок до 02:45 без сбоев и пробок на станциях",
+          "Безветренное утро 1 января держит Бангкок в дымке PM2.5 — BMA советует маски N95 до завтрашнего ветра"
+        ],
+        "pattaya": [
+          "Финал MONOMAX Pattaya Countdown 2027 собрал аншлаг на Центральном пляже под грохот заливных салютов",
+          "Первоянварский наплыв на пирсе Бали Хай: тысячи отдыхающих штурмуют паромы на Ко Лан при штилевом море",
+          "Полиция Чонбури держит круглосуточные посты на Сукхумвите, Секонд-роуд и у Уокинг-стрит в рамках «Семи опасных дней»",
+          "Отели от Вонгамата до На-Джомтьена входят в январь почти под 100 %: высокий спрос из Европы, России, Китая и Индии",
+          "Солнечные +33 °C и тихий залив на 1 января — со 2 января придет более свежий и сухой северо-восточный бриз"
+        ],
+        "koh-samui": [
+          "Водителей на Самуи просят быть осторожнее в низинах Бопхута и на кольцевой дороге после локальных ливней",
+          "Пирсы Натон и Банграк готовят поэтапное январское обновление трапов и расписаний под пик межостровного трафика",
+          "Видовые виллы Бопхута, Плай Лаема и Чонг Мона возглавили южный спрос на элитную недвижимость 2027 года",
+          "Садовый аэропорт Самуи и пляжные вечеринки Чавенга и Ламая открыли бодрый первый квартал 2027 года",
+          "Переменное солнце и +31 °C сегодня уступят место муссонным ливням 2–3 января с вероятностью до 55 %"
+        ],
+        "koh-chang": [
+          "Непрерывный челнок паромов разгрузил пирс Ао Тхаммачат после 1,5-километровых пробок — остров готовится к выезду 2–4 января",
+          "Полиция Трата отправляет «умников», объезжающих очередь на пирс в Лем Нгопе, строго в самый хвост — соцсети аплодируют",
+          "Катамараны из Лем Сока и Банг Бао заполнены под завязку на Ко Куд и Ко Мак под жестким контролем Морского офиса",
+          "Деревянные бунгало и эко-резорты от White Sand Beach до Клонг Прао и Кай Бэ заняты почти полностью",
+          "Солнечные +31 °C и тихие западные бухты сегодня — со 2 января вечера посвежеют до +21–22 °C"
+        ],
+        "phuket": [
+          "Трагедия в полночь на пляже Карон: неисправный фейерверк унес жизнь 35-летнего жителя Таиланда, еще один человек в критическом состоянии",
+          "Сияющий Старый город и аншлаг на Патонге и Bangla Square принесли острову щедрую праздничную неделю",
+          "Международный аэропорт Пхукета без заминок справился с зимним пиком прилетов и вылетов",
+          "CAAT, МИД и туроператоры решают перебронирование пассажиров и проверяют авиапротоколы после задержки рейса Mahan Air",
+          "Сияющие +33 °C и ласковое Андаманское море 1 января — перед выходными дождями (30–35 %) и строгими постами на Патонг-Хилл"
+        ],
+        "chiang-mai": [
+          "250 000 гостей и 2 миллиарда батов: новогодний Чиангмай засиял от ворот Тха Пхэ до кварталов Ниммана",
+          "Тысячи туристов в пуховиках встретили первый рассвет 2027 года над морем облаков на вершине Дой-Интханон",
+          "Ботанический фестиваль Чиангмая в саду Королевы Сирикит и цветочные террасы Мэ Рима притягивают семьи и фотографов",
+          "Обжарщики спешелти-кофе Ланна, керамические мастерские и студии Ниммана и Ват Кета встречают 2027 год на пике",
+          "Свежие +16 °C утром и +31 °C днем сегодня — завтра холодный фронт уронит температуру в долинах Чиангмая на 2–4 °C"
+        ],
+        "isaan": [
+          "Спортивное управление Таиланда (SAT) защищает госфинансирование MotoGP в Бурираме до 2031 года: отели и МСБ получают многократную отдачу",
+          "12-ночная новогодняя ярмарка в Корате озарила площадь Я Мо живым мор-ламом, концертами и лучшей уличной кухней Исана",
+          "Бесплатная эстакада M6 вдоль Лам Тахонга разгрузила Пак Чонг — полиция советует владельцам электрокаров заряжаться заранее",
+          "Торговые палаты Кората, Кхонкэна и Удонтхани видят в праздничном спросе и гостях из Лаоса опору для первого квартала 2027",
+          "Исан первым примет холодный удар 2–5 января (−2…−4 °C): после +32 °C сегодня города остынут до +12–13 °C, а на Пху-Крадынге ждут однозначный холод"
+        ]
+      }
+    },
+    "zh": {
+      "issueLabel": "第20期",
+      "dateLine": "2027年1月1日 星期五",
+      "leadHeadline": "阿努廷新年致辞力推“Quick Big Win”经济复苏 为泰国主办2027年IMF与世行年会凝聚共识",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "阿努廷新年致辞力推“Quick Big Win”经济复苏 为泰国主办2027年IMF与世行年会凝聚共识",
+          "“七天危险期”前三日录得532起事故109人遇难 跨年夜酒驾超速再现高峰",
+          "2027元旦多项新规生效：部分进口电车消费税升至35%、SET50换血，全泰油价每升普涨1泰铢",
+          "元旦免票大礼点燃出游潮：国立博物馆、大城古迹与各大国家公园迎来数万家庭",
+          "气象厅预警1月2日至5日冷空气南下：泰北与依善降温2至4°C，曼谷雾霾有望一扫而空"
+        ],
+        "bangkok": [
+          "郑王庙“黄金破晓”点亮2027：千架无人机矩阵与7分钟烟花惊艳湄南河",
+          "ICONSIAM 1,400米环保糯米烟花震撼河湾 国际巨星与T-Pop热演引爆消费热潮",
+          "“亚洲时代广场”CentralwOrld与One Bangkok迎数十万狂欢客 曼谷市政高效疏导清晨洁净如新",
+          "BTS、MRT与机场快线延时至凌晨2点后 74条BMTA夜班巴士托底零重大事故",
+          "元旦清晨无风锁霾 曼谷多区PM2.5偏高 市政建议佩戴N95静待明日东北风"
+        ],
+        "pattaya": [
+          "MONOMAX芭堤雅2027跨年盛典三日收官 中心海滩与海滨路挤满欢呼人潮",
+          "元旦巴厘海码头迎格兰岛出游热潮 海事厅与旅游警察在平稳海况下有序护航",
+          "春武里警方坚守“七天危险期”防线 素坤逸路、二路与步行街口严查酒驾与头盔",
+          "从旺阿玛到纳中天酒店近乎满房 欧洲、俄罗斯、中国、印度与泰国客源齐撑一月行情",
+          "元旦晴空33°C配5%极低雨率 1月2日起干爽东北微风带来更宜人海风"
+        ],
+        "koh-samui": [
+          "局地强降雨后波普低洼段与环岛公路需谨慎慢行 市政紧急疏通排水迎1月2–3日阵雨",
+          "纳通与邦拉克码头1月分阶段升级登船栈桥与调度系统 应对泰国湾跳岛旺季",
+          "波普、普莱兰与曾蒙山海奢华别墅领跑2027泰南高收益地产需求 代持核查同步推进",
+          "苏梅花园机场航班爆满、查汶与拉迈跨年燃情开局 推动2027第一季度强劲起飞",
+          "元旦多云转晴31°C（降水20%） 明日东北季风发力将1月2–3日降雨几率推高至50–55%"
+        ],
+        "koh-chang": [
+          "奥探玛查渡轮无缝循环化解1.5公里年底车龙 岛上奥萨帕洛码头备战1月2–4日离岛高峰",
+          "达叻交警在蓝奥码头严打“路肩插队党”：抓到一律押回队尾，全网一片叫好",
+          "蓝索与邦宝码头快船爆满驶向狗骨岛与玛岛 达叻海事办严查救生衣与实名乘员表",
+          "白沙滩、孔抛与凯贝木屋及生态度假村几近满房 欧洲长住客叠加国家公园元旦免票热",
+          "元旦31°C晴阳配平静西岸海湾（降水5%） 外海略起微风、明日夜晚转凉至21–22°C"
+        ],
+        "phuket": [
+          "卡伦海滩跨年午夜烟花故障致35岁泰国男子身亡、另1人重伤 警方与府署急查海滩烟花隐患",
+          "流光溢彩的普吉老城与爆满的芭东及Bangla Square舞台 联手缔造高消费新年周",
+          "普吉国际机场平稳扛住冬季进出港巅峰 AOT与移民局加开通道与自助闸机提速通关",
+          "泰国民航局、外交部与文旅机构协调马汉航空滞留旅客改签 并复核国际航空合规流程",
+          "元旦安达曼海33°C灿烂阳光配15%低雨率 芭东山坡与查龙环岛严查头盔迎接周末阵雨"
+        ],
+        "chiang-mai": [
+          "25万游客狂揽20亿泰铢！清迈古城护城河、塔佩门与宁曼路共绘最旺新年画卷",
+          "数千游客裹棉衣登顶茵他侬山迎2027首缕日出 禁行大巴改乘红色双条车保山路平安",
+          "诗丽吉王后植物园清迈植物节与湄林花海梯田走红 成元旦亲子生态游首选",
+          "兰纳精品咖啡烘焙坊、陶艺工坊与宁曼及瓦吉文创区强势迈入2027",
+          "今日清晨16°C配午后31°C暖阳 明起中国冷空气将把清迈与清莱再拉低2至4°C"
+        ],
+        "isaan": [
+          "泰国体育局（SAT）力挺武里南MotoGP政府多年资助至2031年：酒店、中小企业与全球转播回报丰厚",
+          "呵叻12夜新年嘉年华点亮市政厅与陶素拉娜丽（雅莫）广场 莫兰民谣与街头美食沸腾夜空",
+          "林塔空高架M6高速全天候免费通车显著缓解巴冲拥堵 交警提醒电车主返程前务必满电出发",
+          "呵叻、孔敬与乌隆商会看好假日消费与老挝跨湄公河客源 稳住2027首季基本盘",
+          "依善抢先迎1月2–5日冷空气（降2至4°C）：今日32/17°C晴暖过后 城镇夜探12–13°C、蒲卡东现个位数低温"
+        ]
+      }
+    },
+    "fr": {
+      "issueLabel": "Édition n° 20",
+      "dateLine": "Vendredi 1er janvier 2027",
+      "leadHeadline": "Le Premier ministre Anutin mise sur son plan « Quick Big Win » avant d’accueillir les assemblées du FMI et de la Banque mondiale en 2027",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Le Premier ministre Anutin mise sur son plan « Quick Big Win » avant d’accueillir les assemblées du FMI et de la Banque mondiale en 2027",
+          "Trois jours de « Sept Jours Dangereux » : 532 accidents et 109 décès après le pic de la Saint-Sylvestre",
+          "Nouvelles règles au 1er janvier 2027 : jusqu’à 35 % de taxe sur certains EV importés, remaniement du SET50 et +1 baht à la pompe",
+          "L’entrée gratuite du 1er janvier dans les musées nationaux, parcs historiques et parcs nationaux attire des dizaines de milliers de familles",
+          "Alerte front froid du TMD du 2 au 5 janvier : le Nord et l’Isaan vont perdre 2 à 4 °C tandis que le vent chassera enfin le smog de Bangkok"
+        ],
+        "bangkok": [
+          "« The Golden Dawn » au Wat Arun : 1 000 drones synchronisés et 7 minutes de feux d’artifice illuminent le passage à 2027",
+          "ICONSIAM déploie 1 400 mètres de feux d’artifice écolos à base de riz gluant et dope les recettes des berges",
+          "CentralwOrld (« Times Square de l’Asie ») et One Bangkok gèrent des centaines de milliers de fêtards sans accroc ni déchets à l’aube",
+          "BTS, MRT, ARL prolongés après 02h00–02h45 et 74 bus de nuit BMTA assurent un retour fluide et sans incident majeur",
+          "Air stagnant le matin du 1er janvier : la brume de PM2,5 persiste sur Bangkok à 34 °C, la BMA conseille le masque N95 jusqu’au vent de demain"
+        ],
+        "pattaya": [
+          "Le final de trois nuits du MONOMAX Pattaya Countdown 2027 fait le plein sur Central Pattaya Beach et Beach Road",
+          "Affluence du 1er janvier au Bali Hai Pier vers Koh Larn : gestion fluide sous une mer calme à moins d’un mètre",
+          "La police de Chonburi maintient ses barrages alcoolémie et casques sur Sukhumvit, Second Road et aux abords de Walking Street",
+          "De Wongamat à Na Jomtien, les hôtels entament janvier quasiment complets grâce aux clientèles européenne, russe, chinoise, indienne et thaïlandaise",
+          "Soleil radieux à 33 °C et baie paisible ce 1er janvier (5 % de pluie) avant une brise de nord-est plus fraîche dès demain"
+        ],
+        "koh-samui": [
+          "Prudence recommandée sur les secteurs bas de Bo Phut et la route circulaire après de fortes pluies locales",
+          "Les jetées de Nathon et Bangrak préparent une modernisation par étapes de leurs passerelles et horaires en janvier",
+          "Les villas de luxe vue mer de Bophut, Plai Laem et Choeng Mon dominent la demande haut rendement du Sud en 2027",
+          "L’aéroport-jardin de Samui et les réveillons de Chaweng et Lamai lancent un 1er trimestre 2027 en pleine forme",
+          "Éclaircies à 31 °C ce 1er janvier (20 % de pluie) avant un retour des averses à 50–55 % les 2 et 3 janvier"
+        ],
+        "koh-chang": [
+          "Les rotations nonstop des ferries résorbent les 1,5 km d’attente à Ao Thammachat — Ao Sapparot prépare déjà l’exode retour des 2–4 janvier",
+          "La police de Trat renvoie impitoyablement les resquilleurs de la file du ferry à Laem Ngop tout au bout de la queue — applaudissements unanimes",
+          "Les catamarans de Laem Sok et Bang Bao affichent complet vers Koh Kood et Koh Mak sous l’œil strict du Bureau maritime de Trat",
+          "Bungalows en bois et éco-resorts de White Sand Beach à Klong Prao et Kai Bae frôlent les 100 % d’occupation",
+          "31 °C ensoleillés et baies ouest abritées aujourd’hui (5 % de pluie) avant des soirées rafraîchies à 21–22 °C le 2 janvier"
+        ],
+        "phuket": [
+          "Drame de minuit à Karon Beach : un feu d’artifice défectueux tue un Thaïlandais de 35 ans et en blesse gravement un autre",
+          "Vieille Ville sino-portugaise illuminée et scènes combles à Patong et Bangla Square : une semaine de fêtes très rémunératrice",
+          "L’aéroport international de Phuket absorbe en douceur le pic hivernal des arrivées et départs",
+          "La CAAT, les Affaires étrangères et le tourisme coordonnent les réacheminements et auditent les procédures après l’immobilisation du vol Mahan Air",
+          "Soleil radieux à 33 °C et mer d’Andaman calme ce 1er janvier (15 % de pluie) — avant 30–35 % d’averses ce week-end et des contrôles casques à Patong Hill"
+        ],
+        "chiang-mai": [
+          "250 000 visiteurs et 2 milliards de bahts : Chiang Mai brille des douves de la Vieille Ville à Tha Phae Gate et One Nimman",
+          "Des milliers de visiteurs emmitouflés admirent le premier lever du soleil 2027 au-dessus de la mer de nuages au Doi Inthanon",
+          "Le Chiang Mai Botanic Festival au Jardin de la Reine Sirikit et les terrasses fleuries de Mae Rim séduisent les familles",
+          "Torréfacteurs de café de spécialité Lanna, ateliers de céramique et lieux créatifs de Nimman et Wat Ket entament 2027 en plein essor",
+          "Aube fraîche à 16 °C et soleil à 31 °C aujourd’hui — demain le front froid chinois fera chuter Chiang Mai et Chiang Rai de 2 à 4 °C"
+        ],
+        "isaan": [
+          "L’Autorité sportive de Thaïlande (SAT) défend le financement public du MotoGP de Buriram jusqu’en 2031 grâce aux retombées hôtelières et mondiales",
+          "La foire du Nouvel An de 12 nuits à Korat illumine l’hôtel de ville et la place Ya Mo entre Mor Lam, concerts pop et street food",
+          "L’autoroute surélevée M6 gratuite 24h/24 le long de Lam Takhong fluidifie Pak Chong — la police conseille aux conducteurs d’EV de charger à bloc",
+          "Les chambres de commerce de Korat, Khon Kaen et Udon Thani misent sur les achats festifs et les visiteurs laotiens pour stabiliser le 1er trimestre 2027",
+          "L’Isaan en première ligne du front froid des 2–5 janvier (−2 à −4 °C) : après 32/17 °C aujourd’hui, nuits à 12–13 °C en ville et froid à un chiffre sur Phu Kradueng"
+        ]
+      }
+    },
+    "es": {
+      "issueLabel": "Edición n.º 20",
+      "dateLine": "Viernes, 1 de enero de 2027",
+      "leadHeadline": "El primer ministro Anutin impulsa su plan «Quick Big Win» mientras Tailandia prepara las reuniones del FMI y el Banco Mundial de 2027",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "El primer ministro Anutin impulsa su plan «Quick Big Win» mientras Tailandia prepara las reuniones del FMI y el Banco Mundial de 2027",
+          "Tres días de «Siete Días Peligrosos»: 532 accidentes y 109 fallecidos tras el repunte de Nochevieja en las carreteras",
+          "Cambios del 1 de enero de 2027: hasta un 35 % de impuesto a ciertos eléctricos importados, relevo en el SET50 y gasolina +1 baht",
+          "La entrada gratuita del 1 de enero a museos nacionales, parques históricos y parques naturales reúne a decenas de miles de familias",
+          "Alerta del TMD por frente frío del 2 al 5 de enero: el Norte e Isaan caerán entre 2 y 4 °C y el viento barrerá el smog de Bangkok"
+        ],
+        "bangkok": [
+          "«The Golden Dawn» en Wat Arun: 1.000 drones sincronizados y 7 minutos de fuegos artificiales inauguran 2027",
+          "ICONSIAM deslumbra con 1.400 metros de pirotecnia ecológica de arroz glutinoso e impulsa el gasto a orillas del río",
+          "CentralwOrld («Times Square de Asia») y One Bangkok reúnen a cientos de miles con control fluido de la BMA y limpieza al amanecer",
+          "BTS, MRT y ARL amplían servicio más allá de las 02:00–02:45 junto a 74 buses nocturnos de la BMTA sin incidentes mayores",
+          "El aire estancado mantiene alta la calima PM2,5 en Bangkok a 34 °C — la BMA recomienda mascarilla N95 hasta los vientos de mañana"
+        ],
+        "pattaya": [
+          "El gran final de tres días del MONOMAX Pattaya Countdown 2027 abarrota Central Pattaya Beach y Beach Road",
+          "Desembarco masivo de Año Nuevo en Bali Hai Pier rumbo a Koh Larn bajo un mar en calma con olas de menos de un metro",
+          "La policía de Chonburi mantiene controles de alcoholemia y casco en Sukhumvit, Second Road y los accesos a Walking Street",
+          "Hoteles casi al 100 % de Wongamat a Na Jomtien con fuerte tirón europeo, ruso, chino, indio y tailandés al arrancar enero",
+          "Cielo soleado de 33 °C (5 % de lluvia) y bahía serena hoy antes de una brisa del noreste más fresca y seca desde el 2 de enero"
+        ],
+        "koh-samui": [
+          "Llamamiento a la prudencia en tramos bajos de Bo Phut y la carretera circular tras lluvias intensas localizadas",
+          "Los muelles de Nathon y Bangrak preparan mejoras escalonadas de pasarelas y horarios en enero para el pico de tráfico entre islas",
+          "Las villas de lujo con vistas al mar en Bophut, Plai Laem y Choeng Mon lideran la demanda de alto rendimiento del sur en 2027",
+          "El aeropuerto-jardín de Samui y las fiestas de Chaweng y Lamai lanzan un pujante primer trimestre de 2027",
+          "Sol parcial y 31 °C hoy (20 % de lluvia) antes de que el monzón eleve al 50–55 % la probabilidad de chubascos el 2 y 3 de enero"
+        ],
+        "koh-chang": [
+          "Las rotaciones continuas despejan el pico de Ao Thammachat tras colas de 1,5 km mientras Ao Sapparot prepara el éxodo del 2 al 4 de enero",
+          "La policía de Trat manda al final de la fila a los conductores que intentan colarse en el muelle de Laem Ngop y desata aplausos",
+          "Los catamaranes de Laem Sok y Bang Bao zarpan al completo hacia Koh Kood y Koh Mak bajo estrictos controles de seguridad",
+          "Bungalows de madera y eco-resorts en White Sand Beach, Klong Prao y Kai Bae rozan el lleno total",
+          "Bahías occidentales tranquilas y 31 °C soleados hoy (5 % de lluvia) antes de noches frescas de 21–22 °C el 2 de enero"
+        ],
+        "phuket": [
+          "Tragedia de medianoche en Karon Beach: un fallo pirotécnico mata a un tailandés de 35 años y deja a otro en estado crítico",
+          "El casco antiguo sino-portugués iluminado y los escenarios abarrotados de Patong y Bangla Square sellan una semana de alto gasto",
+          "El Aeropuerto Internacional de Phuket gestiona con agilidad el pico invernal de llegadas y salidas",
+          "CAAT, Exteriores y turismo coordinan reubicaciones y revisan protocolos tras el vuelo inmovilizado de Mahan Air",
+          "Radiante sol de 33 °C y mar de Andamán tranquilo hoy (15 % de lluvia) — con controles de casco en Patong Hill antes de chubascos del 30–35 % el fin de semana"
+        ],
+        "chiang-mai": [
+          "250.000 visitantes y 2.000 millones de bahts impulsan el Año Nuevo de Chiang Mai entre el foso antiguo, Tha Phae Gate y One Nimman",
+          "Miles de personas abrigadas saludan el primer amanecer de 2027 sobre el mar de nubes en Doi Inthanon",
+          "El Chiang Mai Botanic Festival en el Jardín Reina Sirikit y las terrazas florales de Mae Rim cautivan a familias eco-conscientes",
+          "Tostadores de café de especialidad Lanna, talleres de cerámica y espacios creativos de Nimman y Wat Ket entran en 2027 en auge",
+          "Mañana fresca de 16 °C y sol de 31 °C hoy antes de que el frente frío chino baje entre 2 y 4 °C Chiang Mai y Chiang Rai del 2 al 5 de enero"
+        ],
+        "isaan": [
+          "La Autoridad Deportiva de Tailandia (SAT) defiende la financiación estatal del MotoGP de Buriram hasta 2031 por su retorno hotelero y global",
+          "La feria de Año Nuevo de 12 noches en Korat ilumina el Ayuntamiento y la plaza Ya Mo con Mor Lam, escenarios pop y gastronomía callejera",
+          "La autopista elevada M6 gratuita 24/7 junto a Lam Takhong alivia Pak Chong — la policía recuerda a conductores de EV cargar al máximo antes del retorno",
+          "Las cámaras de comercio de Korat, Khon Kaen y Udon Thani ven en el gasto festivo y los visitantes de Laos el sostén del 1.er trimestre de 2027",
+          "Isaan recibirá primero el golpe frío del 2 al 5 de enero (−2 a −4 °C): de 32/17 °C hoy a noches de 12–13 °C y cifras de un dígito en Phu Kradueng"
+        ]
+      }
+    },
+    "it": {
+      "issueLabel": "Edizione n. 20",
+      "dateLine": "Venerdì 1° gennaio 2027",
+      "leadHeadline": "Il premier Anutin rilancia il piano «Quick Big Win» mentre la Thailandia si prepara alle assemblee FMI e Banca Mondiale del 2027",
+      "rubricHeadlines": {
+        "ueberregional": [
+          "Il premier Anutin rilancia il piano «Quick Big Win» mentre la Thailandia si prepara alle assemblee FMI e Banca Mondiale del 2027",
+          "Tre giorni dei «Sette giorni pericolosi»: 532 incidenti e 109 morti dopo il picco della notte di San Silvestro",
+          "Nuove regole dal 1° gennaio 2027: accisa fino al 35 % su alcuni EV importati, rimpasto SET50 e benzina +1 baht al litro",
+          "Ingresso gratuito il 1° gennaio a musei nazionali, parchi storici e parchi naturali: decine di migliaia di famiglie in visita",
+          "Allerta fronte freddo del TMD dal 2 al 5 gennaio: Nord e Isaan giù di 2–4 °C mentre il vento spazzerà via lo smog da Bangkok"
+        ],
+        "bangkok": [
+          "«The Golden Dawn» a Wat Arun: 1.000 droni sincronizzati e 7 minuti di fuochi d’artificio aprono il 2027 sul fiume",
+          "ICONSIAM incanta con 1.400 metri di fuochi ecologici al riso glutinoso e concerti T-pop, spingendo gli incassi sul lungofiume",
+          "CentralwOrld («Times Square d’Asia») e One Bangkok accolgono centinaia di migliaia di persone con gestione ordinata della BMA e pulizia all’alba",
+          "BTS, MRT e ARL estesi oltre le 02:00–02:45 con 74 bus notturni BMTA garantiscono rientri fluidi e zero gravi disagi",
+          "Aria stagnante la mattina di Capodanno: foschia PM2,5 elevata a 34 °C, la BMA consiglia mascherine N95 fino ai venti di domani"
+        ],
+        "pattaya": [
+          "Il gran finale di tre giorni del MONOMAX Pattaya Countdown 2027 riempie Central Pattaya Beach e Beach Road",
+          "Assalto di Capodanno a Bali Hai Pier verso Koh Larn: imbarchi gestiti con ordine su un mare calmo sotto il metro",
+          "La polizia di Chonburi conferma posti di blocco per alcol e casco su Sukhumvit, Second Road e accessi a Walking Street",
+          "Hotel quasi al completo da Wongamat a Na Jomtien: forte domanda europea, russa, cinese, indiana e thailandese",
+          "Cielo sereno a 33 °C (5 % di pioggia) e baia calma oggi prima di una brezza da nord-est più fresca e asciutta dal 2 gennaio"
+        ],
+        "koh-samui": [
+          "Invito alla prudenza nei tratti bassi di Bo Phut e sulla ring road dopo forti piogge localizzate",
+          "I moli di Nathon e Bangrak avviano a gennaio miglioramenti graduali a passerelle e orari per il picco tra le isole",
+          "Le ville di lusso vista mare a Bophut, Plai Laem e Choeng Mon guidano la domanda ad alto rendimento del Sud nel 2027",
+          "L’aeroporto-giardino di Samui e i veglioni di Chaweng e Lamai lanciano un brillante primo trimestre 2027",
+          "Parzialmente soleggiato a 31 °C oggi (20 % di pioggia) prima del ritorno di rovesci al 50–55 % il 2 e 3 gennaio"
+        ],
+        "koh-chang": [
+          "Rotazioni continue dei traghetti smaltiscono 1,5 km di coda ad Ao Thammachat mentre Ao Sapparot prepara il rientro del 2–4 gennaio",
+          "La polizia di Trat rimanda in fondo alla fila i furbetti che saltano la coda al molo di Laem Ngop — pioggia di applausi",
+          "Catamarani da Laem Sok e Bang Bao al completo verso Koh Kood e Koh Mak sotto rigidi controlli dell’Ufficio Marittimo",
+          "Bungalow in legno ed eco-resort tra White Sand Beach, Klong Prao e Kai Bae sfiorano il 100 % di occupazione",
+          "31 °C soleggiati e baie occidentali riparate oggi (5 % di pioggia) prima di serate fresche sui 21–22 °C dal 2 gennaio"
+        ],
+        "phuket": [
+          "Tragedia a mezzanotte a Karon Beach: un fuoco d’artificio difettoso uccide un thailandese di 35 anni e ne ferisce gravemente un altro",
+          "Città Vecchia sino-portoghese illuminata e palchi gremiti a Patong e Bangla Square coronano una settimana ad alta spesa",
+          "L’Aeroporto Internazionale di Phuket gestisce con fluidità il picco invernale di arrivi e partenze",
+          "CAAT, Esteri e turismo coordinano riprotezioni e verificano i protocolli dopo lo stop al volo Mahan Air",
+          "Sole splendente a 33 °C e Mare delle Andamane calmo oggi (15 % di pioggia) — controlli casco a Patong Hill prima dei rovesci del weekend (30–35 %)"
+        ],
+        "chiang-mai": [
+          "250.000 visitatori e 2 miliardi di baht lanciano il Capodanno di Chiang Mai tra fossato antico, Tha Phae Gate e One Nimman",
+          "Migliaia di visitatori imbacuccati salutano la prima alba del 2027 sopra il mare di nuvole sul Doi Inthanon",
+          "Il Chiang Mai Botanic Festival al Giardino Regina Sirikit e le terrazze fiorite di Mae Rim conquistano le famiglie",
+          "Torrefazioni di specialty coffee Lanna, laboratori di ceramica e spazi creativi di Nimman e Wat Ket entrano nel 2027 in piena forma",
+          "Alba frizzante a 16 °C e sole a 31 °C oggi — da domani il fronte freddo cinese farà scendere Chiang Mai e Chiang Rai di 2–4 °C"
+        ],
+        "isaan": [
+          "La Sports Authority of Thailand (SAT) difende i finanziamenti statali per la MotoGP di Buriram fino al 2031: ritorni enormi per hotel e PMI",
+          "La fiera di Capodanno di 12 notti a Korat illumina il Municipio e piazza Ya Mo con Mor Lam dal vivo, palchi pop e street food",
+          "La sopraelevata M6 gratuita 24/7 lungo Lam Takhong snellisce Pak Chong — polizia stradale: chi guida un’auto elettrica ricarichi a pieno prima del rientro",
+          "Le camere di commercio di Korat, Khon Kaen e Udon Thani puntano su spese festive e visitatori dal Laos per stabilizzare il 1° trimestre 2027",
+          "L’Isaan sarà il primo a sentire il fronte freddo del 2–5 gennaio (−2…−4 °C): dopo i 32/17 °C di oggi, notti a 12–13 °C e freddo a una cifra sul Phu Kradueng"
+        ]
+      }
+    }
+  }
+}

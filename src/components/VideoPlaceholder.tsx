@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Film, Play, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { Play, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import { PRIVACY_COPY } from '../data/privacyConsent';
 import { isLocalImgVideoPath, normalizeEmbedVideoUrl } from '../data/sharedMedia';
 import type { EditionUI, LangCode } from '../data/types';
@@ -101,59 +101,51 @@ export function VideoPlaceholder({
     <section
       aria-label={ui.videoHeading}
       data-testid="national-video-slot"
-      className="h-full flex flex-col border border-[#161412] bg-[#EFECE3] p-4 sm:p-5 break-inside-avoid"
+      className="h-full flex flex-col justify-center border border-[#161412] bg-[#EFECE3] p-4 sm:p-5 break-inside-avoid"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-[#CBC4B6]">
-        <div className="flex items-center gap-2">
-          <Film className="w-4 h-4 text-[#8B1E24]" aria-hidden="true" />
-          <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#161412]">
-            {ui.videoHeading}
-          </h3>
-        </div>
-        {!isLiveReadOnly && (
-          <div className="flex items-center gap-2 no-print">
-            {normalized ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraftUrl(isLocalFile ? '' : videoUrl);
-                    setErrorMsg('');
-                    setShowEditor((v) => !v);
-                  }}
-                  className="px-2.5 py-1 text-xs font-sans font-medium text-[#161412] border border-[#9A9184] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap"
-                >
-                  {ui.videoInsertButton}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSaveVideo(null);
-                    setDraftUrl('');
-                    setErrorMsg('');
-                    setShowEditor(false);
-                  }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans font-medium text-[#8B1E24] border border-[#C8A4A6] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap"
-                >
-                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  {ui.videoRemoveButton}
-                </button>
-              </>
-            ) : (
+      {!isLiveReadOnly && (
+        <div className="flex flex-wrap items-center justify-end gap-2 pb-2 mb-3 border-b border-[#CBC4B6] no-print">
+          {normalized ? (
+            <>
               <button
                 type="button"
                 onClick={() => {
+                  setDraftUrl(isLocalFile ? '' : videoUrl);
                   setErrorMsg('');
                   setShowEditor((v) => !v);
                 }}
-                className="px-3 py-1 text-xs font-sans font-medium text-[#F8F5EE] bg-[#161412] hover:bg-[#332E29] transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 text-xs font-sans font-medium text-[#161412] border border-[#9A9184] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap"
               >
                 {ui.videoInsertButton}
               </button>
-            )}
-          </div>
-        )}
-      </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onSaveVideo(null);
+                  setDraftUrl('');
+                  setErrorMsg('');
+                  setShowEditor(false);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-sans font-medium text-[#8B1E24] border border-[#C8A4A6] bg-[#F8F5EE] hover:bg-white transition-colors whitespace-nowrap"
+              >
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                {ui.videoRemoveButton}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg('');
+                setShowEditor((v) => !v);
+              }}
+              className="px-3 py-1 text-xs font-sans font-medium text-[#F8F5EE] bg-[#161412] hover:bg-[#332E29] transition-colors whitespace-nowrap"
+            >
+              {ui.videoInsertButton}
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="w-full">
         {normalized ? (
@@ -228,25 +220,8 @@ export function VideoPlaceholder({
         )}
       </div>
 
-      <div className="mt-3 pt-2.5 border-t border-[#D6D0C4] flex flex-col justify-between flex-1">
-        <div>
-          {!normalized && (
-            <p className="font-display text-base sm:text-lg font-bold text-[#161412] leading-snug text-balance mb-1">
-              {ui.videoPlaceholderTitle}
-            </p>
-          )}
-          <p className="font-serif italic text-xs sm:text-sm text-[#3A352E] leading-relaxed">
-            {ui.videoCaption}
-          </p>
-          {isLocalFile && !isLiveReadOnly && (
-            <p className="font-mono text-[11px] text-[#524B42] mt-1.5 no-print">
-              Lokales Video aktiv: <span className="text-[#161412]">{videoUrl}</span>
-            </p>
-          )}
-        </div>
-
-        {showEditor && !isLiveReadOnly && (
-          <div className="mt-3 pt-3 border-t border-[#CBC4B6] space-y-3 no-print" data-testid="video-editor-panel">
+      {showEditor && !isLiveReadOnly && (
+        <div className="mt-3 pt-3 border-t border-[#CBC4B6] space-y-3 no-print" data-testid="video-editor-panel">
             {onUploadLocalVideo && (
               <div className="p-3 border border-dashed border-[#8A8275] bg-[#F8F5EE]">
                 <input
@@ -318,7 +293,6 @@ export function VideoPlaceholder({
             )}
           </div>
         )}
-      </div>
     </section>
   );
 }

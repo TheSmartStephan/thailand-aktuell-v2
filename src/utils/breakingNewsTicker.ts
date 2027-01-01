@@ -58,7 +58,7 @@ export interface BreakingTickerUiLabels {
   jumpWeatherHint: string;
 }
 
-export const BREAKING_TICKER_STORAGE_KEY = 'thailand_aktuell_issue19_breaking_ticker_v1';
+export const BREAKING_TICKER_STORAGE_KEY = 'thailand_aktuell_issue20_breaking_ticker_v1';
 export const MAX_BREAKING_ITEMS = 12;
 export const DEFAULT_TICKER_SPEED_SECONDS = 44;
 
@@ -197,57 +197,57 @@ export const BREAKING_TICKER_LABELS: Record<LangCode, BreakingTickerUiLabels> = 
 
 const DEFAULT_BREAKING_ITEMS: readonly BreakingNewsItem[] = [
   {
-    id: 'brk-19-pm25-bkk',
+    id: 'brk-20-seven-days-day3',
     kind: 'breaking',
     severity: 'urgent',
-    timestamp: '07:00 ICT',
-    targetAnchor: '#article-bkk-1',
+    timestamp: '08:30 ICT',
+    targetAnchor: '#article-nat-2',
     enabled: true,
     texts: {
-      de: 'Smog-Alarm am Silvestermorgen: Alle 50 Bezirke Bangkoks über PM2,5-Grenzwert (Schnitt 58,6 µg/m³, Pathum Wan 75,3 µg/m³) – BMA empfiehlt N95-Masken beim Countdown',
-      th: 'เตือนภัยฝุ่นพิษเช้าวันสิ้นปี: กทม. ครบทั้ง 50 เขตค่า PM2.5 เกินมาตรฐาน (เฉลี่ย 58.6 มคก./ลบ.ม. ปทุมวันพุ่ง 75.3 สีแดง) – กทม. แนะสวมหน้ากาก N95 เที่ยวเคานต์ดาวน์',
-      en: 'NYE smog alert: All 50 Bangkok districts exceed safe PM2.5 limit (58.6 µg/m³ avg, Pathum Wan red zone at 75.3 µg/m³) — BMA urges N95 masks for outdoor countdowns',
-      ru: 'Смог утром 31 декабря: во всех 50 районах Бангкока превышен порог PM2.5 (среднее 58,6 мкг/м³, Патхумван — 75,3 мкг/м³); власти советуют маски N95 на празднике',
-      zh: '跨年晨间雾霾警报：曼谷全部50区PM2.5超标（均值58.6微克/立方米，巴吞旺达75.3红色警戒）——市政府呼吁跨年佩戴N95口罩',
-      fr: 'Alerte smog du Réveillon : les 50 districts de Bangkok dépassent le seuil PM2,5 (moy. 58,6 µg/m³, Pathum Wan en zone rouge à 75,3) — masques N95 conseillés',
-      es: 'Alerta por smog en Nochevieja: los 50 distritos de Bangkok superan el límite PM2,5 (media 58,6 µg/m³, Pathum Wan en zona roja con 75,3) — se recomiendan mascarillas N95',
-      it: 'Allerta smog a San Silvestro: tutti i 50 distretti di Bangkok oltre la soglia PM2,5 (media 58,6 µg/m³, Pathum Wan in zona rossa a 75,3) — consigliate mascherine N95',
+      de: '„Sieben gefährliche Tage“ – Dreitagesbilanz (29.–31.12.): 532 Unfälle, 502 Verletzte und 109 Tote landesweit – Polizei verschärft Kontrollen zur Rückreisewelle',
+      th: 'สรุป 3 วัน “7 วันอันตราย” (29–31 ธ.ค.): เกิดอุบัติเหตุ 532 ครั้ง บาดเจ็บ 502 ราย เสียชีวิต 109 ราย – ตำรวจคุมเข้มความเร็วและเมาแล้วขับรับคลื่นเดินทางกลับ',
+      en: '“Seven Dangerous Days” 3-day toll (29–31 Dec): 532 road crashes, 502 injured, and 109 deaths nationwide — police step up highway checks ahead of return rush',
+      ru: 'Итоги 3 дней «Семи опасных дней» (29–31 дек.): 532 ДТП, 502 раненых и 109 погибших по стране — полиция усилила контроль перед волной возвращений',
+      zh: '“七天危险期”前三日统计（12月29–31日）：全国事故532起、伤502人、亡109人——警方在返程高峰前强化路检',
+      fr: 'Bilan 3 jours des « Sept Jours Dangereux » (29–31 déc.) : 532 accidents, 502 blessés et 109 morts — contrôles renforcés avant la vague des retours',
+      es: 'Balance de 3 días de los «Siete Días Peligrosos» (29–31 dic.): 532 accidentes, 502 heridos y 109 fallecidos — controles reforzados antes del retorno',
+      it: 'Bilancio di 3 giorni dei «Sette giorni pericolosi» (29–31 dic.): 532 incidenti, 502 feriti e 109 vittime — controlli rafforzati per i rientri',
     },
   },
   {
-    id: 'brk-19-seven-days',
+    id: 'brk-20-phuket-karon',
     kind: 'breaking',
     severity: 'warning',
-    timestamp: '09:15 ICT',
-    targetAnchor: '#article-nat-1',
-    enabled: true,
-    texts: {
-      de: '„Sieben gefährliche Tage“ – Zweitagesbilanz (29.–30.12.): 341 Unfälle, 333 Verletzte, 60 Tote – BTS, MRT & 74 Buslinien fahren in Bangkok bis 02:45 Uhr',
-      th: 'สรุป 2 วัน “7 วันอันตราย” (29–30 ธ.ค.): เกิดอุบัติเหตุ 341 ครั้ง บาดเจ็บ 333 ราย เสียชีวิต 60 ราย – BTS, MRT และรถเมล์ ขสมก. 74 สายขยายเวลาถึง 02.45 น.',
-      en: '“Seven Dangerous Days” 2-day toll (29–30 Dec): 341 crashes, 333 injured, 60 dead — Bangkok BTS, MRT & 74 BMTA bus routes extended until 02:00–02:45 AM',
-      ru: 'Итоги 2 дней «Семи опасных дней» (29–30 дек.): 341 ДТП, 333 раненых, 60 погибших — BTS, MRT и 74 автобуса Бангкока продлены до 02:45',
-      zh: '“七天危险期”前两日统计（12月29-30日）：事故341起、伤333人、亡60人；曼谷BTS、MRT及74路公交延长运营至凌晨2:45',
-      fr: 'Bilan 2 jours des « Sept Jours Dangereux » (29–30 déc.) : 341 accidents, 333 blessés, 60 morts — BTS, MRT et 74 lignes de bus prolongés jusqu’à 2h45 à Bangkok',
-      es: 'Balance de 2 días de los «Siete Días Peligrosos» (29–30 dic.): 341 accidentes, 333 heridos y 60 fallecidos — BTS, MRT y 74 líneas de bus amplían hasta las 02:45 en Bangkok',
-      it: 'Bilancio di 2 giorni dei «Sette giorni pericolosi» (29–30 dic.): 341 incidenti, 333 feriti e 60 vittime — BTS, MRT e 74 linee bus estesi fino alle 02:45 a Bangkok',
-    },
-  },
-  {
-    id: 'brk-19-phuket-mahan',
-    kind: 'breaking',
-    severity: 'info',
-    timestamp: '10:30 ICT',
+    timestamp: '07:45 ICT',
     targetAnchor: '#article-phuket-1',
     enabled: true,
     texts: {
-      de: 'Diplomatisches Tauziehen in Phuket: Nach Annullierung eines Mahan-Air-Flugs nach Teheran gerät Thailand zwischen US-Sanktionsdruck und iranische Entschädigungsforderungen',
-      th: 'ปมการทูตภูเก็ต: ยกเลิกเที่ยวบิน Mahan Air ภูเก็ต–เตหะราน ทำผู้โดยสารเกือบ 300 คนตกค้าง ท่ามกลางแรงกดดันมาตรการคว่ำบาตรสหรัฐฯ และข้อเรียกร้องจากอิหร่าน',
-      en: 'Phuket diplomatic row: Grounded Mahan Air Phuket–Tehran flight strands nearly 300 passengers amid US IRGC sanctions pressure and Iranian compensation demands',
-      ru: 'Дипломатический спор на Пхукете: отмена рейса Mahan Air в Тегеран оставила почти 300 пассажиров на острове между давлением США и требованиями Ирана',
-      zh: '普吉外交风波：马汉航空飞往德黑兰航班取消致近300名旅客滞留，泰国面临美方制裁施压与伊朗索赔要求',
-      fr: 'Tensions diplomatiques à Phuket : l’annulation d’un vol Mahan Air vers Téhéran bloque près de 300 passagers entre sanctions américaines et demandes iraniennes',
-      es: 'Pulso diplomático en Phuket: la cancelación de un vuelo de Mahan Air a Teherán deja varados a casi 300 pasajeros entre sanciones de EE. UU. y reclamos de Irán',
-      it: 'Caso diplomatico a Phuket: cancellato un volo Mahan Air per Teheran con quasi 300 passeggeri bloccati, tra pressioni USA sulle sanzioni e richieste iraniane',
+      de: 'Feuerwerks-Tragödie am Karon Beach auf Phuket: 35-jähriger Thailänder stirbt durch fehlgezündeten Großfeuerwerkskörper, eine weitere Person schwer verletzt',
+      th: 'สลดหาดกะรน ภูเก็ต: พลุขนาดใหญ่ระเบิดผิดพลาดคืนเคาท์ดาวน์ คร่าชีวิตชายไทยวัย 35 ปีทันที และบาดเจ็บสาหัสอีก 1 ราย',
+      en: 'Karon Beach firework tragedy in Phuket: 35-year-old Thai man killed and another critically injured after celebratory firework malfunctions at midnight',
+      ru: 'Трагедия с фейерверком на пляже Карон (Пхукет): 35-летний таец погиб, ещё один человек тяжело ранен в новогоднюю ночь',
+      zh: '普吉岛卡伦海滩跨年烟花悲剧：大型烟花故障爆炸致一名35岁泰国男子当场身亡、另一人重伤',
+      fr: 'Drame pyrotechnique à Karon Beach (Phuket) : un Thaïlandais de 35 ans tué et une autre personne grièvement blessée à minuit',
+      es: 'Tragedia pirotécnica en Karon Beach (Phuket): muere un tailandés de 35 años y otra persona resulta herida grave en la celebración de medianoche',
+      it: 'Tragedia pirotecnica a Karon Beach (Phuket): morto un thailandese di 35 anni e un altro ferito gravemente a mezzanotte',
+    },
+  },
+  {
+    id: 'brk-20-new-laws',
+    kind: 'breaking',
+    severity: 'info',
+    timestamp: '09:15 ICT',
+    targetAnchor: '#article-nat-3',
+    enabled: true,
+    texts: {
+      de: 'Neue Gesetze ab 1. Januar 2027: E-Auto-Importsteuer steigt auf bis zu 35 %, digitales Cannabis-Exportportal startet – ab 2. Januar kündigt TMD Kälteschub (−2 bis −4 °C) an',
+      th: 'กฎหมายใหม่มีผล 1 ม.ค. 2027: ภาษีสรรพสามิต EV นำเข้าพุ่งสูงสุด 35% เปิดระบบส่งออกกัญชาดิจิทัล – กรมอุตุฯ เตือน 2–5 ม.ค. อุณหภูมิลดฮวบ 2–4 °C',
+      en: 'New Jan 1, 2027 rules: Imported EV excise tax rises up to 35% and digital cannabis export portal launches — TMD alerts for 2–4 °C cold surge from Jan 2',
+      ru: 'Новые законы с 1 января 2027: акциз на импортные электромобили вырос до 35 %, запущен цифровой портал экспорта каннабиса — со 2 января похолодание на 2–4 °C',
+      zh: '2027年1月1日新规生效：进口电动车消费税最高涨至35%、医疗大麻数字出口平台上线；气象局预警1月2日起降温2–4 °C',
+      fr: 'Nouvelles lois au 1er janvier 2027 : taxe sur les véhicules électriques importés jusqu’à 35 %, portail numérique cannabis — vague fraîche (−2 à −4 °C) dès le 2 janv.',
+      es: 'Nuevas normas del 1 de enero de 2027: el impuesto a vehículos eléctricos importados sube al 35 % y arranca el portal digital de cannabis — frente frío desde el 2 ene.',
+      it: 'Nuove norme dal 1° gennaio 2027: accisa sulle auto elettriche importate fino al 35 % e portale digitale cannabis — ondata fresca (−2/4 °C) dal 2 gen.',
     },
   },
 ];
@@ -261,7 +261,7 @@ function cloneItem(item: BreakingNewsItem): BreakingNewsItem {
 
 export function getDefaultBreakingTickerConfig(): BreakingTickerConfig {
   return {
-    enabled: true,
+    enabled: false,
     includeWeatherAlerts: true,
     speedSeconds: DEFAULT_TICKER_SPEED_SECONDS,
     items: DEFAULT_BREAKING_ITEMS.map(cloneItem),

@@ -789,10 +789,6 @@ export default function App() {
     }, 40);
   }
 
-  function handlePrintPdf() {
-    window.print();
-  }
-
   function handleExportCurrentHtml() {
     const html = buildStandaloneEditionHtml(edition, sharedImages, sharedVideoUrl, {
       archivedIssues,
@@ -861,7 +857,6 @@ export default function App() {
             setBriefingDrawerOpen(false);
             setMapDrawerOpen((prev) => !prev);
           }}
-          onPrintPdf={handlePrintPdf}
           onExportCurrentHtml={handleExportCurrentHtml}
           onExportWebZip={handleExportWebZip}
         />

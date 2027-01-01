@@ -1,4 +1,5 @@
-import { Download, Eye, FolderArchive, Images, MapPin, PenLine, Printer, Zap } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, Download, Eye, FolderArchive, Images, MapPin, PenLine, Zap } from 'lucide-react';
 import { ARCHIVE_LABELS } from '../data/archiveCatalog';
 import { LIVE_PREVIEW_LABELS } from '../data/editorialExtras';
 import { PRIVACY_COPY } from '../data/privacyConsent';
@@ -25,7 +26,6 @@ interface MastheadProps {
   onOpenTickerEditor?: () => void;
   mapOpen?: boolean;
   onToggleMap?: () => void;
-  onPrintPdf: () => void;
   onExportCurrentHtml: () => void;
   onExportWebZip: () => void;
 }
@@ -47,7 +47,6 @@ export function Masthead({
   onOpenTickerEditor,
   mapOpen = false,
   onToggleMap,
-  onPrintPdf,
   onExportCurrentHtml,
   onExportWebZip,
 }: MastheadProps) {
@@ -55,36 +54,96 @@ export function Masthead({
   const previewLabels = LIVE_PREVIEW_LABELS[activeLang];
   const tickerLabels = BREAKING_TICKER_LABELS[activeLang];
   const showEditorialTools = !isLiveReadOnly && !previewLiveMode;
+  const currentLang = LANGUAGES.find((l) => l.code === activeLang) ?? LANGUAGES[0];
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    function handleOutside(e: MouseEvent) {
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setLangMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [langMenuOpen]);
 
   return (
     <header id="top" className="mb-6">
-      {/* Top Bar: Language Flag Selector + Editorial Live Preview + Print / Standalone HTML Export Controls */}
+      {/* Top Bar: Compact Language Flag Dropdown + Editorial Live Preview + Standalone HTML Export Controls */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#CBC4B6]">
-        {/* Flag Selector — active language subtly highlighted; easy to customize in src/data/editions/index.ts & HTML data-edition-lang */}
-        <nav aria-label={ui.languageBarLabel} className="flex flex-wrap items-center gap-1.5">
-          <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#6E665B] mr-1.5 hidden sm:inline">
-            {ui.languageBarLabel}:
-          </span>
-          {LANGUAGES.map((lang) => {
-            const isActive = lang.code === activeLang;
-            return (
-              <a
-                key={lang.code}
-                href={lang.href}
-                hrefLang={lang.htmlLang}
-                aria-current={isActive ? 'page' : undefined}
-                title={`${lang.nativeLabel} (${lang.germanName}) — ${lang.href}`}
-                className={`inline-flex items-center gap-1.5 px-2 py-1 text-xs font-sans transition-colors whitespace-nowrap shrink-0 border ${
-                  isActive
-                    ? 'border-[#8B1E24] bg-[#EFECE3] text-[#161412] font-semibold shadow-[inset_0_-2px_0_0_#8B1E24]'
-                    : 'border-transparent text-[#524B42] hover:text-[#161412] hover:bg-[#EFECE3]/70'
-                }`}
-              >
-                <FlagIcon code={lang.code} className="w-4 h-3 shrink-0 shadow-[0_0_0_1px_rgba(0,0,0,0.12)]" />
-                <span>{lang.nativeLabel}</span>
-              </a>
-            );
-          })}
+        {/* Compact Flag Dropdown — shows only active flag + chevron arrow; all 8 languages inside */}
+        <nav aria-label={ui.languageBarLabel} className="relative" ref={langDropdownRef} data-testid="language-dropdown">
+          <button
+            type="button"
+            onClick={() => setLangMenuOpen((open) => !open)}
+            aria-haspopup="true"
+            aria-expanded={langMenuOpen}
+            aria-controls="masthead-lang-menu"
+            aria-label={`${ui.languageBarLabel}: ${currentLang.nativeLabel}`}
+            title={`${ui.languageBarLabel}: ${currentLang.nativeLabel}`}
+            data-testid="language-dropdown-trigger"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border bg-[#F8F5EE] hover:bg-[#EFECE3] text-[#161412] transition-colors cursor-pointer ${
+              langMenuOpen ? 'border-[#8B1E24] bg-[#EFECE3]' : 'border-[#CBC4B6] hover:border-[#8B1E24]'
+            }`}
+          >
+            <FlagIcon
+              code={currentLang.code}
+              className="w-5 h-3.5 shrink-0 shadow-[0_0_0_1px_rgba(0,0,0,0.16)]"
+            />
+            <ChevronDown
+              className={`w-3.5 h-3.5 text-[#524B42] transition-transform duration-150 ${
+                langMenuOpen ? 'rotate-180 text-[#8B1E24]' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {langMenuOpen && (
+            <div
+              id="masthead-lang-menu"
+              data-testid="language-dropdown-menu"
+              className="absolute left-0 top-full mt-1.5 z-50 min-w-[184px] border border-[#161412] bg-[#F8F5EE] shadow-[0_10px_24px_rgba(22,20,18,0.18)] py-1"
+            >
+              {LANGUAGES.map((lang) => {
+                const isActive = lang.code === activeLang;
+                return (
+                  <a
+                    key={lang.code}
+                    href={lang.href}
+                    hrefLang={lang.htmlLang}
+                    aria-current={isActive ? 'page' : undefined}
+                    title={`${lang.nativeLabel} (${lang.germanName}) — ${lang.href}`}
+                    onClick={() => setLangMenuOpen(false)}
+                    className={`flex items-center justify-between gap-2.5 px-3 py-2 text-xs font-sans transition-colors whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[#EFECE3] text-[#161412] font-semibold border-l-2 border-[#8B1E24]'
+                        : 'text-[#524B42] hover:text-[#161412] hover:bg-[#EFECE3]/70 border-l-2 border-transparent'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <FlagIcon
+                        code={lang.code}
+                        className="w-4 h-3 shrink-0 shadow-[0_0_0_1px_rgba(0,0,0,0.14)]"
+                      />
+                      <span>{lang.nativeLabel}</span>
+                    </span>
+                    {isActive && <Check className="w-3.5 h-3.5 text-[#8B1E24] shrink-0" aria-hidden="true" />}
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </nav>
 
         {/* Editorial Utility Actions, Live Preview Toggle, PWA Install & Print PDF */}
@@ -172,14 +231,6 @@ export function Masthead({
             </>
           )}
           <PwaInstallButton activeLang={activeLang} />
-          <button
-            type="button"
-            onClick={onPrintPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-sans font-semibold text-[#F8F5EE] bg-[#8B1E24] hover:bg-[#6E161B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-            {ui.printPdfButton}
-          </button>
         </div>
       </div>
 

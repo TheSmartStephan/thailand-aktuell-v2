@@ -44,7 +44,7 @@ export interface MarketTrendUiCopy {
 
 /**
  * Authentische Schluss- und Referenzwerte aus den bisher veröffentlichten Ausgaben
- * von THAILAND AKTUELL (Ausgaben Nr. 5 bis Nr. 19, ausgaben/ausgabe-5..19).
+ * von THAILAND AKTUELL (Ausgaben Nr. 5 bis Nr. 20, ausgaben/ausgabe-5..20).
  */
 export const ARCHIVED_MARKET_HISTORY: readonly ArchivedMarketPoint[] = [
   { issueNumber: 5, shortDate: '16.12.', setIndex: 1441.49, eurThb: 36.45, usdThb: 34.01 },
@@ -62,12 +62,13 @@ export const ARCHIVED_MARKET_HISTORY: readonly ArchivedMarketPoint[] = [
   { issueNumber: 17, shortDate: '29.12.', setIndex: 1484.52, eurThb: 36.69, usdThb: 34.19 },
   { issueNumber: 18, shortDate: '30.12.', setIndex: 1487.15, eurThb: 36.05, usdThb: 33.93 },
   { issueNumber: 19, shortDate: '31.12.', setIndex: 1487.13, eurThb: 35.98, usdThb: 34.01 },
+  { issueNumber: 20, shortDate: '01.01.', setIndex: 1487.13, eurThb: 36.02, usdThb: 34.10 },
 ];
 
 export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   de: {
     heading: 'Archiv-Verlauf',
-    subtitle: 'Ausgaben Nr. 5–19 · SET-Index & Baht-Kurse im Zeitverlauf',
+    subtitle: 'Ausgaben Nr. 5–20 · SET-Index & Baht-Kurse im Zeitverlauf',
     issuePrefix: 'Nr.',
     rangeLabel: 'Spanne',
     metricLabels: {
@@ -78,7 +79,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   th: {
     heading: 'แนวโน้มจากคลังฉบับย้อนหลัง',
-    subtitle: 'ฉบับที่ 5–19 · ดัชนี SET และอัตราแลกเปลี่ยนเงินบาท',
+    subtitle: 'ฉบับที่ 5–20 · ดัชนี SET และอัตราแลกเปลี่ยนเงินบาท',
     issuePrefix: 'ฉบับ',
     rangeLabel: 'ช่วงค่า',
     metricLabels: {
@@ -89,7 +90,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   en: {
     heading: 'Archive Trend',
-    subtitle: 'Issues No. 5–19 · SET Index & Baht exchange trajectory',
+    subtitle: 'Issues No. 5–20 · SET Index & Baht exchange trajectory',
     issuePrefix: 'No.',
     rangeLabel: 'Range',
     metricLabels: {
@@ -100,7 +101,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   ru: {
     heading: 'Динамика по архиву',
-    subtitle: 'Выпуски № 5–19 · Индекс SET и курсы бата',
+    subtitle: 'Выпуски № 5–20 · Индекс SET и курсы бата',
     issuePrefix: '№',
     rangeLabel: 'Диапазон',
     metricLabels: {
@@ -111,7 +112,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   zh: {
     heading: '往期走势',
-    subtitle: '第 5–19 期 · SET 指数与泰铢汇率走势',
+    subtitle: '第 5–20 期 · SET 指数与泰铢汇率走势',
     issuePrefix: '第',
     rangeLabel: '区间',
     metricLabels: {
@@ -122,7 +123,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   fr: {
     heading: 'Tendance des archives',
-    subtitle: 'Numéros 5–19 · Indice SET et cours du baht',
+    subtitle: 'Numéros 5–20 · Indice SET et cours du baht',
     issuePrefix: 'N°',
     rangeLabel: 'Écart',
     metricLabels: {
@@ -133,7 +134,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   es: {
     heading: 'Tendencia del archivo',
-    subtitle: 'Ediciones n.º 5–19 · Índice SET y evolución del baht',
+    subtitle: 'Ediciones n.º 5–20 · Índice SET y evolución del baht',
     issuePrefix: 'N.º',
     rangeLabel: 'Rango',
     metricLabels: {
@@ -144,7 +145,7 @@ export const MARKET_TREND_LABELS: Record<LangCode, MarketTrendUiCopy> = {
   },
   it: {
     heading: 'Andamento archivio',
-    subtitle: 'Edizioni n. 5–19 · Indice SET e cambio del baht',
+    subtitle: 'Edizioni n. 5–20 · Indice SET e cambio del baht',
     issuePrefix: 'N.',
     rangeLabel: 'Fascia',
     metricLabels: {
@@ -425,24 +426,9 @@ export interface SevenDayChartUiCopy {
 
 /**
  * Authentische 7-Tage-Schluss- und Referenzwerte aus den aufeinanderfolgenden
- * Tagesausgaben Nr. 13 bis Nr. 19 (25.12. – 31.12.2026).
+ * Tagesausgaben Nr. 14 bis Nr. 20 (26.12.2026 – 01.01.2027).
  */
 export const SEVEN_DAY_MARKET_HISTORY: readonly SevenDayMarketSnapshotRow[] = [
-  {
-    issueNumber: 13,
-    shortDate: '25.12.',
-    isoDate: '2026-12-25',
-    values: {
-      SET: 1464.37,
-      SET50: 997.4,
-      'EUR/THB': 36.41,
-      'USD/THB': 33.96,
-      'CHF/THB': 39.28,
-      'GBP/THB': 43.45,
-      'CNY/THB': 5.08,
-      'RUB/THB': 0.41,
-    },
-  },
   {
     issueNumber: 14,
     shortDate: '26.12.',
@@ -533,12 +519,27 @@ export const SEVEN_DAY_MARKET_HISTORY: readonly SevenDayMarketSnapshotRow[] = [
       'RUB/THB': 0.42,
     },
   },
+  {
+    issueNumber: 20,
+    shortDate: '01.01.',
+    isoDate: '2027-01-01',
+    values: {
+      SET: 1487.13,
+      SET50: 1009.0,
+      'EUR/THB': 36.02,
+      'USD/THB': 34.1,
+      'CHF/THB': 39.03,
+      'GBP/THB': 43.21,
+      'CNY/THB': 5.12,
+      'RUB/THB': 0.42,
+    },
+  },
 ];
 
 export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   de: {
     heading: 'Historische 7-Tage-Verlaufscharts',
-    subtitle: '25.12.–31.12.2026 · SET-Indizes & Hauptwährungen im Tagesvergleich',
+    subtitle: '26.12.2026–01.01.2027 · SET-Indizes & Hauptwährungen im Tagesvergleich',
     allFilterLabel: 'Alle (8)',
     indicesFilterLabel: 'SET-Indizes',
     currenciesFilterLabel: 'Hauptwährungen',
@@ -563,7 +564,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   th: {
     heading: 'กราฟย้อนหลัง 7 วัน',
-    subtitle: '25–31 ธ.ค. 2026 · ดัชนี SET และสกุลเงินหลักรายวัน',
+    subtitle: '26 ธ.ค. 2026 – 1 ม.ค. 2027 · ดัชนี SET และสกุลเงินหลักรายวัน',
     allFilterLabel: 'ทั้งหมด (8)',
     indicesFilterLabel: 'ดัชนี SET',
     currenciesFilterLabel: 'สกุลเงินหลัก',
@@ -588,7 +589,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   en: {
     heading: '7-Day Historical Charts',
-    subtitle: '25–31 Dec 2026 · SET indices & major currencies daily trajectory',
+    subtitle: '26 Dec 2026 – 1 Jan 2027 · SET indices & major currencies daily trajectory',
     allFilterLabel: 'All (8)',
     indicesFilterLabel: 'SET Indices',
     currenciesFilterLabel: 'Major Currencies',
@@ -613,7 +614,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   ru: {
     heading: 'Исторические графики за 7 дней',
-    subtitle: '25–31 дек. 2026 · Индексы SET и основные валюты по дням',
+    subtitle: '26 дек. 2026 – 1 янв. 2027 · Индексы SET и основные валюты по дням',
     allFilterLabel: 'Все (8)',
     indicesFilterLabel: 'Индексы SET',
     currenciesFilterLabel: 'Основные валюты',
@@ -638,7 +639,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   zh: {
     heading: '7日历史走势图',
-    subtitle: '2026年12月25日–31日 · SET指数与主要货币每日走势',
+    subtitle: '2026年12月26日–2027年1月1日 · SET指数与主要货币每日走势',
     allFilterLabel: '全部 (8)',
     indicesFilterLabel: 'SET 指数',
     currenciesFilterLabel: '主要货币',
@@ -663,7 +664,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   fr: {
     heading: 'Graphiques historiques sur 7 jours',
-    subtitle: '25–31 déc. 2026 · Indices SET et principales devises au jour le jour',
+    subtitle: '26 déc. 2026 – 1er janv. 2027 · Indices SET et principales devises au jour le jour',
     allFilterLabel: 'Tous (8)',
     indicesFilterLabel: 'Indices SET',
     currenciesFilterLabel: 'Devises majeures',
@@ -688,7 +689,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   es: {
     heading: 'Gráficos históricos de 7 días',
-    subtitle: '25–31 dic. 2026 · Índices SET y divisas principales día a día',
+    subtitle: '26 dic. 2026 – 1 ene. 2027 · Índices SET y divisas principales día a día',
     allFilterLabel: 'Todos (8)',
     indicesFilterLabel: 'Índices SET',
     currenciesFilterLabel: 'Divisas principales',
@@ -713,7 +714,7 @@ export const SEVEN_DAY_CHART_LABELS: Record<LangCode, SevenDayChartUiCopy> = {
   },
   it: {
     heading: 'Grafici storici a 7 giorni',
-    subtitle: '25–31 dic. 2026 · Indici SET e principali valute giorno per giorno',
+    subtitle: '26 dic. 2026 – 1 gen. 2027 · Indici SET e principali valute giorno per giorno',
     allFilterLabel: 'Tutti (8)',
     indicesFilterLabel: 'Indici SET',
     currenciesFilterLabel: 'Valute principali',

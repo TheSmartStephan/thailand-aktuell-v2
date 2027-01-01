@@ -266,14 +266,15 @@ export function buildStandaloneEditionHtml(
   let hasDraftPhotoPlaceholder = false;
   let hasDraftVideoPlaceholder = false;
 
+  const activeLangMeta = LANGUAGES.find((l) => l.code === edition.lang) ?? LANGUAGES[0];
   const flagLinksHtml = LANGUAGES.map((l) => {
     const active = l.code === edition.lang;
     return `<a href="thailand-aktuell-${l.code}.html" data-lang="${l.code}" hreflang="${l.htmlLang}" class="flag-link${
       active ? ' is-active' : ''
-    }"${active ? ' aria-current="page"' : ''}><img src="${getFlagImagePath(l.code)}" alt="" class="flag-img" width="18" height="12" /><span>${escapeHtml(
+    }"${active ? ' aria-current="page"' : ''}><span class="flag-link-main"><img src="${getFlagImagePath(l.code)}" alt="" class="flag-img" width="18" height="12" /><span>${escapeHtml(
       l.nativeLabel
-    )}</span></a>`;
-  }).join('\n        ');
+    )}</span></span>${active ? '<span class="flag-check" aria-hidden="true">✓</span>' : ''}</a>`;
+  }).join('\n          ');
 
   const footerFlagLinksHtml = LANGUAGES.map((l) => {
     const active = l.code === edition.lang;
@@ -911,29 +912,16 @@ export function buildStandaloneEditionHtml(
               </div>`;
 
         videoHtml = `
-          <section class="video-slot" data-video-slot="true">
-            <div class="video-head">
-              <div class="box-kicker">${escapeHtml(ui.videoHeading)}</div>
-            </div>
+          <section class="video-slot" data-video-slot="true" aria-label="${escapeHtml(ui.videoHeading)}">
             <div class="video-live">${mediaEmbedHtml}</div>
-            <div class="video-meta">
-              <p>${escapeHtml(ui.videoCaption)}</p>
-            </div>
           </section>`;
       } else if (rubric.includeVideoPlaceholder && !stripUnfilledPlaceholders) {
         hasDraftVideoPlaceholder = true;
         videoHtml = `
-          <section class="video-slot" data-video-slot="true">
-            <div class="video-head">
-              <div class="box-kicker">${escapeHtml(ui.videoHeading)}</div>
-            </div>
+          <section class="video-slot" data-video-slot="true" aria-label="${escapeHtml(ui.videoHeading)}">
             <div class="video-live" style="display:none"></div>
             <div class="video-placeholder">
-              <strong>${escapeHtml(ui.videoPlaceholderTitle)}</strong>
-              <p>${escapeHtml(ui.videoPlaceholderDesc)}</p>
-            </div>
-            <div class="video-meta">
-              <p>${escapeHtml(ui.videoCaption)}</p>
+              <strong>16:9 · Video-Platzhalter</strong>
             </div>
           </section>`;
       }
@@ -1578,7 +1566,7 @@ ${hreflangLinksHtml}
     * { box-sizing:border-box; }
     html, body { overflow-x:clip; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:'Source Serif 4','Noto Serif Thai','Noto Serif SC',Georgia,serif; line-height:1.65; transition:background-color .2s,color .2s; }
-    html[data-reading-theme="dark"] .print-btn, html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
+    html[data-reading-theme="dark"] .archive-return-primary, html[data-reading-theme="dark"] .archive-return-badge, html[data-reading-theme="dark"] .speech-btn.is-playing, html[data-reading-theme="dark"] .prefs-btn.is-active { background:#9F2930; color:#F8F5EE; border-color:#9F2930; }
     html[data-reading-theme="dark"] .edition-search-bar { background:var(--tint); }
     html[data-reading-theme="dark"] .speech-btn, html[data-reading-theme="dark"] .speech-stop-btn, html[data-reading-theme="dark"] .share-copy-btn, html[data-reading-theme="dark"] .article-share-bar a, html[data-reading-theme="dark"] .cartoon-box figcaption { color:var(--ink); }
     html[data-reading-theme="dark"] .speech-btn { background:var(--tint); border-color:var(--rule); }
@@ -1594,14 +1582,21 @@ ${hreflangLinksHtml}
     html[data-reading-size="xl"] .pullquote, html[data-reading-size="xl"] .focus-pullquote { font-size:22px; }
     .page { max-width:1360px; margin:0 auto; padding:16px 24px 48px; }
     .flag-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--rule); font-family:system-ui,sans-serif; font-size:12px; }
-    .flag-list { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .flag-link { display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--muted); padding:4px 8px; border:1px solid transparent; transition:background .15s,border-color .15s; }
+    .lang-dropdown { position:relative; display:inline-block; }
+    .lang-dropdown-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); cursor:pointer; transition:background .15s,border-color .15s; }
+    .lang-dropdown-btn:hover, .lang-dropdown-btn[aria-expanded="true"] { background:var(--tint); border-color:var(--accent); }
+    .lang-dropdown-chevron { width:12px; height:12px; color:var(--muted); flex-shrink:0; transition:transform .15s ease,color .15s ease; }
+    .lang-dropdown-btn[aria-expanded="true"] .lang-dropdown-chevron { transform:rotate(180deg); color:var(--accent); }
+    .lang-dropdown-menu { position:absolute; top:calc(100% + 5px); left:0; z-index:60; min-width:184px; padding:4px 0; border:1px solid var(--ink); background:var(--paper); box-shadow:0 10px 24px rgba(22,20,18,.18); }
+    .lang-dropdown-menu[hidden] { display:none !important; }
+    .flag-link { display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--muted); padding:7px 12px; border-left:2px solid transparent; transition:background .15s,color .15s; white-space:nowrap; }
+    .flag-link-main { display:inline-flex; align-items:center; gap:8px; }
     .flag-link:hover { background:var(--tint); color:var(--ink); }
-    .flag-link.is-active { border-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+    .flag-link.is-active { border-left-color:var(--accent); background:var(--tint); color:var(--ink); font-weight:700; }
+    .flag-check { color:var(--accent); font-size:12px; font-weight:700; line-height:1; }
     .flag-img { width:18px; height:12px; display:block; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.15); flex-shrink:0; }
+    .flag-img-trigger { width:20px; height:14px; }
     .bar-actions { display:flex; align-items:center; gap:8px; }
-    .print-btn { font-family:system-ui,sans-serif; font-size:12px; font-weight:600; background:var(--accent); color:var(--paper); border:0; padding:6px 12px; cursor:pointer; }
-    .print-btn:hover { background:#6E161B; }
     .archive-return-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; padding:10px 14px; margin:12px 0 0; background:var(--tint); border:1px solid var(--rule); border-left:4px solid var(--accent); font-family:system-ui,-apple-system,sans-serif; font-size:12px; color:var(--ink); }
     .archive-return-bar[hidden] { display:none !important; }
     .archive-return-bar.is-footer-return { margin:28px 0 0; }
@@ -2139,8 +2134,9 @@ ${hreflangLinksHtml}
     .media-satire-row.is-cartoon-only { display:flex; justify-content:center; }
     .media-satire-row.is-cartoon-only .cartoon-box { max-width:560px; width:100%; }
     .video-slot, .cartoon-box { margin:0; height:100%; display:flex; flex-direction:column; padding:16px 18px; border:1px solid var(--ink); background:var(--tint); }
-    .video-head, .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
-    .video-head .box-kicker, .cartoon-head .box-kicker { margin:0; }
+    .video-slot { justify-content:center; }
+    .cartoon-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .cartoon-head .box-kicker { margin:0; }
     .cartoon-box h3 { font-family:'Playfair Display',serif; font-size:19px; line-height:1.25; margin:0 0 12px; }
     .cartoon-frame { margin:auto 0; border:1px solid var(--ink); background:var(--paper); overflow:hidden; }
     .cartoon-frame img { width:100%; height:auto; display:block; }
@@ -2151,9 +2147,6 @@ ${hreflangLinksHtml}
         ? `.video-placeholder { border:1px dashed #8A8275; background:var(--paper); padding:28px; text-align:center; aspect-ratio:16/9; display:flex; flex-direction:column; justify-content:center; align-items:center; }`
         : ''
     }
-    .video-meta { margin-top:12px; padding-top:10px; border-top:1px solid #D6D0C4; }
-    .video-meta strong { display:block; font-family:'Playfair Display',serif; font-size:17px; line-height:1.25; color:var(--ink); }
-    .video-meta p { margin:4px 0 0; font-style:italic; font-size:12px; color:var(--muted); }
     .box-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
     .archive-section { margin-top:44px; padding-top:24px; border-top:3px solid var(--ink); break-inside:avoid; }
     .archive-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:12px; margin-bottom:18px; border-bottom:1px solid var(--ink); }
@@ -2305,15 +2298,20 @@ ${hreflangLinksHtml}
 <body id="top" data-active-lang="${edition.lang}">
   <div class="page">
     ${buildBreakingTickerHtml(edition.lang, breakingTickerConfig)}
-    <!-- FLAGGENAUSWAHL: Zum manuellen Anpassen der aktiven Sprache einfach class="is-active" und data-active-lang verschieben -->
+    <!-- FLAGGENAUSWAHL (DROP-DOWN): Zum manuellen Anpassen der aktiven Sprache einfach class="is-active", Trigger-Flagge und data-active-lang anpassen -->
     <nav class="flag-bar" aria-label="${escapeHtml(ui.languageBarLabel)}">
-      <div class="flag-list">
-        ${flagLinksHtml}
+      <div class="lang-dropdown" data-lang-dropdown="true">
+        <button type="button" class="lang-dropdown-btn" data-lang-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false" aria-controls="static-lang-menu" aria-label="${escapeHtml(`${ui.languageBarLabel}: ${activeLangMeta.nativeLabel}`)}" title="${escapeHtml(`${ui.languageBarLabel}: ${activeLangMeta.nativeLabel}`)}">
+          <img src="${getFlagImagePath(edition.lang)}" alt="" class="flag-img flag-img-trigger" width="20" height="14" />
+          <svg class="lang-dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-dropdown-menu" id="static-lang-menu" data-lang-dropdown-menu="true" hidden>
+          ${flagLinksHtml}
+        </div>
       </div>
       <div class="bar-actions">
         <span class="meta-mono">${escapeHtml(ui.dateLine)}</span>
         ${buildPwaTopBarButtonHtml(edition.lang)}
-        <button type="button" class="print-btn no-print" onclick="window.print()">${escapeHtml(ui.printPdfButton)}</button>
       </div>
     </nav>
 ${
@@ -2944,9 +2942,34 @@ ${consentBannerAndModalHtml}
         ${hasDraftVideoPlaceholder ? `if (ph && ph.parentNode) ph.parentNode.removeChild(ph);` : ''}
       }
 
+      function closeLangDropdowns() {
+        document.querySelectorAll('[data-lang-dropdown="true"]').forEach(function (wrap) {
+          var btn = wrap.querySelector('[data-lang-dropdown-toggle="true"]');
+          var menu = wrap.querySelector('[data-lang-dropdown-menu="true"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (menu) menu.hidden = true;
+        });
+      }
+
       document.addEventListener('click', function (e) {
         var target = e.target;
         if (!target || !target.closest) return;
+        var langToggle = target.closest('[data-lang-dropdown-toggle="true"]');
+        if (langToggle) {
+          e.preventDefault();
+          var wrap = langToggle.closest('[data-lang-dropdown="true"]');
+          var menu = wrap && wrap.querySelector('[data-lang-dropdown-menu="true"]');
+          var isOpen = Boolean(menu && !menu.hidden);
+          closeLangDropdowns();
+          if (menu && !isOpen) {
+            menu.hidden = false;
+            langToggle.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        if (!target.closest('[data-lang-dropdown="true"]')) {
+          closeLangDropdowns();
+        }
         var openBtn = target.closest('[data-open-consent]');
         if (openBtn) {
           e.preventDefault();
@@ -2988,6 +3011,7 @@ ${consentBannerAndModalHtml}
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeLangDropdowns();
           var modal = document.querySelector('[data-consent-modal]');
           if (modal && modal.style.display === 'flex') {
             closeConsentModal();
