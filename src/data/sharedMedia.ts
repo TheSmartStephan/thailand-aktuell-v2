@@ -19,8 +19,8 @@ export const CARTOON_IMAGE_PATH = '/img/cartoon.jpg';
 export const STATIC_CARTOON_IMAGE_PATH = 'img/cartoon.jpg';
 
 /** Current issue archive metadata — each new issue is stored in its own folder without overwriting older ones */
-export const CURRENT_ISSUE_NUMBER = 20;
-export const CURRENT_ISSUE_DATE_LABEL = 'Freitag, 1. Januar 2027';
+export const CURRENT_ISSUE_NUMBER = 21;
+export const CURRENT_ISSUE_DATE_LABEL = 'Samstag, 2. Januar 2027';
 export const CURRENT_ISSUE_SLUG = `ausgabe-${CURRENT_ISSUE_NUMBER}`;
 export const ISSUES_ARCHIVE_DIR = 'ausgaben';
 
@@ -58,95 +58,95 @@ export function resolvePublicHttpsUrl(
   return `${cleanBase}/${cleanRel}`;
 }
 
-export const SHARED_MEDIA_STORAGE_KEY = 'thailand_aktuell_issue20_media_v1';
-export const SHARED_VIDEO_STORAGE_KEY = 'thailand_aktuell_issue20_video_v1';
+export const SHARED_MEDIA_STORAGE_KEY = 'thailand_aktuell_issue21_media_v1';
+export const SHARED_VIDEO_STORAGE_KEY = 'thailand_aktuell_issue21_video_v1';
 
 /**
- * Exakte englische Bild-Prompts für Nano Banana 3 (Ausgabe Nr. 20 · 1. Januar 2027).
+ * Exakte englische Bild-Prompts für Nano Banana 3 (Ausgabe Nr. 21 · 2. Januar 2027).
  * Im Redaktionsmodus sichtbar, bis in der deutschen Hauptausgabe ein echtes Foto hinterlegt wird;
  * in der Live-Version werden alle nicht belegten Platzhalter und Prompts vollständig entfernt.
  */
 export const NANO_BANANA_PROMPTS: Record<MediaSlotId, string> = {
   photo_nat_cremation:
-    'Authoritative political editorial photograph outside Thailand Government House Thai Khu Fah building in Bangkok bathed in crisp golden New Year Day morning light with Thai national flags gently fluttering as Thailand launches its 2027 economic agenda and IMF World Bank host year, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Authoritative diplomatic press photograph inside Thailand Ministry of Foreign Affairs emergency crisis operations center in Bangkok showing senior Thai diplomats reviewing Middle East regional maps and consular evacuation rosters on wide screens, crisp editorial lighting, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_nat_tourism_fee:
-    'Documentary road-safety press photograph along a major Thai highway on New Year Day morning showing highway police officers and emergency medical rescue teams inspecting holiday drivers at a Seven Dangerous Days safety checkpoint, crisp natural sunlight, authentic 35mm photojournalism, no text overlays, no watermarks',
+    'Documentary highway road-safety press photograph along a major Thai expressway on January 2 showing uniformed Thai highway police officers and emergency rescue paramedics inspecting returning holiday motorists and motorcyclists at a Seven Dangerous Days checkpoint, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_nat_3:
-    'Crisp economic and industrial editorial photograph of gleaming new electric vehicles lined up on a modern Thai auto showroom floor alongside an automated medical herb customs inspection lab symbolizing Thailand January 1 EV excise tax hike and digital cannabis export platform, authentic 35mm press photography, no text overlays, no watermarks',
+    'Crisp economic and regulatory press photograph inside a modern Thai customs digital trade center and government laboratory symbolizing PM Anutin 2027 energy-transition agenda and Thailand live online National Single Window cannabis export portal, authentic 35mm press photography, no text overlays, no watermarks',
   photo_nat_4:
-    'Warm cultural New Year Day editorial photograph of smiling Thai families and foreign travelers strolling through the sunlit grounds of Bangkok National Museum and ancient Ayutthaya temples enjoying free January 1 admission under bright blue skies, authentic 35mm press photography, no text overlays, no watermarks',
+    'Warm civic service press photograph inside Thailand Department of Consular Affairs passport office in Bangkok showing smiling Thai citizens collecting crisp same-day express passports at orderly service counters during the January fee-waiver gift week, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_nat_5:
-    'Dramatic seasonal weather photograph overlooking Thailand northern highland ridge and central plains transitioning from warm hazy New Year Day sunshine into crisp blue winter winds ahead of the January 2 to 5 cold surge, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Dramatic seasonal weather landscape photograph over Thailand northern and northeastern ridges as brisk blue cold-front winds sweep across mountain valleys while dark monsoon clouds gather over the distant southern Gulf horizon, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_bkk_rattanakosin:
-    'Spectacular wide-angle midnight press photograph across Bangkok Chao Phraya River showing 1000 glowing golden synchronized drones and luminous temple spire projection mapping above Wat Arun framed by radiant 2027 New Year fireworks, authentic 35mm press photography, no text overlays, no watermarks',
+    'Busy metropolitan transit press photograph at Bangkok Mo Chit bus terminal and inbound elevated expressway on January 2 showing extra interprovincial coaches arriving and highway officers guiding heavy New Year return traffic into the capital, authentic 35mm press photography, no text overlays, no watermarks',
   photo_bkk_ferry:
-    'Dazzling riverside festival photograph outside ICONSIAM in Bangkok showing a 1400-meter low-smoke eco-friendly Thai sticky-rice fireworks arc reflecting on the Chao Phraya River above cheering concert crowds, authentic 35mm press photography, no text overlays, no watermarks',
+    'Warm human-interest civic photograph in a sunlit Bangkok public park showing cheerful Thai schoolchildren painting and talking with city educators ahead of National Children Day 2027 emotional well-being theme, authentic 35mm editorial photojournalism, no text overlays, no watermarks',
   photo_bkk_3:
-    'Electric urban celebration photograph at CentralWorld Ratchaprasong plaza in Bangkok packed with jubilant midnight revelers waving glow sticks beneath towering neon screens and confetti showers celebrating New Year 2027, authentic 35mm press photography, no text overlays, no watermarks',
+    'Crisp aviation-operations photograph inside Bangkok Suvarnabhumi International Airport departure concourse showing airline assistance desks helping international passengers adjust connecting itineraries amid Middle East flight rescheduling while Thai flights operate smoothly, authentic 35mm press photography, no text overlays, no watermarks',
   photo_bkk_4:
-    'Clean late-night metropolitan transit photograph at Bangkok BTS Skytrain and MRT underground stations at 1:30 AM on January 1 showing orderly smiling revelers riding extended holiday rail services safely home without fireworks, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Dynamic behind-the-scenes cinema production photograph on a bustling Bangkok film set showing international camera crews, boom microphones, and lighting rigs filming along a colorful Chinatown street symbolizing Thailand 2027 foreign film-shoot boom, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_bkk_5:
-    'Atmospheric New Year morning urban photograph over central Bangkok skyline veiled in pale amber PM2.5 winter haze as morning joggers and commuters wear N95 face masks along Lumpini Park waiting for January 2 cold winds to clear the air, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Bright crisp afternoon cityscape photograph over central Bangkok skyline and Lumpini Park bathed in clear breezy blue skies as brisk northeast monsoon winds clear winter PM2.5 haze from the capital, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_pty_tomorrowland:
-    'Vibrant New Year coastal celebration photograph along Pattaya Beach Road packed with cheering revelers beneath brilliant midnight fireworks bursting over Pattaya Bay during the MONOMAX Pattaya Countdown 2027 finale, authentic 35mm press photography, no text overlays, no watermarks',
+    'Dramatic coastal-weather press photograph at Bali Hai Pier in Pattaya showing bright red marine warning flags fluttering sharply in brisk northeast winds above whitecapped choppy Gulf waves as marine officers regulate Koh Larn ferry departures, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_pty_2:
-    'Authoritative coastal-safety editorial photograph at Bali Hai Pier and Koh Larn ferry landing in Pattaya showing uniformed Tourist Police, marine officers, and paramedics guiding smiling New Year Day island-hoppers safely aboard white ferries, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Authoritative tourist-safety editorial photograph along Pattaya Bali Hai Pier walkway showing uniformed Thai Tourist Police and municipal officers distributing orange life jackets and checking passenger counts for Koh Larn ferries, authentic 35mm press photojournalism, no text overlays, no watermarks',
   photo_pty_3:
-    'Crisp nightlife and traffic-enforcement editorial photograph along Pattaya Walking Street and Second Road showing Chonburi provincial police and immigration officers conducting calm New Year road-safety and sobriety checks, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Crisp maritime-safety editorial photograph at Koh Loy Pier in Sriracha showing Chonburi police officers inspecting ferry safety gear and checking rental motorbikes near the waterfront with Koh Si Chang visible across the bay, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_pty_4:
-    'Lively New Year Day hospitality photograph along Pattaya bayfront resorts and Jomtien beach cafes fully booked with international families and retirees enjoying tropical brunch beneath swaying palm trees, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Busy highway and resort-city photograph showing outbound holiday vehicles along Sukhumvit Road and Motorway 7 leaving Pattaya toward Bangkok under clear blue January 2 afternoon skies after Countdown 2027, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_pty_5:
-    'Sun-drenched New Year Day beach photograph overlooking calm turquoise waters of Pattaya Bay and Koh Larn under bright 33-degree sunshine with sailboats and beach strollers enjoying the mild pre-cold-front breeze, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Sunlit breezy coastal photograph along Jomtien and Pattaya Beach showing swaying palm fronds, dry 32-degree sunny skies, whitecaps rolling across the bay, and beachgoers relaxing on loungers behind coastal safety markers, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_samui_pier:
-    'Serious documentary road-safety photograph along a rain-slicked low-lying stretch of Bo Phut road on Koh Samui with municipal workers clearing drainage grates and cautionary traffic cones guiding motorbike riders carefully, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Serious respectful road-safety press photograph along a wet southern Thailand highway in Surat Thani showing emergency medical rescue teams and highway police assisting international passengers near a stopped tour coach bound for the Koh Samui ferry piers, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_samui_2:
-    'Crisp maritime infrastructure photograph at Nathon and Bangrak ferry piers on Koh Samui showing modern passenger gangways, docked Gulf ferries, and marine engineers surveying January pier upgrade preparations, authentic 35mm press photography, no text overlays, no watermarks',
+    'Atmospheric monsoon seascape photograph over Koh Samui Chaweng and Bophut coastline under heavy slate-gray rain clouds, swaying coconut palms, and choppy white-crested Gulf of Thailand waves during the January 2 marine advisory, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_samui_3:
-    'Refined architectural lifestyle photograph of luxury contemporary hillside pool villas overlooking Koh Samui turquoise northeast bay bathed in crisp New Year morning sunshine reflecting Thailand 2027 coastal property boom, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Lively maritime-logistics photograph at Nathon and Donsak ferry terminals showing large white vehicle-and-passenger ferries docking steadily under overcast Gulf skies as marine crews secure mooring lines for post-New Year island transfers, authentic 35mm press photography, no text overlays, no watermarks',
   photo_samui_4:
-    'Cheerful holiday-travel photograph at Samui open-air tropical garden airport terminal showing arriving New Year vacationers walking past blooming orchids from a parked turboprop jet under bright island skies, authentic 35mm press photography, no text overlays, no watermarks',
+    'Inviting aviation-travel photograph inside Samui tropical garden open-air airport arrival pavilion showing smiling European vacationers walking smoothly past luggage carousels and digital arrival kiosks amid lush island greenery, authentic 35mm press photography, no text overlays, no watermarks',
   photo_samui_5:
-    'Peaceful tropical island horizon photograph along Chaweng and Bophut beaches on Koh Samui under partly sunny 31-degree New Year Day skies with light Gulf breezes before scattered monsoon clouds gather for January 2, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Moody tropical weather photograph overlooking Koh Samui forested hills shrouded in passing monsoon mist with glimpses of breaking silver sunlight over the Gulf signaling gradual improvement later in the week, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_chang_bay:
-    'Crisp holiday-logistics photograph at Ao Thammachat ferry pier in Trat showing continuous car ferry boarding ramps smoothly loading long lines of holiday vehicles bound for Koh Chang under warm January 1 sunlight, authentic 35mm press photography, no text overlays, no watermarks',
+    'Dramatic holiday-traffic press photograph at Ao Thammachat ferry pier in Trat showing a kilometer-long orderly queue of holiday cars and pickup trucks winding along palm-lined roads awaiting roll-on roll-off ferries to Koh Chang, authentic 35mm press photojournalism, no text overlays, no watermarks',
   photo_chang_2:
-    'Authoritative traffic-discipline editorial photograph on the approach road to Laem Ngop pier in Trat showing uniformed Thai highway police keeping holiday vehicle lanes strictly orderly and blocking queue-jumpers, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Vibrant maritime-tourism photograph at Laem Sok Pier in Trat showing sleek high-speed catamarans loading international backpackers and European families wearing life jackets bound for Koh Kood and Koh Mak, authentic 35mm press photography, no text overlays, no watermarks',
   photo_chang_3:
-    'Vibrant island-hopping photograph at Laem Sok and Bang Bao piers showing smiling travelers wearing bright orange lifejackets boarding high-speed catamarans bound for Koh Kood and Koh Mak across sparkling eastern Gulf waters, authentic 35mm press photography, no text overlays, no watermarks',
+    'Crystal-clear tropical island photograph overlooking calm turquoise coves of Koh Kood and Koh Mak in Trat province with snorkelers and wooden longtail boats floating over bright coral reefs under sunny January skies, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_chang_4:
-    'Inviting eco-tourism photograph along Koh Chang lush rainforest coastline and White Sand Beach showing boutique timber resorts at peak New Year occupancy with families kayaking over calm clear bays, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Orderly highway-police editorial photograph on Trat mainland coastal highway showing uniformed Thai traffic officers coordinating staggered ferry-exit lanes as returning New Year motorists head north toward Bangkok, authentic 35mm press photojournalism, no text overlays, no watermarks',
   photo_chang_5:
-    'Sunlit tropical coastal photograph overlooking Koh Chang western headland under warm 31-degree clear New Year Day skies with gentle calm waters and distant mainland ferries crossing smoothly, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Sun-drenched tropical headland photograph over Koh Chang White Sand Beach and emerald rainforest hills under clear 31-degree dry eastern-Gulf skies and gentle offshore breezes, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_phuket_traffic:
-    'Somber respectful photojournalism photograph along Karon Beach in Phuket at New Year morning showing yellow police safety tape, emergency rescue responders, and municipal safety inspectors reviewing midnight firework launch zones, authentic 35mm documentary press photography, no text overlays, no watermarks',
+    'Authoritative coastal-enforcement press photograph along Karon and Patong beaches in Phuket showing provincial safety inspectors and police officers checking beachfront stalls and enforcing strict bans on illegal fireworks and sky lanterns, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_phuket_2:
-    'Joyful multicultural celebration photograph in Phuket Old Town and Patong beach plaza bathed in warm golden Sino-Portuguese heritage lanterns and festive New Year 2027 concert stage lighting, authentic 35mm press photography, no text overlays, no watermarks',
+    'Crisp international-aviation photograph at Phuket International Airport tarmac and departure lounge showing widebody jets parked at sunlit gates and travelers checking flight boards during minor Middle East rerouting delays, authentic 35mm press photography, no text overlays, no watermarks',
   photo_phuket_3:
-    'Dynamic aviation-hub photograph inside Phuket International Airport arrivals hall teeming with international New Year holidaymakers and sunlit passenger jets taxiing outside the glass facade, authentic 35mm press photography, no text overlays, no watermarks',
+    'Authoritative law-enforcement editorial photograph outside Phuket Immigration Bureau and provincial police headquarters showing uniformed Thai immigration officers conducting high-season international security coordination, authentic 35mm press photojournalism, no text overlays, no watermarks',
   photo_phuket_4:
-    'Authoritative international-aviation editorial photograph on the sunlit tarmac of Phuket International Airport showing civil aviation inspectors reviewing widebody aircraft documentation beneath clear tropical skies, authentic 35mm press photojournalism, no text overlays, no watermarks',
+    'Radiant high-season resort photograph across Phuket Kata Bay and Sino-Portuguese Old Town bustling with international winter holidaymakers enjoying beach promenades and boutique cafes during Thailand Winter Blast 2027, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_phuket_5:
-    'Radiant New Year Day Andaman seascape photograph overlooking Kata and Kamala beaches in Phuket under clear 33-degree sunshine and calm turquoise water with smiling beachgoers and cautious coastal road patrols, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Warm tropical coastal photograph over Phuket Kamala and Surin beaches on January 2 showing warm 33-degree dappled sunshine, mild Andaman breezes, and distant silver rain clouds building on the southwest horizon, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_cm_doitung:
-    'Festive northern-Thailand editorial photograph around Chiang Mai Old City moat, One Nimman, and Think Park bustling with 250000 smiling New Year visitors enjoying winter street fairs, glowing lanterns, and artisan stalls, authentic 35mm press photography, no text overlays, no watermarks',
+    'Authoritative northern-Thailand press photograph outside Mae On district office and Chiang Mai aviation perimeter showing municipal safety officials inspecting confiscated paper sky lanterns after unauthorized New Year Eve releases, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_cm_2:
-    'Crisp mountain-winter editorial photograph at Doi Inthanon viewpoint in Chiang Mai at sunrise showing bundled-up holiday visitors admiring golden rays piercing a sea of white valley clouds in chilly morning air, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Crisp highland-winter photograph at Doi Inthanon and Chiang Mai mountain viewpoint on January 2 morning showing bundled-up visitors in knit hats watching swirling white valley mist as the cold front drops summit lows toward 6 degrees, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_cm_3:
-    'Colorful botanical-garden editorial photograph at Chiang Mai Botanic Festival showcasing vibrant winter flower terraces, orchids, and eco-biodiversity pavilions explored by cheerful families on New Year Day, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Vibrant artisan and botanical festival photograph at Charming Chiang Mai Flower Festival and Baankangwat craft village showing blooming winter tulips, ceramic pottery stalls, and smiling visitors strolling beneath sunlit trees, authentic 35mm press photography, no text overlays, no watermarks',
   photo_cm_4:
-    'Warm creative-economy editorial photograph inside a sunlit contemporary Lanna craft coffee roastery and design studio in Chiang Mai Nimman neighborhood welcoming New Year guests into 2027, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Colorful traditional Lanna craft photograph inside Bo Sang village near Chiang Mai showing skilled artisans hand-painting bright bamboo paper umbrellas and festive banners preparing for the January Winter Fair and Umbrella Festival, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_cm_5:
-    'Serene crisp winter panorama overlooking Chiang Mai valley and pine-clad northern ridges bathed in cool 16-degree morning mist and bright blue skies ahead of the sharp January 2 cold front, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Documentary mountain-highway safety photograph along Highway 11 between Chiang Mai and Chiang Rai showing Thai highway police conducting strict speed and sobriety inspections for returning holiday traffic, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_isaan_expo:
-    'Dynamic motorsport editorial photograph at Chang International Circuit in Buriram showing grandstands, sweeping asphalt curves, and racing heritage banners under bright Isaan sunlight symbolizing Thailand MotoGP commitment through 2031, authentic 35mm press photography, no text overlays, no watermarks',
+    'Sweeping traffic-report press photograph over Thailand elevated M6 motorway and Mittraphap Road near Lam Takhong in Nakhon Ratchasima packed with slow-moving Bangkok-bound return traffic while roadside highway crews open emergency lanes and EV chargers, authentic 35mm photojournalism, no text overlays, no watermarks',
   photo_isaan_2:
-    'Vibrant provincial-festival photograph around Thao Suranari Monument and Korat City Hall in Nakhon Ratchasima illuminated by festive New Year lights, live music concert stages, and joyful families celebrating the 12-night fair, authentic 35mm press photography, no text overlays, no watermarks',
+    'Crisp winter morning photograph along a bustling morning market street in Khon Kaen and Nakhon Ratchasima showing cheerful Isaan residents wearing fleece jackets and wool beanies buying steaming grilled pork skewers in brisk 14-degree cold-front air, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_isaan_3:
-    'Sweeping infrastructure photograph along Thailand elevated M6 Bang Pa-in to Nakhon Ratchasima motorway winding above green hills near Lam Takhong reservoir with smooth toll-free New Year holiday traffic flowing cleanly, authentic 35mm press photography, no text overlays, no watermarks',
+    'Warm community-festival photograph at UD Town plaza in Udon Thani and Khon Kaen winter promenade showing lingering festive holiday lanterns, smiling homecoming families, and lively street food vendors enjoying crisp winter evenings, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_isaan_4:
-    'Lively regional-commerce photograph along a sunny commercial boulevard and bustling fresh market district in Nakhon Ratchasima reflecting upbeat local retail discussions and Isaan economic resilience entering 2027, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Serene wellness-tourism editorial photograph at a contemporary herbal spa pavilion and lush lotus pond resort in upper Isaan near Udon Thani and Khon Kaen representing TAT 2027 longevity and wellness travel push, authentic 35mm documentary photography, no text overlays, no watermarks',
   photo_isaan_5:
-    'Crisp golden New Year morning photograph over Phu Kradueng sandstone cliffs and misty Loei pine highlands in Isaan with bundled-up campers enjoying brisk 17-degree air ahead of tomorrow sharp cold surge, authentic 35mm documentary photography, no text overlays, no watermarks',
+    'Authoritative road-safety press photograph along a major Isaan highway intersection showing Thai traffic police and volunteer rescue teams operating a strict zero-tolerance Seven Dangerous Days helmet and breathalyzer checkpoint, authentic 35mm photojournalism, no text overlays, no watermarks',
 };
 
 export const ALL_MEDIA_SLOT_IDS: MediaSlotId[] = Object.keys(NANO_BANANA_PROMPTS) as MediaSlotId[];

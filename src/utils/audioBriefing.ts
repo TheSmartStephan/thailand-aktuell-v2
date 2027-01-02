@@ -4,10 +4,26 @@ import { estimateReadingMinutes } from './readerTools';
 import { buildArticleSpeechText } from './speechReader';
 
 export type BriefingQueueMode = 'briefing' | 'bookmarks' | 'edition';
-export type BriefingPlaybackRate = 0.85 | 1 | 1.15 | 1.3;
+export type BriefingPlaybackRate = number;
 
 export const BRIEFING_QUEUE_MODES: readonly BriefingQueueMode[] = ['briefing', 'bookmarks', 'edition'] as const;
-export const BRIEFING_PLAYBACK_RATES: readonly BriefingPlaybackRate[] = [0.85, 1, 1.15, 1.3] as const;
+export const BRIEFING_PLAYBACK_RATES = [0.75, 0.85, 1, 1.15, 1.3, 1.5, 2] as const;
+export const MIN_PLAYBACK_RATE = 0.5;
+export const MAX_PLAYBACK_RATE = 2;
+export const PLAYBACK_RATE_STEP = 0.05;
+export const SPEECH_RATE_STORAGE_KEY = 'thailand_aktuell_speech_rate_v1';
+
+export const WAVEFORM_BAR_COUNT = 28;
+export const MINI_WAVEFORM_BAR_COUNT = 9;
+
+export interface WaveformBarSpec {
+  index: number;
+  baseScale: number;
+  minScale: number;
+  maxScale: number;
+  durationMs: number;
+  delayMs: number;
+}
 
 export interface BriefingItem {
   id: string;
@@ -41,6 +57,11 @@ export interface BriefingUiLabels {
   prevTrackLabel: string;
   nextTrackLabel: string;
   speedLabel: string;
+  decreaseSpeedLabel: string;
+  increaseSpeedLabel: string;
+  cycleSpeedLabel: string;
+  speedResetLabel: string;
+  waveformAriaLabel: string;
   trackProgressLabel: (current: number, total: number) => string;
   durationApproxLabel: (minutes: number) => string;
   readyStatusLabel: string;
@@ -73,6 +94,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Vorheriger Beitrag',
     nextTrackLabel: 'Nächster Beitrag',
     speedLabel: 'Tempo',
+    decreaseSpeedLabel: 'Tempo verringern (−0,05×)',
+    increaseSpeedLabel: 'Tempo erhöhen (+0,05×)',
+    cycleSpeedLabel: 'Wiedergabetempo wechseln',
+    speedResetLabel: 'Normaltempo 1×',
+    waveformAriaLabel: 'Audio-Wellenform der Sprachausgabe',
     trackProgressLabel: (c, t) => `Beitrag ${c} von ${t}`,
     durationApproxLabel: (m) => (m <= 1 ? 'ca. 1 Min.' : `ca. ${m} Min.`),
     readyStatusLabel: 'Bereit',
@@ -104,6 +130,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'ข่าวก่อนหน้า',
     nextTrackLabel: 'ข่าวถัดไป',
     speedLabel: 'ความเร็ว',
+    decreaseSpeedLabel: 'ลดความเร็ว (−0.05×)',
+    increaseSpeedLabel: 'เพิ่มความเร็ว (+0.05×)',
+    cycleSpeedLabel: 'เปลี่ยนความเร็วการอ่าน',
+    speedResetLabel: 'ความเร็วปกติ 1×',
+    waveformAriaLabel: 'คลื่นเสียงการอ่านข่าว',
     trackProgressLabel: (c, t) => `ข่าวที่ ${c} จาก ${t}`,
     durationApproxLabel: (m) => `ประมาณ ${Math.max(1, m)} นาที`,
     readyStatusLabel: 'พร้อมฟัง',
@@ -134,6 +165,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Previous story',
     nextTrackLabel: 'Next story',
     speedLabel: 'Speed',
+    decreaseSpeedLabel: 'Decrease speed (−0.05×)',
+    increaseSpeedLabel: 'Increase speed (+0.05×)',
+    cycleSpeedLabel: 'Cycle playback speed',
+    speedResetLabel: 'Normal speed 1×',
+    waveformAriaLabel: 'Audio briefing waveform visualization',
     trackProgressLabel: (c, t) => `Story ${c} of ${t}`,
     durationApproxLabel: (m) => (m <= 1 ? '~1 min' : `~${m} min`),
     readyStatusLabel: 'Ready',
@@ -164,6 +200,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Предыдущая статья',
     nextTrackLabel: 'Следующая статья',
     speedLabel: 'Скорость',
+    decreaseSpeedLabel: 'Замедлить (−0.05×)',
+    increaseSpeedLabel: 'Ускорить (+0.05×)',
+    cycleSpeedLabel: 'Переключить скорость',
+    speedResetLabel: 'Обычная скорость 1×',
+    waveformAriaLabel: 'Визуализация звуковой волны',
     trackProgressLabel: (c, t) => `Материал ${c} из ${t}`,
     durationApproxLabel: (m) => `~${Math.max(1, m)} мин.`,
     readyStatusLabel: 'Готово',
@@ -194,6 +235,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: '上一篇',
     nextTrackLabel: '下一篇',
     speedLabel: '语速',
+    decreaseSpeedLabel: '降低语速 (−0.05×)',
+    increaseSpeedLabel: '提高语速 (+0.05×)',
+    cycleSpeedLabel: '切换播放语速',
+    speedResetLabel: '标准语速 1×',
+    waveformAriaLabel: '语音朗读音频波形图',
     trackProgressLabel: (c, t) => `第 ${c} / ${t} 篇`,
     durationApproxLabel: (m) => `约 ${Math.max(1, m)} 分钟`,
     readyStatusLabel: '就绪',
@@ -224,6 +270,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Article précédent',
     nextTrackLabel: 'Article suivant',
     speedLabel: 'Vitesse',
+    decreaseSpeedLabel: 'Ralentir (−0,05×)',
+    increaseSpeedLabel: 'Accélérer (+0,05×)',
+    cycleSpeedLabel: 'Changer la vitesse de lecture',
+    speedResetLabel: 'Vitesse normale 1×',
+    waveformAriaLabel: 'Forme d’onde audio de la lecture',
     trackProgressLabel: (c, t) => `Article ${c} sur ${t}`,
     durationApproxLabel: (m) => `~${Math.max(1, m)} min`,
     readyStatusLabel: 'Prêt',
@@ -254,6 +305,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Artículo anterior',
     nextTrackLabel: 'Artículo siguiente',
     speedLabel: 'Velocidad',
+    decreaseSpeedLabel: 'Reducir velocidad (−0,05×)',
+    increaseSpeedLabel: 'Aumentar velocidad (+0,05×)',
+    cycleSpeedLabel: 'Cambiar velocidad de reproducción',
+    speedResetLabel: 'Velocidad normal 1×',
+    waveformAriaLabel: 'Onda visual de reproducción de audio',
     trackProgressLabel: (c, t) => `Artículo ${c} de ${t}`,
     durationApproxLabel: (m) => `~${Math.max(1, m)} min`,
     readyStatusLabel: 'Listo',
@@ -284,6 +340,11 @@ export const BRIEFING_UI_LABELS: Record<LangCode, BriefingUiLabels> = {
     prevTrackLabel: 'Articolo precedente',
     nextTrackLabel: 'Articolo successivo',
     speedLabel: 'Velocità',
+    decreaseSpeedLabel: 'Riduci velocità (−0,05×)',
+    increaseSpeedLabel: 'Aumenta velocità (+0,05×)',
+    cycleSpeedLabel: 'Cambia velocità di riproduzione',
+    speedResetLabel: 'Velocità normale 1×',
+    waveformAriaLabel: 'Forma d’onda audio della lettura',
     trackProgressLabel: (c, t) => `Articolo ${c} di ${t}`,
     durationApproxLabel: (m) => `~${Math.max(1, m)} min`,
     readyStatusLabel: 'Pronto',
@@ -434,3 +495,155 @@ export function estimateQueueMinutes(
 export function getSpeechTextForQueueMode(item: BriefingItem, mode: BriefingQueueMode): string {
   return mode === 'briefing' ? item.briefingSpeechText : item.fullSpeechText;
 }
+
+/**
+ * Clamps and normalizes any speech playback rate into [MIN_PLAYBACK_RATE, MAX_PLAYBACK_RATE]
+ * rounded to two decimal places.
+ */
+export function clampPlaybackRate(rate: number): number {
+  if (!Number.isFinite(rate) || rate <= 0) return 1;
+  const clamped = Math.max(MIN_PLAYBACK_RATE, Math.min(MAX_PLAYBACK_RATE, rate));
+  return Math.round(clamped * 100) / 100;
+}
+
+/**
+ * Steps playback speed up or down by PLAYBACK_RATE_STEP (0.05×), clamped to [0.5×, 2.0×].
+ */
+export function stepPlaybackRate(currentRate: number, direction: -1 | 1): number {
+  const safe = clampPlaybackRate(currentRate);
+  return clampPlaybackRate(safe + direction * PLAYBACK_RATE_STEP);
+}
+
+/**
+ * Cycles to the next preset in BRIEFING_PLAYBACK_RATES (wrapping from 2× back to 0.75×).
+ */
+export function cycleNextPlaybackRate(currentRate: number): number {
+  const safe = clampPlaybackRate(currentRate);
+  for (const preset of BRIEFING_PLAYBACK_RATES) {
+    if (preset > safe + 0.005) {
+      return preset;
+    }
+  }
+  return BRIEFING_PLAYBACK_RATES[0];
+}
+
+/**
+ * Returns true if the given rate matches one of the standard presets.
+ */
+export function isPresetPlaybackRate(rate: number): boolean {
+  return BRIEFING_PLAYBACK_RATES.some((preset) => Math.abs(preset - rate) < 0.005);
+}
+
+/**
+ * Formats a playback rate cleanly for tabular display (e.g. "0.75×", "1×", "1.15×", "1.5×", "2×").
+ */
+export function formatPlaybackRate(rate: number): string {
+  const safe = clampPlaybackRate(rate);
+  const formatted = Number.isInteger(safe)
+    ? String(safe)
+    : safe.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return `${formatted}×`;
+}
+
+export function loadSavedPlaybackRate(): number {
+  if (typeof window === 'undefined' || !window.localStorage) return 1;
+  try {
+    const raw = window.localStorage.getItem(SPEECH_RATE_STORAGE_KEY);
+    if (!raw) return 1;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed >= MIN_PLAYBACK_RATE && parsed <= MAX_PLAYBACK_RATE
+      ? clampPlaybackRate(parsed)
+      : 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function savePlaybackRate(rate: number): number {
+  const normalized = clampPlaybackRate(rate);
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.setItem(SPEECH_RATE_STORAGE_KEY, String(normalized));
+    } catch {
+      // Ignore storage quota / private-mode restrictions
+    }
+  }
+  return normalized;
+}
+
+/**
+ * Generates a deterministic, speech-cadence editorial waveform silhouette for any track ID.
+ * Uses a fast FNV-1a hash + harmonic envelope so each story exhibits an authentic acoustic contour
+ * with balanced phrasing peaks and valleys rather than flat or mechanical bars.
+ */
+export function buildWaveformBars(
+  trackId: string,
+  barCount: number = WAVEFORM_BAR_COUNT
+): WaveformBarSpec[] {
+  const count = Math.max(4, Math.min(64, Math.floor(barCount)));
+  let hash = 2166136261;
+  const seedStr = trackId || 'thailand-aktuell-briefing';
+  for (let i = 0; i < seedStr.length; i += 1) {
+    hash ^= seedStr.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+
+  const bars: WaveformBarSpec[] = [];
+  for (let i = 0; i < count; i += 1) {
+    // Advance deterministic PRNG per bar
+    hash = (Math.imul(hash ^ (i + 17), 2246822519) ^ (hash >>> 13)) >>> 0;
+    const u1 = (hash & 0xffff) / 0xffff;
+    const u2 = ((hash >>> 16) & 0xffff) / 0xffff;
+
+    // Natural phrasing envelope (gentle taper at edges + rhythmic cadence swells)
+    const norm = count > 1 ? i / (count - 1) : 0.5;
+    const edgeTaper = 0.58 + 0.42 * Math.sin(Math.PI * norm);
+    const phraseWave = 0.65 + 0.35 * Math.abs(Math.sin(norm * Math.PI * 3.2 + u1 * 1.4));
+
+    const rawBase = (0.24 + u1 * 0.56) * edgeTaper * phraseWave;
+    const baseScale = Math.round(Math.max(0.2, Math.min(0.92, rawBase)) * 100) / 100;
+    const minScale = Math.round(Math.max(0.14, Math.min(baseScale * 0.55, 0.38)) * 100) / 100;
+    const maxScale =
+      Math.round(Math.max(baseScale + 0.16, Math.min(1, 0.54 + u2 * 0.46) * edgeTaper + 0.12) * 100) /
+      100;
+    const durationMs = Math.round(540 + u2 * 420);
+    const delayMs = -Math.round(((i * 97 + Math.floor(u1 * 180)) % durationMs));
+
+    bars.push({
+      index: i,
+      baseScale,
+      minScale,
+      maxScale: Math.min(1, maxScale),
+      durationMs,
+      delayMs,
+    });
+  }
+  return bars;
+}
+
+/**
+ * Computes effective animation cycle duration scaled inversely by playback speed:
+ * faster speeds produce a brisker waveform cadence; slower speeds calm the wave.
+ */
+export function computeEffectiveWaveDurationMs(baseDurationMs: number, rate: number): number {
+  const safeBase = Math.max(240, baseDurationMs || 680);
+  const safeRate = clampPlaybackRate(rate);
+  return Math.max(220, Math.min(1800, Math.round(safeBase / safeRate)));
+}
+
+/**
+ * Computes the spoken-progress ratio [0, 1] across the current track's chunks for painting
+ * active/elapsed bars on the visual waveform.
+ */
+export function computeWaveformProgressRatio(
+  chunkIndex: number,
+  totalChunks: number,
+  status: 'idle' | 'playing' | 'paused'
+): number {
+  if (status === 'idle' || totalChunks <= 0) return 0;
+  const clampedChunk = Math.max(0, Math.min(chunkIndex, totalChunks - 1));
+  // Show partial progress into the active chunk so even single-chunk tracks paint visible progress
+  const ratio = (clampedChunk + 0.65) / totalChunks;
+  return Math.round(Math.max(0.08, Math.min(1, ratio)) * 1000) / 1000;
+}
+

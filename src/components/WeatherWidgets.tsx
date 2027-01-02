@@ -1,5 +1,6 @@
-import { Cloud, CloudLightning, CloudRain, Satellite, Sun, Wind } from 'lucide-react';
+import { ChevronDown, ChevronUp, Cloud, CloudLightning, CloudRain, Satellite, Sun, Wind } from 'lucide-react';
 import type { EditionUI, LangCode, NewspaperEdition, RegionalWeather } from '../data/types';
+import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
 import { SERVICE_DESK_TAB_LABELS } from '../utils/thailandBudgetCalculator';
 
@@ -106,66 +107,114 @@ export function FrontPageWeatherStrip({
   cities,
   lang = 'de',
   onOpenWeatherStudio,
+  isOpen = true,
+  onToggleOpen,
 }: {
   ui: EditionUI;
   cities: NewspaperEdition['frontWeatherCities'];
   lang?: LangCode;
   onOpenWeatherStudio?: () => void;
+  isOpen?: boolean;
+  onToggleOpen?: () => void;
 }) {
   const studioCta = SERVICE_DESK_TAB_LABELS[lang].openWeatherStudioCta;
+  const collapseCopy = COLLAPSIBLE_WIDGET_LABELS[lang];
+  const highlightCities = cities.slice(0, 3);
 
   return (
     <section
       aria-label={ui.frontWeatherHeading}
       data-testid="front-weather-strip"
-      className="border-y border-[#161412] bg-[#F2EFE7] py-3 px-4 mb-6 break-inside-avoid"
+      data-widget-open={isOpen ? 'true' : 'false'}
+      className="border-t border-b border-[#161412] bg-[#F2EFE7] py-3 px-3.5 sm:px-4 mb-0 break-inside-avoid"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#CBC4B6]">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 ${
+          isOpen ? 'pb-2 mb-2.5 border-b border-[#CBC4B6]' : ''
+        }`}
+      >
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
           <h2 className="font-display text-base font-bold text-[#161412] tracking-tight">
             {ui.frontWeatherHeading}
           </h2>
           <span className="font-mono text-[11px] text-[#5C554B]">{ui.frontWeatherSubheading}</span>
+          {!isOpen && highlightCities.length > 0 && (
+            <span
+              data-testid="front-weather-collapsed-summary"
+              className="font-mono text-[11px] text-[#3A352E] tabular-nums"
+            >
+              · {highlightCities.map((c) => `${c.city} ${c.highC}°/${c.lowC}°`).join(' · ')}
+            </span>
+          )}
         </div>
-        {onOpenWeatherStudio ? (
-          <button
-            type="button"
-            onClick={onOpenWeatherStudio}
-            data-testid="front-weather-studio-link"
-            className="no-print inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#8B1E24]/50 bg-[#F8F5EE] hover:bg-[#8B1E24] hover:border-[#8B1E24] text-[#8B1E24] hover:text-[#F8F5EE] font-sans text-[11px] font-semibold transition-colors cursor-pointer"
-          >
-            <Satellite className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span>{studioCta}</span>
-          </button>
-        ) : (
-          <a
-            href="#servicebox"
-            data-testid="front-weather-studio-link"
-            className="no-print inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#8B1E24]/50 bg-[#F8F5EE] hover:bg-[#8B1E24] hover:border-[#8B1E24] text-[#8B1E24] hover:text-[#F8F5EE] font-sans text-[11px] font-semibold transition-colors"
-          >
-            <Satellite className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span>{studioCta}</span>
-          </a>
-        )}
+        <div className="no-print flex flex-wrap items-center gap-1.5 shrink-0">
+          {onOpenWeatherStudio ? (
+            <button
+              type="button"
+              onClick={onOpenWeatherStudio}
+              data-testid="front-weather-studio-link"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#8B1E24]/50 bg-[#F8F5EE] hover:bg-[#8B1E24] hover:border-[#8B1E24] text-[#8B1E24] hover:text-[#F8F5EE] font-sans text-[11px] font-semibold transition-colors cursor-pointer"
+            >
+              <Satellite className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>{studioCta}</span>
+            </button>
+          ) : (
+            <a
+              href="#servicebox"
+              data-testid="front-weather-studio-link"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#8B1E24]/50 bg-[#F8F5EE] hover:bg-[#8B1E24] hover:border-[#8B1E24] text-[#8B1E24] hover:text-[#F8F5EE] font-sans text-[11px] font-semibold transition-colors"
+            >
+              <Satellite className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>{studioCta}</span>
+            </a>
+          )}
+          {onToggleOpen && (
+            <button
+              type="button"
+              onClick={onToggleOpen}
+              aria-expanded={isOpen}
+              aria-controls="front-weather-grid"
+              data-testid="front-weather-toggle"
+              className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#CBC4B6] bg-[#F8F5EE] hover:border-[#161412] text-[#161412] font-sans text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer"
+            >
+              <span>
+                {isOpen
+                  ? collapseCopy.collapseLabel
+                  : `${collapseCopy.expandLabel} (${collapseCopy.weatherCitiesCountLabel(cities.length)})`}
+              </span>
+              {isOpen ? (
+                <ChevronUp className="w-3.5 h-3.5 text-[#524B42]" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+              )}
+            </button>
+          )}
+        </div>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-[#D6D0C4]">
-        {cities.map((c) => (
-          <div
-            key={c.city}
-            data-testid="front-weather-city"
-            className="flex flex-col justify-between bg-[#F2EFE7] px-2.5 py-2"
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="font-serif font-bold text-xs text-[#161412] truncate">{c.city}</span>
-              <WeatherGlyph conditionKey={c.conditionKey} className="w-3.5 h-3.5 shrink-0" />
+      {isOpen && (
+        <div
+          id="front-weather-grid"
+          data-testid="front-weather-grid"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-[#D6D0C4]"
+        >
+          {cities.map((c) => (
+            <div
+              key={c.city}
+              data-testid="front-weather-city"
+              className="flex flex-col justify-between bg-[#F2EFE7] px-2.5 py-2"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-serif font-bold text-xs text-[#161412] truncate">{c.city}</span>
+                <WeatherGlyph conditionKey={c.conditionKey} className="w-3.5 h-3.5 shrink-0" />
+              </div>
+              <div className="font-mono text-xs font-semibold tabular-nums text-[#161412] mt-1">
+                {c.highC}° <span className="text-[#6E665B] font-normal">/ {c.lowC}°C</span>
+              </div>
+              <p className="text-[11px] leading-tight text-[#524B42] mt-0.5">{c.conditionText}</p>
             </div>
-            <div className="font-mono text-xs font-semibold tabular-nums text-[#161412] mt-1">
-              {c.highC}° <span className="text-[#6E665B] font-normal">/ {c.lowC}°C</span>
-            </div>
-            <p className="text-[11px] leading-tight text-[#524B42] mt-0.5">{c.conditionText}</p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

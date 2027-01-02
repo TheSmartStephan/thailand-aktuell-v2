@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
 import { DAILY_QUIZ_DATA } from '../data/editorialExtras';
 import { CURRENT_ISSUE_SLUG } from '../data/sharedMedia';
 import type { LangCode, NewspaperEdition } from '../data/types';
 import { getArticleSeo } from '../utils/articleSeo';
+import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import {
   gradeQuizAnswers,
   loadQuizAnswers,
@@ -15,11 +16,23 @@ interface DailyQuizWidgetProps {
   activeLang: LangCode;
   edition: NewspaperEdition;
   onJumpToAnchor: (anchorId: string) => void;
+  isOpen?: boolean;
+  onToggleOpen?: () => void;
 }
 
-export function DailyQuizWidget({ activeLang, edition, onJumpToAnchor }: DailyQuizWidgetProps) {
+export function DailyQuizWidget({
+  activeLang,
+  edition,
+  onJumpToAnchor,
+  isOpen = false,
+  onToggleOpen,
+}: DailyQuizWidgetProps) {
   const quiz = DAILY_QUIZ_DATA[activeLang];
+  const collapseCopy = COLLAPSIBLE_WIDGET_LABELS[activeLang];
   const [answers, setAnswers] = useState<QuizAnswerMap>(() => loadQuizAnswers(CURRENT_ISSUE_SLUG));
+  const [localOpen, setLocalOpen] = useState(isOpen);
+  const effectiveOpen = onToggleOpen ? isOpen : localOpen;
+  const handleToggle = onToggleOpen ?? (() => setLocalOpen((prev) => !prev));
 
   const articleAnchorById = useMemo(() => {
     const map = new Map<string, string>();
@@ -59,9 +72,14 @@ export function DailyQuizWidget({ activeLang, edition, onJumpToAnchor }: DailyQu
       id="tages-quiz"
       aria-labelledby="daily-quiz-heading"
       data-testid="daily-quiz-section"
-      className="no-print my-10 border-t-[3px] border-b border-[#161412] bg-[#F4F1E9] p-5 sm:p-6"
+      data-widget-open={effectiveOpen ? 'true' : 'false'}
+      className="no-print my-8 border-t-[3px] border-b border-[#161412] bg-[#F4F1E9] p-4 sm:p-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#CBC4B6]">
+      <div
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          effectiveOpen ? 'pb-4 border-b border-[#CBC4B6]' : ''
+        }`}
+      >
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8B1E24] font-semibold flex items-center gap-1.5">
             <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -70,32 +88,56 @@ export function DailyQuizWidget({ activeLang, edition, onJumpToAnchor }: DailyQu
           <h2 id="daily-quiz-heading" className="font-display text-xl sm:text-2xl font-bold text-[#161412] mt-0.5">
             {quiz.heading}
           </h2>
-          <p className="font-serif text-xs sm:text-sm text-[#524B42] mt-1">{quiz.subtitle}</p>
+          <p className="font-serif text-xs sm:text-sm text-[#524B42] mt-0.5">
+            {effectiveOpen
+              ? quiz.subtitle
+              : collapseCopy.quizSummaryLabel(summary.correct, summary.answered, summary.total)}
+          </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <div
             data-testid="daily-quiz-score"
-            className="border border-[#161412] bg-[#F8F5EE] px-3 py-1.5 font-mono text-xs font-semibold text-[#161412]"
+            className="border border-[#CBC4B6] bg-[#F8F5EE] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#161412] tabular-nums"
           >
             {quiz.scoreLabel}: {summary.correct}/{summary.total} · {summary.answered}/{summary.total}{' '}
             {quiz.answeredLabel}
           </div>
-          {summary.answered > 0 && (
+          {effectiveOpen && summary.answered > 0 && (
             <button
               type="button"
               onClick={handleReset}
               data-testid="daily-quiz-reset"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#9A9184] bg-[#F8F5EE] hover:bg-white text-xs font-sans font-semibold text-[#161412] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#9A9184] bg-[#F8F5EE] hover:bg-white text-xs font-sans font-semibold text-[#161412] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{quiz.resetButton}</span>
             </button>
           )}
+          <button
+            type="button"
+            onClick={handleToggle}
+            aria-expanded={effectiveOpen}
+            aria-controls="daily-quiz-body"
+            data-testid="daily-quiz-toggle"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#161412] bg-[#F8F5EE] hover:bg-[#161412] text-[#161412] hover:text-[#F8F5EE] font-sans text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+          >
+            <span>{effectiveOpen ? collapseCopy.collapseLabel : collapseCopy.expandLabel}</span>
+            {effectiveOpen ? (
+              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-5">
+      {effectiveOpen && (
+        <div
+          id="daily-quiz-body"
+          data-testid="daily-quiz-body"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-5"
+        >
         {quiz.questions.map((q, qIdx) => {
           const picked = answers[q.id];
           const isAnswered = typeof picked === 'number';
@@ -205,7 +247,8 @@ export function DailyQuizWidget({ activeLang, edition, onJumpToAnchor }: DailyQu
             </button>
           </div>
         )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -23,11 +23,11 @@ export function getLocalizedMarketLabel(row: MarketRow, lang: LangCode): string 
 
 /**
  * Tagesaktuelle Richtwerte für Börse (SET), Wechselkurse (Bank of Thailand / Markt),
- * Gold (GTA / Spot) sowie Kraftstoffe in Bangkok (PTT / EPPO).
- * Stand: 1. Januar 2027 (Ausgabe Nr. 20 — Feiertagsschluss SET / Live-Devisen).
+ * Gold (GTA / Spot) sowie Kraftstoffe in Bangkok (PTT / EPPO inkl. Neujahrsrabatt −1 THB/L bis 03.01.).
+ * Stand: 2. Januar 2027 (Ausgabe Nr. 21 — Wochenendschluss SET / Live-Devisen).
  */
 export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
-  asOfDate: '01.01.2027',
+  asOfDate: '02.01.2027',
   stocks: [
     {
       symbol: 'SET',
@@ -78,9 +78,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Euro',
         it: 'Euro',
       },
-      value: '36,02 ฿',
-      change: '+0,11 %',
-      direction: 'up',
+      value: '35,96 ฿',
+      change: '-0,17 %',
+      direction: 'down',
     },
     {
       symbol: 'USD/THB',
@@ -95,8 +95,8 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Dólar estadounidense',
         it: 'Dollaro USA',
       },
-      value: '34,10 ฿',
-      change: '+0,26 %',
+      value: '34,11 ฿',
+      change: '+0,03 %',
       direction: 'up',
     },
     {
@@ -112,9 +112,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Franco suizo',
         it: 'Franco svizzero',
       },
-      value: '39,03 ฿',
-      change: '-1,06 %',
-      direction: 'down',
+      value: '39,08 ฿',
+      change: '+0,13 %',
+      direction: 'up',
     },
     {
       symbol: 'GBP/THB',
@@ -129,9 +129,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Libra esterlina',
         it: 'Sterlina britannica',
       },
-      value: '43,21 ฿',
-      change: '+0,21 %',
-      direction: 'up',
+      value: '43,19 ฿',
+      change: '-0,05 %',
+      direction: 'down',
     },
     {
       symbol: 'CNY/THB',
@@ -147,8 +147,8 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         it: 'Yuan cinese',
       },
       value: '5,12 ฿',
-      change: '+0,59 %',
-      direction: 'up',
+      change: '0,00 %',
+      direction: 'flat',
     },
     {
       symbol: 'RUB/THB',
@@ -182,8 +182,8 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Oro tailandés 96,5 % (1 baht)',
         it: 'Oro thailandese 96,5 % (1 baht)',
       },
-      value: '57.800 ฿',
-      change: '-0,26 %',
+      value: '57.400 ฿',
+      change: '-0,69 %',
       direction: 'down',
     },
     {
@@ -199,8 +199,8 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Oro al contado (onza)',
         it: 'Oro spot (oncia)',
       },
-      value: '3.562,00 $',
-      change: '-0,18 %',
+      value: '3.548,00 $',
+      change: '-0,39 %',
       direction: 'down',
     },
     {
@@ -216,8 +216,8 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Crudo Brent (barril)',
         it: 'Greggio Brent (barile)',
       },
-      value: '90,33 $',
-      change: '+3,29 %',
+      value: '91,45 $',
+      change: '+1,24 %',
       direction: 'up',
     },
   ],
@@ -235,9 +235,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Gasohol 95 (PTT)',
         it: 'Gasohol 95 (PTT)',
       },
-      value: '38,19 ฿/L',
-      change: '+1,00 ฿',
-      direction: 'up',
+      value: '37,19 ฿/L',
+      change: '-1,00 ฿',
+      direction: 'down',
     },
     {
       symbol: 'G91',
@@ -252,9 +252,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Gasohol 91 (PTT)',
         it: 'Gasohol 91 (PTT)',
       },
-      value: '37,82 ฿/L',
-      change: '+1,00 ฿',
-      direction: 'up',
+      value: '36,82 ฿/L',
+      change: '-1,00 ฿',
+      direction: 'down',
     },
     {
       symbol: 'E20',
@@ -269,9 +269,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Gasohol E20 (PTT)',
         it: 'Gasohol E20 (PTT)',
       },
-      value: '29,60 ฿/L',
-      change: '+1,00 ฿',
-      direction: 'up',
+      value: '28,60 ฿/L',
+      change: '-1,00 ฿',
+      direction: 'down',
     },
     {
       symbol: 'B7',
@@ -286,9 +286,9 @@ export const THAI_MARKET_DATA: ThaiMarketSnapshot = {
         es: 'Diésel B7 (PTT)',
         it: 'Diesel B7 (PTT)',
       },
-      value: '38,64 ฿/L',
-      change: '+1,00 ฿',
-      direction: 'up',
+      value: '37,64 ฿/L',
+      change: '-1,00 ฿',
+      direction: 'down',
     },
   ],
 };

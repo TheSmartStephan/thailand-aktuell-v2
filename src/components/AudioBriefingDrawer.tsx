@@ -2,9 +2,12 @@ import { useEffect } from 'react';
 import {
   ArrowRight,
   Clock,
+  Gauge,
   Headphones,
+  Minus,
   Pause,
   Play,
+  Plus,
   SkipBack,
   SkipForward,
   Square,
@@ -15,13 +18,20 @@ import {
   BRIEFING_PLAYBACK_RATES,
   BRIEFING_QUEUE_MODES,
   BRIEFING_UI_LABELS,
+  MAX_PLAYBACK_RATE,
+  MIN_PLAYBACK_RATE,
+  computeWaveformProgressRatio,
   estimateQueueMinutes,
+  formatPlaybackRate,
+  isPresetPlaybackRate,
+  stepPlaybackRate,
   type BriefingItem,
   type BriefingPlaybackRate,
   type BriefingQueueMode,
 } from '../utils/audioBriefing';
 import { READER_UI_LABELS } from '../utils/readerTools';
 import type { ArticleSpeechState } from '../utils/speechReader';
+import { AudioWaveform, type WaveformVisualState } from './AudioWaveform';
 
 interface AudioBriefingDrawerProps {
   activeLang: LangCode;
@@ -101,10 +111,27 @@ export function AudioBriefingDrawer({
   const approxMinutes = estimateQueueMinutes(activeList, mode, speechState.rate);
   const canPlayCurrentMode = speechState.supported && activeList.length > 0;
 
-  const statusText =
+  const waveState: WaveformVisualState =
     speechState.queueActive && speechState.status === 'playing'
-      ? labels.playingStatusLabel
+      ? 'playing'
       : speechState.queueActive && speechState.status === 'paused'
+        ? 'paused'
+        : 'idle';
+
+  const waveProgress = computeWaveformProgressRatio(
+    speechState.chunkIndex,
+    speechState.totalChunks,
+    waveState
+  );
+
+  const canDecreaseRate = speechState.rate > MIN_PLAYBACK_RATE + 0.005;
+  const canIncreaseRate = speechState.rate < MAX_PLAYBACK_RATE - 0.005;
+  const hasCustomRate = !isPresetPlaybackRate(speechState.rate);
+
+  const statusText =
+    waveState === 'playing'
+      ? labels.playingStatusLabel
+      : waveState === 'paused'
         ? labels.pausedStatusLabel
         : labels.readyStatusLabel;
 
@@ -145,7 +172,7 @@ export function AudioBriefingDrawer({
           {approxMinutes > 0 && (
             <span
               data-testid="briefing-duration-badge"
-              className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#CBC4B6] bg-[#F8F5EE] font-mono text-[10.5px] text-[#524B42]"
+              className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#CBC4B6] bg-[#F8F5EE] font-mono tabular-nums text-[10.5px] text-[#524B42] whitespace-nowrap"
             >
               <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
               {labels.durationApproxLabel(approxMinutes)}
@@ -166,56 +193,57 @@ export function AudioBriefingDrawer({
       {/* Compact Broadsheet Audio Player Strip */}
       <div
         data-testid="briefing-player-bar"
-        className="mt-3 p-3 border border-[#CBC4B6] bg-[#F8F5EE] flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+        className="mt-3 p-3 sm:p-3.5 border border-[#CBC4B6] bg-[#F8F5EE] flex flex-col gap-3"
       >
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-sans">
-            <span
-              data-testid="briefing-status-badge"
-              className={`px-1.5 py-0.5 font-mono uppercase tracking-[0.08em] font-semibold border ${
-                speechState.queueActive && speechState.status === 'playing'
-                  ? 'border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE]'
-                  : speechState.queueActive && speechState.status === 'paused'
-                    ? 'border-[#161412] bg-[#161412] text-[#F8F5EE]'
-                    : 'border-[#CBC4B6] bg-[#EFECE3] text-[#524B42]'
-              }`}
-            >
-              {statusText}
-            </span>
-            {displayTrackTotal > 0 && (
-              <span data-testid="briefing-track-progress" className="font-mono text-[#524B42]">
-                {labels.trackProgressLabel(displayTrackNum, displayTrackTotal)}
+        {/* Row 1: Track Metadata & Primary Transport */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px] font-sans">
+              <span
+                data-testid="briefing-status-badge"
+                className={`px-1.5 py-0.5 font-mono uppercase tracking-[0.08em] font-semibold border whitespace-nowrap ${
+                  waveState === 'playing'
+                    ? 'border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE]'
+                    : waveState === 'paused'
+                      ? 'border-[#161412] bg-[#161412] text-[#F8F5EE]'
+                      : 'border-[#CBC4B6] bg-[#EFECE3] text-[#524B42]'
+                }`}
+              >
+                {statusText}
               </span>
-            )}
-            {activeTrack && (
-              <>
-                <span aria-hidden="true" className="hidden sm:inline text-[#CBC4B6]">
-                  ·
+              {displayTrackTotal > 0 && (
+                <span data-testid="briefing-track-progress" className="font-mono tabular-nums text-[#524B42] whitespace-nowrap">
+                  {labels.trackProgressLabel(displayTrackNum, displayTrackTotal)}
                 </span>
-                <span className="font-semibold uppercase tracking-[0.1em] text-[#8B1E24]">
-                  {activeTrack.rubricTitle}
-                </span>
-              </>
-            )}
+              )}
+              {activeTrack && (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline text-[#CBC4B6]">
+                    ·
+                  </span>
+                  <span className="font-semibold uppercase tracking-[0.1em] text-[#8B1E24]">
+                    {activeTrack.rubricTitle}
+                  </span>
+                </>
+              )}
+            </div>
+            <p
+              data-testid="briefing-active-headline"
+              className="mt-1 font-display text-sm sm:text-[15px] font-bold text-[#161412] leading-snug truncate"
+            >
+              {activeTrack ? activeTrack.headline : labels.emptyBookmarksHeading}
+            </p>
           </div>
-          <p
-            data-testid="briefing-active-headline"
-            className="mt-1 font-display text-sm sm:text-[15px] font-bold text-[#161412] leading-snug truncate"
-          >
-            {activeTrack ? activeTrack.headline : labels.emptyBookmarksHeading}
-          </p>
-        </div>
 
-        {/* Transport & Speed Controls */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="inline-flex items-center border border-[#CBC4B6] bg-[#F4F1E9]">
+          {/* Primary Transport Controls */}
+          <div className="inline-flex items-center self-start lg:self-auto border border-[#CBC4B6] bg-[#F4F1E9] shrink-0">
             <button
               type="button"
               onClick={onPrevTrack}
               disabled={!isAnyQueueActive || speechState.queueIndex <= 0}
               aria-label={labels.prevTrackLabel}
               data-testid="briefing-prev-btn"
-              className="px-2 py-1.5 text-[#161412] hover:bg-[#EFECE3] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 text-[#161412] hover:bg-[#EFECE3] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <SkipBack className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -225,7 +253,7 @@ export function AudioBriefingDrawer({
               onClick={handlePrimaryPlayClick}
               disabled={!canPlayCurrentMode}
               data-testid="briefing-play-btn"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border-x border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE] hover:bg-[#6E161B] disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-sans font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border-x border-[#8B1E24] bg-[#8B1E24] text-[#F8F5EE] hover:bg-[#6E161B] disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-sans font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer"
             >
               {isQueuePlayingThisMode && speechState.status === 'playing' ? (
                 <>
@@ -251,7 +279,7 @@ export function AudioBriefingDrawer({
               disabled={!isAnyQueueActive || speechState.queueIndex + 1 >= speechState.queueTotal}
               aria-label={labels.nextTrackLabel}
               data-testid="briefing-next-btn"
-              className="px-2 py-1.5 text-[#161412] hover:bg-[#EFECE3] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 text-[#161412] hover:bg-[#EFECE3] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -262,40 +290,118 @@ export function AudioBriefingDrawer({
                 onClick={onStopSpeech}
                 aria-label={labels.stopLabel}
                 data-testid="briefing-stop-btn"
-                className="px-2 py-1.5 border-l border-[#CBC4B6] text-[#524B42] hover:bg-[#EFECE3] hover:text-[#8B1E24] transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 border-l border-[#CBC4B6] text-[#524B42] hover:bg-[#EFECE3] hover:text-[#8B1E24] transition-colors cursor-pointer"
               >
                 <Square className="w-3 h-3" aria-hidden="true" />
               </button>
             )}
           </div>
+        </div>
 
-          {/* Playback Rate Selector */}
+        {/* Row 2: Acoustic Visual Waveform & Playback Speed Console */}
+        <div className="pt-2.5 border-t border-[#E0D9CB] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Editorial Visual Waveform Visualizer */}
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <AudioWaveform
+              trackId={activeTrack?.id ?? 'briefing-default'}
+              state={waveState}
+              rate={speechState.rate}
+              progressRatio={waveProgress}
+              variant="full"
+              ariaLabel={`${labels.waveformAriaLabel}: ${statusText} · ${formatPlaybackRate(speechState.rate)}`}
+              testId="briefing-waveform"
+            />
+            <div className="shrink-0 flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#524B42] whitespace-nowrap">
+              {isAnyQueueActive && speechState.totalChunks > 0 && (
+                <>
+                  <span data-testid="briefing-chunk-progress">
+                    {Math.min(speechState.chunkIndex + 1, speechState.totalChunks)}/{speechState.totalChunks}
+                  </span>
+                  <span aria-hidden="true" className="text-[#CBC4B6]">
+                    ·
+                  </span>
+                </>
+              )}
+              <span
+                data-testid="briefing-current-rate"
+                className="inline-flex items-center gap-1 font-semibold text-[#161412]"
+              >
+                <Gauge className="w-3 h-3 text-[#8B1E24] shrink-0" aria-hidden="true" />
+                <span>{formatPlaybackRate(speechState.rate)}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Enhanced Playback Speed Controls: Fine Step (− / +) + 7 Speed Presets */}
           <div
-            role="group"
-            aria-label={labels.speedLabel}
-            className="inline-flex items-center border border-[#CBC4B6] bg-[#F8F5EE]"
+            data-testid="briefing-speed-controls"
+            className="flex flex-wrap items-center gap-1.5 shrink-0"
           >
-            {BRIEFING_PLAYBACK_RATES.map((rateOption, idx) => {
-              const active = Math.abs(speechState.rate - rateOption) < 0.01;
-              return (
-                <button
-                  key={rateOption}
-                  type="button"
-                  onClick={() => onChangeRate(rateOption)}
-                  aria-pressed={active}
-                  data-testid={`briefing-rate-${String(rateOption).replace('.', '_')}`}
-                  className={`px-2 py-1.5 font-mono text-[10.5px] font-semibold transition-colors cursor-pointer ${
-                    idx > 0 ? 'border-l border-[#CBC4B6]' : ''
-                  } ${
-                    active
-                      ? 'bg-[#161412] text-[#F8F5EE]'
-                      : 'text-[#3A352E] hover:bg-[#EFECE3]'
-                  }`}
-                >
-                  {rateOption}×
-                </button>
-              );
-            })}
+            <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.08em] text-[#524B42] hidden sm:inline whitespace-nowrap">
+              {labels.speedLabel}
+            </span>
+
+            <div
+              role="group"
+              aria-label={labels.speedLabel}
+              className="inline-flex items-center border border-[#CBC4B6] bg-[#F8F5EE] max-w-full overflow-x-auto"
+            >
+              <button
+                type="button"
+                onClick={() => onChangeRate(stepPlaybackRate(speechState.rate, -1))}
+                disabled={!canDecreaseRate}
+                aria-label={labels.decreaseSpeedLabel}
+                title={labels.decreaseSpeedLabel}
+                data-testid="briefing-rate-decrease"
+                className="px-1.5 sm:px-2 py-1.5 text-[#3A352E] hover:bg-[#EFECE3] hover:text-[#161412] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+              >
+                <Minus className="w-3 h-3" aria-hidden="true" />
+              </button>
+
+              {BRIEFING_PLAYBACK_RATES.map((rateOption) => {
+                const active = Math.abs(speechState.rate - rateOption) < 0.005;
+                return (
+                  <button
+                    key={rateOption}
+                    type="button"
+                    onClick={() => onChangeRate(rateOption)}
+                    aria-pressed={active}
+                    data-testid={`briefing-rate-${String(rateOption).replace('.', '_')}`}
+                    className={`px-1.5 sm:px-2 py-1.5 border-l border-[#CBC4B6] font-mono tabular-nums text-[10px] sm:text-[10.5px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#161412] text-[#F8F5EE]'
+                        : 'text-[#3A352E] hover:bg-[#EFECE3]'
+                    }`}
+                  >
+                    {formatPlaybackRate(rateOption)}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => onChangeRate(stepPlaybackRate(speechState.rate, 1))}
+                disabled={!canIncreaseRate}
+                aria-label={labels.increaseSpeedLabel}
+                title={labels.increaseSpeedLabel}
+                data-testid="briefing-rate-increase"
+                className="px-1.5 sm:px-2 py-1.5 border-l border-[#CBC4B6] text-[#3A352E] hover:bg-[#EFECE3] hover:text-[#161412] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+              >
+                <Plus className="w-3 h-3" aria-hidden="true" />
+              </button>
+            </div>
+
+            {hasCustomRate && (
+              <button
+                type="button"
+                onClick={() => onChangeRate(1)}
+                aria-label={labels.speedResetLabel}
+                data-testid="briefing-rate-reset"
+                className="px-2 py-1 border border-[#8B1E24] bg-[#F4F1E9] font-mono tabular-nums text-[10.5px] font-semibold text-[#8B1E24] hover:bg-[#8B1E24] hover:text-[#F8F5EE] whitespace-nowrap transition-colors cursor-pointer"
+              >
+                1×
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -421,11 +527,22 @@ export function AudioBriefingDrawer({
                     }`}
                   >
                     {isTrackPlaying ? (
-                      <Pause className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                      <>
+                        <Pause className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                        <span>{labels.pauseLabel}</span>
+                        <AudioWaveform
+                          trackId={item.id}
+                          state="playing"
+                          rate={speechState.rate}
+                          variant="card"
+                        />
+                      </>
                     ) : (
-                      <Play className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                      <>
+                        <Play className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                        <span>{labels.playFromHereLabel}</span>
+                      </>
                     )}
-                    <span>{isTrackPlaying ? labels.pauseLabel : labels.playFromHereLabel}</span>
                   </button>
 
                   <a
@@ -500,6 +617,16 @@ export function AudioBriefingDrawer({
                       <span className="font-mono text-[#524B42]">
                         {readerLabels.readingTimeLabel(item.readingMinutes)}
                       </span>
+                      {isTrackPlaying && (
+                        <span className="text-[#8B1E24] inline-flex items-center">
+                          <AudioWaveform
+                            trackId={item.id}
+                            state="playing"
+                            rate={speechState.rate}
+                            variant="card"
+                          />
+                        </span>
+                      )}
                     </div>
                     <a
                       href={`#${item.anchorId}`}

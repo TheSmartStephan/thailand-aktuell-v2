@@ -462,6 +462,116 @@ export function formatIsoDateForDisplay(isoDate: string, lang: LangCode): string
  */
 export const PUBLISHED_ISSUES_FALLBACK: PublishedIssueEntry[] = [
   {
+    issueNumber: 21,
+    slug: 'ausgabe-21',
+    isoDate: '2027-01-02',
+    dateLine: 'Samstag, 2. Januar 2027',
+    title: 'THAILAND AKTUELL — Ausgabe Nr. 21 · Samstag, 2. Januar 2027',
+    leadHeadline: 'Nahost-Eskalation: Thailands Außenministerium schaltet Krisenstab für mehr als 76.000 Landsleute frei',
+    photoCount: 0,
+    languages: ['de', 'th', 'en', 'ru', 'zh', 'fr', 'es', 'it'],
+    localized: {
+      de: {
+        issueLabel: 'Ausgabe Nr. 21',
+        dateLine: 'Samstag, 2. Januar 2027',
+        leadHeadline: 'Nahost-Eskalation: Thailands Außenministerium schaltet Krisenstab für mehr als 76.000 Landsleute frei',
+        rubricHeadlines: {
+          ueberregional: [
+            'Nahost-Eskalation: Thailands Außenministerium schaltet Krisenstab für mehr als 76.000 Landsleute frei',
+            'Vier Tage „Sieben gefährliche Tage“: 165 Tote und 762 Unfälle – aber fast ein Viertel weniger Kollisionen als im Vorjahr',
+            'Anutins 2027-Agenda nimmt Fahrt auf: Energie-Wende, Film-Boom und digitales Cannabis-Exportportal am Netz',
+            'Neujahrsgeschenk des Außenministeriums: Kostenlose Express-Pässe am selben Tag vom 4. bis 15. Januar',
+            'Chinesisches Hochdruckgebiet fegt über Thailand: Temperatursturz im Norden, saubere Luft in Bangkok, Sturm im Golf',
+          ],
+          bangkok: [
+            'Rückreisewelle erreicht Bangkok: 20 Prozent mehr Busse, strikte Alkoholtests und Notfall-Ladestationen für E-Autos',
+            'Gouverneur Chadchart setzt zum Kindertag 2027 auf Herz statt Druck: „Prüfe zuerst dein eigenes Gefühl“',
+            'Suvarnabhumi und Don Mueang: Thai-Luftraum offen, aber Nahost-Fluglinien streichen einzelne Verbindungen',
+            'Bangkoks Film-Boom zum Jahresstart: Internationale Studios und Hollywood-Crews drehen dem Wettbewerb davon',
+            'Durchatmen in Bangkok: Frischer Nordostwind bläst den PM2.5-Smog fort – 35 Grad und glasklarer Himmel',
+          ],
+          pattaya: [
+            'Rote Flaggen in Pattaya: Starker Nordostwind und rauer Seegang bremsen Koh-Larn-Überfahrten',
+            'Rund-um-die-Uhr-Einsatz am Bali Hai Pier: Touristenpolizei prüft Rettungswesten und Besucherströme',
+            'Sicherheitsoffensive in Sriracha und am Koh Loy Pier: Westenpflicht, Roller-Checks und Warnung vor Hotel-Betrügern',
+            'Starke Countdown-Bilanz in Pattaya – jetzt rollt die Abreisewelle über Sukhumvit und Motorway 7',
+            'Trocken, sonnig, 32 Grad: Ostküste zeigt sich von ihrer klaren Seite – nur Schwimmer und Skipper müssen aufpassen',
+          ],
+          'koh-samui': [
+            'Reisebus mit 45 ausländischen Urlaubern auf dem Weg nach Koh Samui verunglückt – elf Verletzte in Surat Thani',
+            'TMD warnt vor kräftigem Golf-Monsun: 95 Prozent Regenwahrscheinlichkeit, 26 Grad und 2,3 Meter hohe Wellen vor Samui',
+            'Großfähren trotzen dem Wellengang: Stabile Verbindungen zwischen Donsak, Nathon, Phangan und Koh Tao',
+            'Fließender Ablauf am Garten-Flughafen Samui: Digitale TDAC-Einreise beschleunigt europäische Winter-Ankünfte',
+            'Licht am Ende der Regenwolken: Nach nassem Wochenende hellt es über Koh Samui ab Montag spürbar auf',
+          ],
+          'koh-chang': [
+            'Ausnahmezustand im Inselparadies: Kilometerlange Fährschlangen und fast 100 Prozent Auslastung auf Koh Chang, Koh Kood und Koh Mak',
+            'Katamarane am Limit: Boonsiri, Seudam Go und Koh Kood Express fahren dank starker Europa-Buchungen nahe Volllast',
+            'Karibik-Kontrast im Ostgolf: Kristallklares, ruhiges Wasser rund um Koh Kood und Koh Mak begeistert Schnorchler',
+            'Geordneter Rückreise-Takt am Festland: Trats Autobahnpolizei lenkt Fährabfluss ohne Vordrängler',
+            'Traumklima im Ostarchipel: Sonnige 31 Grad und frische Brise halten bis Montag stabil an',
+          ],
+          phuket: [
+            'Nach tödlicher Silvester-Explosion am Karon Beach: Phuket verhängt strikte Razzien gegen illegale Feuerwerke',
+            'Nahost-Luftraumsperrungen treffen auch Phuket: Sieben Abflüge verspätet, regulärer Betrieb sonst stabil',
+            'Internationale Fahndung erfolgreich: Gesuchter dänischer Flüchtiger auf Phuket festgenommen',
+            '„Thailand Winter Blast“ zündet voll: Patong, Kata, Karon und Old Town bleiben bis März prall gefüllt',
+            'Warm und freundlich bei 33 Grad: Heute noch sonnige Andamanen-Pause, ab Sonntag häufigere Tropenschauer',
+          ],
+          'chiang-mai': [
+            'Nach illegalem Silvester-Massenstart in Mae On: Chiang Mai erhebt vier Anklagen gegen Himmelslaternen-Veranstalter',
+            'Echter Lanna-Winter: Kaltfront drückt Talwerte auf 28 Grad und lässt Doi Inthanon auf 6 bis 14 Grad frösteln',
+            'Blütenpracht und Handwerkskunst: Flower Festival und „Sawasdee Craft Festival“ in Baankangwat locken Wintergäste',
+            'Prall gefüllter Januar in Chiang Mai: Winter Fair ab 8. Januar und legendäres Bo-Sang-Schirmfest ab 15. Januar',
+            'Chiang Rai an trauriger Unfallspitze: 37 Kollisionen in vier Tagen – strikte Kontrollen auf Highway 11',
+          ],
+          isaan: [
+            'Großer Rückreise-Stau im Isaan: Erhöhte M6 und Mittraphap am Lam Takhong dicht – Zusatzbusse und Notfall-E-Lader im Einsatz',
+            'Kaltfront trifft den Isaan am härtesten: Temperatursturz um 2 bis 4 Grad und 36-km/h-Wind – 13 Grad in Khon Kaen',
+            'Starkes Echo der Neujahrsfeste: UD Town in Udon Thani, Khon Kaen und Korat melden begeisterten Besucherzulauf',
+            'Mehr als nur Transitland: Oberer Isaan rückt in TAT-Strategie 2027 für Longevity- und Wellnesstourismus vor',
+            'Null Toleranz bis 4. Januar: Engmaschige Kontrollpunkte auf allen Isaan-Korridoren gegen Alkohol, Tempo und Helmpflicht-Verstöße',
+          ],
+        },
+      },
+      th: {
+        issueLabel: 'ฉบับที่ 21',
+        dateLine: 'วันเสาร์ที่ 2 มกราคม 2570',
+        leadHeadline: 'สถานการณ์ตะวันออกกลางตึงเครียด: กระทรวงการต่างประเทศเปิดวอร์รูม 24 ชม. คุ้มครองคนไทยกว่า 76,000 ชีวิต',
+      },
+      en: {
+        issueLabel: 'Issue No. 21',
+        dateLine: 'Saturday, 2 January 2027',
+        leadHeadline: 'Middle East Escalation: Thai Foreign Ministry Activates 24/7 War Room to Protect Over 76,000 Citizens',
+      },
+      ru: {
+        issueLabel: 'Выпуск № 21',
+        dateLine: 'Суббота, 2 января 2027 г.',
+        leadHeadline: 'Эскалация на Ближнем Востоке: МИД Таиланда открыл круглосуточный кризисный штаб ради безопасности более 76 000 граждан',
+      },
+      zh: {
+        issueLabel: '第 21 期',
+        dateLine: '2027年1月2日 星期六',
+        leadHeadline: '中东局势骤紧：泰外交部启动24小时“作战室”护佑在以色列与伊朗逾7.6万名公民',
+      },
+      fr: {
+        issueLabel: 'Édition n° 21',
+        dateLine: 'Samedi 2 janvier 2027',
+        leadHeadline: 'Escalade au Moyen-Orient : le ministère thaïlandais des Affaires étrangères active sa cellule de crise pour plus de 76 000 ressortissants',
+      },
+      es: {
+        issueLabel: 'Edición n.º 21',
+        dateLine: 'Sábado, 2 de enero de 2027',
+        leadHeadline: 'Escalada en Oriente Medio: Exteriores activa una sala de crisis 24 horas para proteger a más de 76.000 tailandeses',
+      },
+      it: {
+        issueLabel: 'Edizione n. 21',
+        dateLine: 'Sabato 2 gennaio 2027',
+        leadHeadline: 'Escalation in Medio Oriente: il Ministero degli Esteri thailandese attiva la War Room 24 ore su 24 per oltre 76.000 cittadini',
+      },
+    },
+  },
+  {
     issueNumber: 20,
     slug: 'ausgabe-20',
     isoDate: '2027-01-01',

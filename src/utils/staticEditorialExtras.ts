@@ -57,6 +57,7 @@ import {
   getThaiZodiacSign,
   renderThaiZodiacSvg,
 } from './thaiZodiacHoroscope';
+import { COLLAPSIBLE_WIDGET_LABELS } from './collapsibleWidgets';
 
 function esc(str: string): string {
   return str
@@ -125,6 +126,18 @@ export function buildStaticExtrasCss(): string {
     .ta-pwa-note { font-family: var(--font-sans); font-size: 12px; color: #524b42; margin: 0; max-width: 660px; line-height: 1.5; }
     .ta-pwa-offline { position: fixed; bottom: 16px; left: 16px; z-index: 85; border: 1px solid #161412; background: #8b1e24; color: #f8f5ee; padding: 8px 14px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.28); }
     .ta-pwa-offline[hidden] { display: none !important; }
+
+    /* Collapsible Broadsheet Section Controls */
+    .ta-collapse-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #9a9184; background: #f8f5ee; color: #161412; font-family: var(--font-sans); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .ta-collapse-btn:hover { background: #161412; border-color: #161412; color: #f8f5ee; }
+    .ta-collapse-chevron { display: inline-block; font-size: 10px; line-height: 1; transition: transform 0.18s ease; }
+    .ta-collapse-btn[aria-expanded="true"] .ta-collapse-chevron { transform: rotate(180deg); }
+    [data-collapsible-body][hidden],
+    [data-collapsible-collapsed-summary][hidden] { display: none !important; }
+    [data-collapsible-widget="servicebox"].is-collapsed .ta-service-head,
+    [data-collapsible-widget="daily-quiz"].is-collapsed .ta-quiz-head { border-bottom: none; padding-bottom: 0; }
+    .ta-service-collapsed-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #cbc4b6; font-family: var(--font-sans); font-size: 11.5px; color: #524b42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .ta-service-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     /* Thailand Service Box */
     .ta-service-box { margin: 36px 0; scroll-margin-top: 72px; border-top: 3px solid #161412; border-bottom: 1px solid #161412; background: rgba(239,236,227,0.72); padding: 22px; }
@@ -402,6 +415,9 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-kicker,
     html[data-reading-theme="dark"] .ta-pwa-step-num,
     html[data-reading-theme="dark"] .ta-quiz-jump { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-collapse-btn { background: #1d1b18; border-color: #5a5349; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-collapse-btn:hover { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-service-collapsed-note { color: #aca497; border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-service-col,
     html[data-reading-theme="dark"] .ta-service-head,
     html[data-reading-theme="dark"] .ta-quiz-head,
@@ -1152,16 +1168,32 @@ export function buildThailandServiceBoxHtml(
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="horoscope" hidden>${zodiacHoroscopeHtml}</div>
     </div>`;
 
-  return `<section class="ta-service-box" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box">
+  const collapseLabels = COLLAPSIBLE_WIDGET_LABELS[lang];
+  const serviceSummaryItems = [
+    tabCopy.visaTab,
+    tabCopy.budgetTab,
+    tabCopy.phrasesTab,
+    tabCopy.embassiesTab,
+    ...(hasWeatherTab ? [tabCopy.weatherTab] : []),
+    tabCopy.horoscopeTab,
+  ].join(' · ');
+
+  return `<section class="ta-service-box is-collapsed" id="servicebox" aria-labelledby="servicebox-heading" data-testid="thailand-service-box" data-collapsible-widget="servicebox">
     <div class="ta-service-head">
       <div>
         <p class="ta-kicker">${esc(data.kicker)}</p>
         <h2 id="servicebox-heading" class="ta-box-title">${esc(data.heading)}</h2>
+        <p class="ta-box-sub">${esc(data.subtitle)}</p>
       </div>
-      <p class="ta-box-sub">${esc(data.subtitle)}</p>
+      <div class="ta-service-head-right no-print">
+        <button type="button" class="ta-collapse-btn" data-collapsible-toggle="servicebox" data-testid="servicebox-toggle" aria-expanded="false" aria-controls="servicebox-collapsible-body"><span data-collapsible-label="servicebox">${esc(collapseLabels.expandLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
+      </div>
     </div>
-    ${gridHtml}
-    ${serviceDeskHtml}
+    <p class="ta-service-collapsed-note no-print" data-collapsible-collapsed-summary="servicebox">${esc(serviceSummaryItems)}</p>
+    <div id="servicebox-collapsible-body" data-collapsible-body="servicebox" data-testid="servicebox-body" hidden>
+      ${gridHtml}
+      ${serviceDeskHtml}
+    </div>
   </section>`;
 }
 
@@ -1213,7 +1245,8 @@ export function buildDailyQuizHtml(
     })
     .join('');
 
-  return `<section class="ta-quiz-box no-print" id="tages-quiz" aria-labelledby="daily-quiz-heading" data-testid="daily-quiz-section" data-quiz-issue="${esc(options.issueSlug)}" data-quiz-total="${questionsToRender.length}">
+  const collapseLabels = COLLAPSIBLE_WIDGET_LABELS[lang];
+  return `<section class="ta-quiz-box no-print is-collapsed" id="tages-quiz" aria-labelledby="daily-quiz-heading" data-testid="daily-quiz-section" data-collapsible-widget="daily-quiz" data-quiz-issue="${esc(options.issueSlug)}" data-quiz-total="${questionsToRender.length}">
     <div class="ta-quiz-head">
       <div>
         <p class="ta-kicker">${esc(quiz.kicker)}</p>
@@ -1223,15 +1256,18 @@ export function buildDailyQuizHtml(
       <div class="ta-quiz-meta">
         <div class="ta-quiz-score" id="ta-quiz-score" data-testid="daily-quiz-score">${esc(quiz.scoreLabel)}: 0/${questionsToRender.length} · 0/${questionsToRender.length} ${esc(quiz.answeredLabel)}</div>
         <button type="button" class="ta-quiz-reset" id="ta-quiz-reset" data-testid="daily-quiz-reset" hidden>${esc(quiz.resetButton)}</button>
+        <button type="button" class="ta-collapse-btn" data-collapsible-toggle="daily-quiz" data-testid="daily-quiz-toggle" aria-expanded="false" aria-controls="daily-quiz-collapsible-body"><span data-collapsible-label="daily-quiz">${esc(collapseLabels.expandLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
       </div>
     </div>
-    <div class="ta-quiz-grid">
-      ${cardsHtml}
-      <div class="ta-quiz-summary" id="ta-quiz-summary" hidden>
-        <div>
-          <p class="ta-kicker" style="color:#cbc4b6;">${esc(quiz.scoreLabel)}</p>
-          <p id="ta-quiz-final-score" style="font-family:var(--font-display);font-size:32px;font-weight:900;margin:6px 0 0;"></p>
-          <p id="ta-quiz-final-verdict" style="font-family:var(--font-serif);font-size:14px;color:#efece3;margin:10px 0 0;line-height:1.5;"></p>
+    <div id="daily-quiz-collapsible-body" data-collapsible-body="daily-quiz" data-testid="daily-quiz-body" hidden>
+      <div class="ta-quiz-grid">
+        ${cardsHtml}
+        <div class="ta-quiz-summary" id="ta-quiz-summary" hidden>
+          <div>
+            <p class="ta-kicker" style="color:#cbc4b6;">${esc(quiz.scoreLabel)}</p>
+            <p id="ta-quiz-final-score" style="font-family:var(--font-display);font-size:32px;font-weight:900;margin:6px 0 0;"></p>
+            <p id="ta-quiz-final-verdict" style="font-family:var(--font-serif);font-size:14px;color:#efece3;margin:10px 0 0;line-height:1.5;"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1880,6 +1916,9 @@ export function buildStaticExtrasRuntimeScript(
         document.querySelectorAll('[data-open-service-tab]').forEach(function (trigger) {
           trigger.addEventListener('click', function () {
             var key = trigger.getAttribute('data-open-service-tab');
+            try {
+              window.dispatchEvent(new CustomEvent('thailand-aktuell:open-widget', { detail: 'servicebox' }));
+            } catch (e) {}
             if (key) selectDeskTab(key);
           });
         });

@@ -307,6 +307,7 @@ export interface ArticleSpeechController {
 export function createArticleSpeechController(options?: {
   getSynthesis?: () => SpeechSynthesisLike | null;
   createUtterance?: UtteranceFactory;
+  initialRate?: number;
 }): ArticleSpeechController {
   const getSynthesis =
     options?.getSynthesis ??
@@ -327,6 +328,13 @@ export function createArticleSpeechController(options?: {
   let chunks: string[] = [];
   let queueTracks: SpeechQueueTrack[] = [];
   let activeLang: LangCode = 'de';
+  const safeInitialRate =
+    typeof options?.initialRate === 'number' &&
+    Number.isFinite(options.initialRate) &&
+    options.initialRate >= 0.5 &&
+    options.initialRate <= 2
+      ? Math.round(options.initialRate * 100) / 100
+      : 1;
   let state: ArticleSpeechState = {
     activeArticleId: null,
     status: 'idle',
@@ -337,7 +345,7 @@ export function createArticleSpeechController(options?: {
     queueMode: null,
     queueIndex: 0,
     queueTotal: 0,
-    rate: 1,
+    rate: safeInitialRate,
   };
 
   function emit(next: Partial<ArticleSpeechState>) {

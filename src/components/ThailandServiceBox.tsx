@@ -3,6 +3,8 @@ import {
   Building2,
   Calendar,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Copy,
   FileCheck2,
@@ -21,6 +23,7 @@ import {
 import { THAILAND_SERVICE_BOX } from '../data/editorialExtras';
 import { THAI_MARKET_DATA } from '../data/marketWeather';
 import type { LangCode } from '../data/types';
+import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
 import { ThaiZodiacHoroscopePanel } from './ThaiZodiacHoroscopePanel';
 import { WeatherSatellitePanel } from './WeatherSatellitePanel';
@@ -76,6 +79,8 @@ interface ThailandServiceBoxProps {
   forecastLabel?: string;
   onJumpToRubric?: (rubricId: string) => void;
   requestedTab?: { tab: ServiceDeskTab; nonce: number } | null;
+  isOpen?: boolean;
+  onToggleOpen?: () => void;
 }
 
 function VisaDeadlineCalculator({ activeLang }: { activeLang: LangCode }) {
@@ -807,39 +812,72 @@ export function ThailandServiceBox({
   forecastLabel = '',
   onJumpToRubric,
   requestedTab = null,
+  isOpen = false,
+  onToggleOpen,
 }: ThailandServiceBoxProps) {
   const data = THAILAND_SERVICE_BOX[activeLang];
   const tabLabels = SERVICE_DESK_TAB_LABELS[activeLang];
+  const collapseCopy = COLLAPSIBLE_WIDGET_LABELS[activeLang];
   const [activeTab, setActiveTab] = useState<ServiceDeskTab>('visa');
+  const [localOpen, setLocalOpen] = useState<boolean>(isOpen);
+
+  const effectiveOpen = onToggleOpen ? isOpen : localOpen;
+  const handleToggle = onToggleOpen ?? (() => setLocalOpen((prev) => !prev));
 
   useEffect(() => {
     if (requestedTab?.tab) {
       setActiveTab(requestedTab.tab);
+      if (!onToggleOpen) {
+        setLocalOpen(true);
+      }
     }
-  }, [requestedTab]);
+  }, [requestedTab, onToggleOpen]);
 
   return (
     <section
       id="servicebox"
       aria-labelledby="servicebox-heading"
       data-testid="thailand-service-box"
-      className="my-10 border-t-[3px] border-b border-[#161412] bg-[#EFECE3]/70 p-4 sm:p-6"
+      data-widget-open={effectiveOpen ? 'true' : 'false'}
+      className="my-8 border-t-[3px] border-b border-[#161412] bg-[#EFECE3]/70 p-4 sm:p-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#CBC4B6]">
-        <div>
+      <div
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          effectiveOpen ? 'pb-4 border-b border-[#CBC4B6]' : ''
+        }`}
+      >
+        <div className="min-w-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8B1E24] font-semibold">
             {data.kicker}
           </p>
           <h2 id="servicebox-heading" className="font-display text-xl sm:text-2xl font-bold text-[#161412] mt-0.5">
             {data.heading}
           </h2>
+          <p className="font-serif text-xs sm:text-sm text-[#524B42] mt-0.5">
+            {effectiveOpen ? data.subtitle : collapseCopy.serviceSummaryLabel}
+          </p>
         </div>
-        <p className="font-serif text-xs sm:text-sm text-[#524B42] max-w-md sm:text-right">
-          {data.subtitle}
-        </p>
+
+        <button
+          type="button"
+          onClick={handleToggle}
+          aria-expanded={effectiveOpen}
+          aria-controls="servicebox-body"
+          data-testid="servicebox-toggle"
+          className="no-print inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1.5 border border-[#161412] bg-[#F8F5EE] hover:bg-[#161412] text-[#161412] hover:text-[#F8F5EE] font-sans text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0"
+        >
+          <span>{effectiveOpen ? collapseCopy.collapseLabel : collapseCopy.expandLabel}</span>
+          {effectiveOpen ? (
+            <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 md:divide-x md:divide-[#CBC4B6]">
+      {effectiveOpen && (
+        <div id="servicebox-body" data-testid="servicebox-body">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 md:divide-x md:divide-[#CBC4B6]">
         {/* Column 1: Holidays */}
         <div className="md:pr-5">
           <h3 className="flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#161412] mb-3">
@@ -948,8 +986,10 @@ export function ThailandServiceBox({
             <WeatherSatellitePanel lang={activeLang} onJumpToRubric={onJumpToRubric} />
           </div>
         )}
-        {activeTab === 'horoscope' && <ThaiZodiacHoroscopePanel activeLang={activeLang} />}
-      </div>
+            {activeTab === 'horoscope' && <ThaiZodiacHoroscopePanel activeLang={activeLang} />}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

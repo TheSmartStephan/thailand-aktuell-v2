@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeftRight } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronUp, LineChart } from 'lucide-react';
 import { getLocalizedMarketLabel, THAI_MARKET_DATA, type MarketRow } from '../data/marketWeather';
 import type { EditionUI, LangCode } from '../data/types';
+import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import {
   CONVERTER_UI_LABELS,
   convertBahtAmount,
@@ -23,6 +24,8 @@ import { MarketSevenDayCharts } from './MarketSevenDayCharts';
 interface MarketsWidgetProps {
   ui: EditionUI;
   activeLang: LangCode;
+  chartsOpen?: boolean;
+  onToggleCharts?: () => void;
 }
 
 function DirectionBadge({ row }: { row: MarketRow }) {
@@ -264,7 +267,20 @@ function ArchiveMarketTrends({ activeLang }: { activeLang: LangCode }) {
   );
 }
 
-export function MarketsWidget({ ui, activeLang }: MarketsWidgetProps) {
+export function MarketsWidget({
+  ui,
+  activeLang,
+  chartsOpen = false,
+  onToggleCharts,
+}: MarketsWidgetProps) {
+  const [localChartsOpen, setLocalChartsOpen] = useState(chartsOpen);
+  const isChartsOpen = onToggleCharts ? chartsOpen : localChartsOpen;
+  const handleToggleCharts = onToggleCharts ?? (() => setLocalChartsOpen((prev) => !prev));
+  const collapseCopy = COLLAPSIBLE_WIDGET_LABELS[activeLang];
+  const setIndexRow = THAI_MARKET_DATA.stocks[0];
+  const eurRow = THAI_MARKET_DATA.fx[0];
+  const usdRow = THAI_MARKET_DATA.fx[1];
+
   return (
     <aside
       aria-label={ui.marketsHeading}
@@ -302,8 +318,50 @@ export function MarketsWidget({ ui, activeLang }: MarketsWidgetProps) {
         </div>
       </div>
 
-      <MarketSevenDayCharts activeLang={activeLang} />
-      <ArchiveMarketTrends activeLang={activeLang} />
+      {/* Collapsible 7-Day Historical & Archival Charts Drawer */}
+      <div
+        data-testid="markets-charts-collapsible"
+        data-widget-open={isChartsOpen ? 'true' : 'false'}
+        className="mt-5 pt-3.5 border-t border-[#CBC4B6]"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.11em] text-[#8B1E24]">
+              <LineChart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{collapseCopy.marketsChartsSummaryLabel}</span>
+            </span>
+            {!isChartsOpen && setIndexRow && eurRow && usdRow && (
+              <span className="font-mono text-[11px] text-[#524B42] tabular-nums">
+                · {setIndexRow.symbol} {setIndexRow.value} · {eurRow.symbol} {eurRow.value} ·{' '}
+                {usdRow.symbol} {usdRow.value}
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleToggleCharts}
+            aria-expanded={isChartsOpen}
+            aria-controls="markets-charts-body"
+            data-testid="markets-charts-toggle"
+            className="no-print inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#CBC4B6] bg-[#F8F5EE] hover:border-[#161412] text-[#161412] font-sans text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0"
+          >
+            <span>{isChartsOpen ? collapseCopy.collapseLabel : collapseCopy.expandLabel}</span>
+            {isChartsOpen ? (
+              <ChevronUp className="w-3.5 h-3.5 text-[#524B42]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 text-[#8B1E24]" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {isChartsOpen && (
+          <div id="markets-charts-body" data-testid="markets-charts-body">
+            <MarketSevenDayCharts activeLang={activeLang} />
+            <ArchiveMarketTrends activeLang={activeLang} />
+          </div>
+        )}
+      </div>
     </aside>
   );
 }

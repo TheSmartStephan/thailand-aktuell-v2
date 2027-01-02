@@ -24,6 +24,7 @@ import { EditionSearchBar, type BookmarkedArticleItem } from './components/Editi
 import { FloatingQuickNav } from './components/FloatingQuickNav';
 import { FrontPageDigestStrip } from './components/FrontPageDigestStrip';
 import { FrontPageWeatherStrip } from './components/WeatherWidgets';
+import { AirQualityUvStrip } from './components/AirQualityUvStrip';
 import { MarketsWidget } from './components/MarketsWidget';
 import { EditorialCartoon } from './components/EditorialCartoon';
 import { RubricSection } from './components/RubricSection';
@@ -57,6 +58,15 @@ import {
   saveBookmarksForIssue,
   toggleBookmarkId,
 } from './utils/bookmarks';
+import {
+  COLLAPSIBLE_WIDGET_STORAGE_KEY,
+  loadCollapsibleWidgetState,
+  saveCollapsibleWidgetState,
+  setCollapsibleWidgetOpen,
+  toggleCollapsibleWidget,
+  type CollapsibleWidgetId,
+  type CollapsibleWidgetState,
+} from './utils/collapsibleWidgets';
 import {
   READ_ARTICLES_STORAGE_KEY,
   buildFocusArticleSequence,
@@ -94,6 +104,8 @@ import {
   buildAudioQueueForMode,
   buildDailyBriefingItems,
   getSpeechTextForQueueMode,
+  loadSavedPlaybackRate,
+  savePlaybackRate,
   type BriefingPlaybackRate,
   type BriefingQueueMode,
 } from './utils/audioBriefing';
@@ -158,6 +170,9 @@ export default function App() {
   const [briefingDrawerOpen, setBriefingDrawerOpen] = useState<boolean>(false);
   const [briefingMode, setBriefingMode] = useState<BriefingQueueMode>('briefing');
   const [readingPrefs, setReadingPrefs] = useState<ReadingPreferences>(() => loadReadingPrefs());
+  const [widgetState, setWidgetState] = useState<CollapsibleWidgetState>(() =>
+    loadCollapsibleWidgetState()
+  );
   const speechControllerRef = useRef<ArticleSpeechController | null>(null);
   const [speechState, setSpeechState] = useState<ArticleSpeechState>(() => ({
     activeArticleId: null,
@@ -172,11 +187,13 @@ export default function App() {
     queueMode: null,
     queueIndex: 0,
     queueTotal: 0,
-    rate: 1,
+    rate: loadSavedPlaybackRate(),
   }));
 
   useEffect(() => {
-    const controller = createArticleSpeechController();
+    const controller = createArticleSpeechController({
+      initialRate: loadSavedPlaybackRate(),
+    });
     speechControllerRef.current = controller;
     const unsubscribe = controller.subscribe(setSpeechState);
     return () => {
@@ -217,7 +234,8 @@ export default function App() {
   }
 
   function handleChangeSpeechRate(rate: BriefingPlaybackRate) {
-    speechControllerRef.current?.setRate(rate);
+    const normalized = savePlaybackRate(rate);
+    speechControllerRef.current?.setRate(normalized);
   }
 
   useEffect(() => {
@@ -233,6 +251,53 @@ export default function App() {
   function handleChangeTheme(theme: ReadingTheme) {
     setReadingPrefs((prev) => saveReadingPrefs({ ...prev, theme }));
   }
+
+  function resolveWidgetForAnchor(rawAnchor: string): CollapsibleWidgetId | null {
+    const clean = rawAnchor.replace(/^#/, '');
+    if (clean === 'servicebox') return 'servicebox';
+    if (clean === 'tages-quiz') return 'daily-quiz';
+    if (clean === 'archiv') return 'archive';
+    if (clean === 'air-quality-uv') return 'air-uv';
+    if (clean === 'markets-charts') return 'markets-charts';
+    return null;
+  }
+
+  function handleToggleWidget(id: CollapsibleWidgetId) {
+    setWidgetState((prev) => saveCollapsibleWidgetState(toggleCollapsibleWidget(prev, id)));
+  }
+
+  function handleEnsureWidgetOpen(id: CollapsibleWidgetId) {
+    setWidgetState((prev) =>
+      prev[id] ? prev : saveCollapsibleWidgetState(setCollapsibleWidgetOpen(prev, id, true))
+    );
+  }
+
+  useEffect(() => {
+    const openFromHash = (hash: string) => {
+      const targetWidget = resolveWidgetForAnchor(hash);
+      if (targetWidget) {
+        setWidgetState((prev) =>
+          prev[targetWidget]
+            ? prev
+            : saveCollapsibleWidgetState(setCollapsibleWidgetOpen(prev, targetWidget, true))
+        );
+      }
+    };
+    openFromHash(window.location.hash);
+    const onHashChange = () => openFromHash(window.location.hash);
+    const onAnchorClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      const href = anchor?.getAttribute('href');
+      if (href) openFromHash(href);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    document.addEventListener('click', onAnchorClick);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      document.removeEventListener('click', onAnchorClick);
+    };
+  }, []);
 
   function handleToggleBookmark(articleId: string) {
     setBookmarkedIds((prev) => saveBookmarksForIssue(CURRENT_ISSUE_SLUG, toggleBookmarkId(prev, articleId)));
@@ -332,6 +397,10 @@ export default function App() {
 
   function handleJumpFromMap(anchorId: string) {
     const cleanId = anchorId.replace(/^#/, '');
+    const widgetId = resolveWidgetForAnchor(cleanId);
+    if (widgetId) {
+      handleEnsureWidgetOpen(widgetId);
+    }
     if (editionSearchQuery.trim() || bookmarksOnly) {
       setEditionSearchQuery('');
       setBookmarksOnly(false);
@@ -636,6 +705,9 @@ export default function App() {
       if (e.key === BREAKING_TICKER_STORAGE_KEY || e.key === null) {
         setBreakingTicker(loadBreakingTickerFromStorage());
       }
+      if (e.key === COLLAPSIBLE_WIDGET_STORAGE_KEY || e.key === null) {
+        setWidgetState(loadCollapsibleWidgetState());
+      }
     }
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
@@ -782,6 +854,7 @@ export default function App() {
   }
 
   function handleOpenWeatherStudio() {
+    handleEnsureWidgetOpen('servicebox');
     setServiceTabRequest({ tab: 'weather', nonce: Date.now() });
     window.setTimeout(() => {
       const el = document.getElementById('servicebox');
@@ -942,6 +1015,14 @@ export default function App() {
               cities={edition.frontWeatherCities}
               lang={activeLang}
               onOpenWeatherStudio={handleOpenWeatherStudio}
+              isOpen={widgetState['front-weather']}
+              onToggleOpen={() => handleToggleWidget('front-weather')}
+            />
+            <AirQualityUvStrip
+              activeLang={activeLang}
+              isOpen={widgetState['air-uv']}
+              onToggleOpen={() => handleToggleWidget('air-uv')}
+              onJumpToRubric={handleJumpFromMap}
             />
           </>
         )}
@@ -1006,7 +1087,16 @@ export default function App() {
                     onRemovePhoto={handleRemovePhoto}
                     onSaveVideo={handleSaveVideo}
                     onUploadLocalVideo={handleUploadLocalVideo}
-                    marketsBanner={idx === 0 ? <MarketsWidget ui={ui} activeLang={activeLang} /> : undefined}
+                    marketsBanner={
+                      idx === 0 ? (
+                        <MarketsWidget
+                          ui={ui}
+                          activeLang={activeLang}
+                          chartsOpen={widgetState['markets-charts']}
+                          onToggleCharts={() => handleToggleWidget('markets-charts')}
+                        />
+                      ) : undefined
+                    }
                     cartoonFeature={idx === 0 ? <EditorialCartoon ui={ui} /> : undefined}
                   />
                   {idx === 3 && !editionSearchQuery.trim() && !bookmarksOnly && !myThailandActive && (
@@ -1031,6 +1121,8 @@ export default function App() {
           forecastLabel={ui.forecastLabel}
           onJumpToRubric={handleJumpFromMap}
           requestedTab={serviceTabRequest}
+          isOpen={widgetState.servicebox}
+          onToggleOpen={() => handleToggleWidget('servicebox')}
         />
 
         {/* Interactive Daily Edition Quiz */}
@@ -1038,6 +1130,8 @@ export default function App() {
           activeLang={activeLang}
           edition={edition}
           onJumpToAnchor={handleJumpFromMap}
+          isOpen={widgetState['daily-quiz']}
+          onToggleOpen={() => handleToggleWidget('daily-quiz')}
         />
 
         {/* Privacy-Friendly RSS & Editorial Subscription Box */}
@@ -1053,7 +1147,12 @@ export default function App() {
         />
 
         {/* Published Issues Archive across all 7 language editions */}
-        <PublishedIssuesArchive activeLang={activeLang} issues={archivedIssues} />
+        <PublishedIssuesArchive
+          activeLang={activeLang}
+          issues={archivedIssues}
+          isOpen={widgetState.archive}
+          onToggleOpen={() => handleToggleWidget('archive')}
+        />
 
         {/* GDPR / TDDDG Mandatory Privacy & Cookie Disclosures */}
         <PrivacySection

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Calendar, Filter, RotateCcw, Search } from 'lucide-react';
+import { Calendar, ChevronDown, ChevronUp, Filter, RotateCcw, Search } from 'lucide-react';
 import {
   ARCHIVE_LABELS,
   ARCHIVE_RUBRIC_IDS,
@@ -14,20 +14,33 @@ import {
 } from '../data/archiveCatalog';
 import { CURRENT_ISSUE_NUMBER, CURRENT_ISSUE_SLUG } from '../data/sharedMedia';
 import { LANGUAGES, type LangCode, type RubricId } from '../data/types';
+import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import { FlagIcon } from './FlagIcon';
 
 interface PublishedIssuesArchiveProps {
   activeLang: LangCode;
   issues: PublishedIssueEntry[];
+  isOpen?: boolean;
+  onToggleOpen?: () => void;
 }
 
-export function PublishedIssuesArchive({ activeLang, issues }: PublishedIssuesArchiveProps) {
+export function PublishedIssuesArchive({
+  activeLang,
+  issues,
+  isOpen = false,
+  onToggleOpen,
+}: PublishedIssuesArchiveProps) {
   const [query, setQuery] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedRubric, setSelectedRubric] = useState<RubricId | ''>('');
+  const [localOpen, setLocalOpen] = useState(isOpen);
+
+  const effectiveOpen = onToggleOpen ? isOpen : localOpen;
+  const handleToggle = onToggleOpen ?? (() => setLocalOpen((prev) => !prev));
 
   const labels = ARCHIVE_LABELS[activeLang];
   const rubricLabels = ARCHIVE_RUBRIC_LABELS[activeLang];
+  const collapseCopy = COLLAPSIBLE_WIDGET_LABELS[activeLang];
 
   const availableDates = useMemo(() => {
     return Array.from(new Set(issues.map((issue) => getIssueIsoDate(issue)).filter(Boolean))).sort((a, b) =>
@@ -57,18 +70,23 @@ export function PublishedIssuesArchive({ activeLang, issues }: PublishedIssuesAr
     <section
       id="archiv"
       aria-labelledby="archiv-heading"
-      className="mt-12 pt-6 border-t-[3px] border-[#161412] break-inside-avoid"
+      data-widget-open={effectiveOpen ? 'true' : 'false'}
+      className="mt-10 pt-5 border-t-[3px] border-[#161412] break-inside-avoid"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 mb-4 border-b border-[#161412]">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 ${
+          effectiveOpen ? 'pb-3 mb-4 border-b border-[#161412]' : 'pb-4 border-b border-[#CBC4B6]'
+        }`}
+      >
         <div>
-          <h2 id="archiv-heading" className="font-display text-2xl sm:text-[28px] font-bold text-[#161412] leading-tight">
+          <h2 id="archiv-heading" className="font-display text-2xl sm:text-[26px] font-bold text-[#161412] leading-tight">
             {labels.heading}
           </h2>
           <p className="font-serif italic text-xs sm:text-[13px] text-[#524B42] mt-1">
-            {labels.subheading}
+            {effectiveOpen ? labels.subheading : collapseCopy.archiveSummaryLabel(issues.length)}
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <span
             data-testid="archive-filtered-count"
             className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#524B42]"
@@ -81,15 +99,32 @@ export function PublishedIssuesArchive({ activeLang, issues }: PublishedIssuesAr
           >
             {labels.allArchiveLink} →
           </a>
+          <button
+            type="button"
+            onClick={handleToggle}
+            aria-expanded={effectiveOpen}
+            aria-controls="archiv-body"
+            data-testid="archive-toggle"
+            className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#161412] bg-[#F8F5EE] hover:bg-[#161412] text-[#161412] hover:text-[#F8F5EE] font-sans text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+          >
+            <span>{effectiveOpen ? collapseCopy.collapseLabel : collapseCopy.expandLabel}</span>
+            {effectiveOpen ? (
+              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Editorial Search & Date/Rubric Filter Bar */}
-      <div
-        role="search"
-        aria-label={labels.searchLabel}
-        className="no-print mb-4 p-3.5 sm:p-4 bg-[#EFECE3] border border-[#CBC4B6] border-t-2 border-t-[#161412]"
-      >
+      {effectiveOpen && (
+        <div id="archiv-body" data-testid="archive-body">
+          {/* Editorial Search & Date/Rubric Filter Bar */}
+          <div
+            role="search"
+            aria-label={labels.searchLabel}
+            className="no-print mb-4 p-3.5 sm:p-4 bg-[#EFECE3] border border-[#CBC4B6] border-t-2 border-t-[#161412]"
+          >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_auto] gap-3 items-end">
           <div>
             <label
@@ -306,6 +341,8 @@ export function PublishedIssuesArchive({ activeLang, issues }: PublishedIssuesAr
               </article>
             );
           })}
+        </div>
+      )}
         </div>
       )}
     </section>

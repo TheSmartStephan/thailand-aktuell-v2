@@ -102,6 +102,9 @@ html[data-reading-theme="sepia"] [class~="bg-[#D6D0C4]"],
 html[data-reading-theme="sepia"] [class~="bg-[#CBC4B6]"] {
   background-color: #cbb89a !important;
 }
+html[data-reading-theme="sepia"] [class~="bg-[#E5DFD2]"] {
+  background-color: #d7cab4 !important;
+}
 html[data-reading-theme="sepia"] [class~="text-[#161412]"],
 html[data-reading-theme="sepia"] [class~="text-[#1E1B18]"],
 html[data-reading-theme="sepia"] [class~="text-[#26221E]"] {
@@ -185,6 +188,9 @@ html[data-reading-theme="dark"] [class~="bg-[#D6D0C4]"],
 html[data-reading-theme="dark"] [class~="bg-[#CBC4B6]"] {
   background-color: #36322c !important;
 }
+html[data-reading-theme="dark"] [class~="bg-[#E5DFD2]"] {
+  background-color: #332f29 !important;
+}
 html[data-reading-theme="dark"] [class~="bg-[#161412]"],
 html[data-reading-theme="dark"] [class~="bg-[#161412]/90"],
 html[data-reading-theme="dark"] [class~="bg-[#161412]/95"] {
@@ -242,6 +248,24 @@ html[data-reading-theme="dark"] [class~="bg-[#185A37]/10"] {
 }
 html[data-reading-theme="dark"] [class~="text-[#A15E14]"] {
   color: #eab05c !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#A15E14]"] {
+  background-color: #c8872c !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#B84A1B]"] {
+  color: #f08e59 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#B84A1B]"] {
+  background-color: #d96c36 !important;
+}
+html[data-reading-theme="dark"] [class~="text-[#6A1B4D]"] {
+  color: #db89bd !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#6A1B4D]"] {
+  background-color: #a54a84 !important;
+}
+html[data-reading-theme="dark"] [class~="bg-[#185A37]"] {
+  background-color: #389666 !important;
 }
 html[data-reading-theme="dark"] [class~="text-[#294D6E]"] {
   color: #7eb5e6 !important;
@@ -498,6 +522,147 @@ html[data-reading-theme="dark"] .ta-ticker-badge {
   color: #f8f5ee !important;
 }
 
+/* ==========================================================================
+   AUDIO BRIEFING VISUAL WAVEFORM ANIMATION (Paper / Sepia / Dark themes)
+   Compositor-only transform: scaleY() synced to active playback speed.
+   ========================================================================== */
+@keyframes ta-wave-pulse {
+  0%,
+  100% {
+    transform: scaleY(var(--ta-wave-min, 0.2));
+  }
+  45% {
+    transform: scaleY(var(--ta-wave-max, 0.92));
+  }
+  72% {
+    transform: scaleY(var(--ta-wave-mid, 0.54));
+  }
+}
+
+.ta-waveform {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 30px;
+}
+
+.ta-waveform::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background-color: rgba(203, 196, 182, 0.6);
+  pointer-events: none;
+}
+
+.ta-waveform-bar {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 3.5px;
+  width: 3.5px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: #b7afa0;
+  transform-origin: center center;
+  transform: scaleY(var(--ta-wave-base, 0.35));
+  transition: background-color 180ms ease, opacity 180ms ease;
+  will-change: transform;
+}
+
+.ta-waveform-bar.is-elapsed {
+  background-color: #8b1e24;
+}
+
+.ta-waveform[data-wave-state="playing"] .ta-waveform-bar {
+  animation-name: ta-wave-pulse;
+  animation-duration: var(--ta-wave-dur, 680ms);
+  animation-delay: var(--ta-wave-delay, 0ms);
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
+.ta-waveform[data-wave-state="paused"] .ta-waveform-bar {
+  animation-name: ta-wave-pulse;
+  animation-duration: var(--ta-wave-dur, 680ms);
+  animation-delay: var(--ta-wave-delay, 0ms);
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+  opacity: 0.78;
+}
+
+.ta-waveform-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ta-waveform-mini-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: #d8b48a;
+  transform-origin: center center;
+  transform: scaleY(var(--ta-wave-base, 0.4));
+  will-change: transform;
+}
+
+.ta-waveform-mini[data-wave-state="playing"] .ta-waveform-mini-bar {
+  animation: ta-wave-pulse var(--ta-wave-dur, 640ms) cubic-bezier(0.37, 0, 0.63, 1) var(--ta-wave-delay, 0ms) infinite;
+}
+
+.ta-waveform-mini[data-wave-state="paused"] .ta-waveform-mini-bar {
+  opacity: 0.55;
+}
+
+.ta-waveform-card-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.ta-waveform-card-eq-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 0.5px;
+  background-color: currentColor;
+  transform-origin: bottom center;
+  transform: scaleY(var(--ta-wave-base, 0.45));
+}
+
+.ta-waveform-card-eq[data-wave-state="playing"] .ta-waveform-card-eq-bar {
+  animation: ta-wave-pulse var(--ta-wave-dur, 620ms) cubic-bezier(0.37, 0, 0.63, 1) var(--ta-wave-delay, 0ms) infinite;
+}
+
+html[data-reading-theme="sepia"] .ta-waveform::before {
+  background-color: rgba(186, 165, 134, 0.65);
+}
+html[data-reading-theme="sepia"] .ta-waveform-bar {
+  background-color: #ad9777;
+}
+html[data-reading-theme="sepia"] .ta-waveform-bar.is-elapsed {
+  background-color: #8b1e24;
+}
+
+html[data-reading-theme="dark"] .ta-waveform::before {
+  background-color: rgba(90, 83, 73, 0.55);
+}
+html[data-reading-theme="dark"] .ta-waveform-bar {
+  background-color: #4f4940;
+}
+html[data-reading-theme="dark"] .ta-waveform-bar.is-elapsed {
+  background-color: #e67871;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -510,6 +675,11 @@ html[data-reading-theme="dark"] .ta-ticker-badge {
   }
   .ta-ticker-group[data-ticker-clone="true"] {
     display: none !important;
+  }
+  .ta-waveform-bar,
+  .ta-waveform-mini-bar,
+  .ta-waveform-card-eq-bar {
+    animation: none !important;
   }
   *,
   *::before,

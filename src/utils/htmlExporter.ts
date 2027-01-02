@@ -83,9 +83,14 @@ import {
 import {
   BRIEFING_PLAYBACK_RATES,
   BRIEFING_UI_LABELS,
+  MINI_WAVEFORM_BAR_COUNT,
+  SPEECH_RATE_STORAGE_KEY,
+  WAVEFORM_BAR_COUNT,
   buildAllEditionAudioItems,
   buildDailyBriefingItems,
+  buildWaveformBars,
   estimateQueueMinutes,
+  formatPlaybackRate,
 } from './audioBriefing';
 import { SPEECH_LANG_TAGS, SPEECH_UI_LABELS } from './speechReader';
 import {
@@ -112,6 +117,22 @@ import {
   buildWeatherSatelliteRuntimeScript,
   buildWeatherSatelliteStyles,
 } from './staticWeatherSatellite';
+import {
+  AIR_QUALITY_UI_LABELS,
+  DEFAULT_AIR_QUALITY_READINGS,
+  buildAirQualityAdvisory,
+  buildOpenMeteoAirQualityUrl,
+  classifyPm25Tier,
+  classifyUvTier,
+  computePm25MeterPct,
+  computeUvMeterPct,
+  summarizeAirQualityNational,
+} from './airQualityUv';
+import {
+  COLLAPSIBLE_WIDGET_LABELS,
+  COLLAPSIBLE_WIDGET_STORAGE_KEY,
+  DEFAULT_COLLAPSIBLE_STATE,
+} from './collapsibleWidgets';
 import {
   getDefaultBreakingTickerConfig,
   sanitizeBreakingTickerConfig,
@@ -672,6 +693,98 @@ export function buildStandaloneEditionHtml(
         </div>
       </section>`;
 
+  const collapseLabels = COLLAPSIBLE_WIDGET_LABELS[edition.lang];
+  const airLabels = AIR_QUALITY_UI_LABELS[edition.lang];
+  const airSummary = summarizeAirQualityNational(DEFAULT_AIR_QUALITY_READINGS);
+  const airAdvisory = buildAirQualityAdvisory(airSummary, edition.lang);
+  const airOpenMeteoUrl = buildOpenMeteoAirQualityUrl(DEFAULT_AIR_QUALITY_READINGS);
+  const airRegionCardsHtml = DEFAULT_AIR_QUALITY_READINGS.map((r) => {
+    const pmTier = classifyPm25Tier(r.pm25);
+    const uvTier = classifyUvTier(r.uvIndex);
+    const pmPct = computePm25MeterPct(r.pm25);
+    const uvPct = computeUvMeterPct(r.uvIndex);
+    const regionLabel = airLabels.regionNames[r.id];
+    const titleHtml = r.rubricId
+      ? `<a href="#${r.rubricId}" class="air-region-link">${escapeHtml(regionLabel)}</a>`
+      : `<span class="air-region-name">${escapeHtml(regionLabel)}</span>`;
+    return `
+          <div class="air-region-card" data-air-region="${r.id}" data-testid="air-quality-region-${r.id}">
+            <div class="air-region-top">
+              ${titleHtml}
+              <span class="air-aqi-pill air-pm-${pmTier}" data-air-aqi-badge="${r.id}">${escapeHtml(airLabels.aqiLabel)} ${r.usAqi}</span>
+            </div>
+            <div class="air-metric">
+              <div class="air-metric-row">
+                <span class="air-metric-label">${escapeHtml(airLabels.pm25Label)}</span>
+                <span class="air-metric-val air-pm-text-${pmTier}" data-air-pm-val="${r.id}">${r.pm25} ${escapeHtml(airLabels.pm25Unit)}</span>
+              </div>
+              <div class="air-bar-track"><div class="air-bar-fill air-pm-bg-${pmTier}" data-air-pm-bar="${r.id}" style="width:${pmPct}%"></div></div>
+              <div class="air-tier-label air-pm-text-${pmTier}" data-air-pm-tier="${r.id}">${escapeHtml(airLabels.pm25Tiers[pmTier])}</div>
+            </div>
+            <div class="air-metric">
+              <div class="air-metric-row">
+                <span class="air-metric-label">${escapeHtml(airLabels.uvLabel)}</span>
+                <span class="air-metric-val air-uv-text-${uvTier}" data-air-uv-val="${r.id}">${r.uvIndex}</span>
+              </div>
+              <div class="air-bar-track"><div class="air-bar-fill air-uv-bg-${uvTier}" data-air-uv-bar="${r.id}" style="width:${uvPct}%"></div></div>
+              <div class="air-tier-label air-uv-text-${uvTier}" data-air-uv-tier="${r.id}">${escapeHtml(airLabels.uvTiers[uvTier])}</div>
+            </div>
+          </div>`;
+  }).join('');
+
+  const hotspotPmTier = classifyPm25Tier(airSummary.hotspotRegion.pm25);
+  const peakUvTier = classifyUvTier(airSummary.peakUvRegion.uvIndex);
+  const airQualityStripHtml = `
+    <section id="air-quality-uv" class="air-uv-strip is-collapsed" data-collapsible-widget="air-uv" data-air-quality-uv="true" data-testid="air-quality-uv-strip" aria-label="${escapeHtml(airLabels.heading)}">
+      <div class="air-uv-head" data-testid="air-quality-summary-bar">
+        <div class="air-uv-head-left">
+          <span class="air-uv-kicker">${escapeHtml(airLabels.kicker)}</span>
+          <span class="air-uv-summary-line" data-air-summary="true">
+            <span>${escapeHtml(airLabels.hotspotLabel)}: <strong class="air-pm-text-${hotspotPmTier}" data-air-hotspot="true">${escapeHtml(airLabels.regionNames[airSummary.hotspotRegion.id])} ${airSummary.hotspotRegion.pm25} ${escapeHtml(airLabels.pm25Unit)} (${airLabels.aqiLabel} ${airSummary.hotspotRegion.usAqi})</strong></span>
+            <span class="air-uv-sep" aria-hidden="true">·</span>
+            <span>${escapeHtml(airLabels.cleanestLabel)}: <strong class="air-pm-text-good" data-air-cleanest="true">${escapeHtml(airLabels.regionNames[airSummary.cleanestRegion.id])} ${airSummary.cleanestRegion.pm25}</strong></span>
+            <span class="air-uv-sep" aria-hidden="true">·</span>
+            <span>${escapeHtml(airLabels.peakUvLabel)}: <strong class="air-uv-text-${peakUvTier}" data-air-peak-uv="true">${escapeHtml(airLabels.regionNames[airSummary.peakUvRegion.id])} UV ${airSummary.peakUvRegion.uvIndex}</strong></span>
+          </span>
+        </div>
+        <div class="air-uv-head-right no-print">
+          <span class="air-source-badge" data-air-source-badge="true" data-testid="air-quality-source-badge">${escapeHtml(airLabels.sourceEditorialBadge)}</span>
+          <button type="button" class="ta-collapse-btn" data-collapsible-toggle="air-uv" data-testid="air-quality-uv-toggle" aria-expanded="false" aria-controls="air-uv-collapsible-body"><span data-collapsible-label="air-uv">${escapeHtml(airLabels.expandAllLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
+        </div>
+      </div>
+      <div id="air-uv-collapsible-body" class="air-uv-body" data-collapsible-body="air-uv" data-testid="air-quality-uv-body" hidden>
+        <div class="air-uv-toolbar">
+          <div>
+            <h3 class="air-uv-title">${escapeHtml(airLabels.heading)}</h3>
+            <p class="air-uv-sub">${escapeHtml(airLabels.subtitle)}</p>
+          </div>
+          <div class="air-uv-toolbar-actions no-print">
+            <span class="air-uv-elevated meta-mono" data-air-elevated="true">${escapeHtml(airLabels.elevatedSummaryLabel(airSummary.elevatedCount, airSummary.totalRegions))}</span>
+            <button type="button" class="air-refresh-btn" data-air-refresh="true" data-testid="air-quality-refresh-btn">${escapeHtml(airLabels.refreshButtonLabel)}</button>
+          </div>
+        </div>
+        <p class="air-error-msg no-print" data-air-error="true" hidden>${escapeHtml(airLabels.refreshErrorLabel)}</p>
+        <div class="air-uv-grid">${airRegionCardsHtml}</div>
+        <p class="air-advisory"><strong>${escapeHtml(airLabels.advisoryPrefix)}:</strong> <span data-air-advisory="true">${escapeHtml(airAdvisory)}</span></p>
+      </div>
+    </section>`;
+
+  const frontWeatherCollapsedSummary = edition.frontWeatherCities
+    .slice(0, 3)
+    .map((c) => `${c.city} ${c.highC}°/${c.lowC}°C`)
+    .join(' · ');
+
+  const setStockRow = THAI_MARKET_DATA.stocks[0];
+  const eurFxRow = THAI_MARKET_DATA.fx.find((r) => r.symbol.includes('EUR'));
+  const usdFxRow = THAI_MARKET_DATA.fx.find((r) => r.symbol.includes('USD'));
+  const marketsChartsInlineSummary = [
+    setStockRow ? `${setStockRow.symbol} ${setStockRow.value}` : '',
+    eurFxRow ? `${eurFxRow.symbol} ${eurFxRow.value}` : '',
+    usdFxRow ? `${usdFxRow.symbol} ${usdFxRow.value}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   const marketsHtml = `
     <aside class="markets-banner" aria-label="${escapeHtml(ui.marketsHeading)}">
       <div class="markets-head">
@@ -723,8 +836,19 @@ export function buildStandaloneEditionHtml(
           <p class="markets-note">${escapeHtml(ui.marketsSubheading)}</p>
         </div>
       </div>
-      ${sevenDayChartsHtml}
-      ${marketTrendsHtml}
+      <div class="markets-charts-wrap is-collapsed" id="markets-charts" data-collapsible-widget="markets-charts" data-testid="markets-charts-collapsible">
+        <div class="markets-charts-head">
+          <div class="markets-charts-head-left">
+            <span class="markets-charts-kicker">${escapeHtml(collapseLabels.marketsChartsSummaryLabel)}</span>
+            <span class="markets-charts-inline meta-mono" data-collapsible-collapsed-summary="markets-charts">${escapeHtml(marketsChartsInlineSummary)}</span>
+          </div>
+          <button type="button" class="ta-collapse-btn no-print" data-collapsible-toggle="markets-charts" data-testid="markets-charts-toggle" aria-expanded="false" aria-controls="markets-charts-body"><span data-collapsible-label="markets-charts">${escapeHtml(collapseLabels.expandLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div id="markets-charts-body" data-collapsible-body="markets-charts" data-testid="markets-charts-body" hidden>
+          ${sevenDayChartsHtml}
+          ${marketTrendsHtml}
+        </div>
+      </div>
     </aside>`;
 
   const cartoonHtml = `
@@ -1043,7 +1167,7 @@ export function buildStandaloneEditionHtml(
     .join('\n');
 
   const archiveSectionHtml = `
-    <section id="archiv" class="archive-section" aria-labelledby="archiv-heading">
+    <section id="archiv" class="archive-section is-collapsed" data-collapsible-widget="archive" aria-labelledby="archiv-heading">
       <div class="archive-head">
         <div>
           <h2 id="archiv-heading">${escapeHtml(archiveLabels.heading)}</h2>
@@ -1054,35 +1178,38 @@ export function buildStandaloneEditionHtml(
           <a href="${resolveArchiveOverviewHref(archiveLinkContext, edition.lang)}" class="archive-all-link no-print">${escapeHtml(
     archiveLabels.allArchiveLink
   )} →</a>
+          <button type="button" class="ta-collapse-btn no-print" data-collapsible-toggle="archive" data-testid="archive-toggle" aria-expanded="false" aria-controls="archive-collapsible-body"><span data-collapsible-label="archive">${escapeHtml(collapseLabels.expandLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
         </div>
       </div>
-      <div class="archive-filter-bar no-print" role="search" aria-label="${escapeHtml(archiveLabels.searchLabel)}">
-        <div class="archive-filter-field">
-          <label for="static-archive-search">${escapeHtml(archiveLabels.searchLabel)}</label>
-          <input id="static-archive-search" type="search" data-archive-search="true" placeholder="${escapeHtml(archiveLabels.searchPlaceholder)}" />
+      <div id="archive-collapsible-body" data-collapsible-body="archive" data-testid="archive-body" hidden>
+        <div class="archive-filter-bar no-print" role="search" aria-label="${escapeHtml(archiveLabels.searchLabel)}">
+          <div class="archive-filter-field">
+            <label for="static-archive-search">${escapeHtml(archiveLabels.searchLabel)}</label>
+            <input id="static-archive-search" type="search" data-archive-search="true" placeholder="${escapeHtml(archiveLabels.searchPlaceholder)}" />
+          </div>
+          <div class="archive-filter-field">
+            <label for="static-archive-date">${escapeHtml(archiveLabels.dateFilterLabel)}</label>
+            <select id="static-archive-date" data-archive-date-filter="true">
+              <option value="">${escapeHtml(archiveLabels.allDatesOption)}</option>
+              ${archiveDateOptionsHtml}
+            </select>
+          </div>
+          <div class="archive-filter-field">
+            <label for="static-archive-rubric">${escapeHtml(archiveLabels.rubricFilterLabel)}</label>
+            <select id="static-archive-rubric" data-archive-rubric-filter="true">
+              <option value="">${escapeHtml(archiveLabels.allRubricsOption)}</option>
+              ${archiveRubricOptionsHtml}
+            </select>
+          </div>
+          <button type="button" class="archive-filter-reset" data-archive-reset="true" style="display:none">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
         </div>
-        <div class="archive-filter-field">
-          <label for="static-archive-date">${escapeHtml(archiveLabels.dateFilterLabel)}</label>
-          <select id="static-archive-date" data-archive-date-filter="true">
-            <option value="">${escapeHtml(archiveLabels.allDatesOption)}</option>
-            ${archiveDateOptionsHtml}
-          </select>
-        </div>
-        <div class="archive-filter-field">
-          <label for="static-archive-rubric">${escapeHtml(archiveLabels.rubricFilterLabel)}</label>
-          <select id="static-archive-rubric" data-archive-rubric-filter="true">
-            <option value="">${escapeHtml(archiveLabels.allRubricsOption)}</option>
-            ${archiveRubricOptionsHtml}
-          </select>
-        </div>
-        <button type="button" class="archive-filter-reset" data-archive-reset="true" style="display:none">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
-      </div>
-      <div class="archive-list">
-        ${archiveRowsHtml}
-        <div class="archive-empty" data-archive-empty="true" style="display:none">
-          <h3>${escapeHtml(archiveLabels.noResultsHeading)}</h3>
-          <p>${escapeHtml(archiveLabels.noResultsBody)}</p>
-          <button type="button" class="archive-filter-reset" data-archive-reset="true">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
+        <div class="archive-list">
+          ${archiveRowsHtml}
+          <div class="archive-empty" data-archive-empty="true" style="display:none">
+            <h3>${escapeHtml(archiveLabels.noResultsHeading)}</h3>
+            <p>${escapeHtml(archiveLabels.noResultsBody)}</p>
+            <button type="button" class="archive-filter-reset" data-archive-reset="true">${escapeHtml(archiveLabels.resetFiltersLabel)}</button>
+          </div>
         </div>
       </div>
     </section>`;
@@ -1413,6 +1540,8 @@ export function buildStandaloneEditionHtml(
   const initialBriefingTrack = dailyBriefingItems[0];
 
   const serializedBriefingData = JSON.stringify({
+    storageKey: SPEECH_RATE_STORAGE_KEY,
+    presets: [...BRIEFING_PLAYBACK_RATES],
     labels: {
       toolbarButtonLabel: briefingLabels.toolbarButtonLabel,
       playQueueLabel: briefingLabels.playQueueLabel,
@@ -1422,6 +1551,12 @@ export function buildStandaloneEditionHtml(
       stopLabel: briefingLabels.stopLabel,
       prevTrackLabel: briefingLabels.prevTrackLabel,
       nextTrackLabel: briefingLabels.nextTrackLabel,
+      speedLabel: briefingLabels.speedLabel,
+      decreaseSpeedLabel: briefingLabels.decreaseSpeedLabel,
+      increaseSpeedLabel: briefingLabels.increaseSpeedLabel,
+      cycleSpeedLabel: briefingLabels.cycleSpeedLabel,
+      speedResetLabel: briefingLabels.speedResetLabel,
+      waveformAriaLabel: briefingLabels.waveformAriaLabel,
       readyStatusLabel: briefingLabels.readyStatusLabel,
       playingStatusLabel: briefingLabels.playingStatusLabel,
       pausedStatusLabel: briefingLabels.pausedStatusLabel,
@@ -1489,8 +1624,27 @@ export function buildStandaloneEditionHtml(
     (r) =>
       `<button type="button" class="briefing-rate-btn${r === 1 ? ' is-active' : ''}" data-briefing-rate="${r}" aria-pressed="${
         r === 1 ? 'true' : 'false'
-      }">${r}×</button>`
+      }">${formatPlaybackRate(r)}</button>`
   ).join('');
+
+  const initialWaveBars = buildWaveformBars(initialBriefingTrack?.id ?? 'briefing-default', WAVEFORM_BAR_COUNT);
+  const staticBriefingWaveformHtml = initialWaveBars
+    .map((b) => {
+      const mid = Math.round(((b.minScale + b.maxScale) / 2) * 100) / 100;
+      return `<span class="briefing-wave-bar" style="--ta-wave-base:${b.baseScale};--ta-wave-min:${b.minScale};--ta-wave-mid:${mid};--ta-wave-max:${b.maxScale};--ta-wave-dur:${b.durationMs}ms;--ta-wave-delay:${b.delayMs}ms"></span>`;
+    })
+    .join('');
+
+  const initialMiniWaveBars = buildWaveformBars(
+    initialBriefingTrack?.id ?? 'briefing-default',
+    MINI_WAVEFORM_BAR_COUNT
+  );
+  const staticBriefingMiniWaveHtml = initialMiniWaveBars
+    .map((b) => {
+      const mid = Math.round(((b.minScale + b.maxScale) / 2) * 100) / 100;
+      return `<span class="briefing-mini-wave-bar" style="--ta-wave-base:${b.baseScale};--ta-wave-min:${b.minScale};--ta-wave-mid:${mid};--ta-wave-max:${b.maxScale};--ta-wave-dur:${b.durationMs}ms;--ta-wave-delay:${b.delayMs}ms"></span>`;
+    })
+    .join('');
 
   const floatingNavOptionsHtml = [
     ...edition.rubrics.map((r) => `<option value="${r.id}">${escapeHtml(r.title)}</option>`),
@@ -1637,13 +1791,77 @@ ${hreflangLinksHtml}
     .front-digest-min { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); white-space:nowrap; flex-shrink:0; }
     .front-digest-headline { margin:0; font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; line-height:1.32; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .front-digest-link:hover .front-digest-headline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
-    .front-weather { padding:12px 16px; margin:14px 0 24px; background:var(--tint); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .front-weather { padding:12px 16px; margin:14px 0 0; background:var(--tint); border-top:1px solid var(--ink); }
     .front-weather-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--rule); }
+    .front-weather.is-collapsed .front-weather-head { border-bottom:0; margin-bottom:0; padding-bottom:0; }
     .front-weather-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+    .front-weather-head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .front-weather-collapsed-summary { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
     .front-weather-head h2 { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
     .front-weather-studio-cta { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border:1px solid rgba(139,30,36,0.5); background:var(--paper); color:var(--accent); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-decoration:none; }
     .front-weather-studio-cta:hover { background:var(--accent); border-color:var(--accent); color:#F8F5EE; }
     .front-weather-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--rule); }
+    /* Live PM2.5 Air Quality & UV Index Strip (flush beneath front-weather) */
+    .air-uv-strip { padding:10px 16px; margin:0 0 24px; background:var(--paper); border-top:1px solid var(--rule); border-bottom:1px solid var(--ink); scroll-margin-top:72px; }
+    .air-uv-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; }
+    .air-uv-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; min-width:0; }
+    .air-uv-kicker { font-family:system-ui,sans-serif; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); white-space:nowrap; }
+    .air-uv-summary-line { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .air-uv-sep { color:var(--rule); }
+    .air-uv-head-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .air-source-badge { font-family:'IBM Plex Mono',monospace; font-size:10px; padding:3px 7px; border:1px solid var(--rule); background:var(--tint); color:var(--muted); white-space:nowrap; }
+    .air-source-badge.is-live { border-color:#185A37; color:#185A37; }
+    .air-uv-body { margin-top:12px; padding-top:12px; border-top:1px solid var(--rule); }
+    .air-uv-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; margin-bottom:10px; }
+    .air-uv-title { font-family:'Playfair Display',Georgia,serif; font-size:16px; margin:0; }
+    .air-uv-sub { font-size:12px; color:var(--muted); margin:2px 0 0; }
+    .air-uv-toolbar-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .air-refresh-btn { padding:5px 11px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
+    .air-refresh-btn:hover { background:var(--accent); border-color:var(--accent); color:#F8F5EE; }
+    .air-refresh-btn:disabled { opacity:.55; cursor:wait; }
+    .air-error-msg { margin:0 0 10px; padding:6px 10px; border:1px solid var(--accent); background:var(--tint); font-family:system-ui,sans-serif; font-size:11.5px; color:var(--accent); }
+    .air-uv-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+    .air-region-card { background:var(--paper); padding:10px 11px; display:flex; flex-direction:column; gap:8px; }
+    .air-region-top { display:flex; align-items:center; justify-content:space-between; gap:6px; border-bottom:1px solid var(--rule); padding-bottom:6px; }
+    .air-region-link, .air-region-name { font-family:'Playfair Display',Georgia,serif; font-size:13.5px; font-weight:700; color:var(--ink); text-decoration:none; }
+    .air-region-link:hover { color:var(--accent); text-decoration:underline; }
+    .air-aqi-pill { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; padding:2px 5px; border:1px solid currentColor; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .air-metric { display:flex; flex-direction:column; gap:3px; }
+    .air-metric-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:11px; }
+    .air-metric-label { font-family:system-ui,sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+    .air-metric-val { font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .air-bar-track { height:5px; width:100%; background:#E5DFD2; overflow:hidden; }
+    .air-bar-fill { height:100%; transition:width .25s ease; }
+    .air-tier-label { font-family:system-ui,sans-serif; font-size:10.5px; font-weight:600; }
+    .air-advisory { margin:10px 0 0; padding:8px 10px; background:var(--tint); border-left:2px solid var(--accent); font-size:12px; color:var(--ink); line-height:1.45; }
+    .air-pm-good, .air-pm-text-good, .air-uv-text-low { color:#185A37; }
+    .air-pm-moderate, .air-pm-text-moderate, .air-uv-text-moderate { color:#A15E14; }
+    .air-pm-sensitive, .air-pm-text-sensitive, .air-uv-text-high { color:#B84A1B; }
+    .air-pm-unhealthy, .air-pm-text-unhealthy, .air-uv-text-very-high { color:#8B1E24; }
+    .air-pm-very-unhealthy, .air-pm-text-very-unhealthy, .air-uv-text-extreme { color:#6A1B4D; }
+    .air-pm-bg-good, .air-uv-bg-low { background:#185A37; }
+    .air-pm-bg-moderate, .air-uv-bg-moderate { background:#A15E14; }
+    .air-pm-bg-sensitive, .air-uv-bg-high { background:#B84A1B; }
+    .air-pm-bg-unhealthy, .air-uv-bg-very-high { background:#8B1E24; }
+    .air-pm-bg-very-unhealthy, .air-uv-bg-extreme { background:#6A1B4D; }
+    html[data-reading-theme="sepia"] .air-bar-track { background:#d7cab4; }
+    html[data-reading-theme="dark"] .air-bar-track { background:#332f29; }
+    html[data-reading-theme="dark"] .air-pm-good, html[data-reading-theme="dark"] .air-pm-text-good, html[data-reading-theme="dark"] .air-uv-text-low, html[data-reading-theme="dark"] .air-source-badge.is-live { color:#6cc897; border-color:#6cc897; }
+    html[data-reading-theme="dark"] .air-pm-moderate, html[data-reading-theme="dark"] .air-pm-text-moderate, html[data-reading-theme="dark"] .air-uv-text-moderate { color:#eab05c; }
+    html[data-reading-theme="dark"] .air-pm-sensitive, html[data-reading-theme="dark"] .air-pm-text-sensitive, html[data-reading-theme="dark"] .air-uv-text-high { color:#f08e59; }
+    html[data-reading-theme="dark"] .air-pm-unhealthy, html[data-reading-theme="dark"] .air-pm-text-unhealthy, html[data-reading-theme="dark"] .air-uv-text-very-high { color:#e67871; }
+    html[data-reading-theme="dark"] .air-pm-very-unhealthy, html[data-reading-theme="dark"] .air-pm-text-very-unhealthy, html[data-reading-theme="dark"] .air-uv-text-extreme { color:#db89bd; }
+    html[data-reading-theme="dark"] .air-pm-bg-good, html[data-reading-theme="dark"] .air-uv-bg-low { background:#389666; }
+    html[data-reading-theme="dark"] .air-pm-bg-moderate, html[data-reading-theme="dark"] .air-uv-bg-moderate { background:#c8872c; }
+    html[data-reading-theme="dark"] .air-pm-bg-sensitive, html[data-reading-theme="dark"] .air-uv-bg-high { background:#d96c36; }
+    html[data-reading-theme="dark"] .air-pm-bg-unhealthy, html[data-reading-theme="dark"] .air-uv-bg-very-high { background:#b43a40; }
+    html[data-reading-theme="dark"] .air-pm-bg-very-unhealthy, html[data-reading-theme="dark"] .air-uv-bg-extreme { background:#a54a84; }
+    .markets-charts-wrap { margin-top:16px; padding-top:12px; border-top:1px solid var(--ink); }
+    .markets-charts-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
+    .markets-charts-head-left { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+    .markets-charts-kicker { font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+    .markets-charts-inline { font-size:11px; color:var(--muted); }
+    .archive-section.is-collapsed .archive-head { margin-bottom:0; border-bottom:0; padding-bottom:0; }
     .weather-cell { background:var(--tint); padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between; }
     .weather-city { font-weight:700; font-size:12.5px; }
     .weather-temp { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; margin-top:3px; }
@@ -1944,7 +2162,8 @@ ${hreflangLinksHtml}
     .briefing-head-sub { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:12.5px; color:var(--muted); }
     .briefing-head-right { display:flex; align-items:center; gap:8px; }
     .briefing-dur-badge { border:1px solid var(--rule); background:var(--paper); padding:3px 8px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); }
-    .briefing-player { margin-top:12px; padding:12px; border:1px solid var(--rule); background:var(--paper); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .briefing-player { margin-top:12px; padding:12px 14px; border:1px solid var(--rule); background:var(--paper); display:flex; flex-direction:column; gap:10px; }
+    .briefing-player-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
     .briefing-player-meta { min-width:220px; flex:1; }
     .briefing-player-badges { display:flex; flex-wrap:wrap; align-items:center; gap:7px; font-size:10.5px; color:var(--muted); }
     .briefing-status-pill { border:1px solid var(--rule); background:var(--tint); padding:2px 6px; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
@@ -1954,16 +2173,46 @@ ${hreflangLinksHtml}
     .briefing-player-headline { margin:5px 0 0; font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--ink); line-height:1.3; }
     .briefing-player-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex-shrink:0; }
     .briefing-transport { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--tint); }
-    .briefing-ctrl-btn { border:0; background:transparent; color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; padding:6px 10px; cursor:pointer; }
+    .briefing-ctrl-btn { border:0; background:transparent; color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:700; padding:6px 10px; cursor:pointer; white-space:nowrap; }
     .briefing-ctrl-btn:hover:not(:disabled) { background:var(--paper); color:var(--accent); }
     .briefing-ctrl-btn:disabled { opacity:.35; cursor:not-allowed; }
     .briefing-ctrl-btn.is-primary { background:var(--accent); color:#F8F5EE; border-left:1px solid var(--accent); border-right:1px solid var(--accent); text-transform:uppercase; letter-spacing:.05em; padding:6px 12px; }
     .briefing-ctrl-btn.is-primary:hover:not(:disabled) { background:#6E161B; color:#F8F5EE; }
     .briefing-ctrl-btn.is-stop { border-left:1px solid var(--rule); color:var(--muted); }
-    .briefing-rates { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); }
-    .briefing-rate-btn { border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; padding:6px 8px; cursor:pointer; }
-    .briefing-rate-btn:first-child { border-left:0; }
+    .briefing-player-wave-row { padding-top:10px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px; }
+    .briefing-wave-wrap { display:flex; align-items:center; gap:10px; flex:1 1 220px; min-width:0; }
+    @keyframes ta-static-wave-pulse { 0%,100% { transform:scaleY(var(--ta-wave-min,.2)); } 45% { transform:scaleY(var(--ta-wave-max,.92)); } 72% { transform:scaleY(var(--ta-wave-mid,.54)); } }
+    .briefing-waveform { position:relative; display:flex; align-items:center; justify-content:space-between; gap:2px; height:30px; flex:1; min-width:120px; }
+    .briefing-waveform::before { content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--rule); opacity:.65; pointer-events:none; }
+    .briefing-wave-bar { position:relative; z-index:1; flex:0 0 3.5px; width:3.5px; height:100%; border-radius:1px; background:#B7AFA0; transform-origin:center center; transform:scaleY(var(--ta-wave-base,.35)); transition:background-color .18s ease, opacity .18s ease; will-change:transform; }
+    .briefing-wave-bar.is-elapsed { background:var(--accent); }
+    .briefing-waveform[data-wave-state="playing"] .briefing-wave-bar { animation:ta-static-wave-pulse var(--ta-wave-dur,680ms) cubic-bezier(.37,0,.63,1) var(--ta-wave-delay,0ms) infinite; }
+    .briefing-waveform[data-wave-state="paused"] .briefing-wave-bar { animation:ta-static-wave-pulse var(--ta-wave-dur,680ms) cubic-bezier(.37,0,.63,1) var(--ta-wave-delay,0ms) infinite; animation-play-state:paused; opacity:.78; }
+    .briefing-wave-stats { display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; color:var(--muted); white-space:nowrap; flex-shrink:0; }
+    .briefing-wave-rate-val { font-weight:700; color:var(--ink); }
+    .briefing-mini-wave { display:inline-flex; align-items:center; gap:2px; height:16px; flex-shrink:0; }
+    .briefing-mini-wave-bar { width:2.5px; height:100%; border-radius:1px; background:#D8B48A; transform-origin:center center; transform:scaleY(var(--ta-wave-base,.4)); will-change:transform; }
+    .briefing-mini-wave[data-wave-state="playing"] .briefing-mini-wave-bar { animation:ta-static-wave-pulse var(--ta-wave-dur,640ms) cubic-bezier(.37,0,.63,1) var(--ta-wave-delay,0ms) infinite; }
+    .briefing-mini-wave[data-wave-state="paused"] .briefing-mini-wave-bar { opacity:.55; }
+    .briefing-mini-rate { border:1px solid #474139; background:transparent; color:#D8B48A; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; font-weight:700; padding:4px 7px; cursor:pointer; white-space:nowrap; }
+    .briefing-mini-rate:hover { border-color:#D8B48A; color:#F8F5EE; }
+    .briefing-speed-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; flex-shrink:0; max-width:100%; }
+    .briefing-speed-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); white-space:nowrap; }
+    .briefing-rates { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--paper); overflow-x:auto; max-width:100%; }
+    .briefing-rate-step { border:0; background:transparent; color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; padding:5px 7px; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+    .briefing-rate-step:hover:not(:disabled) { background:var(--tint); color:var(--accent); }
+    .briefing-rate-step:disabled { opacity:.35; cursor:not-allowed; }
+    .briefing-rate-step.is-inc { border-left:1px solid var(--rule); }
+    .briefing-rate-btn { border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10px; font-weight:700; padding:6px 6.5px; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+    @media (min-width:640px) { .briefing-rate-step { padding:5px 8px; } .briefing-rate-btn { font-size:10.5px; padding:6px 8px; } }
     .briefing-rate-btn.is-active { background:var(--ink); color:var(--paper); }
+    .briefing-rate-reset { border:1px solid var(--accent); background:var(--tint); color:var(--accent); font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:10.5px; font-weight:700; padding:4px 7px; cursor:pointer; white-space:nowrap; }
+    .briefing-rate-reset:hover { background:var(--accent); color:#F8F5EE; }
+    html[data-reading-theme="sepia"] .briefing-wave-bar { background:#AD9777; }
+    html[data-reading-theme="dark"] .briefing-wave-bar { background:#4F4940; }
+    html[data-reading-theme="dark"] .briefing-wave-bar.is-elapsed { background:#E67871; }
+    html[data-reading-theme="dark"] .briefing-rate-btn.is-active { background:#9F2930; color:#F8F5EE; }
+    @media (prefers-reduced-motion: reduce) { .briefing-wave-bar, .briefing-mini-wave-bar { animation:none !important; } }
     .briefing-unsupported { margin:10px 0 0; padding:8px 12px; border:1px solid var(--rule); background:var(--paper); font-size:12px; color:var(--muted); }
     .briefing-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
     .briefing-tab { border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; font-size:11px; font-weight:600; padding:5px 10px; cursor:pointer; }
@@ -2006,7 +2255,7 @@ ${hreflangLinksHtml}
     .edition-search-empty p { margin:0 0 14px; font-size:14px; color:var(--muted); }
     .edition-search-reset-btn { background:var(--ink); color:var(--paper); border:0; padding:8px 16px; font-family:system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
     .edition-search-reset-btn:hover { background:var(--accent); }
-    body.is-edition-searching .front-digest, body.is-edition-searching .front-weather, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
+    body.is-edition-searching .front-digest, body.is-edition-searching .front-weather, body.is-edition-searching .air-uv-strip, body.is-edition-searching .rubric-weather, body.is-edition-searching .markets-banner, body.is-edition-searching .media-satire-row { display:none !important; }
     body.is-edition-searching .article.span-2 { grid-column:span 1; }
     body.is-edition-searching .article-body.two-col-text { columns:1; }
     .floating-quick-nav { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:850; max-width:calc(100vw - 16px); display:flex; align-items:center; gap:6px; padding:6px 8px; background:rgba(22,20,18,.95); color:var(--paper); border:1px solid #3E3932; box-shadow:0 8px 24px rgba(0,0,0,.28); font-family:system-ui,sans-serif; }
@@ -2275,12 +2524,14 @@ ${hreflangLinksHtml}
       .consent-banner-inner { padding:14px 16px; }
       .floating-quick-nav select { max-width:155px; }
       .front-weather-grid { grid-template-columns:repeat(3,1fr); }
+      .air-uv-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .front-forecast-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 600px) {
       .front-digest-grid { grid-template-columns:1fr; }
       .front-weather-grid { grid-template-columns:repeat(2,1fr); }
-      .search-bar-sep { display:none; }
+      .air-uv-grid { grid-template-columns:1fr; }
+      .air-uv-sep, .search-bar-sep { display:none; }
     }
     @media print {
       :root, html[data-reading-theme="sepia"], html[data-reading-theme="dark"] { --paper:#ffffff; --tint:#ffffff; --ink:#000000; --muted:#333333; --rule:#cccccc; --accent:#000000; }
@@ -2440,11 +2691,13 @@ ${
 
     <div class="briefing-mini-bar no-print" data-briefing-mini-bar="true" role="region" aria-label="${escapeHtml(briefingLabels.nowPlayingLabel)}" hidden>
       <div class="briefing-mini-info">
+        <div class="briefing-mini-wave" data-briefing-mini-waveform="true" data-wave-state="idle" aria-hidden="true">${staticBriefingMiniWaveHtml}</div>
         <span class="briefing-mini-count" data-briefing-mini-count="true">1/${dailyBriefingItems.length}</span>
         <span class="briefing-mini-rubric" data-briefing-mini-rubric="true"></span>
         <span class="briefing-mini-headline" data-briefing-mini-headline="true"></span>
       </div>
       <div class="briefing-mini-actions">
+        <button type="button" class="briefing-mini-rate" data-briefing-mini-rate="true" aria-label="${escapeHtml(briefingLabels.cycleSpeedLabel)}">1×</button>
         <button type="button" class="briefing-mini-btn is-primary" data-briefing-mini-play="true">❚❚ ${escapeHtml(briefingLabels.pauseLabel)}</button>
         <button type="button" class="briefing-mini-btn" data-briefing-mini-next="true" aria-label="${escapeHtml(briefingLabels.nextTrackLabel)}">⏭</button>
         <button type="button" class="briefing-mini-btn" data-briefing-mini-stop="true" aria-label="${escapeHtml(briefingLabels.stopLabel)}">■</button>
@@ -2464,23 +2717,40 @@ ${
         </div>
       </div>
       <div class="briefing-player">
-        <div class="briefing-player-meta">
-          <div class="briefing-player-badges">
-            <span class="briefing-status-pill" data-briefing-status="true">${escapeHtml(briefingLabels.readyStatusLabel)}</span>
-            <span class="meta-mono" data-briefing-progress="true">${escapeHtml(briefingLabels.trackProgressLabel(1, dailyBriefingItems.length))}</span>
-            <span aria-hidden="true">·</span>
-            <span class="briefing-player-rubric" data-briefing-rubric="true">${escapeHtml(initialBriefingTrack?.rubricTitle ?? '')}</span>
+        <div class="briefing-player-top">
+          <div class="briefing-player-meta">
+            <div class="briefing-player-badges">
+              <span class="briefing-status-pill" data-briefing-status="true">${escapeHtml(briefingLabels.readyStatusLabel)}</span>
+              <span class="meta-mono" data-briefing-progress="true">${escapeHtml(briefingLabels.trackProgressLabel(1, dailyBriefingItems.length))}</span>
+              <span aria-hidden="true">·</span>
+              <span class="briefing-player-rubric" data-briefing-rubric="true">${escapeHtml(initialBriefingTrack?.rubricTitle ?? '')}</span>
+            </div>
+            <p class="briefing-player-headline" data-briefing-headline="true">${escapeHtml(initialBriefingTrack?.headline ?? '')}</p>
           </div>
-          <p class="briefing-player-headline" data-briefing-headline="true">${escapeHtml(initialBriefingTrack?.headline ?? '')}</p>
+          <div class="briefing-player-controls">
+            <div class="briefing-transport">
+              <button type="button" class="briefing-ctrl-btn" data-briefing-prev="true" aria-label="${escapeHtml(briefingLabels.prevTrackLabel)}" disabled>⏮</button>
+              <button type="button" class="briefing-ctrl-btn is-primary" data-briefing-play="true">▶ ${escapeHtml(briefingLabels.playBriefingLabel)}</button>
+              <button type="button" class="briefing-ctrl-btn" data-briefing-next="true" aria-label="${escapeHtml(briefingLabels.nextTrackLabel)}" disabled>⏭</button>
+              <button type="button" class="briefing-ctrl-btn is-stop" data-briefing-stop="true" aria-label="${escapeHtml(briefingLabels.stopLabel)}" hidden>■</button>
+            </div>
+          </div>
         </div>
-        <div class="briefing-player-controls">
-          <div class="briefing-transport">
-            <button type="button" class="briefing-ctrl-btn" data-briefing-prev="true" aria-label="${escapeHtml(briefingLabels.prevTrackLabel)}" disabled>⏮</button>
-            <button type="button" class="briefing-ctrl-btn is-primary" data-briefing-play="true">▶ ${escapeHtml(briefingLabels.playBriefingLabel)}</button>
-            <button type="button" class="briefing-ctrl-btn" data-briefing-next="true" aria-label="${escapeHtml(briefingLabels.nextTrackLabel)}" disabled>⏭</button>
-            <button type="button" class="briefing-ctrl-btn is-stop" data-briefing-stop="true" aria-label="${escapeHtml(briefingLabels.stopLabel)}" hidden>■</button>
+        <div class="briefing-player-wave-row">
+          <div class="briefing-wave-wrap">
+            <div class="briefing-waveform" role="img" aria-label="${escapeHtml(briefingLabels.waveformAriaLabel)}" data-briefing-waveform="true" data-wave-state="idle" data-wave-rate="1">${staticBriefingWaveformHtml}</div>
+            <div class="briefing-wave-stats">
+              <span data-briefing-chunk-progress="true" hidden></span>
+              <span class="briefing-wave-rate-val" data-briefing-current-rate="true">1×</span>
+            </div>
           </div>
-          <div class="briefing-rates" role="group" aria-label="${escapeHtml(briefingLabels.speedLabel)}">${staticBriefingRatesHtml}</div>
+          <div class="briefing-speed-wrap" data-briefing-speed-controls="true">
+            <span class="briefing-speed-label">${escapeHtml(briefingLabels.speedLabel)}</span>
+            <div class="briefing-rates" role="group" aria-label="${escapeHtml(briefingLabels.speedLabel)}">
+              <button type="button" class="briefing-rate-step" data-briefing-rate-decrease="true" aria-label="${escapeHtml(briefingLabels.decreaseSpeedLabel)}" title="${escapeHtml(briefingLabels.decreaseSpeedLabel)}">−</button>${staticBriefingRatesHtml}<button type="button" class="briefing-rate-step is-inc" data-briefing-rate-increase="true" aria-label="${escapeHtml(briefingLabels.increaseSpeedLabel)}" title="${escapeHtml(briefingLabels.increaseSpeedLabel)}">+</button>
+            </div>
+            <button type="button" class="briefing-rate-reset" data-briefing-rate-reset="true" aria-label="${escapeHtml(briefingLabels.speedResetLabel)}" hidden>1×</button>
+          </div>
         </div>
       </div>
       <p class="briefing-unsupported" data-briefing-unsupported="true" hidden>${escapeHtml(briefingLabels.unsupportedNotice)}</p>
@@ -2563,16 +2833,23 @@ ${
 
     ${frontDigestHtml}
 
-    <section class="front-weather" aria-label="${escapeHtml(ui.frontWeatherHeading)}">
+    <section class="front-weather" data-collapsible-widget="front-weather" aria-label="${escapeHtml(ui.frontWeatherHeading)}">
       <div class="front-weather-head">
         <div class="front-weather-head-left">
           <h2>${escapeHtml(ui.frontWeatherHeading)}</h2>
           <span class="meta-mono">${escapeHtml(ui.frontWeatherSubheading)}</span>
+          <span class="front-weather-collapsed-summary" data-collapsible-collapsed-summary="front-weather" data-testid="front-weather-collapsed-summary" hidden>${escapeHtml(frontWeatherCollapsedSummary)}</span>
         </div>
-        <a href="#servicebox" class="front-weather-studio-cta no-print" data-open-service-tab="weather" data-testid="front-weather-studio-link">🛰 ${escapeHtml(SERVICE_DESK_TAB_LABELS[edition.lang].openWeatherStudioCta)}</a>
+        <div class="front-weather-head-right no-print">
+          <a href="#servicebox" class="front-weather-studio-cta" data-open-service-tab="weather" data-testid="front-weather-studio-link">🛰 ${escapeHtml(SERVICE_DESK_TAB_LABELS[edition.lang].openWeatherStudioCta)}</a>
+          <button type="button" class="ta-collapse-btn" data-collapsible-toggle="front-weather" data-testid="front-weather-toggle" aria-expanded="true" aria-controls="front-weather-collapsible-body"><span data-collapsible-label="front-weather">${escapeHtml(collapseLabels.collapseLabel)}</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
+        </div>
       </div>
-      <div class="front-weather-grid">${frontWeatherHtml}</div>
+      <div id="front-weather-collapsible-body" data-collapsible-body="front-weather">
+        <div class="front-weather-grid">${frontWeatherHtml}</div>
+      </div>
     </section>
+    ${airQualityStripHtml}
 
     <main>
       <div class="edition-search-empty no-print" data-edition-search-empty="true" style="display:none">
@@ -3918,12 +4195,21 @@ ${consentBannerAndModalHtml}
         var queueTracks = [];
         var queueIndex = 0;
         var rate = 1;
+        try {
+          var savedRateRaw = BRIEFING_DATA && BRIEFING_DATA.storageKey ? localStorage.getItem(BRIEFING_DATA.storageKey) : null;
+          var savedRateNum = savedRateRaw ? Number(savedRateRaw) : NaN;
+          if (isFinite(savedRateNum) && savedRateNum >= 0.5 && savedRateNum <= 2) {
+            rate = Math.round(savedRateNum * 100) / 100;
+          }
+        } catch (e) {}
         var stateListeners = [];
 
         function getSpeechState() {
           return {
             activeId: activeId,
             status: status,
+            chunkIndex: chunkIndex,
+            totalChunks: chunks.length,
             supported: true,
             queueActive: queueActive,
             queueMode: queueMode,
@@ -4099,7 +4385,11 @@ ${consentBannerAndModalHtml}
             startQueueTrack(targetIdx, myToken);
           },
           setRate: function (nextRate) {
-            rate = Math.max(0.5, Math.min(2, Number(nextRate) || 1));
+            var n = Number(nextRate);
+            rate = isFinite(n) && n > 0 ? Math.round(Math.max(0.5, Math.min(2, n)) * 100) / 100 : 1;
+            try {
+              if (BRIEFING_DATA && BRIEFING_DATA.storageKey) localStorage.setItem(BRIEFING_DATA.storageKey, String(rate));
+            } catch (e) {}
             notifySpeechState();
             if (status === 'playing' && chunks.length) {
               token += 1;
@@ -4755,6 +5045,12 @@ ${consentBannerAndModalHtml}
         var playBtn = drawer.querySelector('[data-briefing-play="true"]');
         var nextBtn = drawer.querySelector('[data-briefing-next="true"]');
         var stopBtn = drawer.querySelector('[data-briefing-stop="true"]');
+        var waveformEl = drawer.querySelector('[data-briefing-waveform="true"]');
+        var chunkProgressEl = drawer.querySelector('[data-briefing-chunk-progress="true"]');
+        var currentRateEl = drawer.querySelector('[data-briefing-current-rate="true"]');
+        var rateDecBtn = drawer.querySelector('[data-briefing-rate-decrease="true"]');
+        var rateIncBtn = drawer.querySelector('[data-briefing-rate-increase="true"]');
+        var rateResetBtn = drawer.querySelector('[data-briefing-rate-reset="true"]');
         var unsupportedEl = drawer.querySelector('[data-briefing-unsupported="true"]');
         var emptyEl = drawer.querySelector('[data-briefing-empty="true"]');
         var digestGrid = drawer.querySelector('[data-briefing-digest-grid="true"]');
@@ -4763,25 +5059,121 @@ ${consentBannerAndModalHtml}
         var rateBtns = Array.prototype.slice.call(drawer.querySelectorAll('[data-briefing-rate]'));
 
         var miniBar = document.querySelector('[data-briefing-mini-bar="true"]');
+        var miniWaveEl = document.querySelector('[data-briefing-mini-waveform="true"]');
         var miniCount = document.querySelector('[data-briefing-mini-count="true"]');
         var miniRubric = document.querySelector('[data-briefing-mini-rubric="true"]');
         var miniHeadline = document.querySelector('[data-briefing-mini-headline="true"]');
+        var miniRateBtn = document.querySelector('[data-briefing-mini-rate="true"]');
         var miniPlayBtn = document.querySelector('[data-briefing-mini-play="true"]');
         var miniNextBtn = document.querySelector('[data-briefing-mini-next="true"]');
         var miniStopBtn = document.querySelector('[data-briefing-mini-stop="true"]');
         var miniOpenBtn = document.querySelector('[data-briefing-mini-open="true"]');
 
         var L = BRIEFING_DATA.labels;
+        var presets = Array.isArray(BRIEFING_DATA.presets) && BRIEFING_DATA.presets.length
+          ? BRIEFING_DATA.presets
+          : [0.75, 0.85, 1, 1.15, 1.3, 1.5, 2];
         var editionById = {};
         (BRIEFING_DATA.editionItems || []).forEach(function (it) { editionById[it.id] = it; });
 
         var drawerOpen = false;
         var activeMode = 'briefing';
         var bookmarkedIds = [];
-        var rateVal = 1;
         var speechState = SPEECH_CONTROLLER
           ? SPEECH_CONTROLLER.getState()
-          : { activeId: null, status: 'idle', supported: false, queueActive: false, queueMode: null, queueIndex: 0, queueTotal: 0, rate: 1 };
+          : { activeId: null, status: 'idle', chunkIndex: 0, totalChunks: 0, supported: false, queueActive: false, queueMode: null, queueIndex: 0, queueTotal: 0, rate: 1 };
+
+        function clampRate(val) {
+          var n = Number(val);
+          if (!isFinite(n)) return 1;
+          var c = Math.max(0.5, Math.min(2, n));
+          return Math.round(c * 100) / 100;
+        }
+
+        function formatRate(val) {
+          var r = clampRate(val);
+          var fixed = Number(r.toFixed(2));
+          return String(fixed) + '×';
+        }
+
+        function isPresetRate(val) {
+          var r = clampRate(val);
+          for (var i = 0; i < presets.length; i++) {
+            if (Math.abs(presets[i] - r) < 0.005) return true;
+          }
+          return false;
+        }
+
+        function cycleRate(cur) {
+          var r = clampRate(cur);
+          for (var i = 0; i < presets.length; i++) {
+            if (presets[i] > r + 0.005) return presets[i];
+          }
+          return presets[0];
+        }
+
+        var rateVal = clampRate(speechState.rate || 1);
+        if (!SPEECH_CONTROLLER && BRIEFING_DATA.storageKey) {
+          try {
+            var storedR = localStorage.getItem(BRIEFING_DATA.storageKey);
+            if (storedR) rateVal = clampRate(Number(storedR));
+          } catch (e) {}
+        }
+
+        function applyRate(nextRate) {
+          rateVal = clampRate(nextRate);
+          try {
+            if (BRIEFING_DATA.storageKey) localStorage.setItem(BRIEFING_DATA.storageKey, String(rateVal));
+          } catch (e) {}
+          if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.setRate(rateVal);
+          else renderAll();
+        }
+
+        function hashSeed(str) {
+          var h = 2166136261;
+          var s = String(str || 'thailand-aktuell-briefing');
+          for (var i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul ? Math.imul(h, 16777619) : ((h * 16777619) | 0);
+          }
+          return h >>> 0;
+        }
+
+        function updateWaveform(container, trackSeed, waveState, rate, progressRatio) {
+          if (!container) return;
+          container.setAttribute('data-wave-state', waveState);
+          container.setAttribute('data-wave-rate', String(clampRate(rate)));
+          var bars = container.querySelectorAll('.briefing-wave-bar, .briefing-mini-wave-bar');
+          if (!bars.length) return;
+          var seed = hashSeed(trackSeed);
+          var count = bars.length;
+          var safeRate = clampRate(rate);
+          var elapsedCount = waveState === 'idle' ? 0 : Math.max(0, Math.min(count, Math.round(count * progressRatio)));
+          for (var i = 0; i < count; i++) {
+            var norm = count > 1 ? i / (count - 1) : 0.5;
+            var env = 0.44 + 0.56 * Math.sin(norm * Math.PI);
+            var mix = (((seed ^ (i * 2654435761)) >>> 0) % 1000) / 1000;
+            var harmonic = 0.5 + 0.5 * Math.sin(i * 0.92 + (seed % 17));
+            var raw = (0.35 * mix + 0.65 * harmonic) * env;
+            var base = Math.max(0.18, Math.min(0.9, 0.2 + raw * 0.68));
+            var minS = Math.max(0.16, Math.min(0.42, base * 0.48));
+            var maxS = Math.max(0.46, Math.min(0.98, base + 0.28 + mix * 0.14));
+            var midS = Math.max(minS + 0.08, Math.min(maxS - 0.06, (minS + maxS) * 0.58));
+            var baseDur = Math.round(520 + ((seed + i * 97) % 340));
+            var effDur = Math.max(220, Math.min(1400, Math.round(baseDur / Math.pow(safeRate, 0.85))));
+            var delay = -Math.round(((i * 67 + (seed % 180)) % baseDur));
+            var bar = bars[i];
+            bar.style.setProperty('--ta-wave-base', base.toFixed(3));
+            bar.style.setProperty('--ta-wave-min', minS.toFixed(3));
+            bar.style.setProperty('--ta-wave-mid', midS.toFixed(3));
+            bar.style.setProperty('--ta-wave-max', maxS.toFixed(3));
+            bar.style.setProperty('--ta-wave-dur', effDur + 'ms');
+            bar.style.setProperty('--ta-wave-delay', delay + 'ms');
+            if (bar.classList.contains('briefing-wave-bar')) {
+              bar.classList.toggle('is-elapsed', i < elapsedCount);
+            }
+          }
+        }
 
         function readSavedBookmarkIds() {
           try {
@@ -4927,6 +5319,18 @@ ${consentBannerAndModalHtml}
           var activeItem = isAnyQueue ? (activeSourceItems[speechState.queueIndex] || items[0] || null) : (items[0] || null);
           var dispNum = isAnyQueue ? (speechState.queueIndex + 1) : (items.length ? 1 : 0);
           var dispTotal = isAnyQueue ? speechState.queueTotal : items.length;
+          var waveState = (isAnyQueue && speechState.status === 'playing')
+            ? 'playing'
+            : ((isAnyQueue && speechState.status === 'paused') ? 'paused' : 'idle');
+          var progressRatio = 0;
+          if (waveState !== 'idle') {
+            if (speechState.totalChunks > 0) {
+              progressRatio = Math.max(0.08, Math.min(1, (speechState.chunkIndex + 1) / speechState.totalChunks));
+            } else if (speechState.queueTotal > 0) {
+              progressRatio = Math.max(0.08, Math.min(1, (speechState.queueIndex + 1) / speechState.queueTotal));
+            }
+          }
+          var waveSeed = activeItem ? activeItem.id : 'thailand-aktuell-briefing';
 
           // Update tabs & counts
           tabs.forEach(function (t) {
@@ -4987,9 +5391,27 @@ ${consentBannerAndModalHtml}
             else playBtn.textContent = '▶ ' + (activeMode === 'briefing' ? L.playBriefingLabel : L.playQueueLabel);
           }
 
+          // Waveform & speed controls
+          updateWaveform(waveformEl, waveSeed, waveState, rateVal, progressRatio);
+          if (chunkProgressEl) {
+            if (isAnyQueue && speechState.totalChunks > 1) {
+              chunkProgressEl.textContent = Math.min(speechState.chunkIndex + 1, speechState.totalChunks) + '/' + speechState.totalChunks;
+              chunkProgressEl.removeAttribute('hidden');
+            } else {
+              chunkProgressEl.setAttribute('hidden', '');
+            }
+          }
+          if (currentRateEl) currentRateEl.textContent = formatRate(rateVal);
+          if (rateDecBtn) rateDecBtn.disabled = rateVal <= 0.501;
+          if (rateIncBtn) rateIncBtn.disabled = rateVal >= 1.999;
+          if (rateResetBtn) {
+            if (!isPresetRate(rateVal)) rateResetBtn.removeAttribute('hidden');
+            else rateResetBtn.setAttribute('hidden', '');
+          }
+
           rateBtns.forEach(function (rb) {
             var v = Number(rb.getAttribute('data-briefing-rate'));
-            var on = Math.abs(v - rateVal) < 0.01;
+            var on = Math.abs(v - rateVal) < 0.005;
             rb.classList.toggle('is-active', on);
             rb.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
@@ -5030,9 +5452,14 @@ ${consentBannerAndModalHtml}
           if (miniBar) {
             if (isAnyQueue && !drawerOpen && activeItem) {
               miniBar.removeAttribute('hidden');
+              updateWaveform(miniWaveEl, waveSeed, waveState, rateVal, progressRatio);
               if (miniCount) miniCount.textContent = (speechState.queueIndex + 1) + '/' + speechState.queueTotal;
               if (miniRubric) miniRubric.textContent = activeItem.rubricTitle;
               if (miniHeadline) miniHeadline.textContent = activeItem.headline;
+              if (miniRateBtn) {
+                miniRateBtn.textContent = formatRate(rateVal);
+                miniRateBtn.title = L.cycleSpeedLabel + ' (' + formatRate(rateVal) + ')';
+              }
               if (miniPlayBtn) {
                 miniPlayBtn.textContent = speechState.status === 'playing'
                   ? ('❚❚ ' + L.pauseLabel)
@@ -5041,6 +5468,7 @@ ${consentBannerAndModalHtml}
               if (miniNextBtn) miniNextBtn.disabled = speechState.queueIndex + 1 >= speechState.queueTotal;
             } else {
               miniBar.setAttribute('hidden', '');
+              updateWaveform(miniWaveEl, waveSeed, 'idle', rateVal, 0);
             }
           }
         }
@@ -5066,11 +5494,13 @@ ${consentBannerAndModalHtml}
 
         rateBtns.forEach(function (rb) {
           rb.addEventListener('click', function () {
-            rateVal = Number(rb.getAttribute('data-briefing-rate')) || 1;
-            if (SPEECH_CONTROLLER) SPEECH_CONTROLLER.setRate(rateVal);
-            else renderAll();
+            applyRate(Number(rb.getAttribute('data-briefing-rate')) || 1);
           });
         });
+        if (rateDecBtn) rateDecBtn.addEventListener('click', function () { applyRate(rateVal - 0.05); });
+        if (rateIncBtn) rateIncBtn.addEventListener('click', function () { applyRate(rateVal + 0.05); });
+        if (rateResetBtn) rateResetBtn.addEventListener('click', function () { applyRate(1); });
+        if (miniRateBtn) miniRateBtn.addEventListener('click', function () { applyRate(cycleRate(rateVal)); });
 
         if (playBtn) {
           playBtn.addEventListener('click', function () {
@@ -5107,7 +5537,7 @@ ${consentBannerAndModalHtml}
         if (SPEECH_CONTROLLER) {
           SPEECH_CONTROLLER.subscribe(function (nextState) {
             speechState = nextState;
-            rateVal = nextState.rate || rateVal;
+            rateVal = clampRate(nextState.rate || rateVal);
             renderAll();
           });
         } else {
@@ -5566,6 +5996,294 @@ ${consentBannerAndModalHtml}
         syncProgressUi();
       }
 
+      function initCollapsibleWidgets() {
+        var STORAGE_KEY = ${JSON.stringify(COLLAPSIBLE_WIDGET_STORAGE_KEY)};
+        var DEFAULTS = ${JSON.stringify(DEFAULT_COLLAPSIBLE_STATE)};
+        var LABELS = {
+          expand: ${JSON.stringify(collapseLabels.expandLabel)},
+          collapse: ${JSON.stringify(collapseLabels.collapseLabel)},
+          airExpand: ${JSON.stringify(airLabels.expandAllLabel)},
+          airCollapse: ${JSON.stringify(airLabels.collapseLabel)}
+        };
+        var state = {};
+        for (var k in DEFAULTS) {
+          if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) state[k] = DEFAULTS[k];
+        }
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              for (var pk in DEFAULTS) {
+                if (typeof parsed[pk] === 'boolean') state[pk] = parsed[pk];
+              }
+            }
+          }
+        } catch (e) {}
+
+        function saveState() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function syncWidget(id) {
+          var isOpen = Boolean(state[id]);
+          var root = document.querySelector('[data-collapsible-widget="' + id + '"]');
+          var body = document.querySelector('[data-collapsible-body="' + id + '"]');
+          var btn = document.querySelector('[data-collapsible-toggle="' + id + '"]');
+          var labelEl = document.querySelector('[data-collapsible-label="' + id + '"]');
+          var summaryEl = document.querySelector('[data-collapsible-collapsed-summary="' + id + '"]');
+          if (root) root.classList.toggle('is-collapsed', !isOpen);
+          if (body) body.hidden = !isOpen;
+          if (summaryEl) summaryEl.hidden = isOpen;
+          if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (labelEl) {
+            if (id === 'air-uv') {
+              labelEl.textContent = isOpen ? LABELS.airCollapse : LABELS.airExpand;
+            } else {
+              labelEl.textContent = isOpen ? LABELS.collapse : LABELS.expand;
+            }
+          }
+        }
+
+        function syncAll() {
+          for (var id in DEFAULTS) {
+            if (Object.prototype.hasOwnProperty.call(DEFAULTS, id)) syncWidget(id);
+          }
+        }
+
+        function ensureOpen(id) {
+          if (!Object.prototype.hasOwnProperty.call(DEFAULTS, id)) return;
+          if (!state[id]) {
+            state[id] = true;
+            saveState();
+            syncWidget(id);
+          }
+        }
+
+        function resolveAnchorWidget(href) {
+          var clean = String(href || '').replace(/^#/, '');
+          if (clean === 'servicebox') return 'servicebox';
+          if (clean === 'tages-quiz') return 'daily-quiz';
+          if (clean === 'archiv') return 'archive';
+          if (clean === 'air-quality-uv') return 'air-uv';
+          if (clean === 'markets-charts') return 'markets-charts';
+          return null;
+        }
+
+        document.querySelectorAll('[data-collapsible-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-collapsible-toggle');
+            if (!id || !Object.prototype.hasOwnProperty.call(DEFAULTS, id)) return;
+            state[id] = !state[id];
+            saveState();
+            syncWidget(id);
+          });
+        });
+
+        window.addEventListener('thailand-aktuell:open-widget', function (ev) {
+          if (ev && typeof ev.detail === 'string') ensureOpen(ev.detail);
+        });
+
+        window.addEventListener('hashchange', function () {
+          var target = resolveAnchorWidget(window.location.hash);
+          if (target) ensureOpen(target);
+        });
+
+        document.addEventListener('click', function (ev) {
+          var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+          if (!anchor) return;
+          var target = resolveAnchorWidget(anchor.getAttribute('href'));
+          if (target) ensureOpen(target);
+        });
+
+        var initialTarget = resolveAnchorWidget(window.location.hash);
+        if (initialTarget) state[initialTarget] = true;
+        syncAll();
+      }
+
+      function initAirQualityUv() {
+        var root = document.querySelector('[data-air-quality-uv="true"]');
+        if (!root) return;
+        var refreshBtn = root.querySelector('[data-air-refresh="true"]');
+        if (!refreshBtn) return;
+        var sourceBadge = root.querySelector('[data-air-source-badge="true"]');
+        var errorEl = root.querySelector('[data-air-error="true"]');
+        var hotspotEl = root.querySelector('[data-air-hotspot="true"]');
+        var cleanestEl = root.querySelector('[data-air-cleanest="true"]');
+        var peakUvEl = root.querySelector('[data-air-peak-uv="true"]');
+        var elevatedEl = root.querySelector('[data-air-elevated="true"]');
+        var advisoryEl = root.querySelector('[data-air-advisory="true"]');
+
+        var AIR_CFG = ${JSON.stringify({
+          url: airOpenMeteoUrl,
+          regions: DEFAULT_AIR_QUALITY_READINGS,
+          regionNames: airLabels.regionNames,
+          pm25Tiers: airLabels.pm25Tiers,
+          uvTiers: airLabels.uvTiers,
+          aqiLabel: airLabels.aqiLabel,
+          pm25Unit: airLabels.pm25Unit,
+          refreshLabel: airLabels.refreshButtonLabel,
+          refreshingLabel: airLabels.refreshingLabel,
+          sourceLiveBadge: airLabels.sourceLiveBadge,
+          advisoryGood: airLabels.advisoryGood,
+          advisoryModerate: airLabels.advisoryModerate,
+          advisorySensitive: airLabels.advisorySensitive,
+          advisoryUnhealthy: airLabels.advisoryUnhealthy,
+          uvAdvisoryHigh: airLabels.uvAdvisoryHigh,
+          uvAdvisoryExtreme: airLabels.uvAdvisoryExtreme,
+          elevatedTemplate: airLabels.elevatedSummaryLabel(99, 88),
+        })};
+
+        function pmTierFor(val) {
+          if (val <= 12) return 'good';
+          if (val <= 35.4) return 'moderate';
+          if (val <= 55.4) return 'sensitive';
+          if (val <= 150.4) return 'unhealthy';
+          return 'very-unhealthy';
+        }
+        function uvTierFor(val) {
+          if (val < 3) return 'low';
+          if (val < 6) return 'moderate';
+          if (val < 8) return 'high';
+          if (val < 11) return 'very-high';
+          return 'extreme';
+        }
+        function aqiFromPm25(pm) {
+          var v = Math.max(0, Number(pm) || 0);
+          if (v <= 12) return Math.round((50 / 12) * v);
+          if (v <= 35.4) return Math.round(((100 - 51) / (35.4 - 12.1)) * (v - 12.1) + 51);
+          if (v <= 55.4) return Math.round(((150 - 101) / (55.4 - 35.5)) * (v - 35.5) + 101);
+          if (v <= 150.4) return Math.round(((200 - 151) / (150.4 - 55.5)) * (v - 55.5) + 151);
+          return Math.min(500, Math.round(((300 - 201) / (250.4 - 150.5)) * (v - 150.5) + 201));
+        }
+
+        var busy = false;
+        refreshBtn.addEventListener('click', function () {
+          if (busy || typeof window.fetch !== 'function') return;
+          busy = true;
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = AIR_CFG.refreshingLabel;
+          if (errorEl) errorEl.hidden = true;
+
+          window.fetch(AIR_CFG.url, { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (payload) {
+              var entries = Array.isArray(payload) ? payload : (payload && typeof payload === 'object' ? [payload] : null);
+              if (!entries || entries.length === 0) throw new Error('Malformed payload');
+              var updated = [];
+              var validCount = 0;
+              for (var i = 0; i < AIR_CFG.regions.length; i++) {
+                var base = AIR_CFG.regions[i];
+                var cur = entries[i] && entries[i].current ? entries[i].current : null;
+                var rawPm = cur ? Number(cur.pm2_5) : NaN;
+                var rawAqi = cur ? Number(cur.us_aqi) : NaN;
+                var rawUv = cur ? Number(cur.uv_index) : NaN;
+                var pm25 = isFinite(rawPm) && rawPm >= 0 ? Math.round(rawPm) : base.pm25;
+                var usAqi = isFinite(rawAqi) && rawAqi >= 0 ? Math.round(rawAqi) : aqiFromPm25(pm25);
+                var uvIndex = isFinite(rawUv) && rawUv >= 0 ? Math.round(rawUv * 10) / 10 : base.uvIndex;
+                if (isFinite(rawPm) || isFinite(rawAqi) || isFinite(rawUv)) validCount++;
+                updated.push({ id: base.id, pm25: pm25, usAqi: usAqi, uvIndex: uvIndex });
+              }
+              if (validCount === 0) throw new Error('Empty live values');
+
+              var hotspot = updated[0];
+              var cleanest = updated[0];
+              var peakUv = updated[0];
+              var elevated = 0;
+              for (var u = 0; u < updated.length; u++) {
+                var item = updated[u];
+                if (item.pm25 > hotspot.pm25) hotspot = item;
+                if (item.pm25 < cleanest.pm25) cleanest = item;
+                if (item.uvIndex > peakUv.uvIndex) peakUv = item;
+                if (item.pm25 > 35.4) elevated++;
+
+                var pt = pmTierFor(item.pm25);
+                var ut = uvTierFor(item.uvIndex);
+                var pmPct = Math.max(4, Math.min(100, Math.round((item.pm25 / 120) * 100)));
+                var uvPct = Math.max(5, Math.min(100, Math.round((item.uvIndex / 12) * 100)));
+
+                var aqiBadge = root.querySelector('[data-air-aqi-badge="' + item.id + '"]');
+                if (aqiBadge) {
+                  aqiBadge.textContent = AIR_CFG.aqiLabel + ' ' + item.usAqi;
+                  aqiBadge.className = 'air-aqi-pill air-pm-' + pt;
+                }
+                var pmVal = root.querySelector('[data-air-pm-val="' + item.id + '"]');
+                if (pmVal) {
+                  pmVal.textContent = item.pm25 + ' ' + AIR_CFG.pm25Unit;
+                  pmVal.className = 'air-metric-val air-pm-text-' + pt;
+                }
+                var pmBar = root.querySelector('[data-air-pm-bar="' + item.id + '"]');
+                if (pmBar) {
+                  pmBar.style.width = pmPct + '%';
+                  pmBar.className = 'air-bar-fill air-pm-bg-' + pt;
+                }
+                var pmTierEl = root.querySelector('[data-air-pm-tier="' + item.id + '"]');
+                if (pmTierEl) {
+                  pmTierEl.textContent = AIR_CFG.pm25Tiers[pt] || pt;
+                  pmTierEl.className = 'air-tier-label air-pm-text-' + pt;
+                }
+                var uvVal = root.querySelector('[data-air-uv-val="' + item.id + '"]');
+                if (uvVal) {
+                  uvVal.textContent = String(item.uvIndex);
+                  uvVal.className = 'air-metric-val air-uv-text-' + ut;
+                }
+                var uvBar = root.querySelector('[data-air-uv-bar="' + item.id + '"]');
+                if (uvBar) {
+                  uvBar.style.width = uvPct + '%';
+                  uvBar.className = 'air-bar-fill air-uv-bg-' + ut;
+                }
+                var uvTierEl = root.querySelector('[data-air-uv-tier="' + item.id + '"]');
+                if (uvTierEl) {
+                  uvTierEl.textContent = AIR_CFG.uvTiers[ut] || ut;
+                  uvTierEl.className = 'air-tier-label air-uv-text-' + ut;
+                }
+              }
+
+              var hTier = pmTierFor(hotspot.pm25);
+              var uTier = uvTierFor(peakUv.uvIndex);
+              if (hotspotEl) {
+                hotspotEl.textContent = (AIR_CFG.regionNames[hotspot.id] || hotspot.id) + ' ' + hotspot.pm25 + ' ' + AIR_CFG.pm25Unit + ' (' + AIR_CFG.aqiLabel + ' ' + hotspot.usAqi + ')';
+                hotspotEl.className = 'air-pm-text-' + hTier;
+              }
+              if (cleanestEl) {
+                cleanestEl.textContent = (AIR_CFG.regionNames[cleanest.id] || cleanest.id) + ' ' + cleanest.pm25;
+              }
+              if (peakUvEl) {
+                peakUvEl.textContent = (AIR_CFG.regionNames[peakUv.id] || peakUv.id) + ' UV ' + peakUv.uvIndex;
+                peakUvEl.className = 'air-uv-text-' + uTier;
+              }
+              if (elevatedEl) {
+                elevatedEl.textContent = AIR_CFG.elevatedTemplate.replace('99', String(elevated)).replace('88', String(updated.length));
+              }
+              if (advisoryEl) {
+                var pmAdv = hTier === 'good' ? AIR_CFG.advisoryGood : hTier === 'moderate' ? AIR_CFG.advisoryModerate : hTier === 'sensitive' ? AIR_CFG.advisorySensitive : AIR_CFG.advisoryUnhealthy;
+                var uvAdv = (uTier === 'very-high' || uTier === 'extreme') ? AIR_CFG.uvAdvisoryExtreme : AIR_CFG.uvAdvisoryHigh;
+                advisoryEl.textContent = pmAdv + ' ' + uvAdv;
+              }
+              if (sourceBadge) {
+                var now = new Date();
+                var hh = String(now.getHours()).padStart(2, '0');
+                var mm = String(now.getMinutes()).padStart(2, '0');
+                sourceBadge.textContent = AIR_CFG.sourceLiveBadge + ' · ' + hh + ':' + mm;
+                sourceBadge.classList.add('is-live');
+              }
+            })
+            .catch(function () {
+              if (errorEl) errorEl.hidden = false;
+            })
+            .finally(function () {
+              busy = false;
+              refreshBtn.disabled = false;
+              refreshBtn.textContent = AIR_CFG.refreshLabel;
+            });
+        });
+      }
+
       applyConsentUi(readConsent());
       renderSlots();
       renderVideo();
@@ -5580,6 +6298,8 @@ ${consentBannerAndModalHtml}
       initBahtConverter();
       initSevenDayMarketCharts();
       initThailandMap();
+      initCollapsibleWidgets();
+      initAirQualityUv();
     })();
   </script>${
     archiveLinkContext === 'archive-issue'
