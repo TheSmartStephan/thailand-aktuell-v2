@@ -279,6 +279,7 @@ export function formatForeignWhole(amount: number, currency: FxCurrencyCode, lan
 
 export interface ServiceDeskTabLabels {
   visaTab: string;
+  tdacTab: string;
   budgetTab: string;
   phrasesTab: string;
   embassiesTab: string;
@@ -290,6 +291,7 @@ export interface ServiceDeskTabLabels {
 export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   de: {
     visaTab: 'Visum & 90-Tage-Rechner',
+    tdacTab: 'Einreise & TDAC (Digitalkarte)',
     budgetTab: 'Reisekosten & Lebenshaltung',
     phrasesTab: 'Thai-Phrasen & Notfallkarte',
     embassiesTab: 'Botschaften & Konsulate',
@@ -299,6 +301,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   th: {
     visaTab: 'คำนวณวีซ่าและรายงานตัว 90 วัน',
+    tdacTab: 'ขั้นตอนเข้าประเทศ & TDAC',
     budgetTab: 'คำนวณงบเที่ยวและค่าครองชีพ',
     phrasesTab: 'การ์ดประโยคฉุกเฉินและคำศัพท์ไทย',
     embassiesTab: 'สถานทูตและสถานกงสุล',
@@ -308,6 +311,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   en: {
     visaTab: 'Visa & 90-Day Calculator',
+    tdacTab: 'Entry Guide & TDAC Card',
     budgetTab: 'Trip & Living Cost Calculator',
     phrasesTab: 'Thai Phrases & Emergency Card',
     embassiesTab: 'Embassies & Consulates',
@@ -317,6 +321,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   ru: {
     visaTab: 'Калькулятор визы и 90 дней',
+    tdacTab: 'Въезд и цифровая карта TDAC',
     budgetTab: 'Калькулятор бюджета и жизни',
     phrasesTab: 'Тайские фразы и экстренная карта',
     embassiesTab: 'Посольства и консульства',
@@ -326,6 +331,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   zh: {
     visaTab: '签证与90天报到计算器',
+    tdacTab: '入境流程与数字卡 TDAC',
     budgetTab: '泰国旅行与生活预算',
     phrasesTab: '泰语应急短语卡',
     embassiesTab: '使领馆地址查询',
@@ -335,6 +341,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   fr: {
     visaTab: 'Calculateur Visa & 90 jours',
+    tdacTab: 'Entrée & carte numérique TDAC',
     budgetTab: 'Budget voyage & coût de la vie',
     phrasesTab: 'Phrases thaï & carte d’urgence',
     embassiesTab: 'Ambassades & consulats',
@@ -344,6 +351,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   es: {
     visaTab: 'Calculadora Visa y 90 días',
+    tdacTab: 'Entrada y tarjeta digital TDAC',
     budgetTab: 'Presupuesto de viaje y vida',
     phrasesTab: 'Frases en tailandés y emergencias',
     embassiesTab: 'Embajadas y consulados',
@@ -353,6 +361,7 @@ export const SERVICE_DESK_TAB_LABELS: Record<LangCode, ServiceDeskTabLabels> = {
   },
   it: {
     visaTab: 'Calcolatore Visto e 90 giorni',
+    tdacTab: 'Ingresso e carta digitale TDAC',
     budgetTab: 'Budget di viaggio e costo della vita',
     phrasesTab: 'Frasi thai e scheda d’emergenza',
     embassiesTab: 'Ambasciate e consolati',

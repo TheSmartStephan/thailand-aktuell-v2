@@ -12,6 +12,7 @@ import {
   Maximize2,
   MessageSquareText,
   PhoneCall,
+  PlaneLanding,
   RotateCcw,
   Satellite,
   Search,
@@ -25,6 +26,7 @@ import { THAI_MARKET_DATA } from '../data/marketWeather';
 import type { LangCode } from '../data/types';
 import { COLLAPSIBLE_WIDGET_LABELS } from '../utils/collapsibleWidgets';
 import type { FrontPageCityForecast } from '../utils/frontWeatherForecast';
+import { TdacEntryGuidePanel } from './TdacEntryGuidePanel';
 import { ThaiZodiacHoroscopePanel } from './ThaiZodiacHoroscopePanel';
 import { WeatherSatellitePanel } from './WeatherSatellitePanel';
 import { FrontPageCityForecastBand } from './WeatherWidgets';
@@ -71,7 +73,7 @@ import {
   type VisaCalcMode,
 } from '../utils/visaCalculator';
 
-export type ServiceDeskTab = 'visa' | 'budget' | 'phrases' | 'embassies' | 'weather' | 'horoscope';
+export type ServiceDeskTab = 'visa' | 'tdac' | 'budget' | 'phrases' | 'embassies' | 'weather' | 'horoscope';
 
 interface ThailandServiceBoxProps {
   activeLang: LangCode;
@@ -936,7 +938,7 @@ export function ThailandServiceBox({
         </div>
       </div>
 
-      {/* Compact 6-Tab Interactive Newspaper Service Desk */}
+      {/* Compact 7-Tab Interactive Newspaper Service Desk */}
       <div className="no-print mt-6 pt-5 border-t border-[#CBC4B6]">
         <div
           role="tablist"
@@ -947,6 +949,7 @@ export function ThailandServiceBox({
           {(
             [
               { id: 'visa', label: tabLabels.visaTab, icon: Clock },
+              { id: 'tdac', label: tabLabels.tdacTab, icon: PlaneLanding },
               { id: 'budget', label: tabLabels.budgetTab, icon: Wallet },
               { id: 'phrases', label: tabLabels.phrasesTab, icon: MessageSquareText },
               { id: 'embassies', label: tabLabels.embassiesTab, icon: Building2 },
@@ -977,6 +980,7 @@ export function ThailandServiceBox({
         </div>
 
         {activeTab === 'visa' && <VisaDeadlineCalculator activeLang={activeLang} />}
+        {activeTab === 'tdac' && <TdacEntryGuidePanel activeLang={activeLang} />}
         {activeTab === 'budget' && <ThailandBudgetCalculator activeLang={activeLang} />}
         {activeTab === 'phrases' && <ThaiPhraseCard activeLang={activeLang} />}
         {activeTab === 'embassies' && <EmbassyDirectoryPanel activeLang={activeLang} />}

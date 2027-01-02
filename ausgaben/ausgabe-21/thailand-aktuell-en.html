@@ -971,6 +971,40 @@
     .ta-desk-panel[hidden] { display: none !important; }
     .ta-desk-panel .ta-visa-calc { margin-top: 0; padding-top: 0; border-top: none; }
 
+    /* TDAC Digital Arrival Card Guide */
+    .ta-tdac-desk { display: flex; flex-direction: column; gap: 16px; }
+    .ta-tdac-banner { border: 1px solid #161412; background: #f8f5ee; padding: 14px 16px; }
+    .ta-tdac-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #ddd7c9; }
+    .ta-tdac-free { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #185a37; margin: 0; }
+    .ta-tdac-portal-line { font-family: var(--font-serif); font-size: 12.5px; color: #464038; margin: 4px 0 0; }
+    .ta-tdac-host { font-family: var(--font-mono); font-weight: 600; color: #161412; }
+    .ta-tdac-cta { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid #161412; background: #161412; color: #f8f5ee; font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ta-tdac-cta:hover { background: #8b1e24; border-color: #8b1e24; }
+    .ta-tdac-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 12px; }
+    .ta-tdac-warn { font-family: var(--font-serif); font-size: 12.5px; color: #8b1e24; line-height: 1.45; margin: 0; }
+    .ta-tdac-tm6 { font-family: var(--font-serif); font-size: 12.5px; color: #464038; line-height: 1.45; margin: 0; border-left: 1px solid #ddd7c9; padding-left: 12px; }
+    .ta-tdac-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #524b42; margin: 0 0 8px; }
+    .ta-tdac-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; }
+    .ta-tdac-step { background: #f8f5ee; padding: 13px 14px; display: flex; flex-direction: column; }
+    .ta-tdac-step-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: #8b1e24; margin: 0; }
+    .ta-tdac-step-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: #161412; margin: 4px 0 0; line-height: 1.3; }
+    .ta-tdac-step-desc { font-family: var(--font-serif); font-size: 12.5px; color: #464038; margin: 6px 0 0; line-height: 1.5; }
+    .ta-tdac-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ta-tdac-tool-card { border: 1px solid #cbc4b6; background: #f8f5ee; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .ta-tdac-tool-title { font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #161412; margin: 0 0 10px; }
+    .ta-tdac-win-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 8px; }
+    .ta-tdac-win-cell { background: rgba(239,236,227,0.55); padding: 8px 11px; }
+    .ta-tdac-win-val { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #161412; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-tdac-verdict { border: 1px solid rgba(139,30,36,0.4); background: rgba(139,30,36,0.05); padding: 10px 12px; }
+    .ta-tdac-verdict.is-exempt { border-color: rgba(24,90,55,0.4); background: rgba(24,90,55,0.06); }
+    .ta-tdac-verdict-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8b1e24; margin: 0; }
+    .ta-tdac-verdict.is-exempt .ta-tdac-verdict-badge { color: #185a37; }
+    .ta-tdac-verdict-text { font-family: var(--font-serif); font-size: 12.5px; color: #2b2722; margin: 4px 0 0; line-height: 1.5; }
+    .ta-tdac-checklist-wrap { border-top: 1px solid #cbc4b6; padding-top: 12px; }
+    .ta-tdac-checklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 20px; }
+    .ta-tdac-check-item { display: flex; align-items: flex-start; gap: 7px; font-family: var(--font-serif); font-size: 12.5px; color: #2b2722; line-height: 1.45; }
+    .ta-tdac-check-mark { flex-shrink: 0; font-family: var(--font-sans); font-weight: 700; color: #185a37; line-height: 1.35; }
+
     .ta-budget-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .ta-budget-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 10px; }
     .ta-budget-kpi { background: #f8f5ee; padding: 11px 14px; }
@@ -1218,18 +1252,25 @@
     html[data-reading-theme="sepia"] .ta-zodiac-feedback,
     html[data-reading-theme="sepia"] .ta-zodiac-btn,
     html[data-reading-theme="sepia"] .ta-zodiac-card,
-    html[data-reading-theme="sepia"] .ta-zodiac-pillar { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-zodiac-pillar,
+    html[data-reading-theme="sepia"] .ta-tdac-banner,
+    html[data-reading-theme="sepia"] .ta-tdac-step,
+    html[data-reading-theme="sepia"] .ta-tdac-tool-card { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
     html[data-reading-theme="sepia"] .ta-zodiac-emblem,
-    html[data-reading-theme="sepia"] .ta-zodiac-cell { background: #e6d6bc; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-zodiac-cell,
+    html[data-reading-theme="sepia"] .ta-tdac-win-cell { background: #e6d6bc; border-color: #c9b698; }
     html[data-reading-theme="sepia"] .ta-visa-grid,
     html[data-reading-theme="sepia"] .ta-budget-kpi-grid,
     html[data-reading-theme="sepia"] .ta-budget-breakdown,
     html[data-reading-theme="sepia"] .ta-zodiac-grid,
     html[data-reading-theme="sepia"] .ta-zodiac-pillars,
-    html[data-reading-theme="sepia"] .ta-zodiac-almanac { background: #c9b698; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-zodiac-almanac,
+    html[data-reading-theme="sepia"] .ta-tdac-steps,
+    html[data-reading-theme="sepia"] .ta-tdac-win-grid { background: #c9b698; border-color: #c9b698; }
     html[data-reading-theme="sepia"] .ta-desk-tab.is-active,
     html[data-reading-theme="sepia"] .ta-zodiac-btn.is-active,
-    html[data-reading-theme="sepia"] .ta-zodiac-submit { background: #2b2118; border-color: #2b2118; color: #f6ecd9; }
+    html[data-reading-theme="sepia"] .ta-zodiac-submit,
+    html[data-reading-theme="sepia"] .ta-tdac-cta { background: #2b2118; border-color: #2b2118; color: #f6ecd9; }
     html[data-reading-theme="dark"] .ta-visa-calc,
     html[data-reading-theme="dark"] .ta-desk-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-desk-tabs { background: #26231f; border-color: #5b5348; }
@@ -1251,14 +1292,19 @@
     html[data-reading-theme="dark"] .ta-zodiac-feedback,
     html[data-reading-theme="dark"] .ta-zodiac-btn,
     html[data-reading-theme="dark"] .ta-zodiac-card,
-    html[data-reading-theme="dark"] .ta-zodiac-pillar { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-zodiac-pillar,
+    html[data-reading-theme="dark"] .ta-tdac-banner,
+    html[data-reading-theme="dark"] .ta-tdac-step,
+    html[data-reading-theme="dark"] .ta-tdac-tool-card { background: #26231f; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-zodiac-btn:hover { background: #2f2b26; }
     html[data-reading-theme="dark"] .ta-zodiac-btn.is-active { background: #9f2930; color: #f8f5ee; }
-    html[data-reading-theme="dark"] .ta-zodiac-submit { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-zodiac-submit,
+    html[data-reading-theme="dark"] .ta-tdac-cta { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-zodiac-emblem,
     html[data-reading-theme="dark"] .ta-zodiac-cell,
     html[data-reading-theme="dark"] .ta-embassy-code,
-    html[data-reading-theme="dark"] .ta-embassy-type { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-embassy-type,
+    html[data-reading-theme="dark"] .ta-tdac-win-cell { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-phrase-cat-btn.is-active,
     html[data-reading-theme="dark"] .ta-phrase-btn.is-speaking { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-visa-grid,
@@ -1266,7 +1312,9 @@
     html[data-reading-theme="dark"] .ta-budget-breakdown,
     html[data-reading-theme="dark"] .ta-zodiac-grid,
     html[data-reading-theme="dark"] .ta-zodiac-pillars,
-    html[data-reading-theme="dark"] .ta-zodiac-almanac { background: #3f3a33; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-zodiac-almanac,
+    html[data-reading-theme="dark"] .ta-tdac-steps,
+    html[data-reading-theme="dark"] .ta-tdac-win-grid { background: #3f3a33; border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-val,
     html[data-reading-theme="dark"] .ta-visa-val-mono,
     html[data-reading-theme="dark"] .ta-budget-kpi-val,
@@ -1281,7 +1329,13 @@
     html[data-reading-theme="dark"] .ta-zodiac-meta strong,
     html[data-reading-theme="dark"] .ta-zodiac-headline,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-label,
-    html[data-reading-theme="dark"] .ta-zodiac-cell-val { color: #f4efe6; }
+    html[data-reading-theme="dark"] .ta-zodiac-cell-val,
+    html[data-reading-theme="dark"] .ta-tdac-host,
+    html[data-reading-theme="dark"] .ta-tdac-step-title,
+    html[data-reading-theme="dark"] .ta-tdac-tool-title,
+    html[data-reading-theme="dark"] .ta-tdac-win-val,
+    html[data-reading-theme="dark"] .ta-tdac-verdict-text,
+    html[data-reading-theme="dark"] .ta-tdac-check-item { color: #f4efe6; }
     html[data-reading-theme="dark"] .ta-visa-title,
     html[data-reading-theme="dark"] .ta-budget-kpi-val.is-accent,
     html[data-reading-theme="dark"] .ta-phrase-phonetic,
@@ -1293,7 +1347,15 @@
     html[data-reading-theme="dark"] .ta-zodiac-rating,
     html[data-reading-theme="dark"] .ta-zodiac-cell-val.is-mono,
     html[data-reading-theme="dark"] .ta-zodiac-compat-btn,
-    html[data-reading-theme="dark"] .ta-zodiac-feedback.is-error { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-zodiac-feedback.is-error,
+    html[data-reading-theme="dark"] .ta-tdac-warn,
+    html[data-reading-theme="dark"] .ta-tdac-step-num,
+    html[data-reading-theme="dark"] .ta-tdac-verdict-badge { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-tdac-free,
+    html[data-reading-theme="dark"] .ta-tdac-verdict.is-exempt .ta-tdac-verdict-badge,
+    html[data-reading-theme="dark"] .ta-tdac-check-mark { color: #6cc897; }
+    html[data-reading-theme="dark"] .ta-tdac-verdict { background: rgba(159,41,48,0.16); border-color: rgba(226,109,116,0.45); }
+    html[data-reading-theme="dark"] .ta-tdac-verdict.is-exempt { background: rgba(24,90,55,0.2); border-color: rgba(108,200,151,0.45); }
     html[data-reading-theme="dark"] .ta-zodiac-pip.is-on { background: #e26d74; border-color: #e26d74; }
     html[data-reading-theme="dark"] .ta-visa-sub,
     html[data-reading-theme="dark"] .ta-visa-label,
@@ -1312,13 +1374,20 @@
     html[data-reading-theme="dark"] .ta-zodiac-forecast,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-text,
     html[data-reading-theme="dark"] .ta-zodiac-almanac-kicker,
-    html[data-reading-theme="dark"] .ta-zodiac-cell-lbl { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-zodiac-cell-lbl,
+    html[data-reading-theme="dark"] .ta-tdac-portal-line,
+    html[data-reading-theme="dark"] .ta-tdac-tm6,
+    html[data-reading-theme="dark"] .ta-tdac-kicker,
+    html[data-reading-theme="dark"] .ta-tdac-step-desc { color: #c7bfb2; }
     html[data-reading-theme="dark"] .ta-phrase-actions,
     html[data-reading-theme="dark"] .ta-embassy-bar,
     html[data-reading-theme="dark"] .ta-embassy-foot,
     html[data-reading-theme="dark"] .ta-zodiac-card-top,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-head,
-    html[data-reading-theme="dark"] .ta-zodiac-almanac-wrap { border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-zodiac-almanac-wrap,
+    html[data-reading-theme="dark"] .ta-tdac-banner-top,
+    html[data-reading-theme="dark"] .ta-tdac-tm6,
+    html[data-reading-theme="dark"] .ta-tdac-checklist-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-status.is-ok { color: #6cc897; }
     html[data-reading-theme="dark"] .ta-visa-status.is-soon { color: #eab05c; }
     html[data-reading-theme="dark"] .ta-visa-status.is-urgent,
@@ -1326,7 +1395,8 @@
     html[data-reading-theme="dark"] .ta-visa-error { color: #e67871; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid, .ta-zodiac-pillars { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid, .ta-zodiac-pillars, .ta-tdac-notes, .ta-tdac-steps, .ta-tdac-tools, .ta-tdac-checklist { grid-template-columns: 1fr; }
+      .ta-tdac-tm6 { border-left: none; padding-left: 0; border-top: 1px solid #ddd7c9; padding-top: 10px; }
       .ta-zodiac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ta-zodiac-almanac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
@@ -4286,7 +4356,7 @@
         <button type="button" class="ta-collapse-btn" data-collapsible-toggle="servicebox" data-testid="servicebox-toggle" aria-expanded="false" aria-controls="servicebox-collapsible-body"><span data-collapsible-label="servicebox">Expand</span><span class="ta-collapse-chevron" aria-hidden="true">▾</span></button>
       </div>
     </div>
-    <p class="ta-service-collapsed-note no-print" data-collapsible-collapsed-summary="servicebox">Visa &amp; 90-Day Calculator · Trip &amp; Living Cost Calculator · Thai Phrases &amp; Emergency Card · Embassies &amp; Consulates · Weather Studio (Satellite &amp; Radar) · Thai Zodiac Horoscope</p>
+    <p class="ta-service-collapsed-note no-print" data-collapsible-collapsed-summary="servicebox">Visa &amp; 90-Day Calculator · Entry Guide &amp; TDAC Card · Trip &amp; Living Cost Calculator · Thai Phrases &amp; Emergency Card · Embassies &amp; Consulates · Weather Studio (Satellite &amp; Radar) · Thai Zodiac Horoscope</p>
     <div id="servicebox-collapsible-body" data-collapsible-body="servicebox" data-testid="servicebox-body" hidden>
       <div class="ta-service-grid">
       <div class="ta-service-col">
@@ -4335,6 +4405,7 @@
       <div class="ta-desk-wrap no-print" data-service-desk="true">
       <div class="ta-desk-tabs" role="tablist" aria-label="Thailand Service Box: Holidays, Visas &amp; Emergency Numbers" data-testid="service-desk-tabs">
         <button type="button" role="tab" aria-selected="true" class="ta-desk-tab is-active" data-service-tab="visa" data-testid="service-tab-visa">Visa &amp; 90-Day Calculator</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="tdac" data-testid="service-tab-tdac">Entry Guide &amp; TDAC Card</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="budget" data-testid="service-tab-budget">Trip &amp; Living Cost Calculator</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">Thai Phrases &amp; Emergency Card</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">Embassies &amp; Consulates</button>
@@ -4377,6 +4448,88 @@
       </div>
       <p class="ta-visa-error" role="alert" data-visa-calc-error="true" hidden>Please choose a valid YYYY-MM-DD date.</p>
       <p class="ta-visa-disclaimer">Guidance only (arrival counts as Day 1). Always verify the exact stamp date in your passport.</p>
+    </div></div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="tdac" hidden><div class="ta-tdac-desk" data-testid="tdac-entry-guide-panel" data-tdac-calc="true" data-tdac-ref="2027-01-02">
+      <div class="ta-visa-head" style="margin-bottom:0;">
+        <h3 class="ta-visa-title">Entering Thailand: Digital Arrival Card (TDAC)</h3>
+        <p class="ta-visa-sub">Mandatory pre-arrival online declaration replacing the paper TM.6 card across air, land, and sea borders.</p>
+      </div>
+      <div class="ta-tdac-banner">
+        <div class="ta-tdac-banner-top">
+          <div>
+            <p class="ta-tdac-free">100% FREE · OFFICIAL PORTAL ONLY</p>
+            <p class="ta-tdac-portal-line">Official Royal Thai Immigration Bureau portal: <span class="ta-tdac-host">tdac.immigration.go.th</span></p>
+          </div>
+          <a class="ta-tdac-cta" href="https://tdac.immigration.go.th" target="_blank" rel="noopener noreferrer" data-testid="tdac-official-portal-link">Open tdac.immigration.go.th ↗</a>
+        </div>
+        <div class="ta-tdac-notes">
+          <p class="ta-tdac-warn">⚠ Beware of paid look-alike websites: TDAC submission is 100% free on the official Immigration Bureau portal. Never pay third-party sites to file it.</p>
+          <p class="ta-tdac-tm6">Important: TDAC is an electronic arrival declaration, not a visa — visa rules, the 30-day exemption limit, and passport validity (6 months recommended) still apply.</p>
+        </div>
+      </div>
+      <div>
+        <h4 class="ta-tdac-kicker">Entry Procedure in 4 Steps</h4>
+        <ol class="ta-tdac-steps" data-testid="tdac-steps-list"><li class="ta-tdac-step">
+          <p class="ta-tdac-step-num">01 / 04</p>
+          <h5 class="ta-tdac-step-title">Prepare Your Travel Details</h5>
+          <p class="ta-tdac-step-desc">Keep your passport (for MRZ scan or manual entry), flight or transport number, first Thailand accommodation address (hotel/condo with province &amp; district), and onward travel info ready.</p>
+        </li><li class="ta-tdac-step">
+          <p class="ta-tdac-step-num">02 / 04</p>
+          <h5 class="ta-tdac-step-title">Respect the 72-Hour Window</h5>
+          <p class="ta-tdac-step-desc">Submit online at tdac.immigration.go.th within 3 days (72 hours) before your arrival date — earlier submissions are not accepted. Families can submit group forms for up to 10 travelers.</p>
+        </li><li class="ta-tdac-step">
+          <p class="ta-tdac-step-num">03 / 04</p>
+          <h5 class="ta-tdac-step-title">Complete &amp; Double-Check Form</h5>
+          <p class="ta-tdac-step-desc">Fill in passport details, arrival routing, accommodation address, and the brief 14-day travel/health declaration. Verify your passport number and arrival date carefully before submitting.</p>
+        </li><li class="ta-tdac-step">
+          <p class="ta-tdac-step-num">04 / 04</p>
+          <h5 class="ta-tdac-step-title">Save Your QR Code &amp; Clear Border</h5>
+          <p class="ta-tdac-step-desc">Download or screenshot the confirmation QR code for offline access (or print a copy). Details can be edited online before arrival; free airport kiosks at BKK, DMK, HKT, and CNX serve as backup.</p>
+        </li></ol>
+      </div>
+      <div class="ta-tdac-tools">
+        <div class="ta-tdac-tool-card" data-testid="tdac-window-calculator">
+          <div>
+            <h4 class="ta-tdac-tool-title">72-Hour TDAC Submission Window</h4>
+            <label class="ta-visa-field" style="margin-bottom:10px;">
+              <span class="ta-visa-label">Planned Arrival Date in Thailand</span>
+              <input type="date" class="ta-visa-input" value="2027-01-07" data-testid="tdac-arrival-date-input" data-tdac-arrival-date="true" />
+            </label>
+          </div>
+          <div aria-live="polite" data-testid="tdac-window-output" data-tdac-window-output="true">
+            <div class="ta-tdac-win-grid">
+              <div class="ta-tdac-win-cell">
+                <p class="ta-visa-card-label">Earliest TDAC Filing (72h Prior)</p>
+                <p class="ta-tdac-win-val" data-testid="tdac-window-start-date" data-tdac-window-start="true">Mon, 04 Jan 2027</p>
+              </div>
+              <div class="ta-tdac-win-cell">
+                <p class="ta-visa-card-label">Submit Before Border Control</p>
+                <p class="ta-tdac-win-val" data-testid="tdac-window-arrival-date" data-tdac-window-arrival="true">Thu, 07 Jan 2027</p>
+              </div>
+            </div>
+            <p class="ta-visa-status is-soon" data-testid="tdac-window-status" data-tdac-window-status="true">Too early to file · Your 72-hour window opens in 2 days.</p>
+          </div>
+          <p class="ta-visa-error" role="alert" data-tdac-window-error="true" hidden>Please choose a valid arrival date (YYYY-MM-DD).</p>
+        </div>
+        <div class="ta-tdac-tool-card" data-testid="tdac-eligibility-checker">
+          <div>
+            <h4 class="ta-tdac-tool-title">Do I Need a TDAC? Quick Check</h4>
+            <label class="ta-visa-field" style="margin-bottom:10px;">
+              <span class="ta-visa-label">Select Traveler Category</span>
+              <select class="ta-visa-input" data-testid="tdac-traveler-type-select" data-tdac-traveler-type="true"><option value="tourist_visa_exempt" selected>Tourist · Visa-Exempt Entry (30 Days)</option><option value="visa_holder_expat">Visa Holder / Expat (TR, Non-O/B/ED, DTV, LTR, Elite, Re-Entry)</option><option value="family_with_children">Family with Children / Infants (Under 12)</option><option value="airside_transit">Airport Transit (Airside Only, No Immigration)</option><option value="thai_national">Thai National (Entering on Thai Passport)</option><option value="border_pass">Local Border Pass / Operating Air or Sea Crew</option></select>
+            </label>
+          </div>
+          <div class="ta-tdac-verdict" aria-live="polite" data-testid="tdac-verdict-box" data-tdac-verdict-box="true" data-tdac-required="true">
+            <p class="ta-tdac-verdict-badge" data-testid="tdac-verdict-badge" data-tdac-verdict-badge="true">TDAC REQUIRED</p>
+            <p class="ta-tdac-verdict-text" data-testid="tdac-verdict-text" data-tdac-verdict-text="true">Required: Every visa-exempt traveler must submit a TDAC within 72 hours prior to arriving in Thailand.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ta-tdac-checklist-wrap">
+        <h4 class="ta-tdac-kicker">Pre-Flight &amp; Border Control Checklist</h4>
+        <ul class="ta-tdac-checklist"><li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>Passport valid (6+ months recommended) with number matching your TDAC confirmation exactly.</span></li><li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>Save your TDAC QR code as an offline phone screenshot or printed page before boarding.</span></li><li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>Keep your first hotel/condo address in Thailand (including province &amp; district) handy.</span></li><li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>Visa-exempt visitors: carry proof of onward/return travel and adequate funds if requested.</span></li><li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>Forgot to file? Free self-service TDAC kiosks are available before Immigration at BKK, DMK, HKT &amp; CNX.</span></li></ul>
+      </div>
+      <p class="ta-visa-disclaimer" style="margin-top:0;">Editorial service guide (as of 2 January 2027). Official rules are governed solely by the Thai Immigration Bureau at tdac.immigration.go.th.</p>
     </div></div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="budget" hidden><div class="ta-budget-calc" data-testid="budget-calculator-panel" data-budget-calc="true">
       <div class="ta-visa-head">
@@ -10437,6 +10590,127 @@
             dateEl.addEventListener('change', recalcVisa);
           }
           recalcVisa();
+        });
+      }
+
+      // 6b. Interactive TDAC Digital Arrival Card (72-Hour Window & Eligibility Checker)
+      var tdacRoots = document.querySelectorAll('[data-tdac-calc="true"]');
+      if (tdacRoots.length > 0) {
+        var tc = {"locale":"en-GB","windowDaysBefore":3,"statusLabels":{"too_early":"Too early to file","open_now":"Submission window open","arrival_today":"Arriving today","past":"Date is in the past"},"tooEarlyOne":"Your 72-hour window opens in 1 day.","tooEarlyMany":"Your 72-hour window opens in 999 days.","openNowOne":"You can submit online right now (1 day until arrival).","openNowMany":"You can submit online right now (999 days until arrival).","arrivalToday":"Submit online before reaching Immigration or use a free airport TDAC kiosk.","past":"Select today or a future arrival date to calculate your filing window.","requiredBadge":"TDAC REQUIRED","exemptBadge":"EXEMPT (NO TDAC)","requiredTypes":{"tourist_visa_exempt":true,"visa_holder_expat":true,"family_with_children":true,"airside_transit":false,"thai_national":false,"border_pass":false},"verdicts":{"tourist_visa_exempt":"Required: Every visa-exempt traveler must submit a TDAC within 72 hours prior to arriving in Thailand.","visa_holder_expat":"Required: There are no visa-class exemptions — holders of Tourist, Non-Immigrant, DTV, LTR, Privilege/Elite visas, and Re-Entry Permits all need a TDAC.","family_with_children":"Required for every child including infants: Parents or guardians may file a group application for up to 10 travelers together.","airside_transit":"Exempt — strictly if you remain airside without clearing Immigration. If you collect bags, switch airports, or leave the transit zone, a TDAC is mandatory.","thai_national":"Exempt: Thai citizens entering Thailand on a valid Thai passport do not submit a TDAC.","border_pass":"Exempt: Eligible local Border Pass entrants and on-duty operating airline or marine crew are exempt."}};
+        function parseTdacIso(iso) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
+          var parts = iso.split('-');
+          var y = Number(parts[0]);
+          var m = Number(parts[1]);
+          var d = Number(parts[2]);
+          var dt = new Date(Date.UTC(y, m - 1, d));
+          if (isNaN(dt.getTime()) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+            return null;
+          }
+          return dt;
+        }
+        function addTdacDays(iso, delta) {
+          var dt = parseTdacIso(iso);
+          if (!dt) return null;
+          dt.setUTCDate(dt.getUTCDate() + delta);
+          return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+        }
+        function diffTdacDays(fromIso, toIso) {
+          var a = parseTdacIso(fromIso);
+          var b = parseTdacIso(toIso);
+          if (!a || !b) return null;
+          return Math.round((b.getTime() - a.getTime()) / 86400000);
+        }
+        function fmtTdacDate(iso) {
+          var dt = parseTdacIso(iso);
+          if (!dt) return iso;
+          try {
+            return new Intl.DateTimeFormat(tc.locale, {
+              weekday: 'short',
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(dt);
+          } catch (e) {
+            return iso;
+          }
+        }
+        tdacRoots.forEach(function (root) {
+          var dateInput = root.querySelector('[data-tdac-arrival-date]');
+          var outWrap = root.querySelector('[data-tdac-window-output]');
+          var errEl = root.querySelector('[data-tdac-window-error]');
+          var startEl = root.querySelector('[data-tdac-window-start]');
+          var arrivalEl = root.querySelector('[data-tdac-window-arrival]');
+          var statusEl = root.querySelector('[data-tdac-window-status]');
+          var travelerSelect = root.querySelector('[data-tdac-traveler-type]');
+          var verdictBox = root.querySelector('[data-tdac-verdict-box]');
+          var verdictBadge = root.querySelector('[data-tdac-verdict-badge]');
+          var verdictText = root.querySelector('[data-tdac-verdict-text]');
+          var refIso = root.getAttribute('data-tdac-ref') || "2027-01-02";
+
+          function recalcTdacWindow() {
+            if (!dateInput) return;
+            var arrivalIso = (dateInput.value || '').trim();
+            if (!parseTdacIso(arrivalIso)) {
+              if (outWrap) outWrap.hidden = true;
+              if (errEl) errEl.hidden = false;
+              return;
+            }
+            if (outWrap) outWrap.hidden = false;
+            if (errEl) errEl.hidden = true;
+            var winStart = addTdacDays(arrivalIso, -tc.windowDaysBefore);
+            var daysUntilOpen = diffTdacDays(refIso, winStart);
+            var daysUntilArrival = diffTdacDays(refIso, arrivalIso);
+            var status = 'open_now';
+            var hint = '';
+            var toneClass = 'is-ok';
+            if (daysUntilArrival < 0) {
+              status = 'past';
+              hint = tc.past;
+              toneClass = 'is-overdue';
+            } else if (daysUntilArrival === 0) {
+              status = 'arrival_today';
+              hint = tc.arrivalToday;
+              toneClass = 'is-ok';
+            } else if (daysUntilOpen > 0) {
+              status = 'too_early';
+              hint = daysUntilOpen === 1 ? tc.tooEarlyOne : tc.tooEarlyMany.replace('999', String(daysUntilOpen));
+              toneClass = 'is-soon';
+            } else {
+              status = 'open_now';
+              hint = daysUntilArrival === 1 ? tc.openNowOne : tc.openNowMany.replace('999', String(daysUntilArrival));
+              toneClass = 'is-ok';
+            }
+            if (startEl) startEl.textContent = fmtTdacDate(winStart);
+            if (arrivalEl) arrivalEl.textContent = fmtTdacDate(arrivalIso);
+            if (statusEl) {
+              statusEl.className = 'ta-visa-status ' + toneClass;
+              statusEl.textContent = (tc.statusLabels[status] || '') + ' · ' + hint;
+            }
+          }
+
+          function updateTdacVerdict() {
+            if (!travelerSelect) return;
+            var key = travelerSelect.value || 'tourist_visa_exempt';
+            var required = tc.requiredTypes[key] !== false;
+            if (verdictBox) {
+              verdictBox.classList.toggle('is-exempt', !required);
+              verdictBox.setAttribute('data-tdac-required', required ? 'true' : 'false');
+            }
+            if (verdictBadge) verdictBadge.textContent = required ? tc.requiredBadge : tc.exemptBadge;
+            if (verdictText) verdictText.textContent = tc.verdicts[key] || '';
+          }
+
+          if (dateInput) {
+            dateInput.addEventListener('input', recalcTdacWindow);
+            dateInput.addEventListener('change', recalcTdacWindow);
+          }
+          if (travelerSelect) {
+            travelerSelect.addEventListener('change', updateTdacVerdict);
+          }
+          recalcTdacWindow();
+          updateTdacVerdict();
         });
       }
 

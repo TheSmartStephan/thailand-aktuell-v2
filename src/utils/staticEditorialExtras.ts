@@ -44,9 +44,20 @@ import {
 import {
   DEFAULT_VISA_REFERENCE_DATE,
   VISA_CALC_LABELS,
+  addUtcDays,
   calculateThailandStayDeadlines,
   formatLocalizedIsoDate,
 } from './visaCalculator';
+import {
+  DEFAULT_TDAC_REFERENCE_DATE,
+  TDAC_GUIDE_LABELS,
+  TDAC_OFFICIAL_HOST,
+  TDAC_OFFICIAL_URL,
+  TDAC_TRAVELER_TYPES,
+  TDAC_WINDOW_DAYS_BEFORE,
+  calculateTdacWindow,
+  checkTdacRequirement,
+} from './tdacEntryGuide';
 import {
   DEFAULT_ZODIAC_SIGN,
   MAX_ZODIAC_YEAR,
@@ -193,6 +204,40 @@ export function buildStaticExtrasCss(): string {
     .ta-desk-tab.is-active { background: #161412; color: #f8f5ee; }
     .ta-desk-panel[hidden] { display: none !important; }
     .ta-desk-panel .ta-visa-calc { margin-top: 0; padding-top: 0; border-top: none; }
+
+    /* TDAC Digital Arrival Card Guide */
+    .ta-tdac-desk { display: flex; flex-direction: column; gap: 16px; }
+    .ta-tdac-banner { border: 1px solid #161412; background: #f8f5ee; padding: 14px 16px; }
+    .ta-tdac-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #ddd7c9; }
+    .ta-tdac-free { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #185a37; margin: 0; }
+    .ta-tdac-portal-line { font-family: var(--font-serif); font-size: 12.5px; color: #464038; margin: 4px 0 0; }
+    .ta-tdac-host { font-family: var(--font-mono); font-weight: 600; color: #161412; }
+    .ta-tdac-cta { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid #161412; background: #161412; color: #f8f5ee; font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ta-tdac-cta:hover { background: #8b1e24; border-color: #8b1e24; }
+    .ta-tdac-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 12px; }
+    .ta-tdac-warn { font-family: var(--font-serif); font-size: 12.5px; color: #8b1e24; line-height: 1.45; margin: 0; }
+    .ta-tdac-tm6 { font-family: var(--font-serif); font-size: 12.5px; color: #464038; line-height: 1.45; margin: 0; border-left: 1px solid #ddd7c9; padding-left: 12px; }
+    .ta-tdac-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #524b42; margin: 0 0 8px; }
+    .ta-tdac-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; }
+    .ta-tdac-step { background: #f8f5ee; padding: 13px 14px; display: flex; flex-direction: column; }
+    .ta-tdac-step-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: #8b1e24; margin: 0; }
+    .ta-tdac-step-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: #161412; margin: 4px 0 0; line-height: 1.3; }
+    .ta-tdac-step-desc { font-family: var(--font-serif); font-size: 12.5px; color: #464038; margin: 6px 0 0; line-height: 1.5; }
+    .ta-tdac-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ta-tdac-tool-card { border: 1px solid #cbc4b6; background: #f8f5ee; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .ta-tdac-tool-title { font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #161412; margin: 0 0 10px; }
+    .ta-tdac-win-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 8px; }
+    .ta-tdac-win-cell { background: rgba(239,236,227,0.55); padding: 8px 11px; }
+    .ta-tdac-win-val { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #161412; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+    .ta-tdac-verdict { border: 1px solid rgba(139,30,36,0.4); background: rgba(139,30,36,0.05); padding: 10px 12px; }
+    .ta-tdac-verdict.is-exempt { border-color: rgba(24,90,55,0.4); background: rgba(24,90,55,0.06); }
+    .ta-tdac-verdict-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8b1e24; margin: 0; }
+    .ta-tdac-verdict.is-exempt .ta-tdac-verdict-badge { color: #185a37; }
+    .ta-tdac-verdict-text { font-family: var(--font-serif); font-size: 12.5px; color: #2b2722; margin: 4px 0 0; line-height: 1.5; }
+    .ta-tdac-checklist-wrap { border-top: 1px solid #cbc4b6; padding-top: 12px; }
+    .ta-tdac-checklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 20px; }
+    .ta-tdac-check-item { display: flex; align-items: flex-start; gap: 7px; font-family: var(--font-serif); font-size: 12.5px; color: #2b2722; line-height: 1.45; }
+    .ta-tdac-check-mark { flex-shrink: 0; font-family: var(--font-sans); font-weight: 700; color: #185a37; line-height: 1.35; }
 
     .ta-budget-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .ta-budget-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d6d0c4; border: 1px solid #d6d0c4; margin-bottom: 10px; }
@@ -441,18 +486,25 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="sepia"] .ta-zodiac-feedback,
     html[data-reading-theme="sepia"] .ta-zodiac-btn,
     html[data-reading-theme="sepia"] .ta-zodiac-card,
-    html[data-reading-theme="sepia"] .ta-zodiac-pillar { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
+    html[data-reading-theme="sepia"] .ta-zodiac-pillar,
+    html[data-reading-theme="sepia"] .ta-tdac-banner,
+    html[data-reading-theme="sepia"] .ta-tdac-step,
+    html[data-reading-theme="sepia"] .ta-tdac-tool-card { background: #f2e7d3; border-color: #c9b698; color: #2b2118; }
     html[data-reading-theme="sepia"] .ta-zodiac-emblem,
-    html[data-reading-theme="sepia"] .ta-zodiac-cell { background: #e6d6bc; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-zodiac-cell,
+    html[data-reading-theme="sepia"] .ta-tdac-win-cell { background: #e6d6bc; border-color: #c9b698; }
     html[data-reading-theme="sepia"] .ta-visa-grid,
     html[data-reading-theme="sepia"] .ta-budget-kpi-grid,
     html[data-reading-theme="sepia"] .ta-budget-breakdown,
     html[data-reading-theme="sepia"] .ta-zodiac-grid,
     html[data-reading-theme="sepia"] .ta-zodiac-pillars,
-    html[data-reading-theme="sepia"] .ta-zodiac-almanac { background: #c9b698; border-color: #c9b698; }
+    html[data-reading-theme="sepia"] .ta-zodiac-almanac,
+    html[data-reading-theme="sepia"] .ta-tdac-steps,
+    html[data-reading-theme="sepia"] .ta-tdac-win-grid { background: #c9b698; border-color: #c9b698; }
     html[data-reading-theme="sepia"] .ta-desk-tab.is-active,
     html[data-reading-theme="sepia"] .ta-zodiac-btn.is-active,
-    html[data-reading-theme="sepia"] .ta-zodiac-submit { background: #2b2118; border-color: #2b2118; color: #f6ecd9; }
+    html[data-reading-theme="sepia"] .ta-zodiac-submit,
+    html[data-reading-theme="sepia"] .ta-tdac-cta { background: #2b2118; border-color: #2b2118; color: #f6ecd9; }
     html[data-reading-theme="dark"] .ta-visa-calc,
     html[data-reading-theme="dark"] .ta-desk-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-desk-tabs { background: #26231f; border-color: #5b5348; }
@@ -474,14 +526,19 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-zodiac-feedback,
     html[data-reading-theme="dark"] .ta-zodiac-btn,
     html[data-reading-theme="dark"] .ta-zodiac-card,
-    html[data-reading-theme="dark"] .ta-zodiac-pillar { background: #26231f; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-zodiac-pillar,
+    html[data-reading-theme="dark"] .ta-tdac-banner,
+    html[data-reading-theme="dark"] .ta-tdac-step,
+    html[data-reading-theme="dark"] .ta-tdac-tool-card { background: #26231f; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-zodiac-btn:hover { background: #2f2b26; }
     html[data-reading-theme="dark"] .ta-zodiac-btn.is-active { background: #9f2930; color: #f8f5ee; }
-    html[data-reading-theme="dark"] .ta-zodiac-submit { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
+    html[data-reading-theme="dark"] .ta-zodiac-submit,
+    html[data-reading-theme="dark"] .ta-tdac-cta { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-zodiac-emblem,
     html[data-reading-theme="dark"] .ta-zodiac-cell,
     html[data-reading-theme="dark"] .ta-embassy-code,
-    html[data-reading-theme="dark"] .ta-embassy-type { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
+    html[data-reading-theme="dark"] .ta-embassy-type,
+    html[data-reading-theme="dark"] .ta-tdac-win-cell { background: #1d1b18; border-color: #5b5348; color: #ece6db; }
     html[data-reading-theme="dark"] .ta-phrase-cat-btn.is-active,
     html[data-reading-theme="dark"] .ta-phrase-btn.is-speaking { background: #9f2930; border-color: #9f2930; color: #f8f5ee; }
     html[data-reading-theme="dark"] .ta-visa-grid,
@@ -489,7 +546,9 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-budget-breakdown,
     html[data-reading-theme="dark"] .ta-zodiac-grid,
     html[data-reading-theme="dark"] .ta-zodiac-pillars,
-    html[data-reading-theme="dark"] .ta-zodiac-almanac { background: #3f3a33; border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-zodiac-almanac,
+    html[data-reading-theme="dark"] .ta-tdac-steps,
+    html[data-reading-theme="dark"] .ta-tdac-win-grid { background: #3f3a33; border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-val,
     html[data-reading-theme="dark"] .ta-visa-val-mono,
     html[data-reading-theme="dark"] .ta-budget-kpi-val,
@@ -504,7 +563,13 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-zodiac-meta strong,
     html[data-reading-theme="dark"] .ta-zodiac-headline,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-label,
-    html[data-reading-theme="dark"] .ta-zodiac-cell-val { color: #f4efe6; }
+    html[data-reading-theme="dark"] .ta-zodiac-cell-val,
+    html[data-reading-theme="dark"] .ta-tdac-host,
+    html[data-reading-theme="dark"] .ta-tdac-step-title,
+    html[data-reading-theme="dark"] .ta-tdac-tool-title,
+    html[data-reading-theme="dark"] .ta-tdac-win-val,
+    html[data-reading-theme="dark"] .ta-tdac-verdict-text,
+    html[data-reading-theme="dark"] .ta-tdac-check-item { color: #f4efe6; }
     html[data-reading-theme="dark"] .ta-visa-title,
     html[data-reading-theme="dark"] .ta-budget-kpi-val.is-accent,
     html[data-reading-theme="dark"] .ta-phrase-phonetic,
@@ -516,7 +581,15 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-zodiac-rating,
     html[data-reading-theme="dark"] .ta-zodiac-cell-val.is-mono,
     html[data-reading-theme="dark"] .ta-zodiac-compat-btn,
-    html[data-reading-theme="dark"] .ta-zodiac-feedback.is-error { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-zodiac-feedback.is-error,
+    html[data-reading-theme="dark"] .ta-tdac-warn,
+    html[data-reading-theme="dark"] .ta-tdac-step-num,
+    html[data-reading-theme="dark"] .ta-tdac-verdict-badge { color: #e26d74; }
+    html[data-reading-theme="dark"] .ta-tdac-free,
+    html[data-reading-theme="dark"] .ta-tdac-verdict.is-exempt .ta-tdac-verdict-badge,
+    html[data-reading-theme="dark"] .ta-tdac-check-mark { color: #6cc897; }
+    html[data-reading-theme="dark"] .ta-tdac-verdict { background: rgba(159,41,48,0.16); border-color: rgba(226,109,116,0.45); }
+    html[data-reading-theme="dark"] .ta-tdac-verdict.is-exempt { background: rgba(24,90,55,0.2); border-color: rgba(108,200,151,0.45); }
     html[data-reading-theme="dark"] .ta-zodiac-pip.is-on { background: #e26d74; border-color: #e26d74; }
     html[data-reading-theme="dark"] .ta-visa-sub,
     html[data-reading-theme="dark"] .ta-visa-label,
@@ -535,13 +608,20 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-zodiac-forecast,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-text,
     html[data-reading-theme="dark"] .ta-zodiac-almanac-kicker,
-    html[data-reading-theme="dark"] .ta-zodiac-cell-lbl { color: #c7bfb2; }
+    html[data-reading-theme="dark"] .ta-zodiac-cell-lbl,
+    html[data-reading-theme="dark"] .ta-tdac-portal-line,
+    html[data-reading-theme="dark"] .ta-tdac-tm6,
+    html[data-reading-theme="dark"] .ta-tdac-kicker,
+    html[data-reading-theme="dark"] .ta-tdac-step-desc { color: #c7bfb2; }
     html[data-reading-theme="dark"] .ta-phrase-actions,
     html[data-reading-theme="dark"] .ta-embassy-bar,
     html[data-reading-theme="dark"] .ta-embassy-foot,
     html[data-reading-theme="dark"] .ta-zodiac-card-top,
     html[data-reading-theme="dark"] .ta-zodiac-pillar-head,
-    html[data-reading-theme="dark"] .ta-zodiac-almanac-wrap { border-color: #3f3a33; }
+    html[data-reading-theme="dark"] .ta-zodiac-almanac-wrap,
+    html[data-reading-theme="dark"] .ta-tdac-banner-top,
+    html[data-reading-theme="dark"] .ta-tdac-tm6,
+    html[data-reading-theme="dark"] .ta-tdac-checklist-wrap { border-color: #3f3a33; }
     html[data-reading-theme="dark"] .ta-visa-status.is-ok { color: #6cc897; }
     html[data-reading-theme="dark"] .ta-visa-status.is-soon { color: #eab05c; }
     html[data-reading-theme="dark"] .ta-visa-status.is-urgent,
@@ -549,7 +629,8 @@ export function buildStaticExtrasCss(): string {
     html[data-reading-theme="dark"] .ta-visa-error { color: #e67871; }
 
     @media (max-width: 900px) {
-      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid, .ta-zodiac-pillars { grid-template-columns: 1fr; }
+      .ta-service-grid, .ta-quiz-grid, .ta-pwa-steps, .ta-visa-controls, .ta-visa-grid, .ta-visa-grid.is-two-col, .ta-budget-controls, .ta-budget-kpi-grid, .ta-budget-breakdown, .ta-phrase-grid, .ta-embassy-controls, .ta-embassy-grid, .ta-zodiac-pillars, .ta-tdac-notes, .ta-tdac-steps, .ta-tdac-tools, .ta-tdac-checklist { grid-template-columns: 1fr; }
+      .ta-tdac-tm6 { border-left: none; padding-left: 0; border-top: 1px solid #ddd7c9; padding-top: 10px; }
       .ta-zodiac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ta-zodiac-almanac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ta-service-col { border-left: none; padding-left: 0; border-top: 1px solid #cbc4b6; padding-top: 14px; }
@@ -1150,10 +1231,139 @@ export function buildThailandServiceBoxHtml(
       <p class="ta-visa-disclaimer">${esc(zodiacCopy.disclaimer)}</p>
     </div>`;
 
+  const tdacCopy = TDAC_GUIDE_LABELS[lang];
+  const defaultTdacArrival = addUtcDays(DEFAULT_TDAC_REFERENCE_DATE, 5) ?? DEFAULT_TDAC_REFERENCE_DATE;
+  const initialTdacWindow = calculateTdacWindow(defaultTdacArrival, DEFAULT_TDAC_REFERENCE_DATE)!;
+  const initialTdacHint =
+    initialTdacWindow.status === 'too_early'
+      ? tdacCopy.statusHints.tooEarly(initialTdacWindow.daysUntilWindowOpens)
+      : initialTdacWindow.status === 'open_now'
+        ? tdacCopy.statusHints.openNow(initialTdacWindow.daysUntilArrival)
+        : initialTdacWindow.status === 'arrival_today'
+          ? tdacCopy.statusHints.arrivalToday
+          : tdacCopy.statusHints.past;
+  const initialTdacStatusTone =
+    initialTdacWindow.status === 'open_now' || initialTdacWindow.status === 'arrival_today'
+      ? 'is-ok'
+      : initialTdacWindow.status === 'too_early'
+        ? 'is-soon'
+        : 'is-overdue';
+  const initialTdacVerdict = checkTdacRequirement('tourist_visa_exempt');
+
+  const tdacStepsHtml = tdacCopy.steps
+    .map(
+      (step) => `<li class="ta-tdac-step">
+          <p class="ta-tdac-step-num">${esc(step.num)} / 04</p>
+          <h5 class="ta-tdac-step-title">${esc(step.title)}</h5>
+          <p class="ta-tdac-step-desc">${esc(step.detail)}</p>
+        </li>`
+    )
+    .join('');
+
+  const tdacTravelerOptionsHtml = TDAC_TRAVELER_TYPES.map(
+    (type, idx) =>
+      `<option value="${type}"${idx === 0 ? ' selected' : ''}>${esc(tdacCopy.travelerOptions[type])}</option>`
+  ).join('');
+
+  const tdacChecklistHtml = tdacCopy.checklist
+    .map(
+      (item) =>
+        `<li class="ta-tdac-check-item"><span class="ta-tdac-check-mark" aria-hidden="true">✓</span><span>${esc(
+          item
+        )}</span></li>`
+    )
+    .join('');
+
+  const tdacGuideHtml = `<div class="ta-tdac-desk" data-testid="tdac-entry-guide-panel" data-tdac-calc="true" data-tdac-ref="${DEFAULT_TDAC_REFERENCE_DATE}">
+      <div class="ta-visa-head" style="margin-bottom:0;">
+        <h3 class="ta-visa-title">${esc(tdacCopy.heading)}</h3>
+        <p class="ta-visa-sub">${esc(tdacCopy.subtitle)}</p>
+      </div>
+      <div class="ta-tdac-banner">
+        <div class="ta-tdac-banner-top">
+          <div>
+            <p class="ta-tdac-free">${esc(tdacCopy.freeBadge)}</p>
+            <p class="ta-tdac-portal-line">${esc(tdacCopy.portalLabel)} <span class="ta-tdac-host">${esc(
+              TDAC_OFFICIAL_HOST
+            )}</span></p>
+          </div>
+          <a class="ta-tdac-cta" href="${esc(TDAC_OFFICIAL_URL)}" target="_blank" rel="noopener noreferrer" data-testid="tdac-official-portal-link">${esc(
+            tdacCopy.portalButton
+          )}</a>
+        </div>
+        <div class="ta-tdac-notes">
+          <p class="ta-tdac-warn">⚠ ${esc(tdacCopy.scamWarning)}</p>
+          <p class="ta-tdac-tm6">${esc(tdacCopy.replacesTm6Note)}</p>
+        </div>
+      </div>
+      <div>
+        <h4 class="ta-tdac-kicker">${esc(tdacCopy.stepsHeading)}</h4>
+        <ol class="ta-tdac-steps" data-testid="tdac-steps-list">${tdacStepsHtml}</ol>
+      </div>
+      <div class="ta-tdac-tools">
+        <div class="ta-tdac-tool-card" data-testid="tdac-window-calculator">
+          <div>
+            <h4 class="ta-tdac-tool-title">${esc(tdacCopy.calcHeading)}</h4>
+            <label class="ta-visa-field" style="margin-bottom:10px;">
+              <span class="ta-visa-label">${esc(tdacCopy.arrivalDateLabel)}</span>
+              <input type="date" class="ta-visa-input" value="${defaultTdacArrival}" data-testid="tdac-arrival-date-input" data-tdac-arrival-date="true" />
+            </label>
+          </div>
+          <div aria-live="polite" data-testid="tdac-window-output" data-tdac-window-output="true">
+            <div class="ta-tdac-win-grid">
+              <div class="ta-tdac-win-cell">
+                <p class="ta-visa-card-label">${esc(tdacCopy.windowOpensLabel)}</p>
+                <p class="ta-tdac-win-val" data-testid="tdac-window-start-date" data-tdac-window-start="true">${esc(
+                  formatLocalizedIsoDate(initialTdacWindow.windowStartIsoDate, lang)
+                )}</p>
+              </div>
+              <div class="ta-tdac-win-cell">
+                <p class="ta-visa-card-label">${esc(tdacCopy.arrivalLabel)}</p>
+                <p class="ta-tdac-win-val" data-testid="tdac-window-arrival-date" data-tdac-window-arrival="true">${esc(
+                  formatLocalizedIsoDate(initialTdacWindow.arrivalIsoDate, lang)
+                )}</p>
+              </div>
+            </div>
+            <p class="ta-visa-status ${initialTdacStatusTone}" data-testid="tdac-window-status" data-tdac-window-status="true">${esc(
+              `${tdacCopy.statusLabels[initialTdacWindow.status]} · ${initialTdacHint}`
+            )}</p>
+          </div>
+          <p class="ta-visa-error" role="alert" data-tdac-window-error="true" hidden>${esc(
+            tdacCopy.invalidDateError
+          )}</p>
+        </div>
+        <div class="ta-tdac-tool-card" data-testid="tdac-eligibility-checker">
+          <div>
+            <h4 class="ta-tdac-tool-title">${esc(tdacCopy.checkerHeading)}</h4>
+            <label class="ta-visa-field" style="margin-bottom:10px;">
+              <span class="ta-visa-label">${esc(tdacCopy.travelerTypeLabel)}</span>
+              <select class="ta-visa-input" data-testid="tdac-traveler-type-select" data-tdac-traveler-type="true">${tdacTravelerOptionsHtml}</select>
+            </label>
+          </div>
+          <div class="ta-tdac-verdict${initialTdacVerdict.required ? '' : ' is-exempt'}" aria-live="polite" data-testid="tdac-verdict-box" data-tdac-verdict-box="true" data-tdac-required="${
+            initialTdacVerdict.required ? 'true' : 'false'
+          }">
+            <p class="ta-tdac-verdict-badge" data-testid="tdac-verdict-badge" data-tdac-verdict-badge="true">${esc(
+              initialTdacVerdict.required ? tdacCopy.requiredBadge : tdacCopy.exemptBadge
+            )}</p>
+            <p class="ta-tdac-verdict-text" data-testid="tdac-verdict-text" data-tdac-verdict-text="true">${esc(
+              tdacCopy.travelerVerdicts.tourist_visa_exempt
+            )}</p>
+          </div>
+        </div>
+      </div>
+      <div class="ta-tdac-checklist-wrap">
+        <h4 class="ta-tdac-kicker">${esc(tdacCopy.checklistHeading)}</h4>
+        <ul class="ta-tdac-checklist">${tdacChecklistHtml}</ul>
+      </div>
+      <p class="ta-visa-disclaimer" style="margin-top:0;">${esc(tdacCopy.disclaimer)}</p>
+    </div>`;
+
   const hasWeatherTab = !compact && weatherStudioHtml.trim().length > 0;
   const serviceDeskHtml = `<div class="ta-desk-wrap no-print" data-service-desk="true">
       <div class="ta-desk-tabs" role="tablist" aria-label="${esc(data.heading)}" data-testid="service-desk-tabs">
         <button type="button" role="tab" aria-selected="true" class="ta-desk-tab is-active" data-service-tab="visa" data-testid="service-tab-visa">${esc(tabCopy.visaTab)}</button>
+        <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="tdac" data-testid="service-tab-tdac">${esc(tabCopy.tdacTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="budget" data-testid="service-tab-budget">${esc(tabCopy.budgetTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="phrases" data-testid="service-tab-phrases">${esc(tabCopy.phrasesTab)}</button>
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="embassies" data-testid="service-tab-embassies">${esc(tabCopy.embassiesTab)}</button>
@@ -1161,6 +1371,7 @@ export function buildThailandServiceBoxHtml(
         <button type="button" role="tab" aria-selected="false" class="ta-desk-tab" data-service-tab="horoscope" data-testid="service-tab-horoscope">${esc(tabCopy.horoscopeTab)}</button>
       </div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="visa">${visaCalcHtml}</div>
+      <div class="ta-desk-panel" role="tabpanel" data-service-panel="tdac" hidden>${tdacGuideHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="budget" hidden>${budgetCalcHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="phrases" hidden>${phraseCardHtml}</div>
       <div class="ta-desk-panel" role="tabpanel" data-service-panel="embassies" hidden>${embassyDirectoryHtml}</div>
@@ -1171,6 +1382,7 @@ export function buildThailandServiceBoxHtml(
   const collapseLabels = COLLAPSIBLE_WIDGET_LABELS[lang];
   const serviceSummaryItems = [
     tabCopy.visaTab,
+    tabCopy.tdacTab,
     tabCopy.budgetTab,
     tabCopy.phrasesTab,
     tabCopy.embassiesTab,
@@ -1391,6 +1603,25 @@ export function buildStaticExtrasRuntimeScript(
     daysLeftMany: visaCopy.daysLeftLabel(999),
     overdueOne: visaCopy.overdueLabel(1),
     overdueMany: visaCopy.overdueLabel(999),
+  };
+  const tdacCopy = TDAC_GUIDE_LABELS[lang];
+  const tdacScriptConfig = {
+    locale: visaLocaleMap[lang],
+    windowDaysBefore: TDAC_WINDOW_DAYS_BEFORE,
+    statusLabels: tdacCopy.statusLabels,
+    tooEarlyOne: tdacCopy.statusHints.tooEarly(1),
+    tooEarlyMany: tdacCopy.statusHints.tooEarly(999),
+    openNowOne: tdacCopy.statusHints.openNow(1),
+    openNowMany: tdacCopy.statusHints.openNow(999),
+    arrivalToday: tdacCopy.statusHints.arrivalToday,
+    past: tdacCopy.statusHints.past,
+    requiredBadge: tdacCopy.requiredBadge,
+    exemptBadge: tdacCopy.exemptBadge,
+    requiredTypes: TDAC_TRAVELER_TYPES.reduce<Record<string, boolean>>((acc, t) => {
+      acc[t] = checkTdacRequirement(t).required;
+      return acc;
+    }, {}),
+    verdicts: tdacCopy.travelerVerdicts,
   };
   const zodiacCopy = THAI_HOROSCOPE_UI_LABELS[lang];
   const zodiacScriptConfig = {
@@ -1890,6 +2121,127 @@ export function buildStaticExtrasRuntimeScript(
             dateEl.addEventListener('change', recalcVisa);
           }
           recalcVisa();
+        });
+      }
+
+      // 6b. Interactive TDAC Digital Arrival Card (72-Hour Window & Eligibility Checker)
+      var tdacRoots = document.querySelectorAll('[data-tdac-calc="true"]');
+      if (tdacRoots.length > 0) {
+        var tc = ${JSON.stringify(tdacScriptConfig)};
+        function parseTdacIso(iso) {
+          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso || '')) return null;
+          var parts = iso.split('-');
+          var y = Number(parts[0]);
+          var m = Number(parts[1]);
+          var d = Number(parts[2]);
+          var dt = new Date(Date.UTC(y, m - 1, d));
+          if (isNaN(dt.getTime()) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+            return null;
+          }
+          return dt;
+        }
+        function addTdacDays(iso, delta) {
+          var dt = parseTdacIso(iso);
+          if (!dt) return null;
+          dt.setUTCDate(dt.getUTCDate() + delta);
+          return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+        }
+        function diffTdacDays(fromIso, toIso) {
+          var a = parseTdacIso(fromIso);
+          var b = parseTdacIso(toIso);
+          if (!a || !b) return null;
+          return Math.round((b.getTime() - a.getTime()) / 86400000);
+        }
+        function fmtTdacDate(iso) {
+          var dt = parseTdacIso(iso);
+          if (!dt) return iso;
+          try {
+            return new Intl.DateTimeFormat(tc.locale, {
+              weekday: 'short',
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(dt);
+          } catch (e) {
+            return iso;
+          }
+        }
+        tdacRoots.forEach(function (root) {
+          var dateInput = root.querySelector('[data-tdac-arrival-date]');
+          var outWrap = root.querySelector('[data-tdac-window-output]');
+          var errEl = root.querySelector('[data-tdac-window-error]');
+          var startEl = root.querySelector('[data-tdac-window-start]');
+          var arrivalEl = root.querySelector('[data-tdac-window-arrival]');
+          var statusEl = root.querySelector('[data-tdac-window-status]');
+          var travelerSelect = root.querySelector('[data-tdac-traveler-type]');
+          var verdictBox = root.querySelector('[data-tdac-verdict-box]');
+          var verdictBadge = root.querySelector('[data-tdac-verdict-badge]');
+          var verdictText = root.querySelector('[data-tdac-verdict-text]');
+          var refIso = root.getAttribute('data-tdac-ref') || ${JSON.stringify(DEFAULT_TDAC_REFERENCE_DATE)};
+
+          function recalcTdacWindow() {
+            if (!dateInput) return;
+            var arrivalIso = (dateInput.value || '').trim();
+            if (!parseTdacIso(arrivalIso)) {
+              if (outWrap) outWrap.hidden = true;
+              if (errEl) errEl.hidden = false;
+              return;
+            }
+            if (outWrap) outWrap.hidden = false;
+            if (errEl) errEl.hidden = true;
+            var winStart = addTdacDays(arrivalIso, -tc.windowDaysBefore);
+            var daysUntilOpen = diffTdacDays(refIso, winStart);
+            var daysUntilArrival = diffTdacDays(refIso, arrivalIso);
+            var status = 'open_now';
+            var hint = '';
+            var toneClass = 'is-ok';
+            if (daysUntilArrival < 0) {
+              status = 'past';
+              hint = tc.past;
+              toneClass = 'is-overdue';
+            } else if (daysUntilArrival === 0) {
+              status = 'arrival_today';
+              hint = tc.arrivalToday;
+              toneClass = 'is-ok';
+            } else if (daysUntilOpen > 0) {
+              status = 'too_early';
+              hint = daysUntilOpen === 1 ? tc.tooEarlyOne : tc.tooEarlyMany.replace('999', String(daysUntilOpen));
+              toneClass = 'is-soon';
+            } else {
+              status = 'open_now';
+              hint = daysUntilArrival === 1 ? tc.openNowOne : tc.openNowMany.replace('999', String(daysUntilArrival));
+              toneClass = 'is-ok';
+            }
+            if (startEl) startEl.textContent = fmtTdacDate(winStart);
+            if (arrivalEl) arrivalEl.textContent = fmtTdacDate(arrivalIso);
+            if (statusEl) {
+              statusEl.className = 'ta-visa-status ' + toneClass;
+              statusEl.textContent = (tc.statusLabels[status] || '') + ' · ' + hint;
+            }
+          }
+
+          function updateTdacVerdict() {
+            if (!travelerSelect) return;
+            var key = travelerSelect.value || 'tourist_visa_exempt';
+            var required = tc.requiredTypes[key] !== false;
+            if (verdictBox) {
+              verdictBox.classList.toggle('is-exempt', !required);
+              verdictBox.setAttribute('data-tdac-required', required ? 'true' : 'false');
+            }
+            if (verdictBadge) verdictBadge.textContent = required ? tc.requiredBadge : tc.exemptBadge;
+            if (verdictText) verdictText.textContent = tc.verdicts[key] || '';
+          }
+
+          if (dateInput) {
+            dateInput.addEventListener('input', recalcTdacWindow);
+            dateInput.addEventListener('change', recalcTdacWindow);
+          }
+          if (travelerSelect) {
+            travelerSelect.addEventListener('change', updateTdacVerdict);
+          }
+          recalcTdacWindow();
+          updateTdacVerdict();
         });
       }
 

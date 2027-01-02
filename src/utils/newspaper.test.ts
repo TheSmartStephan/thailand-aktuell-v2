@@ -193,6 +193,15 @@ import {
   formatThbWhole,
 } from './thailandBudgetCalculator';
 import {
+  DEFAULT_TDAC_REFERENCE_DATE,
+  TDAC_GUIDE_LABELS,
+  TDAC_OFFICIAL_HOST,
+  TDAC_OFFICIAL_URL,
+  TDAC_TRAVELER_TYPES,
+  calculateTdacWindow,
+  checkTdacRequirement,
+} from './tdacEntryGuide';
+import {
   FOCUS_READER_UI_LABELS,
   READ_ARTICLES_STORAGE_KEY,
   buildFocusArticleSequence,
@@ -4482,4 +4491,85 @@ test('Live PM2.5 & UV Monitor and collapsible secondary broadsheet widgets work 
     }
   }
 });
+
+test('TDAC digital arrival card entry guide, 72-hour window calculator, and eligibility checker work accurately across pure logic and all 8 static HTML editions', () => {
+  const rootDir = path.resolve(import.meta.dirname, '../..');
+
+  // 1. Pure 72-hour window calculator
+  const tooEarly = calculateTdacWindow('2027-01-07', DEFAULT_TDAC_REFERENCE_DATE);
+  assert.ok(tooEarly);
+  assert.equal(tooEarly.windowStartIsoDate, '2027-01-04');
+  assert.equal(tooEarly.daysUntilWindowOpens, 2);
+  assert.equal(tooEarly.daysUntilArrival, 5);
+  assert.equal(tooEarly.status, 'too_early');
+
+  const openNow = calculateTdacWindow('2027-01-04', DEFAULT_TDAC_REFERENCE_DATE);
+  assert.ok(openNow);
+  assert.equal(openNow.windowStartIsoDate, '2027-01-01');
+  assert.equal(openNow.daysUntilWindowOpens, -1);
+  assert.equal(openNow.daysUntilArrival, 2);
+  assert.equal(openNow.status, 'open_now');
+
+  const boundaryOpen = calculateTdacWindow('2027-01-05', DEFAULT_TDAC_REFERENCE_DATE);
+  assert.ok(boundaryOpen);
+  assert.equal(boundaryOpen.windowStartIsoDate, '2027-01-02');
+  assert.equal(boundaryOpen.daysUntilWindowOpens, 0);
+  assert.equal(boundaryOpen.status, 'open_now');
+
+  const today = calculateTdacWindow('2027-01-02', DEFAULT_TDAC_REFERENCE_DATE);
+  assert.ok(today);
+  assert.equal(today.status, 'arrival_today');
+
+  const past = calculateTdacWindow('2026-12-30', DEFAULT_TDAC_REFERENCE_DATE);
+  assert.ok(past);
+  assert.equal(past.status, 'past');
+
+  assert.equal(calculateTdacWindow('2027-02-30', DEFAULT_TDAC_REFERENCE_DATE), null);
+  assert.equal(calculateTdacWindow('invalid-date', DEFAULT_TDAC_REFERENCE_DATE), null);
+
+  // 2. Pure traveler eligibility checker (all 6 categories)
+  assert.equal(TDAC_TRAVELER_TYPES.length, 6);
+  assert.equal(checkTdacRequirement('tourist_visa_exempt').required, true);
+  assert.equal(checkTdacRequirement('visa_holder_expat').required, true);
+  const familyVerdict = checkTdacRequirement('family_with_children');
+  assert.equal(familyVerdict.required, true);
+  assert.equal(familyVerdict.groupSubmissionNote, true);
+  assert.equal(checkTdacRequirement('airside_transit').required, false);
+  assert.equal(checkTdacRequirement('thai_national').required, false);
+  assert.equal(checkTdacRequirement('border_pass').required, false);
+
+  // 3. Complete 8-language localization + 1:1 static HTML parity in Issue 21
+  assert.equal(TDAC_OFFICIAL_URL, 'https://tdac.immigration.go.th');
+  assert.equal(TDAC_OFFICIAL_HOST, 'tdac.immigration.go.th');
+
+  for (const lang of LANGUAGES) {
+    const copy = TDAC_GUIDE_LABELS[lang.code];
+    assert.ok(copy.heading.length > 6, `${lang.code}: missing TDAC heading`);
+    assert.ok(copy.scamWarning.length > 20, `${lang.code}: missing TDAC scam warning`);
+    assert.equal(copy.steps.length, 4, `${lang.code}: expected 4 TDAC entry steps`);
+    assert.equal(copy.checklist.length, 5, `${lang.code}: expected 5 TDAC checklist items`);
+    assert.ok(SERVICE_DESK_TAB_LABELS[lang.code].tdacTab.length > 3, `${lang.code}: missing tdacTab label`);
+    assert.ok(
+      COLLAPSIBLE_WIDGET_LABELS[lang.code].serviceSummaryLabel.includes('TDAC'),
+      `${lang.code}: serviceSummaryLabel should mention TDAC`
+    );
+
+    const html = fs.readFileSync(
+      path.join(rootDir, `ausgaben/ausgabe-21/thailand-aktuell-${lang.code}.html`),
+      'utf8'
+    );
+    assert.match(html, /data-service-tab="tdac"/, `${lang.code}: missing TDAC Service Desk tab`);
+    assert.match(html, /data-service-panel="tdac"/, `${lang.code}: missing TDAC Service Desk panel`);
+    assert.match(html, /data-tdac-calc="true"/, `${lang.code}: missing interactive TDAC container`);
+    assert.match(html, /href="https:\/\/tdac\.immigration\.go\.th"/, `${lang.code}: missing official TDAC link`);
+    assert.match(html, /data-tdac-arrival-date="true"/, `${lang.code}: missing TDAC arrival date input`);
+    assert.match(html, /data-tdac-traveler-type="true"/, `${lang.code}: missing TDAC traveler select`);
+    assert.ok(html.includes(copy.heading), `${lang.code}: missing localized TDAC heading in static HTML`);
+    assert.ok(html.includes(copy.requiredBadge), `${lang.code}: missing localized TDAC required badge`);
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => new vm.Script(m[1]), `${lang.code}: inline script syntax error after TDAC`);
+    }
+  }
+});
+
 
